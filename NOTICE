@@ -1,0 +1,27 @@
+Can It Ship? — robot data planner
+Original software and documentation by tryu-ai, 2026. Apache License 2.0.
+Developed with AI assistance. Independent project.
+
+Metadata attribution and modifications
+
+The stock study uses the NVIDIA Corporation conversion of DROID,
+Distributed Robot Interaction Dataset. The conversion is version 1.0,
+dataset creation date 2026-04-12, LeRobotDataset v3.0.
+https://huggingface.co/datasets/nvidia/Cosmos3-DROID/tree/5c11a20accb11497270a5247a7f1e66ad04c956c
+
+Original work by Alexander Khazatsky, Karl Pertsch, Suraj Nair et al.
+DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset, 2024.
+https://arxiv.org/abs/2403.12945
+https://droid-dataset.github.io/
+https://droid-dataset.github.io/droid/the-droid-dataset
+
+NVIDIA lists its conversion under OpenMDW License Agreement 1.1.
+See LICENSE.OpenMDW-1.1 and https://openmdw.ai/.
+Original data and third-party marks remain subject to their respective rights.
+
+We checked episode metadata, replaced source folders and calendar strings
+with sorted codes, and aggregated counts and frame totals by outcome.
+We distribute the resulting counts and analyses. No videos, actions, raw
+episode identifiers or original metadata shards are included. The small
+puzzle, caps, order, quotes and hypothetical additions are invented.
+This project is independent of the source teams and has no endorsement.

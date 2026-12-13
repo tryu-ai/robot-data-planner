@@ -1,0 +1,4 @@
+site,collector,limit,ticks
+S3,C2,20,1
+S2,C2,6,3
+S1,C3,10,5

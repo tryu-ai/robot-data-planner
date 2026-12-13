@@ -1,0 +1,16 @@
+__pycache__/
+.ruff_cache/
+.venv/
+*.pyc
+.DS_Store
+*.parquet
+*.csv
+!example.csv
+!inventory.csv
+!purchase.csv
+!quotes.csv
+!stock-only.csv
+!sweep.csv
+!tiny-quotes.csv
+!tiny.csv
+!with-top-up.csv

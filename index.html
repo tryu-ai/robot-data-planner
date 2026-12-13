@@ -1,0 +1,2543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'sha256-OiPDFbuATzdYyGcwK+BdWMsaBtu76CD5x4tifVzXrZ8='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
+<meta name="theme-color" content="#1d2331">
+<meta name="description" content="Can 80 eligible robot clips fill a 50-clip order? Find exact capacity and plan new collection under two simultaneous share caps. Try 71,907 DROID episodes or use a local CSV.">
+<meta property="og:title" content="80 eligible clips. Can you deliver 50?">
+<meta property="og:description" content="A 15-second puzzle and an offline planner for robot data. See how 1,172 new clips can close a 1,578-clip gap.">
+<meta property="og:image" content="https://tryu-ai.github.io/robot-data-planner/preview.png">
+<title>Can It Ship? · Robot data planner</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231d2331'/%3E%3Cpath d='M6 6h9v9H6zm11 0h9v9h-9zM6 17h9v9H6z' fill='%23d7fa83'/%3E%3Ccircle cx='21.5' cy='21.5' r='4.5' fill='%23ffac76'/%3E%3C/svg%3E">
+<style>:root {
+  --ink: #1d2331;
+  --navy: #2a3344;
+  --paper: #fcfcf6;
+  --mint: #d9fa80;
+  --orange: #ffae75;
+  --grey: #aeb9cb;
+  --soft: #e9ece5;
+  --dim: #536171;
+  --teal: #006152;
+  --line: rgba(116, 128, 143, 0.31);
+  color-scheme: dark;
+  font:
+    16px/1.56 system-ui,
+    -apple-system,
+    "Segoe UI",
+    "PingFang SC",
+    "Noto Sans CJK SC",
+    sans-serif;
+  color: var(--paper);
+  background: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+button,
+a,
+select,
+input {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+a {
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.23em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+button,
+.file,
+select,
+summary {
+  cursor: pointer;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+}
+button,
+input,
+select {
+  border-radius: 10px;
+}
+button {
+  font-weight: 680;
+}
+button:disabled {
+  cursor: default;
+}
+button:hover:not(:disabled),
+.btn:hover,
+.file:focus-within {
+  filter: brightness(0.92);
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+select:focus-visible,
+.file:focus-within {
+  outline: 3px solid #549cff;
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+.shell {
+  width: min(1120px, 91%);
+  margin: auto;
+}
+.row,
+.actions,
+.under,
+footer,
+.boardtitle,
+#boardbot,
+.meta {
+  display: flex;
+  align-items: center;
+}
+.row {
+  gap: clamp(9px, 2vw, 23px);
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+header > .row {
+  height: 76px;
+  justify-content: space-between;
+}
+header a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+}
+header a:hover {
+  color: var(--mint);
+}
+#brand {
+  font-size: 20px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  letter-spacing: -0.6px;
+  gap: 12px;
+}
+#brand i {
+  background: var(--mint);
+  width: 10px;
+  height: 10px;
+  box-shadow:
+    13px 0 var(--mint),
+    0 13px var(--mint);
+  position: relative;
+  margin: -12px 13px 0 0;
+}
+#brand i:after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+nav a {
+  color: var(--grey);
+  padding: 6px 0;
+}
+nav [aria-current] {
+  color: var(--mint);
+  border-bottom: 2px solid;
+}
+#locale a {
+  font-size: 14px;
+}
+.repo {
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+}
+.hero,
+.sideBy,
+.examples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 6vw, 90px);
+}
+.hero {
+  padding: clamp(40px, 6vw, 77px) 0;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 4.5%;
+  align-items: center;
+}
+.pitch,
+.board,
+.sideBy > * {
+  min-width: 0;
+}
+.kicker,
+.index,
+.axis {
+  font-size: 13px;
+  font-weight: 760;
+  letter-spacing: 0.13em;
+}
+.kicker {
+  color: var(--mint);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 5px #d9fa801e;
+  flex: none;
+  margin-left: 4px;
+}
+h1 {
+  font-size: clamp(42px, 5.65vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -0.056em;
+  margin: 24px 0;
+  text-wrap: balance;
+}
+:lang(zh) h1 {
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+.pitch h1 {
+  font-size: clamp(46px, 5.1vw, 66px);
+}
+.pitch h1:lang(zh) {
+  font-size: clamp(44px, 5.3vw, 70px);
+}
+em {
+  font-style: normal;
+  color: var(--mint);
+}
+h2 {
+  font-size: clamp(27px, 3.2vw, 39px);
+  letter-spacing: -0.04em;
+  line-height: 1.17;
+  text-wrap: balance;
+}
+h3 {
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+.lead,
+.intro p,
+.under p,
+#feedback p,
+#answers > span {
+  color: #cbd2df;
+  max-width: 720px;
+}
+.lead {
+  font-size: clamp(17px, 1.75vw, 21px);
+}
+.pitch .lead {
+  max-width: 475px;
+}
+#answers {
+  margin-top: 36px;
+}
+#answers > span {
+  font-size: 15px;
+}
+.guesses {
+  margin-top: 14px;
+  gap: 12px;
+}
+.btn,
+.choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 730;
+  padding: 11px 19px;
+  line-height: 1.35;
+  color: var(--ink);
+  background: var(--mint);
+  border-radius: 11px;
+  text-decoration: none;
+  min-height: 46px;
+}
+.guesses .btn {
+  min-width: 140px;
+  font-size: 18px;
+  min-height: 56px;
+}
+.btn.dark {
+  color: var(--paper);
+  background: var(--ink);
+}
+.btn.light {
+  border-color: #ffffff56;
+  background: transparent;
+  color: var(--paper);
+}
+.btn.light:hover {
+  background: var(--mint);
+  color: var(--ink);
+}
+.choice {
+  border: 1px solid var(--line);
+  background: white;
+}
+.choice[aria-pressed="true"] {
+  background: var(--mint);
+  border-color: var(--ink);
+}
+.text {
+  font-size: 14px;
+  padding: 7px 3px;
+  border-radius: 4px;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.board,
+.paper {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 24px;
+  overflow: hidden;
+  color-scheme: light;
+}
+.board {
+  padding: 26px 32px 0;
+  box-shadow: 0 21px 45px #11172340;
+}
+.boardtitle,
+#boardbot,
+.under,
+footer {
+  justify-content: space-between;
+  gap: 12px;
+}
+.boardtitle strong {
+  margin-left: 6px;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+#qty {
+  font-size: 16px;
+  color: var(--dim);
+  font-weight: 650;
+}
+.pill {
+  font-weight: 740;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: var(--soft);
+  color: var(--ink);
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+.pill.green {
+  background: var(--mint);
+}
+.pill.orange {
+  background: var(--orange);
+}
+.axis {
+  text-align: center;
+  padding: 20px 0 3px 55px;
+  color: var(--dim);
+  font-size: 11px;
+}
+#tiles {
+  display: grid;
+  grid-template-columns: 38px repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto repeat(3, clamp(83px, 7.7vw, 103px));
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 680;
+}
+.sideAxis {
+  font-size: 11px;
+  color: var(--dim);
+}
+.tile {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #e1efd6;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  color: #223929;
+  gap: 3px;
+}
+.tile.empty {
+  background: #eff0eb;
+  color: #778287;
+}
+.tile:not(:disabled):hover {
+  background: #edf8c8;
+  border-color: var(--ink);
+}
+.tile.gate {
+  border-color: #e99f62;
+}
+.tile.active,
+.tile.active:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--ink);
+}
+.tile strong {
+  font-size: clamp(22px, 2.4vw, 31px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+.tile small {
+  font-size: 12px;
+  font-weight: 620;
+  line-height: 1.2;
+}
+.dots {
+  display: flex;
+  gap: 3px;
+}
+.dots i {
+  display: block;
+  height: 9px;
+  width: 15px;
+  border-radius: 2px;
+  background: #508457;
+}
+.active .dots i {
+  background: var(--paper);
+}
+.active .dots .fresh {
+  background: var(--mint);
+}
+#guide,
+.muted {
+  font-size: 14px;
+  color: var(--dim);
+  line-height: 1.5;
+}
+#guide {
+  text-align: center;
+  margin: 18px auto;
+}
+#boardbot {
+  background: var(--mint);
+  padding: 17px 32px;
+  margin: 0 -32px;
+  justify-content: center;
+  min-height: 64px;
+  font-weight: 700;
+}
+#boardbot strong {
+  font-size: 24px;
+  line-height: 1.2;
+}
+#feedback:empty {
+  display: none;
+}
+#feedback {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  max-width: 470px;
+}
+.status {
+  color: var(--orange);
+  font-size: 20px;
+  font-weight: 730;
+  margin-bottom: 5px;
+}
+.question {
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 12px 0;
+  font-weight: 660;
+}
+.actions {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.under,
+footer {
+  border-top: 1px solid var(--line);
+  padding: 32px 0;
+  flex-wrap: wrap;
+}
+.under b {
+  font-size: 19px;
+}
+.under p {
+  margin: 5px 0;
+}
+footer {
+  color: var(--grey);
+  font-size: 14px;
+  margin-top: 24px !important;
+}
+.intro {
+  padding: 63px 0 36px;
+}
+.intro.short {
+  max-width: 790px;
+  padding: 46px 0 30px;
+}
+.intro.short h2 {
+  margin: 18px 0;
+}
+.intro.short p {
+  font-size: 18px;
+}
+.paper {
+  padding: clamp(24px, 4vw, 52px);
+  margin-bottom: 32px;
+}
+.paper p,
+.paper .actions + details,
+.graph,
+.paper details {
+  margin-top: 14px;
+}
+.paper p,
+.total,
+.meta,
+.under {
+  overflow-wrap: anywhere;
+}
+.paper .divide,
+.divider,
+.priced {
+  border-top: 1px solid var(--line);
+  margin-top: 30px;
+  padding-top: 30px;
+}
+.index {
+  display: block;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+.sideBy {
+  align-items: center;
+}
+.gline {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px;
+  margin-bottom: 15px;
+}
+.gline > div,
+.gline i {
+  height: 12px;
+  background: var(--soft);
+  border-radius: 6px;
+  grid-column: 1/-1;
+  display: block;
+}
+.gline i {
+  background: #aabad0;
+}
+.gline:last-child i {
+  background: var(--teal);
+}
+.gline:last-child {
+  font-weight: 730;
+  color: var(--teal);
+}
+details summary {
+  font-weight: 660;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 15px;
+}
+details p {
+  color: var(--dim);
+  font-size: 15px;
+}
+.receipt,
+.total {
+  background: var(--ink);
+  padding: 28px;
+  color: var(--paper);
+  border-radius: 18px;
+}
+.receipt,
+dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 18px;
+  align-items: baseline;
+}
+.receipt b,
+.receipt strong,
+.receipt span {
+  padding: 10px 0;
+}
+.receipt b,
+.receipt strong:last-child {
+  font-size: 30px;
+  text-align: right;
+  letter-spacing: -0.035em;
+}
+.receipt span,
+.receipt strong:first-of-type {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.receipt strong {
+  border-top: 1px dashed var(--line);
+  color: var(--mint);
+}
+.tbl {
+  overflow: auto;
+  margin: 20px 0;
+  max-height: 450px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 1.33;
+}
+th,
+td {
+  padding: 14px 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+th {
+  font-size: 13px;
+  color: var(--dim);
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+}
+.wide tbody tr:last-child td {
+  background: var(--mint);
+  font-weight: 730;
+}
+.divide > .actions,
+.total > .actions {
+  margin-top: 23px;
+}
+select,
+input[type="text"] {
+  height: 46px;
+  border: 1px solid #94a094;
+  padding: 0 12px;
+  background: white;
+  color: var(--ink);
+  font-weight: 650;
+  min-width: 0;
+}
+.chart {
+  margin-top: 18px;
+  grid-template-columns: 1.4fr 0.85fr;
+}
+#grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  font-size: 14px;
+}
+.cell {
+  height: 42px;
+  color: var(--ink);
+  border-radius: 7px;
+}
+.cell[aria-pressed="true"] {
+  outline: 3px solid var(--ink);
+  outline-offset: 1px;
+}
+.cell.gap0 {
+  background: var(--soft);
+  color: var(--dim);
+}
+.cell.gap1 {
+  background: #e9f7bd;
+}
+.cell.gap2 {
+  background: #faca84;
+}
+.cell.gap3 {
+  background: #aa4721;
+  color: var(--paper);
+}
+dl {
+  margin-top: 8px;
+}
+dt,
+dd {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+dd {
+  font-weight: 710;
+  text-align: right;
+}
+.file {
+  position: relative;
+}
+.file input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  left: 10px;
+}
+.examples {
+  margin-top: 15px;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+}
+code {
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 14px;
+  overflow: auto;
+  font-size: 14px;
+}
+.meta {
+  font-weight: 630;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.quote h2 {
+  margin-top: 18px;
+}
+.quote > .actions {
+  margin: 22px 0;
+}
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr auto;
+  gap: 15px;
+  align-items: end;
+  margin: 23px 0;
+}
+.controls label {
+  font-size: 14px;
+  color: var(--dim);
+  font-weight: 650;
+  min-width: 0;
+}
+.controls input {
+  width: 100%;
+  display: block;
+  margin-top: 5px;
+  font-size: 18px;
+}
+.tri {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 15px 0;
+}
+.tri > div {
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+}
+.tri b {
+  font-size: clamp(22px, 3.75vw, 47px);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+.total .tri div:last-child b {
+  color: var(--mint);
+}
+.total p {
+  color: #d6dbe4;
+}
+.priced .tri div:last-child {
+  color: var(--teal);
+}
+.total .warning {
+  color: var(--orange);
+}
+.budget {
+  background: #ffffff0e;
+  padding: 18px;
+  margin-top: 24px;
+  border-radius: 12px;
+}
+.budget p {
+  margin-top: 5px;
+}
+.rows {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+}
+.rows span {
+  padding: 5px 10px;
+  background: var(--navy);
+  border-radius: 9px;
+  font-size: 14px;
+}
+.rows b {
+  color: var(--mint);
+}
+#readStatus:not(:empty) {
+  color: #9a3c18;
+  margin-top: 12px;
+}
+@media (max-width: 920px) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pitch h1,
+  .pitch h1:lang(zh) {
+    font-size: clamp(36px, 5.4vw, 49px);
+  }
+  .board {
+    padding: 20px 19px 0;
+  }
+  #boardbot {
+    padding: 15px;
+    margin: 0 -19px;
+    font-size: 14px;
+    gap: 5px;
+  }
+  #tiles {
+    gap: 6px;
+    grid-template-columns: 27px repeat(3, minmax(0, 1fr));
+  }
+  .chart {
+    grid-template-columns: 1.3fr 1fr;
+    gap: 24px;
+  }
+  .tri b {
+    font-size: clamp(20px, 3vw, 28px);
+  }
+  .tri > div {
+    font-size: 14px;
+  }
+}
+@media (max-width: 740px) {
+  .shell {
+    width: min(91%, 590px);
+  }
+  header > .row {
+    height: 63px;
+  }
+  .repo {
+    display: none;
+  }
+  nav a,
+  #locale a {
+    font-size: 14px;
+  }
+  #brand {
+    font-size: 17px;
+    gap: 8px;
+  }
+  #brand i {
+    transform: scale(0.83);
+  }
+  .hero,
+  .sideBy,
+  .chart {
+    display: flex;
+    flex-direction: column;
+    gap: 27px;
+    align-items: stretch;
+  }
+  .pitch h1,
+  .pitch h1:lang(zh) {
+    font-size: clamp(38px, 9.5vw, 54px);
+  }
+  .hero {
+    padding: 32px 0;
+  }
+  h1 {
+    margin: 15px 0;
+  }
+  .kicker {
+    font-size: 11px;
+  }
+  #answers {
+    margin-top: 18px;
+  }
+  .guesses {
+    margin-top: 9px;
+  }
+  .guesses .btn {
+    min-width: 110px;
+    min-height: 46px;
+    font-size: 16px;
+  }
+  .board,
+  .paper {
+    border-radius: 17px;
+  }
+  #tiles {
+    grid-template-rows: auto repeat(3, clamp(78px, 19vw, 88px));
+  }
+  .axis {
+    padding-top: 12px;
+  }
+  #boardbot {
+    min-height: 54px;
+  }
+  .intro,
+  .intro.short {
+    padding: 36px 0 23px;
+  }
+  .paper {
+    padding: 24px 19px;
+  }
+  .intro.short p {
+    font-size: 16px;
+  }
+  .controls {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .tri {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .tri > div {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    padding: 5px 0;
+  }
+  .tri b {
+    font-size: 22px;
+  }
+  .total {
+    padding: 19px;
+    margin: 0 -7px;
+  }
+  .budget {
+    padding: 12px;
+  }
+  .actions {
+    gap: 9px;
+  }
+  .btn,
+  .choice {
+    padding: 11px 14px;
+  }
+  #grid {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .cell {
+    height: 40px;
+  }
+  .under {
+    padding: 22px 0;
+  }
+  th,
+  td {
+    font-size: 14px;
+    padding: 12px 6px;
+  }
+  th {
+    font-size: 12px;
+  }
+  select {
+    font-size: 16px;
+    max-width: 100%;
+  }
+}
+@media (max-width: 440px) {
+  .row {
+    gap: 12px;
+  }
+  #brand {
+    font-size: 15px;
+    gap: 5px;
+  }
+  #brand i {
+    transform: scale(0.7);
+    margin-left: -3px;
+  }
+  header .row {
+    gap: 7px;
+  }
+  nav.row {
+    gap: 13px;
+  }
+  #locale a,
+  nav a {
+    font-size: 13px;
+  }
+  .boardtitle strong {
+    font-size: 16px;
+  }
+  .actions .choice {
+    font-size: 14px;
+    padding: 9px;
+  }
+  .intro h1 {
+    font-size: clamp(33px, 9.3vw, 43px);
+  }
+  .board {
+    padding-top: 16px;
+  }
+  #grid {
+    font-size: 11px;
+  }
+  .tri b {
+    font-size: 20px;
+  }
+}
+@media (max-width: 360px) {
+  #brand i {
+    display: none;
+  }
+  #brand {
+    font-size: 14px;
+  }
+  nav.row {
+    gap: 8px;
+  }
+  #locale a,
+  nav a {
+    font-size: 12px;
+  }
+  .pitch h1,
+  .pitch h1:lang(zh) {
+    font-size: 34px;
+  }
+  .boardtitle strong {
+    font-size: 14px;
+  }
+  #qty {
+    font-size: 13px;
+  }
+  .paper {
+    padding: 20px 13px;
+  }
+  .receipt {
+    padding: 19px;
+  }
+  .receipt b,
+  .receipt strong:last-child {
+    font-size: 26px;
+  }
+  .guesses .btn {
+    min-width: 104px;
+  }
+  .tbl td {
+    font-size: 13px;
+  }
+}
+
+.licenses {
+  padding-bottom: 35px;
+  color: var(--grey);
+}
+.licenses summary {
+  font-size: 13px;
+}
+.licenses pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+<header><div class="shell row"><a id="brand" href="#en"><i aria-hidden="true"></i>Can It Ship?</a><nav id="nav" class="row"></nav><div class="row" id="locale"></div></div></header>
+<main id="main" class="shell"><noscript>Open with JavaScript enabled or use the local command line. 请启用 JavaScript 或使用本地命令行。</noscript></main>
+<footer id="footer" class="shell"></footer>
+<details class="shell licenses"><summary>Credits &amp; licenses · 来源与许可</summary><pre>Can It Ship? — robot data planner
+Original software and documentation by tryu-ai, 2026. Apache License 2.0.
+Developed with AI assistance. Independent project.
+
+Metadata attribution and modifications
+
+The stock study uses the NVIDIA Corporation conversion of DROID,
+Distributed Robot Interaction Dataset. The conversion is version 1.0,
+dataset creation date 2026-04-12, LeRobotDataset v3.0.
+https://huggingface.co/datasets/nvidia/Cosmos3-DROID/tree/5c11a20accb11497270a5247a7f1e66ad04c956c
+
+Original work by Alexander Khazatsky, Karl Pertsch, Suraj Nair et al.
+DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset, 2024.
+https://arxiv.org/abs/2403.12945
+https://droid-dataset.github.io/
+https://droid-dataset.github.io/droid/the-droid-dataset
+
+NVIDIA lists its conversion under OpenMDW License Agreement 1.1.
+See LICENSE.OpenMDW-1.1 and https://openmdw.ai/.
+Original data and third-party marks remain subject to their respective rights.
+
+We checked episode metadata, replaced source folders and calendar strings
+with sorted codes, and aggregated counts and frame totals by outcome.
+We distribute the resulting counts and analyses. No videos, actions, raw
+episode identifiers or original metadata shards are included. The small
+puzzle, caps, order, quotes and hypothetical additions are invented.
+This project is independent of the source teams and has no endorsement.
+
+OpenMDW License Agreement, version 1.1 (OpenMDW-1.1)
+
+By exercising rights granted to you under this agreement, you accept and agree
+to its terms.
+
+As used in this agreement, &quot;Model Materials&quot; means the materials provided to
+you under this agreement, consisting of: (1) one or more machine learning
+models (including architecture and parameters); and (2) all related artifacts
+(including associated data, documentation and software) that are provided to
+you hereunder.
+
+Subject to your compliance with this agreement, permission is hereby granted,
+free of charge, to deal in the Model Materials without restriction, including
+under all copyright, patent, database, and trade secret rights included or
+embodied therein.
+
+If you distribute any portion of the Model Materials, you shall retain in your
+distribution (1) a copy of this agreement, and (2) all copyright notices and
+other notices of origin included in the Model Materials that are applicable to
+your distribution.
+
+If you file, maintain, or voluntarily participate in a lawsuit against any
+person or entity asserting that the Model Materials directly or indirectly
+infringe any patent or copyright, then all rights and grants made to you
+hereunder are terminated, unless that lawsuit was in response to a
+corresponding lawsuit first brought against you.
+
+This agreement does not impose any restrictions or obligations with respect to
+any use, modification, or sharing of any outputs generated by using the Model
+Materials.
+
+THE MODEL MATERIALS ARE PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE, NONINFRINGEMENT, ACCURACY, OR THE
+ABSENCE OF LATENT OR OTHER DEFECTS OR ERRORS, WHETHER OR NOT DISCOVERABLE, ALL
+TO THE GREATEST EXTENT PERMISSIBLE UNDER APPLICABLE LAW.
+
+YOU ARE SOLELY RESPONSIBLE FOR (1) CLEARING RIGHTS OF OTHER PERSONS THAT MAY
+APPLY TO THE MODEL MATERIALS OR ANY USE THEREOF, INCLUDING WITHOUT LIMITATION
+ANY PERSON&#x27;S COPYRIGHTS OR OTHER RIGHTS INCLUDED OR EMBODIED IN THE MODEL
+MATERIALS; (2) OBTAINING ANY NECESSARY CONSENTS, PERMISSIONS OR OTHER RIGHTS
+REQUIRED FOR ANY USE OF THE MODEL MATERIALS; OR (3) PERFORMING ANY DUE
+DILIGENCE OR UNDERTAKING ANY OTHER INVESTIGATIONS INTO THE MODEL MATERIALS OR
+ANYTHING INCORPORATED OR EMBODIED THEREIN.
+
+IN NO EVENT SHALL THE PROVIDERS OF THE MODEL MATERIALS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL MATERIALS, THE
+USE THEREOF OR OTHER DEALINGS THEREIN.
+
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets &quot;[]&quot;
+      replaced with your own identifying information. (Don&#x27;t include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same &quot;printed page&quot; as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</pre></details>
+<script>/* Integer quotas on the final total, enforced simultaneously. No dependencies. */
+(function (root) {
+  "use strict";
+  const DEN = 10000,
+    LIMIT = 1_000_000_000;
+  class PlanError extends Error {
+    constructor(code, line = 0) {
+      super(code + " " + line);
+      this.code = code;
+      this.line = line;
+    }
+  }
+  function guard(ok, msg) {
+    if (!ok) throw Error(msg);
+  }
+  function integer(n, limit = LIMIT) {
+    return Number.isSafeInteger(n) && n >= 0 && n <= limit;
+  }
+  function quota(n, bp) {
+    return Math.floor((n * bp) / DEN);
+  }
+
+  function prepare(cells) {
+    const rows = [],
+      lIndex = new Map(),
+      rIndex = new Map(),
+      keys = new Set();
+    let total = 0;
+    function position(bank, k) {
+      if (!bank.has(k)) bank.set(k, bank.size);
+      return bank.get(k);
+    }
+    for (const [x, y, n] of cells) {
+      if (!integer(n) || !integer(total + n)) throw new PlanError("limit");
+      if (!n) continue;
+      const left = position(lIndex, x),
+        right = position(rIndex, y);
+      const key = left + "/" + right;
+      if (keys.has(key)) throw new PlanError("repeated");
+      keys.add(key);
+      rows.push({ left, right, n });
+      total += n;
+    }
+    if (!total) throw new PlanError("empty");
+    if (lIndex.size + rIndex.size > 1800 || rows.length > 30000) throw new PlanError("groups");
+    return { rows, total, left: [...lIndex.keys()], right: [...rIndex.keys()] };
+  }
+
+  function network(inventory, f, g) {
+    const { rows, left, right } = inventory;
+    const s = 0,
+      L = 1,
+      R = 1 + left.length,
+      t = R + right.length;
+    const adj = Array.from({ length: t + 1 }, () => []);
+    const fromA = [],
+      toB = [],
+      cross = [];
+    function add(u, v, cap) {
+      const a = { v, cap, remaining: cap, rev: adj[v].length },
+        b = { v: u, cap: 0, remaining: 0, rev: adj[u].length };
+      adj[u].push(a);
+      adj[v].push(b);
+      return a;
+    }
+    for (let i = 0; i < left.length; i++) fromA.push(add(s, L + i, f));
+    for (let j = 0; j < right.length; j++) toB.push(add(R + j, t, g));
+    for (const row of rows) cross.push(add(L + row.left, R + row.right, row.n));
+    const levels = new Int32Array(t + 1),
+      curr = new Uint32Array(t + 1),
+      queue = new Uint32Array(t + 1);
+    function layers() {
+      levels.fill(-1);
+      levels[s] = 0;
+      queue[0] = s;
+      let first = 0,
+        last = 1;
+      while (first < last) {
+        const u = queue[first++];
+        for (const edge of adj[u])
+          if (edge.remaining > 0 && levels[edge.v] === -1) {
+            levels[edge.v] = levels[u] + 1;
+            queue[last++] = edge.v;
+          }
+      }
+      return levels[t] !== -1;
+    }
+    function send(u, want) {
+      if (u === t) return want;
+      const conn = adj[u];
+      for (; curr[u] < conn.length; curr[u]++) {
+        const edge = conn[curr[u]];
+        if (edge.remaining > 0 && levels[edge.v] === levels[u] + 1) {
+          const pushed = send(edge.v, Math.min(want, edge.remaining));
+          if (pushed) {
+            edge.remaining -= pushed;
+            adj[edge.v][edge.rev].remaining += pushed;
+            return pushed;
+          }
+        }
+      }
+      return 0;
+    }
+    let value = 0;
+    while (layers()) {
+      curr.fill(0);
+      for (let x = send(s, LIMIT); x; x = send(s, LIMIT)) value += x;
+    }
+    const leftCut = [],
+      rightCut = [];
+    for (let i = 0; i < left.length; i++) if (levels[L + i] < 0) leftCut.push(i);
+    for (let j = 0; j < right.length; j++) if (levels[R + j] >= 0) rightCut.push(j);
+    let between = 0;
+    for (const r of rows) if (levels[L + r.left] >= 0 && levels[R + r.right] < 0) between += r.n;
+    const a = leftCut.length,
+      b = rightCut.length;
+    guard(value === a * f + b * g + between, "cut capacity mismatch");
+    const selected = cross.map((e) => e.cap - e.remaining);
+    const leftUse = fromA.map((e) => e.cap - e.remaining);
+    const rightUse = toB.map((e) => e.cap - e.remaining);
+    return { value, between, a, b, leftCut, rightCut, selected, leftUse, rightUse };
+  }
+
+  /* A cut with a origin gates, b date gates and c fixed units bounds EVERY
+   feasible selection of size k by a*floor(k*p/DEN)+b*floor(k*q/DEN)+c.
+   The next candidate can skip the entire interval this inequality excludes. */
+  function next(k, p, q, x) {
+    const { a, b, between: c } = x;
+    const slope = DEN - a * p - b * q;
+    let bound = Math.min(x.value, k - 1);
+    if (slope > 0) bound = Math.min(bound, Math.floor((c * DEN) / slope));
+    while (bound > a * quota(bound, p) + b * quota(bound, q) + c) bound--;
+    return bound;
+  }
+
+  function fixed(inv, p, q, n) {
+    if (!integer(p, DEN) || !integer(q, DEN) || !integer(n)) throw new PlanError("limit");
+    const f = quota(n, p),
+      g = quota(n, q);
+    const r = network(inv, f, g);
+    return { ...r, threshold: n, f, g };
+  }
+
+  function max(inv, p, q) {
+    let candidate = inv.total,
+      initial,
+      trail = [];
+    for (;;) {
+      const net = fixed(inv, p, q, candidate);
+      if (!initial) initial = net;
+      const { threshold, f, g, value, a, b, between } = net;
+      if (value === candidate) {
+        trail.push({ threshold, f, g, value, a, b, between, next: value });
+        return { best: value, initial, last: net, trail };
+      }
+      guard(value < candidate, "invalid capacity chain");
+      const u = next(candidate, p, q, net);
+      guard(u >= 0 && u < candidate, "invalid cut bound");
+      trail.push({ threshold, f, g, value, a, b, between, next: u });
+      candidate = u;
+    }
+  }
+
+  function check(inv, p, q, out) {
+    const l = inv.left.map(() => 0),
+      r = inv.right.map(() => 0);
+    let count = 0;
+    for (const [i, v] of out.last.selected.entries()) {
+      const row = inv.rows[i];
+      guard(integer(v, row.n), "cell supply");
+      l[row.left] += v;
+      r[row.right] += v;
+      count += v;
+    }
+    guard(
+      count === out.best &&
+        l.every((v) => v <= quota(count, p)) &&
+        r.every((v) => v <= quota(count, q)),
+      "invalid allocation",
+    );
+    guard(
+      l.every((v, i) => v === out.last.leftUse[i]) && r.every((v, i) => v === out.last.rightUse[i]),
+      "marginal counts",
+    );
+    return true;
+  }
+
+  function solve(inv, p, q) {
+    const x = max(inv, p, q);
+    check(inv, p, q, x);
+    const la = max(inv, p, DEN).best,
+      rb = max(inv, DEN, q).best;
+    const smaller = Math.min(la, rb);
+    guard(x.best <= smaller && x.best <= x.initial.value, "joint caps");
+    return { ...x, leftOnly: la, rightOnly: rb, separate: smaller, hidden: smaller - x.best };
+  }
+
+  const api = Object.freeze({
+    DEN,
+    LIMIT,
+    quota,
+    prepare,
+    network,
+    fixed,
+    max,
+    check,
+    solve,
+    PlanError,
+  });
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.Coverage = api;
+})(globalThis);
+
+/* Buy-plan lower bounds. Any new units must be genuinely available. */
+(function (root) {
+  "use strict";
+  const flow =
+    typeof module !== "undefined" && module.exports ? require("./flow.js") : root.Coverage;
+  const { PlanError, quota, DEN } = flow;
+  const INPUT = "origin,day,units";
+  const MAX = 1_000_000;
+  function fromGrid(grid, unit = "episodes", side = "all") {
+    if (!["episodes", "frames"].includes(unit) || !["all", "success", "failure"].includes(side))
+      throw new PlanError("args");
+    const at = unit === "episodes" ? 2 : 4;
+    return flow.prepare(
+      grid.map((x) => [
+        x[0],
+        x[1],
+        (side === "failure" ? 0 : x[at]) + (side === "success" ? 0 : x[at + 1]),
+      ]),
+    );
+  }
+  function gridRows(s) {
+    const [h, ...v] = s.trim().split(/\r?\n/);
+    if (h !== "origin,day,success_episodes,failure_episodes,success_frames,failure_frames")
+      throw new PlanError("header");
+    return v.map((line, i) => {
+      if (!/^S\d{2},D\d{3}(?:,[0-9]{1,8}){4}$/.test(line)) throw new PlanError("record", i + 2);
+      const [a, b, ...ns] = line.split(",");
+      return [a, b, ...ns.map(Number)];
+    });
+  }
+
+  function read(input) {
+    if (
+      typeof input !== "string" ||
+      input.length > MAX ||
+      new TextEncoder().encode(input).length > MAX
+    )
+      throw new PlanError("size");
+    input = input
+      .replace(/^\uFEFF/, "")
+      .replace(/\r\n/g, "\n")
+      .replace(/\n$/, "");
+    if (input.split("\n", 30002).length > 30001) throw new PlanError("size");
+    const [h, ...v] = input.split("\n");
+    const place = h === "site,collector,units";
+    if (!place && h !== INPUT) throw new PlanError("header", 1);
+    const seen = new Set();
+    const items = v.map((line, i) => {
+      if (
+        !(
+          place
+            ? /^S[0-9]{1,6},C[0-9]{1,6},[1-9]\d{0,9}$/
+            : /^S[0-9]{1,6},D[0-9]{1,6},[1-9]\d{0,9}$/
+        ).test(line)
+      )
+        throw new PlanError("record", i + 2);
+      const [a, b, n] = line.split(",");
+      const key = a + "/" + b;
+      if (seen.has(key)) throw new PlanError("repeated", i + 2);
+      seen.add(key);
+      return [a, b, +n];
+    });
+    return { ...flow.prepare(items), place };
+  }
+
+  function csv(inv) {
+    return (
+      [
+        inv.place ? "site,collector,units" : INPUT,
+        ...inv.rows.map((e) => [inv.left[e.left], inv.right[e.right], e.n].join(",")),
+      ].join("\n") + "\n"
+    );
+  }
+
+  function order(inv, p, q, target) {
+    if (!Number.isSafeInteger(target) || target < 1 || target > flow.LIMIT)
+      throw new PlanError("target");
+    const net = flow.fixed(inv, p, q, target);
+    const take = Math.min(target, net.value),
+      need = target - take;
+    let excess = net.value - take;
+    const used = net.selected.map((v) => {
+      const remove = Math.min(excess, v);
+      excess -= remove;
+      return v - remove;
+    });
+    const l = inv.left.map(() => 0),
+      r = inv.right.map(() => 0);
+    inv.rows.forEach((e, i) => {
+      l[e.left] += used[i];
+      r[e.right] += used[i];
+    });
+    const left = l.map((v, i) => ({
+      alias: inv.left[i],
+      used: v,
+      room: net.f - v,
+      fresh: 0,
+      index: i,
+    }));
+    const spare = left.slice().sort((a, b) => b.room - a.room || a.index - b.index);
+    const days = need === 0 ? 0 : !net.g ? null : Math.ceil(need / net.g);
+    let blocker = null;
+    if (!net.g || !net.f) blocker = "zero";
+    else if (net.f * left.length < target) blocker = "few";
+    const extra = [];
+    if (inv.place && !blocker && net.g * r.length < target) blocker = "fewRight";
+    if (inv.place && !blocker && need) {
+      // Every site and collector combination is assumed available for new capture.
+      const slots = r
+        .map((v, i) => ({ alias: inv.right[i], index: i, room: net.g - v }))
+        .sort((a, b) => b.room - a.room || a.index - b.index);
+      let j = 0,
+        pending = need;
+      for (const x of spare) {
+        let credit = Math.min(x.room, pending);
+        x.fresh = credit;
+        pending -= credit;
+        while (credit) {
+          while (j < slots.length && !slots[j].room) j++;
+          if (j === slots.length) throw Error("collector capacity");
+          const n = Math.min(credit, slots[j].room);
+          extra.push({ alias: x.alias, collector: slots[j].alias, n });
+          slots[j].room -= n;
+          credit -= n;
+        }
+        if (!pending) break;
+      }
+      if (pending) throw Error("site capacity");
+    } else if (!blocker && need) {
+      const daySize = (d) => Math.floor(need / days) + Number(d <= need % days);
+      let pending = need,
+        day = 1,
+        room = daySize(1);
+      for (const x of spare) {
+        if (!pending) break;
+        let credit = Math.min(x.room, pending);
+        x.fresh = credit;
+        pending -= credit;
+        while (credit) {
+          if (!room) {
+            day++;
+            room = daySize(day);
+          }
+          const n = Math.min(credit, room);
+          extra.push({ alias: x.alias, day, n });
+          credit -= n;
+          room -= n;
+        }
+      }
+      if (pending || day !== days) throw Error("insufficient spare slots");
+    }
+    const plan = {
+      target,
+      net,
+      take,
+      need,
+      days: inv.place ? null : days,
+      blocker,
+      extra,
+      left,
+      used,
+    };
+    validate(inv, p, q, plan);
+    return plan;
+  }
+  function validate(inv, p, q, plan) {
+    const left = Array(inv.left.length).fill(0),
+      right = Array(inv.right.length).fill(0),
+      freshDays = new Map();
+    const groups = new Map(inv.left.map((k, i) => [k, i]));
+    let count = 0,
+      totalNew = 0;
+    for (const [i, row] of inv.rows.entries()) {
+      const n = plan.used[i];
+      if (!Number.isSafeInteger(n) || n < 0 || n > row.n) throw Error("overstock");
+      left[row.left] += n;
+      right[row.right] += n;
+      count += n;
+    }
+    for (const row of plan.extra) {
+      const i = groups.get(row.alias);
+      if (
+        i === undefined ||
+        !Number.isSafeInteger(row.n) ||
+        row.n <= 0 ||
+        (!inv.place && (!Number.isInteger(row.day) || row.day < 1 || row.day > plan.days))
+      )
+        throw Error("invalid additional row");
+      left[i] += row.n;
+      if (inv.place) {
+        const j = inv.right.indexOf(row.collector);
+        if (j < 0) throw Error("collector ID");
+        right[j] += row.n;
+      } else freshDays.set(row.day, (freshDays.get(row.day) || 0) + row.n);
+      totalNew += row.n;
+    }
+    const f = quota(plan.target, p),
+      g = quota(plan.target, q);
+    if (
+      left.some((v) => v > f) ||
+      right.some((v) => v > g) ||
+      [...freshDays.values()].some((v) => v > g)
+    )
+      throw Error("cap violation");
+    if (
+      count !== plan.take ||
+      (!plan.blocker &&
+        (count + totalNew !== plan.target ||
+          totalNew !== plan.need ||
+          (!inv.place && freshDays.size !== plan.days)))
+    )
+      throw Error("invalid order total");
+    return true;
+  }
+
+  function allocation(inv, selected, extra = []) {
+    const header = inv.place
+      ? "status,site,collector,available,selected"
+      : "status,origin,day,available,selected";
+    const rows = inv.rows.map((e, i) =>
+      ["existing", inv.left[e.left], inv.right[e.right], e.n, selected[i]].join(","),
+    );
+    for (const x of extra)
+      rows.push(["new", x.alias, inv.place ? x.collector : "NEXT" + x.day, 0, x.n].join(","));
+    return [header, ...rows].join("\n") + "\n";
+  }
+  function percent(s) {
+    if (!/^(?:0|[1-9]\d?|100)(?:\.\d{1,2})?$/.test(s)) throw new PlanError("percent");
+    const [a, b = ""] = s.split(".");
+    const x = +a * 100 + Number(b.padEnd(2, "0"));
+    if (x < 1 || x > DEN) throw new PlanError("percent");
+    return x;
+  }
+  function units(s) {
+    if (!/^[1-9]\d{0,9}$/.test(s) || +s > flow.LIMIT) throw new PlanError("target");
+    return +s;
+  }
+  const api = Object.freeze({
+    read,
+    order,
+    validate,
+    percent,
+    units,
+    allocation,
+    gridRows,
+    fromGrid,
+    csv,
+    MAX,
+  });
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.Orders = api;
+})(globalThis);
+
+/* Cheapest fixed-size order from bounded supplies. Integer price ticks. */
+(function (root) {
+  "use strict";
+  const C = typeof module !== "undefined" && module.exports ? require("./flow.js") : root.Coverage;
+  const { PlanError } = C;
+  function guard(x) {
+    if (!x) throw new Error("cost-flow certificate mismatch");
+  }
+  function header(v) {
+    return (v.place ? "site,collector" : "origin,day") + ",limit,ticks";
+  }
+  function read(v, s) {
+    if (typeof s !== "string" || s.length > 64000 || new TextEncoder().encode(s).length > 64000)
+      throw new PlanError("offers");
+    const [h, ...lines] = s
+      .replace(/^\uFEFF/, "")
+      .replace(/\r\n/g, "\n")
+      .replace(/\n$/, "")
+      .split("\n");
+    if (h !== header(v) || !lines.length || lines.length > 1000) throw new PlanError("offers", 1);
+    const re = v.place
+      ? /^S\d{1,6},C\d{1,6},[1-9]\d{0,9},[1-9]\d{0,5}$/
+      : /^S\d{1,6},N\d{1,6},[1-9]\d{0,9},[1-9]\d{0,5}$/;
+    return lines.map((s, i) => {
+      if (!re.test(s)) throw new PlanError("offers", i + 2);
+      const [a, b, limit, ticks] = s.split(",");
+      if (+limit > C.LIMIT) throw new PlanError("offers", i + 2);
+      return { a, b, limit: +limit, ticks: +ticks };
+    });
+  }
+  function graph(n, s, t) {
+    const adj = Array.from({ length: n }, () => []);
+    const pot = Array(n).fill(0);
+    const add = (a, b, cap, price) => {
+      const x = { from: a, to: b, left: cap, cost: price },
+        y = { from: b, to: a, left: 0, cost: -price };
+      x.rev = y;
+      y.rev = x;
+      adj[a].push(x);
+      adj[b].push(y);
+      return x;
+    };
+    function reduced(e) {
+      return e.cost + pot[e.from] - pot[e.to];
+    }
+    // Min-heap handles zero-cost ties. Updating unreachable vertices by d(t)
+    // preserves nonnegative reduced costs even in disconnected components.
+    function shortest() {
+      const d = Array(n).fill(Infinity),
+        heap = [];
+      function push(a, c) {
+        let i = heap.length;
+        while (i) {
+          const j = (i - 1) >> 1;
+          if (heap[j][0] <= c) break;
+          heap[i] = heap[j];
+          i = j;
+        }
+        heap[i] = [c, a];
+      }
+      function pop() {
+        const root = heap[0],
+          last = heap.pop();
+        if (heap.length) {
+          let i = 0;
+          while (2 * i + 1 < heap.length) {
+            let j = 2 * i + 1;
+            if (j + 1 < heap.length && heap[j + 1][0] < heap[j][0]) j++;
+            if (heap[j][0] >= last[0]) break;
+            heap[i] = heap[j];
+            i = j;
+          }
+          heap[i] = last;
+        }
+        return root;
+      }
+      d[s] = 0;
+      push(s, 0);
+      while (heap.length) {
+        const [du, u] = pop();
+        if (d[u] !== du) continue;
+        if (u === t) break;
+        for (const e of adj[u])
+          if (e.left > 0) {
+            const w = reduced(e);
+            guard(w >= 0);
+            if (du + w < d[e.to]) {
+              d[e.to] = du + w;
+              push(e.to, d[e.to]);
+            }
+          }
+      }
+      if (!Number.isFinite(d[t])) return false;
+      for (let i = 0; i < n; i++) pot[i] += Math.min(d[i], d[t]);
+      return true;
+    }
+    const level = new Int32Array(n),
+      next = new Int32Array(n);
+    function layer() {
+      level.fill(-1);
+      next.fill(0);
+      level[s] = 0;
+      const q = [s];
+      for (let i = 0; i < q.length; i++) {
+        const u = q[i];
+        for (const e of adj[u])
+          if (e.left > 0 && level[e.to] < 0 && reduced(e) === 0) {
+            level[e.to] = level[u] + 1;
+            q.push(e.to);
+          }
+      }
+      return level[t] !== -1;
+    }
+    function send(u, want) {
+      if (u === t) return want;
+      const a = adj[u];
+      for (; next[u] < a.length; next[u]++) {
+        const e = a[next[u]];
+        if (e.left > 0 && level[e.to] === level[u] + 1 && reduced(e) === 0) {
+          const x = send(e.to, Math.min(e.left, want));
+          if (x) {
+            e.left -= x;
+            e.rev.left += x;
+            return x;
+          }
+        }
+      }
+      return 0;
+    }
+    function run(k) {
+      let take = 0,
+        cost = 0,
+        round = 0;
+      while (take < k && shortest()) {
+        if (++round > 5000) throw new PlanError("complex");
+        const before = take;
+        while (take < k && layer()) {
+          let x;
+          while (take < k && (x = send(s, k - take)) > 0) take += x;
+        }
+        guard(take > before);
+        cost += (take - before) * (pot[t] - pot[s]);
+      }
+      for (const list of adj)
+        for (const e of list)
+          if (e.left > 0) guard(Number.isSafeInteger(reduced(e)) && reduced(e) >= 0);
+      return { take, cost };
+    }
+    return { add, run };
+  }
+  function solve(v, offers, p, q, k) {
+    if (
+      !Number.isSafeInteger(k) ||
+      k < 1 ||
+      k > C.LIMIT ||
+      ![p, q].every((x) => Number.isSafeInteger(x) && x > 0 && x <= 10000)
+    )
+      throw new PlanError("limit");
+    const l = new Map(),
+      r = new Map();
+    const rows = v.rows
+      .map((z) => ({ a: v.left[z.left], b: v.right[z.right], limit: z.n, ticks: 0 }))
+      .concat(offers);
+    for (const { a, b } of rows) {
+      if (!l.has(a)) l.set(a, l.size);
+      if (!r.has(b)) r.set(b, r.size);
+    }
+    if (l.size + r.size > 1800) throw new PlanError("groups");
+    const R = l.size + 1,
+      t = R + r.size;
+    const { add, run } = graph(t + 1, 0, t),
+      f = C.quota(k, p),
+      g = C.quota(k, q);
+    for (const i of l.values()) add(0, i + 1, f, 0);
+    for (const i of r.values()) add(i + R, t, g, 0);
+    const edges = rows.map((z) => add(1 + l.get(z.a), R + r.get(z.b), z.limit, z.ticks));
+    const { take, cost } = run(k);
+    let sum = 0,
+      buy = 0,
+      money = 0;
+    const x = Array(l.size).fill(0),
+      y = Array(r.size).fill(0);
+    const counts = edges.map((e, i) => {
+      const row = rows[i],
+        qty = e.rev.left;
+      guard(Number.isSafeInteger(qty) && qty >= 0 && qty <= row.limit);
+      sum += qty;
+      money += qty * row.ticks;
+      if (i >= v.rows.length) buy += qty;
+      x[l.get(row.a)] += qty;
+      y[r.get(row.b)] += qty;
+      return { ...row, qty };
+    });
+    guard(
+      sum === take &&
+        take <= k &&
+        Number.isSafeInteger(money) &&
+        money === cost &&
+        Math.max(...x) <= f &&
+        Math.max(...y) <= g,
+    );
+    return { take, buy, cost, counts, fulfilled: take === k, short: k - take };
+  }
+  function csv(v, z) {
+    if (!z.fulfilled) throw new PlanError("incomplete");
+    return (
+      [
+        "status,line," + header(v) + ",selected,total_ticks",
+        ...z.counts.map(({ a, b, limit, ticks, qty }, i) =>
+          [
+            i < v.rows.length ? "existing" : "offer",
+            i < v.rows.length ? i + 2 : i - v.rows.length + 2,
+            a,
+            b,
+            limit,
+            ticks,
+            qty,
+            ticks * qty,
+          ].join(","),
+        ),
+      ].join("\n") + "\n"
+    );
+  }
+  const api = Object.freeze({ read, solve, csv, header });
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.Offers = api;
+})(globalThis);
+
+;(()=>{
+const db={"grid":"origin,day,success_episodes,failure_episodes,success_frames,failure_frames\nS01,D073,112,60,48721,20035\nS01,D074,150,24,60998,12338\nS01,D078,75,37,9590,4050\nS01,D079,36,16,10192,5630\nS01,D080,154,54,19408,5174\nS01,D087,235,39,31261,5378\nS01,D088,67,9,19871,2061\nS01,D091,100,39,45850,12087\nS01,D092,225,42,25406,4505\nS01,D096,0,47,0,5319\nS01,D104,86,189,65164,26211\nS01,D108,103,15,11894,1548\nS01,D109,144,29,14276,2663\nS01,D110,0,22,0,11256\nS01,D112,75,6,12445,852\nS01,D118,0,56,0,15796\nS01,D119,0,5,0,1293\nS01,D124,220,65,112934,16577\nS01,D126,109,11,19397,1152\nS01,D127,116,17,18065,2806\nS01,D130,0,10,0,2356\nS01,D131,0,4,0,2528\nS01,D132,0,5,0,1048\nS01,D147,50,5,24470,1491\nS01,D153,226,25,28023,2878\nS01,D154,74,64,29584,14626\nS01,D155,167,20,28184,2556\nS01,D161,202,8,28332,976\nS01,D167,201,18,15693,1449\nS01,D173,205,21,21467,1861\nS01,D174,30,20,5541,3031\nS01,D175,48,28,11144,5570\nS01,D176,0,108,0,13526\nS01,D177,141,154,34486,26876\nS01,D179,0,72,0,15932\nS01,D181,145,28,248118,8758\nS01,D182,150,135,135623,48755\nS01,D183,48,13,36102,4008\nS01,D186,200,83,92823,16226\nS01,D187,97,45,92385,25459\nS01,D188,120,112,58336,30405\nS01,D189,0,75,0,23624\nS01,D190,180,91,87224,23923\nS01,D191,226,109,101492,28662\nS01,D192,55,53,28437,16643\nS01,D193,118,101,45515,22623\nS01,D194,96,34,82667,13484\nS01,D195,104,36,83215,7949\nS01,D196,100,34,30895,6334\nS01,D197,28,29,19354,12820\nS01,D198,27,19,18964,6111\nS01,D199,88,48,50409,17149\nS01,D200,169,179,137578,59671\nS01,D202,575,107,78031,11815\nS01,D209,40,3,22494,748\nS01,D213,289,90,118753,20098\nS01,D214,168,172,74353,36547\nS01,D215,379,91,154022,13554\nS01,D216,75,56,29784,14240\nS01,D217,0,86,0,45051\nS01,D218,185,108,121984,56084\nS01,D219,3,108,1494,26673\nS02,D020,260,21,44871,4380\nS02,D024,201,65,54434,15251\nS02,D025,300,59,73260,13693\nS02,D026,250,27,56661,6432\nS02,D027,300,10,57272,2010\nS02,D028,200,33,35497,5110\nS02,D029,200,28,36359,4986\nS02,D030,50,0,6442,0\nS02,D031,100,0,15247,0\nS02,D038,250,14,43107,2931\nS02,D039,200,3,32281,880\nS02,D040,41,2,9767,546\nS02,D042,81,8,18421,931\nS02,D043,319,42,67973,9282\nS02,D044,201,30,40900,4881\nS02,D045,97,35,19147,4084\nS02,D046,280,2,47152,72\nS02,D049,5,0,857,0\nS02,D053,139,9,19385,912\nS02,D058,5,0,568,0\nS02,D059,218,0,45963,0\nS02,D060,287,0,41726,0\nS02,D064,350,0,52826,0\nS02,D066,150,0,22033,0\nS02,D097,57,0,9673,0\nS02,D099,161,0,30682,0\nS03,D006,124,24,21091,5078\nS03,D014,302,53,45545,6844\nS03,D028,99,4,11201,332\nS03,D037,139,65,25660,12391\nS03,D058,401,21,37721,2057\nS03,D074,48,0,34055,0\nS03,D075,2,0,1612,0\nS03,D076,0,15,0,6542\nS04,D005,29,15,9595,6010\nS04,D007,0,14,0,3267\nS04,D011,0,6,0,2412\nS04,D017,0,13,0,9726\nS04,D018,83,10,20591,2871\nS04,D021,45,2,12616,919\nS04,D022,27,10,13249,7369\nS04,D026,0,33,0,9548\nS04,D027,35,12,12532,3929\nS04,D028,25,13,12218,7988\nS04,D031,0,23,0,7852\nS04,D032,42,10,13599,2205\nS04,D033,34,10,11468,2717\nS04,D034,8,10,2000,2914\nS04,D035,2,6,610,1638\nS04,D037,2,6,560,1923\nS04,D038,0,28,0,8325\nS04,D039,0,50,0,13186\nS04,D040,64,36,16845,9997\nS04,D041,0,39,0,8948\nS04,D042,0,12,0,3221\nS04,D043,0,46,0,12565\nS04,D044,124,57,36093,16206\nS04,D045,0,1,0,267\nS04,D051,109,26,50481,9071\nS04,D052,57,39,26331,13236\nS04,D054,0,16,0,4348\nS04,D055,65,27,27455,14150\nS04,D056,0,10,0,5330\nS04,D058,0,9,0,2237\nS04,D066,0,9,0,34097\nS04,D068,0,5,0,877\nS04,D078,69,11,28703,3764\nS04,D083,0,74,0,17844\nS04,D084,1,50,767,13653\nS04,D085,260,47,67392,12505\nS04,D086,168,56,39720,14261\nS04,D087,0,53,0,12752\nS04,D089,0,10,0,2391\nS04,D090,0,16,0,4355\nS04,D092,0,11,0,2682\nS04,D093,61,6,16637,2183\nS04,D094,0,15,0,4901\nS04,D095,0,1,0,171\nS04,D099,0,5,0,1844\nS04,D105,0,15,0,6236\nS04,D106,85,5,28675,1583\nS04,D107,0,6,0,2111\nS04,D108,135,25,45006,6193\nS04,D109,0,7,0,2631\nS04,D110,59,8,18137,1897\nS04,D111,87,23,28252,6353\nS04,D117,0,17,0,4929\nS04,D118,0,12,0,2226\nS04,D120,0,16,0,5497\nS04,D121,0,27,0,5734\nS04,D122,0,7,0,3382\nS04,D123,0,12,0,1553\nS04,D124,57,16,29087,6443\nS04,D125,0,15,0,4180\nS04,D224,338,0,79483,0\nS05,D005,15,39,4247,9649\nS05,D006,73,40,16280,7552\nS05,D007,129,73,27370,12540\nS05,D008,14,12,3542,4076\nS05,D009,43,17,8810,4473\nS05,D014,99,23,19116,4866\nS05,D017,188,30,28343,4932\nS05,D022,61,16,23270,5771\nS05,D023,10,9,2302,1631\nS05,D057,0,61,0,20494\nS05,D058,0,34,0,6343\nS05,D059,27,3,13000,1822\nS05,D065,49,4,7417,196\nS05,D066,56,6,9425,924\nS05,D068,257,25,71087,4243\nS05,D069,74,55,28664,14553\nS05,D112,213,87,69917,25658\nS05,D113,83,39,29175,11745\nS05,D114,70,23,20784,6584\nS05,D115,290,30,89960,6419\nS05,D116,91,6,23701,753\nS05,D137,349,0,107246,0\nS05,D138,14,0,2597,0\nS05,D147,11,3,4881,1022\nS05,D148,0,15,0,8302\nS05,D149,1,7,687,2831\nS05,D151,104,26,44230,7325\nS05,D152,0,16,0,4519\nS05,D153,16,10,5990,5606\nS05,D154,114,11,43787,4083\nS05,D155,19,3,7470,1016\nS05,D156,86,18,29836,3892\nS05,D157,60,10,41010,2822\nS05,D158,1,14,709,5738\nS05,D159,67,1,39742,272\nS05,D161,110,19,41860,6300\nS05,D162,64,15,39832,4697\nS05,D164,3,0,2542,0\nS05,D166,42,40,16999,14193\nS05,D167,2,0,995,0\nS05,D169,23,13,10579,3543\nS05,D171,43,13,16671,4320\nS05,D172,158,38,53921,10476\nS05,D178,30,3,11464,1739\nS05,D179,70,7,23549,2182\nS05,D183,21,0,7896,0\nS05,D184,79,16,24280,3708\nS05,D189,1,0,783,0\nS05,D194,79,14,44493,3394\nS05,D197,52,16,28855,7483\nS05,D218,383,86,93984,21680\nS05,D219,0,117,0,22307\nS05,D220,90,65,37101,15616\nS05,D227,269,37,54742,6284\nS05,D228,215,30,180959,13113\nS06,D001,12,0,3780,0\nS06,D003,55,0,15277,0\nS06,D004,70,0,18839,0\nS06,D005,14,0,4055,0\nS06,D006,4,0,980,0\nS06,D010,85,0,21340,0\nS06,D011,85,0,20451,0\nS06,D015,3,0,695,0\nS06,D016,58,0,15955,0\nS06,D017,206,0,31590,0\nS06,D019,140,0,25238,0\nS06,D021,188,0,35394,0\nS06,D022,115,0,20793,0\nS06,D024,50,0,10567,0\nS06,D025,29,0,7258,0\nS06,D026,38,0,7742,0\nS06,D027,113,0,22207,0\nS06,D028,60,0,14574,0\nS06,D031,30,0,7601,0\nS06,D032,21,0,6075,0\nS06,D033,47,0,11800,0\nS06,D034,99,0,24785,0\nS06,D035,41,0,9003,0\nS06,D039,44,0,15825,0\nS06,D040,56,0,11366,0\nS06,D041,103,0,17428,0\nS06,D042,63,0,17782,0\nS06,D045,72,0,13894,0\nS06,D046,69,0,14098,0\nS06,D047,48,0,10879,0\nS06,D048,50,0,9049,0\nS06,D052,76,0,14699,0\nS06,D053,39,0,7729,0\nS06,D056,1,0,302,0\nS06,D057,7,0,1704,0\nS06,D069,82,0,23852,0\nS06,D070,8,0,2986,0\nS06,D071,124,0,48118,0\nS06,D072,4,0,1403,0\nS06,D076,40,0,14656,0\nS06,D077,152,0,51559,0\nS06,D080,141,0,35460,0\nS06,D082,71,0,27156,0\nS06,D083,143,0,34943,0\nS06,D084,45,0,21089,0\nS06,D170,0,25,0,5564\nS06,D171,25,8,5244,1695\nS06,D172,27,15,6533,3141\nS06,D183,0,3,0,585\nS06,D184,0,7,0,925\nS06,D185,0,5,0,1210\nS06,D186,0,7,0,784\nS06,D189,0,7,0,442\nS06,D202,50,12,41663,6706\nS06,D204,30,10,7726,1957\nS06,D205,0,5,0,2054\nS06,D206,0,36,0,23287\nS06,D207,9,18,3716,6825\nS06,D208,16,5,7556,1981\nS06,D212,5,16,1330,3452\nS06,D213,8,12,3183,2763\nS07,D011,39,0,4520,0\nS07,D013,488,0,57596,0\nS07,D055,93,0,23251,0\nS07,D056,207,0,49972,0\nS07,D058,80,0,23745,0\nS07,D060,53,0,21215,0\nS07,D063,102,0,37778,0\nS07,D064,59,0,23361,0\nS07,D067,169,0,44669,0\nS07,D068,4,0,969,0\nS07,D073,143,0,44534,0\nS07,D076,101,0,29525,0\nS07,D080,79,0,24140,0\nS07,D081,140,0,48874,0\nS07,D085,130,0,62691,0\nS07,D107,100,0,41189,0\nS07,D114,125,0,48424,0\nS07,D141,104,7,30542,5257\nS07,D146,81,30,22450,6039\nS07,D149,110,26,18986,2261\nS07,D158,5,3,1170,349\nS07,D159,51,5,14094,389\nS07,D164,120,17,40601,4952\nS07,D167,12,1,2529,129\nS07,D168,54,2,21939,615\nS07,D169,128,9,46810,1485\nS07,D170,17,0,5000,0\nS08,D122,71,28,22538,7171\nS08,D123,1,0,476,0\nS08,D130,55,35,19594,9536\nS08,D133,7,1,11555,1223\nS08,D140,7,3,3031,1325\nS08,D188,90,44,51609,15679\nS08,D189,27,20,8178,5947\nS08,D195,54,47,31946,19458\nS08,D196,60,0,34256,0\nS08,D202,27,14,21425,6130\nS08,D216,127,78,68752,28391\nS08,D217,99,72,57855,32519\nS08,D218,101,75,112261,35297\nS08,D219,87,21,29669,6786\nS08,D220,66,0,33168,0\nS08,D221,95,18,48389,7852\nS08,D222,25,12,16344,11440\nS09,D003,93,10,16560,2047\nS09,D005,110,15,18199,2410\nS09,D010,91,5,16107,1228\nS09,D024,50,0,6880,0\nS09,D028,81,34,11518,3693\nS09,D029,119,22,17672,2208\nS09,D037,200,54,32134,6726\nS09,D039,24,57,5538,9989\nS09,D040,34,7,7211,1624\nS09,D042,58,105,10689,17698\nS09,D045,57,79,10209,11597\nS09,D046,75,120,14752,16407\nS09,D048,53,104,10632,12359\nS09,D052,38,5,7481,433\nS09,D055,117,104,18758,14622\nS09,D060,124,84,19887,11324\nS09,D061,12,0,2358,0\nS09,D062,186,96,27981,11708\nS09,D065,99,2,17684,316\nS09,D066,1,9,5,1199\nS09,D067,150,7,27316,1984\nS09,D068,227,0,33037,0\nS09,D071,81,4,11618,430\nS09,D076,0,11,0,1283\nS09,D079,172,4,28694,375\nS09,D080,400,20,53161,1994\nS09,D081,64,8,9660,437\nS09,D084,34,6,7804,1394\nS09,D087,267,22,41010,1280\nS09,D092,34,3,15521,707\nS09,D093,61,6,32279,2824\nS09,D098,69,1,9306,98\nS09,D100,99,172,12599,18517\nS09,D101,53,22,47948,7176\nS09,D103,8,6,1414,732\nS09,D104,33,6,39137,4663\nS09,D119,22,25,5857,5292\nS09,D120,16,24,3192,4595\nS09,D122,65,58,14433,10951\nS09,D123,35,29,6782,4118\nS09,D127,3,7,613,956\nS09,D132,5,7,842,1305\nS09,D134,1,0,315,0\nS09,D135,16,55,2416,6746\nS09,D136,48,27,7398,2478\nS09,D137,1,0,274,0\nS09,D140,93,79,12425,7777\nS09,D141,2,6,2822,8938\nS09,D142,89,16,12216,1549\nS09,D143,111,30,12355,2979\nS09,D144,48,38,5637,3682\nS09,D145,60,21,11100,2931\nS09,D146,29,29,6202,3296\nS09,D148,5,3,8372,5426\nS09,D149,122,34,14308,2966\nS09,D150,115,67,23543,9096\nS09,D151,51,18,5657,1605\nS09,D152,40,17,6604,1979\nS09,D153,61,20,8907,6886\nS09,D154,18,14,12219,7695\nS09,D156,100,44,9738,3748\nS09,D158,10,31,1096,2901\nS09,D159,17,15,1908,1439\nS09,D160,41,8,14826,2289\nS09,D161,14,2,5586,1014\nS09,D162,23,5,10123,1178\nS09,D163,73,18,7950,1645\nS09,D164,17,27,1852,2659\nS09,D166,67,97,21160,13949\nS09,D167,5,13,492,991\nS09,D171,26,37,3801,4486\nS09,D173,65,92,7683,8177\nS09,D174,22,64,7740,8065\nS09,D176,47,77,5430,6627\nS09,D177,29,12,3359,1285\nS09,D178,35,34,4023,3525\nS09,D184,49,60,5417,5920\nS09,D185,18,16,2207,1369\nS09,D186,38,27,12240,3309\nS09,D187,41,42,8894,10326\nS09,D190,82,31,19446,2986\nS09,D199,74,48,10459,5267\nS09,D200,35,11,3366,1027\nS09,D202,50,41,5568,3613\nS09,D203,6,0,3612,0\nS10,D002,11,10,5281,7662\nS10,D003,18,7,8578,3640\nS10,D004,41,13,13234,3762\nS10,D012,0,2,0,3374\nS10,D022,55,14,17049,3811\nS10,D026,61,53,14245,10638\nS10,D028,49,7,23651,2549\nS10,D029,36,25,16498,11050\nS10,D030,51,26,25840,5089\nS10,D036,67,41,23923,9891\nS10,D037,53,5,24698,1736\nS10,D039,100,24,30089,6256\nS10,D040,52,27,17974,9063\nS10,D041,42,17,18742,3615\nS10,D046,23,8,15200,5665\nS10,D047,101,10,27011,3139\nS10,D048,93,65,38118,22503\nS10,D049,44,19,12961,7593\nS10,D050,84,15,26982,3366\nS10,D051,106,34,30726,7641\nS10,D055,105,30,25484,6444\nS10,D056,85,28,17934,3929\nS10,D057,135,19,26048,3005\nS10,D059,175,25,35205,3616\nS10,D061,141,20,29043,4212\nS10,D063,95,129,18733,26851\nS10,D066,41,68,13386,14786\nS10,D070,77,72,28809,14705\nS10,D077,82,33,23673,6267\nS10,D079,84,26,32239,6655\nS10,D081,166,52,39618,12625\nS10,D086,115,45,19854,6934\nS10,D090,132,54,34384,11363\nS10,D106,200,119,26282,14293\nS10,D115,53,61,20259,14717\nS10,D118,48,3,8614,359\nS10,D120,90,37,25641,7784\nS10,D122,95,34,23829,7518\nS10,D129,43,21,11525,5703\nS10,D131,123,72,23159,10285\nS10,D210,2,4,231,706\nS10,D214,32,24,4414,3304\nS10,D218,46,30,5325,3644\nS10,D219,251,77,28895,9113\nS11,D008,3,1,737,141\nS11,D010,50,15,9545,1729\nS11,D032,90,56,26966,13571\nS11,D034,85,94,30288,24825\nS11,D038,96,39,27704,7691\nS11,D039,4,32,1028,5552\nS11,D044,156,23,43338,2948\nS11,D045,272,31,63036,5078\nS11,D177,0,10,0,5865\nS11,D180,60,35,15895,7540\nS11,D200,331,87,72249,19104\nS11,D201,183,43,86166,13201\nS11,D203,141,12,110890,3229\nS11,D204,115,16,97665,5124\nS11,D205,116,20,100108,7427\nS11,D207,134,31,144431,18326\nS11,D208,82,16,86523,10708\nS11,D209,32,6,34322,2672\nS12,D100,276,0,54237,0\nS12,D101,85,0,18080,0\nS12,D102,502,0,107465,0\nS12,D103,301,41,72940,9100\nS12,D112,114,50,26465,10272\nS12,D113,206,39,49763,8617\nS12,D127,113,16,33184,9314\nS12,D128,96,49,26810,19441\nS12,D135,0,1,0,104\nS12,D136,270,19,57727,4063\nS12,D139,95,2,19251,498\nS12,D152,149,25,62751,16417\nS12,D156,249,63,95368,23594\nS12,D157,363,110,125573,38860\nS12,D158,236,100,87536,32410\nS12,D159,279,103,102210,32838\nS12,D163,360,150,138927,47090\nS12,D164,430,66,165589,21628\nS12,D165,296,58,110386,15992\nS12,D166,255,39,90785,13244\nS12,D169,199,28,81705,8978\nS12,D170,283,37,100887,12532\nS12,D171,323,62,123417,21207\nS12,D172,423,52,158665,21456\nS12,D176,361,52,122023,16596\nS12,D177,353,25,110897,7522\nS12,D178,372,24,124846,7428\nS12,D179,319,49,89386,13919\nS12,D183,310,57,91819,22384\nS12,D184,328,36,92949,9511\nS12,D185,159,56,49542,16942\nS12,D186,141,47,52422,15697\nS12,D190,98,40,36873,12627\nS12,D191,172,47,52185,11324\nS12,D197,320,24,89501,5485\nS12,D198,153,59,48297,15139\nS12,D199,337,45,97370,11945\nS12,D200,153,52,46820,14775\nS12,D204,459,0,144456,0\nS12,D205,254,0,77889,0\nS12,D206,309,0,87567,0\nS12,D207,362,0,99910,0\nS12,D211,191,0,38411,0\nS12,D212,204,0,64451,0\nS12,D213,286,0,83746,0\nS12,D228,303,0,76083,0\nS12,D229,201,0,55452,0\nS12,D230,332,0,88344,0\nS12,D231,85,0,22856,0\nS12,D232,222,0,59537,0\nS12,D233,187,0,42607,0\nS12,D234,203,0,52154,0\nS12,D238,390,0,100486,0\nS12,D239,386,0,104852,0\nS12,D240,354,0,94043,0\nS12,D244,323,0,83699,0\nS12,D245,391,0,85836,0\nS12,D246,281,0,81752,0\nS12,D247,348,0,83267,0\nS12,D248,271,0,69646,0\nS12,D249,255,0,60159,0\nS12,D250,201,0,50365,0\nS12,D251,77,0,22660,0\nS12,D252,398,0,95789,0\nS12,D253,382,0,97729,0\nS12,D254,241,0,63269,0\nS12,D255,293,0,72336,0\nS12,D256,266,0,67706,0\nS12,D257,168,0,30809,0\nS13,D177,2,0,925,0\nS13,D183,9,12,3448,5266\nS13,D190,25,8,9980,2904\nS13,D191,71,24,54361,15963\nS13,D192,82,53,46514,26204\nS13,D198,90,12,32420,3290\nS13,D199,170,52,81629,26178\nS13,D200,182,26,73180,9401\nS13,D201,45,13,26529,5760\nS13,D204,80,35,41893,16805\nS13,D205,7,1,10634,568\nS13,D206,106,52,60046,41696\nS13,D207,81,25,96689,10320\nS13,D208,166,40,118567,19691\nS13,D209,2,9,55,5935\nS13,D211,95,22,73527,11699\nS13,D212,72,5,30368,2352\nS13,D213,97,8,112487,4365\nS13,D214,24,5,7520,1769\nS13,D215,15,1,4760,518\nS13,D216,93,18,42082,9256\nS13,D219,78,4,60220,934\nS13,D220,106,3,53704,783\nS13,D222,61,0,20617,0\nS13,D223,6,1,23483,273\nS13,D225,1,5,355,1468\nS13,D226,2,2,303,513\nS13,D230,49,5,53853,1216\nS13,D231,14,7,7394,3784\nS13,D232,41,23,31604,11873\nS13,D233,20,8,31955,9561\nS13,D234,93,12,110093,5211\nS13,D235,9,6,11075,2098\nS13,D236,37,7,118486,6983\nS13,D237,69,16,160102,12176\nS13,D238,119,38,302491,36613\nS13,D239,43,12,116550,10061\nS13,D240,26,6,65865,4243\nS13,D241,47,18,81108,13874\nS13,D242,23,0,44079,0\nS13,D243,21,11,144246,11398\nS13,D244,5,0,87482,0\n","small":"site,collector,units\nS1,C1,20\nS2,C1,20\nS3,C2,20\nS3,C3,20\n","sweep":"unit,side,a,b,total,best,leftOnly,rightOnly,separate,hidden,initial,initialPass\nepisodes,all,1000,50,71907,27810,44412,39241,39241,11431,51573,false\nepisodes,all,1000,100,71907,43620,44412,70402,44412,792,55145,false\nepisodes,all,1000,200,71907,44412,44412,71907,44412,0,55147,false\nepisodes,all,1000,500,71907,44412,44412,71907,44412,0,55147,false\nepisodes,all,1000,10000,71907,44412,44412,71907,44412,0,55147,false\nepisodes,all,1500,50,71907,37458,59537,39241,39241,1783,55921,false\nepisodes,all,1500,100,71907,58988,59537,70402,59537,549,61959,false\nepisodes,all,1500,200,71907,59537,59537,71907,59537,0,62868,false\nepisodes,all,1500,500,71907,59537,59537,71907,59537,0,62868,false\nepisodes,all,1500,10000,71907,59537,59537,71907,59537,0,62868,false\nepisodes,all,2000,50,71907,39241,65102,39241,39241,0,58240,false\nepisodes,all,2000,100,71907,63422,65102,70402,65102,1680,65554,false\nepisodes,all,2000,200,71907,65102,65102,71907,65102,0,66463,false\nepisodes,all,2000,500,71907,65102,65102,71907,65102,0,66463,false\nepisodes,all,2000,10000,71907,65102,65102,71907,65102,0,66463,false\nepisodes,all,2500,50,71907,39241,69442,39241,39241,0,58240,false\nepisodes,all,2500,100,71907,67964,69442,70402,69442,1478,69149,false\nepisodes,all,2500,200,71907,69442,69442,71907,69442,0,70058,false\nepisodes,all,2500,500,71907,69442,69442,71907,69442,0,70058,false\nepisodes,all,2500,10000,71907,69442,69442,71907,69442,0,70058,false\nepisodes,all,3000,50,71907,39241,71907,39241,39241,0,58240,false\nepisodes,all,3000,100,71907,70402,71907,70402,70402,0,70546,false\nepisodes,all,3000,200,71907,71907,71907,71907,71907,0,71907,true\nepisodes,all,3000,500,71907,71907,71907,71907,71907,0,71907,true\nepisodes,all,3000,10000,71907,71907,71907,71907,71907,0,71907,true\nepisodes,all,4000,50,71907,39241,71907,39241,39241,0,58240,false\nepisodes,all,4000,100,71907,70402,71907,70402,70402,0,70546,false\nepisodes,all,4000,200,71907,71907,71907,71907,71907,0,71907,true\nepisodes,all,4000,500,71907,71907,71907,71907,71907,0,71907,true\nepisodes,all,4000,10000,71907,71907,71907,71907,71907,0,71907,true\nepisodes,all,5000,50,71907,39241,71907,39241,39241,0,58240,false\nepisodes,all,5000,100,71907,70402,71907,70402,70402,0,70546,false\nepisodes,all,5000,200,71907,71907,71907,71907,71907,0,71907,true\nepisodes,all,5000,500,71907,71907,71907,71907,71907,0,71907,true\nepisodes,all,5000,10000,71907,71907,71907,71907,71907,0,71907,true\nepisodes,all,10000,50,71907,39241,71907,39241,39241,0,58240,false\nepisodes,all,10000,100,71907,70402,71907,70402,70402,0,70546,false\nepisodes,all,10000,200,71907,71907,71907,71907,71907,0,71907,true\nepisodes,all,10000,500,71907,71907,71907,71907,71907,0,71907,true\nepisodes,all,10000,10000,71907,71907,71907,71907,71907,0,71907,true\nepisodes,success,1000,50,57639,20601,35972,28804,28804,8203,39736,false\nepisodes,success,1000,100,57639,34874,35972,56421,35972,1098,44003,false\nepisodes,success,1000,200,57639,35972,35972,57639,35972,0,44047,false\nepisodes,success,1000,500,57639,35972,35972,57639,35972,0,44047,false\nepisodes,success,1000,10000,57639,35972,35972,57639,35972,0,44047,false\nepisodes,success,1500,50,57639,26209,46457,28804,28804,2595,42618,false\nepisodes,success,1500,100,57639,44804,46457,56421,46457,1653,47578,false\nepisodes,success,1500,200,57639,46457,46457,57639,46457,0,48182,false\nepisodes,success,1500,500,57639,46457,46457,57639,46457,0,48182,false\nepisodes,success,1500,10000,57639,46457,46457,57639,46457,0,48182,false\nepisodes,success,2000,50,57639,28804,49421,28804,28804,0,45500,false\nepisodes,success,2000,100,57639,48065,49421,56421,49421,1356,50460,false\nepisodes,success,2000,200,57639,49421,49421,57639,49421,0,51064,false\nepisodes,success,2000,500,57639,49421,49421,57639,49421,0,51064,false\nepisodes,success,2000,10000,57639,49421,49421,57639,49421,0,51064,false\nepisodes,success,2500,50,57639,28804,52716,28804,28804,0,45936,false\nepisodes,success,2500,100,57639,51585,52716,56421,52716,1131,53342,false\nepisodes,success,2500,200,57639,52716,52716,57639,52716,0,53946,false\nepisodes,success,2500,500,57639,52716,52716,57639,52716,0,53946,false\nepisodes,success,2500,10000,57639,52716,52716,57639,52716,0,53946,false\nepisodes,success,3000,50,57639,28804,56481,28804,28804,0,45936,false\nepisodes,success,3000,100,57639,55492,56481,56421,56421,929,56224,false\nepisodes,success,3000,200,57639,56481,56481,57639,56481,0,56828,false\nepisodes,success,3000,500,57639,56481,56481,57639,56481,0,56828,false\nepisodes,success,3000,10000,57639,56481,56481,57639,56481,0,56828,false\nepisodes,success,4000,50,57639,28804,57639,28804,28804,0,45936,false\nepisodes,success,4000,100,57639,56421,57639,56421,56421,0,56535,false\nepisodes,success,4000,200,57639,57639,57639,57639,57639,0,57639,true\nepisodes,success,4000,500,57639,57639,57639,57639,57639,0,57639,true\nepisodes,success,4000,10000,57639,57639,57639,57639,57639,0,57639,true\nepisodes,success,5000,50,57639,28804,57639,28804,28804,0,45936,false\nepisodes,success,5000,100,57639,56421,57639,56421,56421,0,56535,false\nepisodes,success,5000,200,57639,57639,57639,57639,57639,0,57639,true\nepisodes,success,5000,500,57639,57639,57639,57639,57639,0,57639,true\nepisodes,success,5000,10000,57639,57639,57639,57639,57639,0,57639,true\nepisodes,success,10000,50,57639,28804,57639,28804,28804,0,45936,false\nepisodes,success,10000,100,57639,56421,57639,56421,56421,0,56535,false\nepisodes,success,10000,200,57639,57639,57639,57639,57639,0,57639,true\nepisodes,success,10000,500,57639,57639,57639,57639,57639,0,57639,true\nepisodes,success,10000,10000,57639,57639,57639,57639,57639,0,57639,true\nepisodes,failure,1000,50,14268,1400,6251,3210,3210,1810,9857,false\nepisodes,failure,1000,100,14268,5600,6251,12658,6251,651,10622,false\nepisodes,failure,1000,200,14268,6251,6251,14133,6251,0,10669,false\nepisodes,failure,1000,500,14268,6251,6251,14268,6251,0,10669,false\nepisodes,failure,1000,10000,14268,6251,6251,14268,6251,0,10669,false\nepisodes,failure,1500,50,14268,3210,11703,3210,3210,0,9865,false\nepisodes,failure,1500,100,14268,11210,11703,12658,11703,493,12316,false\nepisodes,failure,1500,200,14268,11703,11703,14133,11703,0,12473,false\nepisodes,failure,1500,500,14268,11703,11703,14268,11703,0,12473,false\nepisodes,failure,1500,10000,14268,11703,11703,14268,11703,0,12473,false\nepisodes,failure,2000,50,14268,3210,13598,3210,3210,0,9865,false\nepisodes,failure,2000,100,14268,12658,13598,12658,12658,0,13065,false\nepisodes,failure,2000,200,14268,13598,13598,14133,13598,0,13732,false\nepisodes,failure,2000,500,14268,13598,13598,14268,13598,0,13732,false\nepisodes,failure,2000,10000,14268,13598,13598,14268,13598,0,13732,false\nepisodes,failure,2500,50,14268,3210,14268,3210,3210,0,9865,false\nepisodes,failure,2500,100,14268,12658,14268,12658,12658,0,13065,false\nepisodes,failure,2500,200,14268,14133,14268,14133,14133,0,14142,false\nepisodes,failure,2500,500,14268,14268,14268,14268,14268,0,14268,true\nepisodes,failure,2500,10000,14268,14268,14268,14268,14268,0,14268,true\nepisodes,failure,3000,50,14268,3210,14268,3210,3210,0,9865,false\nepisodes,failure,3000,100,14268,12658,14268,12658,12658,0,13065,false\nepisodes,failure,3000,200,14268,14133,14268,14133,14133,0,14142,false\nepisodes,failure,3000,500,14268,14268,14268,14268,14268,0,14268,true\nepisodes,failure,3000,10000,14268,14268,14268,14268,14268,0,14268,true\nepisodes,failure,4000,50,14268,3210,14268,3210,3210,0,9865,false\nepisodes,failure,4000,100,14268,12658,14268,12658,12658,0,13065,false\nepisodes,failure,4000,200,14268,14133,14268,14133,14133,0,14142,false\nepisodes,failure,4000,500,14268,14268,14268,14268,14268,0,14268,true\nepisodes,failure,4000,10000,14268,14268,14268,14268,14268,0,14268,true\nepisodes,failure,5000,50,14268,3210,14268,3210,3210,0,9865,false\nepisodes,failure,5000,100,14268,12658,14268,12658,12658,0,13065,false\nepisodes,failure,5000,200,14268,14133,14268,14133,14133,0,14142,false\nepisodes,failure,5000,500,14268,14268,14268,14268,14268,0,14268,true\nepisodes,failure,5000,10000,14268,14268,14268,14268,14268,0,14268,true\nepisodes,failure,10000,50,14268,3210,14268,3210,3210,0,9865,false\nepisodes,failure,10000,100,14268,12658,14268,12658,12658,0,13065,false\nepisodes,failure,10000,200,14268,14133,14268,14133,14133,0,14142,false\nepisodes,failure,10000,500,14268,14268,14268,14268,14268,0,14268,true\nepisodes,failure,10000,10000,14268,14268,14268,14268,14268,0,14268,true\nframes,all,1000,50,22412712,9626013,13954133,10871415,10871415,1245402,16068603,false\nframes,all,1000,100,22412712,13849462,13954133,20905800,13954133,104671,16908017,false\nframes,all,1000,200,22412712,13954133,13954133,22410666,13954133,0,16956081,false\nframes,all,1000,500,22412712,13954133,13954133,22412712,13954133,0,16956081,false\nframes,all,1000,10000,22412712,13954133,13954133,22412712,13954133,0,16956081,false\nframes,all,1500,50,22412712,10871415,18604122,10871415,10871415,0,17124353,false\nframes,all,1500,100,22412712,18011148,18604122,20905800,18604122,592974,19313244,false\nframes,all,1500,200,22412712,18604122,18604122,22410666,18604122,0,19761761,false\nframes,all,1500,500,22412712,18604122,18604122,22412712,18604122,0,19761761,false\nframes,all,1500,10000,22412712,18604122,18604122,22412712,18604122,0,19761761,false\nframes,all,2000,50,22412712,10871415,20739057,10871415,10871415,0,17124353,false\nframes,all,2000,100,22412712,19697173,20739057,20905800,20739057,1041884,20433880,false\nframes,all,2000,200,22412712,20693572,20739057,22410666,20739057,45485,21071783,false\nframes,all,2000,500,22412712,20739057,20739057,22412712,20739057,0,21073788,false\nframes,all,2000,10000,22412712,20739057,20739057,22412712,20739057,0,21073788,false\nframes,all,2500,50,22412712,10871415,22121661,10871415,10871415,0,17124353,false\nframes,all,2500,100,22412712,20905800,22121661,20905800,20905800,0,21120304,false\nframes,all,2500,200,22412712,22110940,22121661,22410666,22121661,10721,22192419,false\nframes,all,2500,500,22412712,22121661,22121661,22412712,22121661,0,22194424,false\nframes,all,2500,10000,22412712,22121661,22121661,22412712,22121661,0,22194424,false\nframes,all,3000,50,22412712,10871415,22412712,10871415,10871415,0,17124353,false\nframes,all,3000,100,22412712,20905800,22412712,20905800,20905800,0,21120304,false\nframes,all,3000,200,22412712,22410666,22412712,22410666,22410666,0,22410707,false\nframes,all,3000,500,22412712,22412712,22412712,22412712,22412712,0,22412712,true\nframes,all,3000,10000,22412712,22412712,22412712,22412712,22412712,0,22412712,true\nframes,all,4000,50,22412712,10871415,22412712,10871415,10871415,0,17124353,false\nframes,all,4000,100,22412712,20905800,22412712,20905800,20905800,0,21120304,false\nframes,all,4000,200,22412712,22410666,22412712,22410666,22410666,0,22410707,false\nframes,all,4000,500,22412712,22412712,22412712,22412712,22412712,0,22412712,true\nframes,all,4000,10000,22412712,22412712,22412712,22412712,22412712,0,22412712,true\nframes,all,5000,50,22412712,10871415,22412712,10871415,10871415,0,17124353,false\nframes,all,5000,100,22412712,20905800,22412712,20905800,20905800,0,21120304,false\nframes,all,5000,200,22412712,22410666,22412712,22410666,22410666,0,22410707,false\nframes,all,5000,500,22412712,22412712,22412712,22412712,22412712,0,22412712,true\nframes,all,5000,10000,22412712,22412712,22412712,22412712,22412712,0,22412712,true\nframes,all,10000,50,22412712,10871415,22412712,10871415,10871415,0,17124353,false\nframes,all,10000,100,22412712,20905800,22412712,20905800,20905800,0,21120304,false\nframes,all,10000,200,22412712,22410666,22412712,22410666,22410666,0,22410707,false\nframes,all,10000,500,22412712,22412712,22412712,22412712,22412712,0,22412712,true\nframes,all,10000,10000,22412712,22412712,22412712,22412712,22412712,0,22412712,true\nframes,success,1000,50,18691281,6960830,11245893,8256026,8256026,1295196,12966740,false\nframes,success,1000,100,18691281,11118745,11245893,17248760,11245893,127148,13846363,false\nframes,success,1000,200,18691281,11245893,11245893,18661534,11245893,0,13871021,false\nframes,success,1000,500,18691281,11245893,11245893,18691281,11245893,0,13871021,false\nframes,success,1000,10000,18691281,11245893,11245893,18691281,11245893,0,13871021,false\nframes,success,1500,50,18691281,8256026,15024794,8256026,8256026,0,13901304,false\nframes,success,1500,100,18691281,14689727,15024794,17248760,15024794,335067,15668399,false\nframes,success,1500,200,18691281,15024794,15024794,18661534,15024794,0,16222456,false\nframes,success,1500,500,18691281,15024794,15024794,18691281,15024794,0,16222456,false\nframes,success,1500,10000,18691281,15024794,15024794,18691281,15024794,0,16222456,false\nframes,success,2000,50,18691281,8256026,16773455,8256026,8256026,0,14117118,false\nframes,success,2000,100,18691281,15794962,16773455,17248760,16773455,978493,16602963,false\nframes,success,2000,200,18691281,16773455,16773455,18661534,16773455,0,17157020,false\nframes,success,2000,500,18691281,16773455,16773455,18691281,16773455,0,17157020,false\nframes,success,2000,10000,18691281,16773455,16773455,18691281,16773455,0,17157020,false\nframes,success,2500,50,18691281,8256026,17891685,8256026,8256026,0,14117118,false\nframes,success,2500,100,18691281,16978149,17891685,17248760,17248760,270611,17465135,false\nframes,success,2500,200,18691281,17891685,17891685,18661534,17891685,0,18091584,false\nframes,success,2500,500,18691281,17891685,17891685,18691281,17891685,0,18091584,false\nframes,success,2500,10000,18691281,17891685,17891685,18691281,17891685,0,18091584,false\nframes,success,3000,50,18691281,8256026,18691281,8256026,8256026,0,14117118,false\nframes,success,3000,100,18691281,17248760,18691281,17248760,17248760,0,17465135,false\nframes,success,3000,200,18691281,18661534,18691281,18661534,18661534,0,18662129,false\nframes,success,3000,500,18691281,18691281,18691281,18691281,18691281,0,18691281,true\nframes,success,3000,10000,18691281,18691281,18691281,18691281,18691281,0,18691281,true\nframes,success,4000,50,18691281,8256026,18691281,8256026,8256026,0,14117118,false\nframes,success,4000,100,18691281,17248760,18691281,17248760,17248760,0,17465135,false\nframes,success,4000,200,18691281,18661534,18691281,18661534,18661534,0,18662129,false\nframes,success,4000,500,18691281,18691281,18691281,18691281,18691281,0,18691281,true\nframes,success,4000,10000,18691281,18691281,18691281,18691281,18691281,0,18691281,true\nframes,success,5000,50,18691281,8256026,18691281,8256026,8256026,0,14117118,false\nframes,success,5000,100,18691281,17248760,18691281,17248760,17248760,0,17465135,false\nframes,success,5000,200,18691281,18661534,18691281,18661534,18661534,0,18662129,false\nframes,success,5000,500,18691281,18691281,18691281,18691281,18691281,0,18691281,true\nframes,success,5000,10000,18691281,18691281,18691281,18691281,18691281,0,18691281,true\nframes,success,10000,50,18691281,8256026,18691281,8256026,8256026,0,14117118,false\nframes,success,10000,100,18691281,17248760,18691281,17248760,17248760,0,17465135,false\nframes,success,10000,200,18691281,18661534,18691281,18661534,18661534,0,18662129,false\nframes,success,10000,500,18691281,18691281,18691281,18691281,18691281,0,18691281,true\nframes,success,10000,10000,18691281,18691281,18691281,18691281,18691281,0,18691281,true\nframes,failure,1000,50,3721431,289600,1746011,944214,944214,654614,2555057,false\nframes,failure,1000,100,3721431,1494950,1746011,3203667,1746011,251061,2998592,false\nframes,failure,1000,200,3721431,1746011,1746011,3641677,1746011,0,3054079,false\nframes,failure,1000,500,3721431,1746011,1746011,3721431,1746011,0,3054079,false\nframes,failure,1000,10000,3721431,1746011,1746011,3721431,1746011,0,3054079,false\nframes,failure,1500,50,3721431,944214,3316617,944214,944214,0,2555057,false\nframes,failure,1500,100,3721431,3136040,3316617,3203667,3203667,67627,3323855,false\nframes,failure,1500,200,3721431,3316617,3316617,3641677,3316617,0,3428796,false\nframes,failure,1500,500,3721431,3316617,3316617,3721431,3316617,0,3428796,false\nframes,failure,1500,10000,3721431,3316617,3316617,3721431,3316617,0,3428796,false\nframes,failure,2000,50,3721431,944214,3588227,944214,944214,0,2555057,false\nframes,failure,2000,100,3721431,3203667,3588227,3203667,3203667,0,3343572,false\nframes,failure,2000,200,3721431,3588227,3588227,3641677,3588227,0,3614868,false\nframes,failure,2000,500,3721431,3588227,3588227,3721431,3588227,0,3614868,false\nframes,failure,2000,10000,3721431,3588227,3588227,3721431,3588227,0,3614868,false\nframes,failure,2500,50,3721431,944214,3721431,944214,944214,0,2555057,false\nframes,failure,2500,100,3721431,3203667,3721431,3203667,3203667,0,3343572,false\nframes,failure,2500,200,3721431,3641677,3721431,3641677,3641677,0,3646462,false\nframes,failure,2500,500,3721431,3721431,3721431,3721431,3721431,0,3721431,true\nframes,failure,2500,10000,3721431,3721431,3721431,3721431,3721431,0,3721431,true\nframes,failure,3000,50,3721431,944214,3721431,944214,944214,0,2555057,false\nframes,failure,3000,100,3721431,3203667,3721431,3203667,3203667,0,3343572,false\nframes,failure,3000,200,3721431,3641677,3721431,3641677,3641677,0,3646462,false\nframes,failure,3000,500,3721431,3721431,3721431,3721431,3721431,0,3721431,true\nframes,failure,3000,10000,3721431,3721431,3721431,3721431,3721431,0,3721431,true\nframes,failure,4000,50,3721431,944214,3721431,944214,944214,0,2555057,false\nframes,failure,4000,100,3721431,3203667,3721431,3203667,3203667,0,3343572,false\nframes,failure,4000,200,3721431,3641677,3721431,3641677,3641677,0,3646462,false\nframes,failure,4000,500,3721431,3721431,3721431,3721431,3721431,0,3721431,true\nframes,failure,4000,10000,3721431,3721431,3721431,3721431,3721431,0,3721431,true\nframes,failure,5000,50,3721431,944214,3721431,944214,944214,0,2555057,false\nframes,failure,5000,100,3721431,3203667,3721431,3203667,3203667,0,3343572,false\nframes,failure,5000,200,3721431,3641677,3721431,3641677,3641677,0,3646462,false\nframes,failure,5000,500,3721431,3721431,3721431,3721431,3721431,0,3721431,true\nframes,failure,5000,10000,3721431,3721431,3721431,3721431,3721431,0,3721431,true\nframes,failure,10000,50,3721431,944214,3721431,944214,944214,0,2555057,false\nframes,failure,10000,100,3721431,3203667,3721431,3203667,3203667,0,3343572,false\nframes,failure,10000,200,3721431,3641677,3721431,3641677,3641677,0,3646462,false\nframes,failure,10000,500,3721431,3721431,3721431,3721431,3721431,0,3721431,true\nframes,failure,10000,10000,3721431,3721431,3721431,3721431,3721431,0,3721431,true\n","quotes":"origin,day,limit,ticks\nS12,N1,1172,1\nS08,N1,700,3\nS08,N2,600,5\nS06,N2,260,4\n","miniQuotes":"site,collector,limit,ticks\nS3,C2,20,1\nS2,C2,6,3\nS1,C3,10,5\n","study":{"origins":[1000,1500,2000,2500,3000,4000,5000,10000],"dates":[50,100,200,500,10000],"rows":[{"unit":"episodes","side":"all","a":1000,"b":50,"total":71907,"best":27810,"leftOnly":44412,"rightOnly":39241,"separate":39241,"hidden":11431,"initial":51573,"initialPass":false},{"unit":"episodes","side":"all","a":1000,"b":100,"total":71907,"best":43620,"leftOnly":44412,"rightOnly":70402,"separate":44412,"hidden":792,"initial":55145,"initialPass":false},{"unit":"episodes","side":"all","a":1000,"b":200,"total":71907,"best":44412,"leftOnly":44412,"rightOnly":71907,"separate":44412,"hidden":0,"initial":55147,"initialPass":false},{"unit":"episodes","side":"all","a":1000,"b":500,"total":71907,"best":44412,"leftOnly":44412,"rightOnly":71907,"separate":44412,"hidden":0,"initial":55147,"initialPass":false},{"unit":"episodes","side":"all","a":1000,"b":10000,"total":71907,"best":44412,"leftOnly":44412,"rightOnly":71907,"separate":44412,"hidden":0,"initial":55147,"initialPass":false},{"unit":"episodes","side":"all","a":1500,"b":50,"total":71907,"best":37458,"leftOnly":59537,"rightOnly":39241,"separate":39241,"hidden":1783,"initial":55921,"initialPass":false},{"unit":"episodes","side":"all","a":1500,"b":100,"total":71907,"best":58988,"leftOnly":59537,"rightOnly":70402,"separate":59537,"hidden":549,"initial":61959,"initialPass":false},{"unit":"episodes","side":"all","a":1500,"b":200,"total":71907,"best":59537,"leftOnly":59537,"rightOnly":71907,"separate":59537,"hidden":0,"initial":62868,"initialPass":false},{"unit":"episodes","side":"all","a":1500,"b":500,"total":71907,"best":59537,"leftOnly":59537,"rightOnly":71907,"separate":59537,"hidden":0,"initial":62868,"initialPass":false},{"unit":"episodes","side":"all","a":1500,"b":10000,"total":71907,"best":59537,"leftOnly":59537,"rightOnly":71907,"separate":59537,"hidden":0,"initial":62868,"initialPass":false},{"unit":"episodes","side":"all","a":2000,"b":50,"total":71907,"best":39241,"leftOnly":65102,"rightOnly":39241,"separate":39241,"hidden":0,"initial":58240,"initialPass":false},{"unit":"episodes","side":"all","a":2000,"b":100,"total":71907,"best":63422,"leftOnly":65102,"rightOnly":70402,"separate":65102,"hidden":1680,"initial":65554,"initialPass":false},{"unit":"episodes","side":"all","a":2000,"b":200,"total":71907,"best":65102,"leftOnly":65102,"rightOnly":71907,"separate":65102,"hidden":0,"initial":66463,"initialPass":false},{"unit":"episodes","side":"all","a":2000,"b":500,"total":71907,"best":65102,"leftOnly":65102,"rightOnly":71907,"separate":65102,"hidden":0,"initial":66463,"initialPass":false},{"unit":"episodes","side":"all","a":2000,"b":10000,"total":71907,"best":65102,"leftOnly":65102,"rightOnly":71907,"separate":65102,"hidden":0,"initial":66463,"initialPass":false},{"unit":"episodes","side":"all","a":2500,"b":50,"total":71907,"best":39241,"leftOnly":69442,"rightOnly":39241,"separate":39241,"hidden":0,"initial":58240,"initialPass":false},{"unit":"episodes","side":"all","a":2500,"b":100,"total":71907,"best":67964,"leftOnly":69442,"rightOnly":70402,"separate":69442,"hidden":1478,"initial":69149,"initialPass":false},{"unit":"episodes","side":"all","a":2500,"b":200,"total":71907,"best":69442,"leftOnly":69442,"rightOnly":71907,"separate":69442,"hidden":0,"initial":70058,"initialPass":false},{"unit":"episodes","side":"all","a":2500,"b":500,"total":71907,"best":69442,"leftOnly":69442,"rightOnly":71907,"separate":69442,"hidden":0,"initial":70058,"initialPass":false},{"unit":"episodes","side":"all","a":2500,"b":10000,"total":71907,"best":69442,"leftOnly":69442,"rightOnly":71907,"separate":69442,"hidden":0,"initial":70058,"initialPass":false},{"unit":"episodes","side":"all","a":3000,"b":50,"total":71907,"best":39241,"leftOnly":71907,"rightOnly":39241,"separate":39241,"hidden":0,"initial":58240,"initialPass":false},{"unit":"episodes","side":"all","a":3000,"b":100,"total":71907,"best":70402,"leftOnly":71907,"rightOnly":70402,"separate":70402,"hidden":0,"initial":70546,"initialPass":false},{"unit":"episodes","side":"all","a":3000,"b":200,"total":71907,"best":71907,"leftOnly":71907,"rightOnly":71907,"separate":71907,"hidden":0,"initial":71907,"initialPass":true},{"unit":"episodes","side":"all","a":3000,"b":500,"total":71907,"best":71907,"leftOnly":71907,"rightOnly":71907,"separate":71907,"hidden":0,"initial":71907,"initialPass":true},{"unit":"episodes","side":"all","a":3000,"b":10000,"total":71907,"best":71907,"leftOnly":71907,"rightOnly":71907,"separate":71907,"hidden":0,"initial":71907,"initialPass":true},{"unit":"episodes","side":"all","a":4000,"b":50,"total":71907,"best":39241,"leftOnly":71907,"rightOnly":39241,"separate":39241,"hidden":0,"initial":58240,"initialPass":false},{"unit":"episodes","side":"all","a":4000,"b":100,"total":71907,"best":70402,"leftOnly":71907,"rightOnly":70402,"separate":70402,"hidden":0,"initial":70546,"initialPass":false},{"unit":"episodes","side":"all","a":4000,"b":200,"total":71907,"best":71907,"leftOnly":71907,"rightOnly":71907,"separate":71907,"hidden":0,"initial":71907,"initialPass":true},{"unit":"episodes","side":"all","a":4000,"b":500,"total":71907,"best":71907,"leftOnly":71907,"rightOnly":71907,"separate":71907,"hidden":0,"initial":71907,"initialPass":true},{"unit":"episodes","side":"all","a":4000,"b":10000,"total":71907,"best":71907,"leftOnly":71907,"rightOnly":71907,"separate":71907,"hidden":0,"initial":71907,"initialPass":true},{"unit":"episodes","side":"all","a":5000,"b":50,"total":71907,"best":39241,"leftOnly":71907,"rightOnly":39241,"separate":39241,"hidden":0,"initial":58240,"initialPass":false},{"unit":"episodes","side":"all","a":5000,"b":100,"total":71907,"best":70402,"leftOnly":71907,"rightOnly":70402,"separate":70402,"hidden":0,"initial":70546,"initialPass":false},{"unit":"episodes","side":"all","a":5000,"b":200,"total":71907,"best":71907,"leftOnly":71907,"rightOnly":71907,"separate":71907,"hidden":0,"initial":71907,"initialPass":true},{"unit":"episodes","side":"all","a":5000,"b":500,"total":71907,"best":71907,"leftOnly":71907,"rightOnly":71907,"separate":71907,"hidden":0,"initial":71907,"initialPass":true},{"unit":"episodes","side":"all","a":5000,"b":10000,"total":71907,"best":71907,"leftOnly":71907,"rightOnly":71907,"separate":71907,"hidden":0,"initial":71907,"initialPass":true},{"unit":"episodes","side":"all","a":10000,"b":50,"total":71907,"best":39241,"leftOnly":71907,"rightOnly":39241,"separate":39241,"hidden":0,"initial":58240,"initialPass":false},{"unit":"episodes","side":"all","a":10000,"b":100,"total":71907,"best":70402,"leftOnly":71907,"rightOnly":70402,"separate":70402,"hidden":0,"initial":70546,"initialPass":false},{"unit":"episodes","side":"all","a":10000,"b":200,"total":71907,"best":71907,"leftOnly":71907,"rightOnly":71907,"separate":71907,"hidden":0,"initial":71907,"initialPass":true},{"unit":"episodes","side":"all","a":10000,"b":500,"total":71907,"best":71907,"leftOnly":71907,"rightOnly":71907,"separate":71907,"hidden":0,"initial":71907,"initialPass":true},{"unit":"episodes","side":"all","a":10000,"b":10000,"total":71907,"best":71907,"leftOnly":71907,"rightOnly":71907,"separate":71907,"hidden":0,"initial":71907,"initialPass":true},{"unit":"episodes","side":"success","a":1000,"b":50,"total":57639,"best":20601,"leftOnly":35972,"rightOnly":28804,"separate":28804,"hidden":8203,"initial":39736,"initialPass":false},{"unit":"episodes","side":"success","a":1000,"b":100,"total":57639,"best":34874,"leftOnly":35972,"rightOnly":56421,"separate":35972,"hidden":1098,"initial":44003,"initialPass":false},{"unit":"episodes","side":"success","a":1000,"b":200,"total":57639,"best":35972,"leftOnly":35972,"rightOnly":57639,"separate":35972,"hidden":0,"initial":44047,"initialPass":false},{"unit":"episodes","side":"success","a":1000,"b":500,"total":57639,"best":35972,"leftOnly":35972,"rightOnly":57639,"separate":35972,"hidden":0,"initial":44047,"initialPass":false},{"unit":"episodes","side":"success","a":1000,"b":10000,"total":57639,"best":35972,"leftOnly":35972,"rightOnly":57639,"separate":35972,"hidden":0,"initial":44047,"initialPass":false},{"unit":"episodes","side":"success","a":1500,"b":50,"total":57639,"best":26209,"leftOnly":46457,"rightOnly":28804,"separate":28804,"hidden":2595,"initial":42618,"initialPass":false},{"unit":"episodes","side":"success","a":1500,"b":100,"total":57639,"best":44804,"leftOnly":46457,"rightOnly":56421,"separate":46457,"hidden":1653,"initial":47578,"initialPass":false},{"unit":"episodes","side":"success","a":1500,"b":200,"total":57639,"best":46457,"leftOnly":46457,"rightOnly":57639,"separate":46457,"hidden":0,"initial":48182,"initialPass":false},{"unit":"episodes","side":"success","a":1500,"b":500,"total":57639,"best":46457,"leftOnly":46457,"rightOnly":57639,"separate":46457,"hidden":0,"initial":48182,"initialPass":false},{"unit":"episodes","side":"success","a":1500,"b":10000,"total":57639,"best":46457,"leftOnly":46457,"rightOnly":57639,"separate":46457,"hidden":0,"initial":48182,"initialPass":false},{"unit":"episodes","side":"success","a":2000,"b":50,"total":57639,"best":28804,"leftOnly":49421,"rightOnly":28804,"separate":28804,"hidden":0,"initial":45500,"initialPass":false},{"unit":"episodes","side":"success","a":2000,"b":100,"total":57639,"best":48065,"leftOnly":49421,"rightOnly":56421,"separate":49421,"hidden":1356,"initial":50460,"initialPass":false},{"unit":"episodes","side":"success","a":2000,"b":200,"total":57639,"best":49421,"leftOnly":49421,"rightOnly":57639,"separate":49421,"hidden":0,"initial":51064,"initialPass":false},{"unit":"episodes","side":"success","a":2000,"b":500,"total":57639,"best":49421,"leftOnly":49421,"rightOnly":57639,"separate":49421,"hidden":0,"initial":51064,"initialPass":false},{"unit":"episodes","side":"success","a":2000,"b":10000,"total":57639,"best":49421,"leftOnly":49421,"rightOnly":57639,"separate":49421,"hidden":0,"initial":51064,"initialPass":false},{"unit":"episodes","side":"success","a":2500,"b":50,"total":57639,"best":28804,"leftOnly":52716,"rightOnly":28804,"separate":28804,"hidden":0,"initial":45936,"initialPass":false},{"unit":"episodes","side":"success","a":2500,"b":100,"total":57639,"best":51585,"leftOnly":52716,"rightOnly":56421,"separate":52716,"hidden":1131,"initial":53342,"initialPass":false},{"unit":"episodes","side":"success","a":2500,"b":200,"total":57639,"best":52716,"leftOnly":52716,"rightOnly":57639,"separate":52716,"hidden":0,"initial":53946,"initialPass":false},{"unit":"episodes","side":"success","a":2500,"b":500,"total":57639,"best":52716,"leftOnly":52716,"rightOnly":57639,"separate":52716,"hidden":0,"initial":53946,"initialPass":false},{"unit":"episodes","side":"success","a":2500,"b":10000,"total":57639,"best":52716,"leftOnly":52716,"rightOnly":57639,"separate":52716,"hidden":0,"initial":53946,"initialPass":false},{"unit":"episodes","side":"success","a":3000,"b":50,"total":57639,"best":28804,"leftOnly":56481,"rightOnly":28804,"separate":28804,"hidden":0,"initial":45936,"initialPass":false},{"unit":"episodes","side":"success","a":3000,"b":100,"total":57639,"best":55492,"leftOnly":56481,"rightOnly":56421,"separate":56421,"hidden":929,"initial":56224,"initialPass":false},{"unit":"episodes","side":"success","a":3000,"b":200,"total":57639,"best":56481,"leftOnly":56481,"rightOnly":57639,"separate":56481,"hidden":0,"initial":56828,"initialPass":false},{"unit":"episodes","side":"success","a":3000,"b":500,"total":57639,"best":56481,"leftOnly":56481,"rightOnly":57639,"separate":56481,"hidden":0,"initial":56828,"initialPass":false},{"unit":"episodes","side":"success","a":3000,"b":10000,"total":57639,"best":56481,"leftOnly":56481,"rightOnly":57639,"separate":56481,"hidden":0,"initial":56828,"initialPass":false},{"unit":"episodes","side":"success","a":4000,"b":50,"total":57639,"best":28804,"leftOnly":57639,"rightOnly":28804,"separate":28804,"hidden":0,"initial":45936,"initialPass":false},{"unit":"episodes","side":"success","a":4000,"b":100,"total":57639,"best":56421,"leftOnly":57639,"rightOnly":56421,"separate":56421,"hidden":0,"initial":56535,"initialPass":false},{"unit":"episodes","side":"success","a":4000,"b":200,"total":57639,"best":57639,"leftOnly":57639,"rightOnly":57639,"separate":57639,"hidden":0,"initial":57639,"initialPass":true},{"unit":"episodes","side":"success","a":4000,"b":500,"total":57639,"best":57639,"leftOnly":57639,"rightOnly":57639,"separate":57639,"hidden":0,"initial":57639,"initialPass":true},{"unit":"episodes","side":"success","a":4000,"b":10000,"total":57639,"best":57639,"leftOnly":57639,"rightOnly":57639,"separate":57639,"hidden":0,"initial":57639,"initialPass":true},{"unit":"episodes","side":"success","a":5000,"b":50,"total":57639,"best":28804,"leftOnly":57639,"rightOnly":28804,"separate":28804,"hidden":0,"initial":45936,"initialPass":false},{"unit":"episodes","side":"success","a":5000,"b":100,"total":57639,"best":56421,"leftOnly":57639,"rightOnly":56421,"separate":56421,"hidden":0,"initial":56535,"initialPass":false},{"unit":"episodes","side":"success","a":5000,"b":200,"total":57639,"best":57639,"leftOnly":57639,"rightOnly":57639,"separate":57639,"hidden":0,"initial":57639,"initialPass":true},{"unit":"episodes","side":"success","a":5000,"b":500,"total":57639,"best":57639,"leftOnly":57639,"rightOnly":57639,"separate":57639,"hidden":0,"initial":57639,"initialPass":true},{"unit":"episodes","side":"success","a":5000,"b":10000,"total":57639,"best":57639,"leftOnly":57639,"rightOnly":57639,"separate":57639,"hidden":0,"initial":57639,"initialPass":true},{"unit":"episodes","side":"success","a":10000,"b":50,"total":57639,"best":28804,"leftOnly":57639,"rightOnly":28804,"separate":28804,"hidden":0,"initial":45936,"initialPass":false},{"unit":"episodes","side":"success","a":10000,"b":100,"total":57639,"best":56421,"leftOnly":57639,"rightOnly":56421,"separate":56421,"hidden":0,"initial":56535,"initialPass":false},{"unit":"episodes","side":"success","a":10000,"b":200,"total":57639,"best":57639,"leftOnly":57639,"rightOnly":57639,"separate":57639,"hidden":0,"initial":57639,"initialPass":true},{"unit":"episodes","side":"success","a":10000,"b":500,"total":57639,"best":57639,"leftOnly":57639,"rightOnly":57639,"separate":57639,"hidden":0,"initial":57639,"initialPass":true},{"unit":"episodes","side":"success","a":10000,"b":10000,"total":57639,"best":57639,"leftOnly":57639,"rightOnly":57639,"separate":57639,"hidden":0,"initial":57639,"initialPass":true},{"unit":"episodes","side":"failure","a":1000,"b":50,"total":14268,"best":1400,"leftOnly":6251,"rightOnly":3210,"separate":3210,"hidden":1810,"initial":9857,"initialPass":false},{"unit":"episodes","side":"failure","a":1000,"b":100,"total":14268,"best":5600,"leftOnly":6251,"rightOnly":12658,"separate":6251,"hidden":651,"initial":10622,"initialPass":false},{"unit":"episodes","side":"failure","a":1000,"b":200,"total":14268,"best":6251,"leftOnly":6251,"rightOnly":14133,"separate":6251,"hidden":0,"initial":10669,"initialPass":false},{"unit":"episodes","side":"failure","a":1000,"b":500,"total":14268,"best":6251,"leftOnly":6251,"rightOnly":14268,"separate":6251,"hidden":0,"initial":10669,"initialPass":false},{"unit":"episodes","side":"failure","a":1000,"b":10000,"total":14268,"best":6251,"leftOnly":6251,"rightOnly":14268,"separate":6251,"hidden":0,"initial":10669,"initialPass":false},{"unit":"episodes","side":"failure","a":1500,"b":50,"total":14268,"best":3210,"leftOnly":11703,"rightOnly":3210,"separate":3210,"hidden":0,"initial":9865,"initialPass":false},{"unit":"episodes","side":"failure","a":1500,"b":100,"total":14268,"best":11210,"leftOnly":11703,"rightOnly":12658,"separate":11703,"hidden":493,"initial":12316,"initialPass":false},{"unit":"episodes","side":"failure","a":1500,"b":200,"total":14268,"best":11703,"leftOnly":11703,"rightOnly":14133,"separate":11703,"hidden":0,"initial":12473,"initialPass":false},{"unit":"episodes","side":"failure","a":1500,"b":500,"total":14268,"best":11703,"leftOnly":11703,"rightOnly":14268,"separate":11703,"hidden":0,"initial":12473,"initialPass":false},{"unit":"episodes","side":"failure","a":1500,"b":10000,"total":14268,"best":11703,"leftOnly":11703,"rightOnly":14268,"separate":11703,"hidden":0,"initial":12473,"initialPass":false},{"unit":"episodes","side":"failure","a":2000,"b":50,"total":14268,"best":3210,"leftOnly":13598,"rightOnly":3210,"separate":3210,"hidden":0,"initial":9865,"initialPass":false},{"unit":"episodes","side":"failure","a":2000,"b":100,"total":14268,"best":12658,"leftOnly":13598,"rightOnly":12658,"separate":12658,"hidden":0,"initial":13065,"initialPass":false},{"unit":"episodes","side":"failure","a":2000,"b":200,"total":14268,"best":13598,"leftOnly":13598,"rightOnly":14133,"separate":13598,"hidden":0,"initial":13732,"initialPass":false},{"unit":"episodes","side":"failure","a":2000,"b":500,"total":14268,"best":13598,"leftOnly":13598,"rightOnly":14268,"separate":13598,"hidden":0,"initial":13732,"initialPass":false},{"unit":"episodes","side":"failure","a":2000,"b":10000,"total":14268,"best":13598,"leftOnly":13598,"rightOnly":14268,"separate":13598,"hidden":0,"initial":13732,"initialPass":false},{"unit":"episodes","side":"failure","a":2500,"b":50,"total":14268,"best":3210,"leftOnly":14268,"rightOnly":3210,"separate":3210,"hidden":0,"initial":9865,"initialPass":false},{"unit":"episodes","side":"failure","a":2500,"b":100,"total":14268,"best":12658,"leftOnly":14268,"rightOnly":12658,"separate":12658,"hidden":0,"initial":13065,"initialPass":false},{"unit":"episodes","side":"failure","a":2500,"b":200,"total":14268,"best":14133,"leftOnly":14268,"rightOnly":14133,"separate":14133,"hidden":0,"initial":14142,"initialPass":false},{"unit":"episodes","side":"failure","a":2500,"b":500,"total":14268,"best":14268,"leftOnly":14268,"rightOnly":14268,"separate":14268,"hidden":0,"initial":14268,"initialPass":true},{"unit":"episodes","side":"failure","a":2500,"b":10000,"total":14268,"best":14268,"leftOnly":14268,"rightOnly":14268,"separate":14268,"hidden":0,"initial":14268,"initialPass":true},{"unit":"episodes","side":"failure","a":3000,"b":50,"total":14268,"best":3210,"leftOnly":14268,"rightOnly":3210,"separate":3210,"hidden":0,"initial":9865,"initialPass":false},{"unit":"episodes","side":"failure","a":3000,"b":100,"total":14268,"best":12658,"leftOnly":14268,"rightOnly":12658,"separate":12658,"hidden":0,"initial":13065,"initialPass":false},{"unit":"episodes","side":"failure","a":3000,"b":200,"total":14268,"best":14133,"leftOnly":14268,"rightOnly":14133,"separate":14133,"hidden":0,"initial":14142,"initialPass":false},{"unit":"episodes","side":"failure","a":3000,"b":500,"total":14268,"best":14268,"leftOnly":14268,"rightOnly":14268,"separate":14268,"hidden":0,"initial":14268,"initialPass":true},{"unit":"episodes","side":"failure","a":3000,"b":10000,"total":14268,"best":14268,"leftOnly":14268,"rightOnly":14268,"separate":14268,"hidden":0,"initial":14268,"initialPass":true},{"unit":"episodes","side":"failure","a":4000,"b":50,"total":14268,"best":3210,"leftOnly":14268,"rightOnly":3210,"separate":3210,"hidden":0,"initial":9865,"initialPass":false},{"unit":"episodes","side":"failure","a":4000,"b":100,"total":14268,"best":12658,"leftOnly":14268,"rightOnly":12658,"separate":12658,"hidden":0,"initial":13065,"initialPass":false},{"unit":"episodes","side":"failure","a":4000,"b":200,"total":14268,"best":14133,"leftOnly":14268,"rightOnly":14133,"separate":14133,"hidden":0,"initial":14142,"initialPass":false},{"unit":"episodes","side":"failure","a":4000,"b":500,"total":14268,"best":14268,"leftOnly":14268,"rightOnly":14268,"separate":14268,"hidden":0,"initial":14268,"initialPass":true},{"unit":"episodes","side":"failure","a":4000,"b":10000,"total":14268,"best":14268,"leftOnly":14268,"rightOnly":14268,"separate":14268,"hidden":0,"initial":14268,"initialPass":true},{"unit":"episodes","side":"failure","a":5000,"b":50,"total":14268,"best":3210,"leftOnly":14268,"rightOnly":3210,"separate":3210,"hidden":0,"initial":9865,"initialPass":false},{"unit":"episodes","side":"failure","a":5000,"b":100,"total":14268,"best":12658,"leftOnly":14268,"rightOnly":12658,"separate":12658,"hidden":0,"initial":13065,"initialPass":false},{"unit":"episodes","side":"failure","a":5000,"b":200,"total":14268,"best":14133,"leftOnly":14268,"rightOnly":14133,"separate":14133,"hidden":0,"initial":14142,"initialPass":false},{"unit":"episodes","side":"failure","a":5000,"b":500,"total":14268,"best":14268,"leftOnly":14268,"rightOnly":14268,"separate":14268,"hidden":0,"initial":14268,"initialPass":true},{"unit":"episodes","side":"failure","a":5000,"b":10000,"total":14268,"best":14268,"leftOnly":14268,"rightOnly":14268,"separate":14268,"hidden":0,"initial":14268,"initialPass":true},{"unit":"episodes","side":"failure","a":10000,"b":50,"total":14268,"best":3210,"leftOnly":14268,"rightOnly":3210,"separate":3210,"hidden":0,"initial":9865,"initialPass":false},{"unit":"episodes","side":"failure","a":10000,"b":100,"total":14268,"best":12658,"leftOnly":14268,"rightOnly":12658,"separate":12658,"hidden":0,"initial":13065,"initialPass":false},{"unit":"episodes","side":"failure","a":10000,"b":200,"total":14268,"best":14133,"leftOnly":14268,"rightOnly":14133,"separate":14133,"hidden":0,"initial":14142,"initialPass":false},{"unit":"episodes","side":"failure","a":10000,"b":500,"total":14268,"best":14268,"leftOnly":14268,"rightOnly":14268,"separate":14268,"hidden":0,"initial":14268,"initialPass":true},{"unit":"episodes","side":"failure","a":10000,"b":10000,"total":14268,"best":14268,"leftOnly":14268,"rightOnly":14268,"separate":14268,"hidden":0,"initial":14268,"initialPass":true},{"unit":"frames","side":"all","a":1000,"b":50,"total":22412712,"best":9626013,"leftOnly":13954133,"rightOnly":10871415,"separate":10871415,"hidden":1245402,"initial":16068603,"initialPass":false},{"unit":"frames","side":"all","a":1000,"b":100,"total":22412712,"best":13849462,"leftOnly":13954133,"rightOnly":20905800,"separate":13954133,"hidden":104671,"initial":16908017,"initialPass":false},{"unit":"frames","side":"all","a":1000,"b":200,"total":22412712,"best":13954133,"leftOnly":13954133,"rightOnly":22410666,"separate":13954133,"hidden":0,"initial":16956081,"initialPass":false},{"unit":"frames","side":"all","a":1000,"b":500,"total":22412712,"best":13954133,"leftOnly":13954133,"rightOnly":22412712,"separate":13954133,"hidden":0,"initial":16956081,"initialPass":false},{"unit":"frames","side":"all","a":1000,"b":10000,"total":22412712,"best":13954133,"leftOnly":13954133,"rightOnly":22412712,"separate":13954133,"hidden":0,"initial":16956081,"initialPass":false},{"unit":"frames","side":"all","a":1500,"b":50,"total":22412712,"best":10871415,"leftOnly":18604122,"rightOnly":10871415,"separate":10871415,"hidden":0,"initial":17124353,"initialPass":false},{"unit":"frames","side":"all","a":1500,"b":100,"total":22412712,"best":18011148,"leftOnly":18604122,"rightOnly":20905800,"separate":18604122,"hidden":592974,"initial":19313244,"initialPass":false},{"unit":"frames","side":"all","a":1500,"b":200,"total":22412712,"best":18604122,"leftOnly":18604122,"rightOnly":22410666,"separate":18604122,"hidden":0,"initial":19761761,"initialPass":false},{"unit":"frames","side":"all","a":1500,"b":500,"total":22412712,"best":18604122,"leftOnly":18604122,"rightOnly":22412712,"separate":18604122,"hidden":0,"initial":19761761,"initialPass":false},{"unit":"frames","side":"all","a":1500,"b":10000,"total":22412712,"best":18604122,"leftOnly":18604122,"rightOnly":22412712,"separate":18604122,"hidden":0,"initial":19761761,"initialPass":false},{"unit":"frames","side":"all","a":2000,"b":50,"total":22412712,"best":10871415,"leftOnly":20739057,"rightOnly":10871415,"separate":10871415,"hidden":0,"initial":17124353,"initialPass":false},{"unit":"frames","side":"all","a":2000,"b":100,"total":22412712,"best":19697173,"leftOnly":20739057,"rightOnly":20905800,"separate":20739057,"hidden":1041884,"initial":20433880,"initialPass":false},{"unit":"frames","side":"all","a":2000,"b":200,"total":22412712,"best":20693572,"leftOnly":20739057,"rightOnly":22410666,"separate":20739057,"hidden":45485,"initial":21071783,"initialPass":false},{"unit":"frames","side":"all","a":2000,"b":500,"total":22412712,"best":20739057,"leftOnly":20739057,"rightOnly":22412712,"separate":20739057,"hidden":0,"initial":21073788,"initialPass":false},{"unit":"frames","side":"all","a":2000,"b":10000,"total":22412712,"best":20739057,"leftOnly":20739057,"rightOnly":22412712,"separate":20739057,"hidden":0,"initial":21073788,"initialPass":false},{"unit":"frames","side":"all","a":2500,"b":50,"total":22412712,"best":10871415,"leftOnly":22121661,"rightOnly":10871415,"separate":10871415,"hidden":0,"initial":17124353,"initialPass":false},{"unit":"frames","side":"all","a":2500,"b":100,"total":22412712,"best":20905800,"leftOnly":22121661,"rightOnly":20905800,"separate":20905800,"hidden":0,"initial":21120304,"initialPass":false},{"unit":"frames","side":"all","a":2500,"b":200,"total":22412712,"best":22110940,"leftOnly":22121661,"rightOnly":22410666,"separate":22121661,"hidden":10721,"initial":22192419,"initialPass":false},{"unit":"frames","side":"all","a":2500,"b":500,"total":22412712,"best":22121661,"leftOnly":22121661,"rightOnly":22412712,"separate":22121661,"hidden":0,"initial":22194424,"initialPass":false},{"unit":"frames","side":"all","a":2500,"b":10000,"total":22412712,"best":22121661,"leftOnly":22121661,"rightOnly":22412712,"separate":22121661,"hidden":0,"initial":22194424,"initialPass":false},{"unit":"frames","side":"all","a":3000,"b":50,"total":22412712,"best":10871415,"leftOnly":22412712,"rightOnly":10871415,"separate":10871415,"hidden":0,"initial":17124353,"initialPass":false},{"unit":"frames","side":"all","a":3000,"b":100,"total":22412712,"best":20905800,"leftOnly":22412712,"rightOnly":20905800,"separate":20905800,"hidden":0,"initial":21120304,"initialPass":false},{"unit":"frames","side":"all","a":3000,"b":200,"total":22412712,"best":22410666,"leftOnly":22412712,"rightOnly":22410666,"separate":22410666,"hidden":0,"initial":22410707,"initialPass":false},{"unit":"frames","side":"all","a":3000,"b":500,"total":22412712,"best":22412712,"leftOnly":22412712,"rightOnly":22412712,"separate":22412712,"hidden":0,"initial":22412712,"initialPass":true},{"unit":"frames","side":"all","a":3000,"b":10000,"total":22412712,"best":22412712,"leftOnly":22412712,"rightOnly":22412712,"separate":22412712,"hidden":0,"initial":22412712,"initialPass":true},{"unit":"frames","side":"all","a":4000,"b":50,"total":22412712,"best":10871415,"leftOnly":22412712,"rightOnly":10871415,"separate":10871415,"hidden":0,"initial":17124353,"initialPass":false},{"unit":"frames","side":"all","a":4000,"b":100,"total":22412712,"best":20905800,"leftOnly":22412712,"rightOnly":20905800,"separate":20905800,"hidden":0,"initial":21120304,"initialPass":false},{"unit":"frames","side":"all","a":4000,"b":200,"total":22412712,"best":22410666,"leftOnly":22412712,"rightOnly":22410666,"separate":22410666,"hidden":0,"initial":22410707,"initialPass":false},{"unit":"frames","side":"all","a":4000,"b":500,"total":22412712,"best":22412712,"leftOnly":22412712,"rightOnly":22412712,"separate":22412712,"hidden":0,"initial":22412712,"initialPass":true},{"unit":"frames","side":"all","a":4000,"b":10000,"total":22412712,"best":22412712,"leftOnly":22412712,"rightOnly":22412712,"separate":22412712,"hidden":0,"initial":22412712,"initialPass":true},{"unit":"frames","side":"all","a":5000,"b":50,"total":22412712,"best":10871415,"leftOnly":22412712,"rightOnly":10871415,"separate":10871415,"hidden":0,"initial":17124353,"initialPass":false},{"unit":"frames","side":"all","a":5000,"b":100,"total":22412712,"best":20905800,"leftOnly":22412712,"rightOnly":20905800,"separate":20905800,"hidden":0,"initial":21120304,"initialPass":false},{"unit":"frames","side":"all","a":5000,"b":200,"total":22412712,"best":22410666,"leftOnly":22412712,"rightOnly":22410666,"separate":22410666,"hidden":0,"initial":22410707,"initialPass":false},{"unit":"frames","side":"all","a":5000,"b":500,"total":22412712,"best":22412712,"leftOnly":22412712,"rightOnly":22412712,"separate":22412712,"hidden":0,"initial":22412712,"initialPass":true},{"unit":"frames","side":"all","a":5000,"b":10000,"total":22412712,"best":22412712,"leftOnly":22412712,"rightOnly":22412712,"separate":22412712,"hidden":0,"initial":22412712,"initialPass":true},{"unit":"frames","side":"all","a":10000,"b":50,"total":22412712,"best":10871415,"leftOnly":22412712,"rightOnly":10871415,"separate":10871415,"hidden":0,"initial":17124353,"initialPass":false},{"unit":"frames","side":"all","a":10000,"b":100,"total":22412712,"best":20905800,"leftOnly":22412712,"rightOnly":20905800,"separate":20905800,"hidden":0,"initial":21120304,"initialPass":false},{"unit":"frames","side":"all","a":10000,"b":200,"total":22412712,"best":22410666,"leftOnly":22412712,"rightOnly":22410666,"separate":22410666,"hidden":0,"initial":22410707,"initialPass":false},{"unit":"frames","side":"all","a":10000,"b":500,"total":22412712,"best":22412712,"leftOnly":22412712,"rightOnly":22412712,"separate":22412712,"hidden":0,"initial":22412712,"initialPass":true},{"unit":"frames","side":"all","a":10000,"b":10000,"total":22412712,"best":22412712,"leftOnly":22412712,"rightOnly":22412712,"separate":22412712,"hidden":0,"initial":22412712,"initialPass":true},{"unit":"frames","side":"success","a":1000,"b":50,"total":18691281,"best":6960830,"leftOnly":11245893,"rightOnly":8256026,"separate":8256026,"hidden":1295196,"initial":12966740,"initialPass":false},{"unit":"frames","side":"success","a":1000,"b":100,"total":18691281,"best":11118745,"leftOnly":11245893,"rightOnly":17248760,"separate":11245893,"hidden":127148,"initial":13846363,"initialPass":false},{"unit":"frames","side":"success","a":1000,"b":200,"total":18691281,"best":11245893,"leftOnly":11245893,"rightOnly":18661534,"separate":11245893,"hidden":0,"initial":13871021,"initialPass":false},{"unit":"frames","side":"success","a":1000,"b":500,"total":18691281,"best":11245893,"leftOnly":11245893,"rightOnly":18691281,"separate":11245893,"hidden":0,"initial":13871021,"initialPass":false},{"unit":"frames","side":"success","a":1000,"b":10000,"total":18691281,"best":11245893,"leftOnly":11245893,"rightOnly":18691281,"separate":11245893,"hidden":0,"initial":13871021,"initialPass":false},{"unit":"frames","side":"success","a":1500,"b":50,"total":18691281,"best":8256026,"leftOnly":15024794,"rightOnly":8256026,"separate":8256026,"hidden":0,"initial":13901304,"initialPass":false},{"unit":"frames","side":"success","a":1500,"b":100,"total":18691281,"best":14689727,"leftOnly":15024794,"rightOnly":17248760,"separate":15024794,"hidden":335067,"initial":15668399,"initialPass":false},{"unit":"frames","side":"success","a":1500,"b":200,"total":18691281,"best":15024794,"leftOnly":15024794,"rightOnly":18661534,"separate":15024794,"hidden":0,"initial":16222456,"initialPass":false},{"unit":"frames","side":"success","a":1500,"b":500,"total":18691281,"best":15024794,"leftOnly":15024794,"rightOnly":18691281,"separate":15024794,"hidden":0,"initial":16222456,"initialPass":false},{"unit":"frames","side":"success","a":1500,"b":10000,"total":18691281,"best":15024794,"leftOnly":15024794,"rightOnly":18691281,"separate":15024794,"hidden":0,"initial":16222456,"initialPass":false},{"unit":"frames","side":"success","a":2000,"b":50,"total":18691281,"best":8256026,"leftOnly":16773455,"rightOnly":8256026,"separate":8256026,"hidden":0,"initial":14117118,"initialPass":false},{"unit":"frames","side":"success","a":2000,"b":100,"total":18691281,"best":15794962,"leftOnly":16773455,"rightOnly":17248760,"separate":16773455,"hidden":978493,"initial":16602963,"initialPass":false},{"unit":"frames","side":"success","a":2000,"b":200,"total":18691281,"best":16773455,"leftOnly":16773455,"rightOnly":18661534,"separate":16773455,"hidden":0,"initial":17157020,"initialPass":false},{"unit":"frames","side":"success","a":2000,"b":500,"total":18691281,"best":16773455,"leftOnly":16773455,"rightOnly":18691281,"separate":16773455,"hidden":0,"initial":17157020,"initialPass":false},{"unit":"frames","side":"success","a":2000,"b":10000,"total":18691281,"best":16773455,"leftOnly":16773455,"rightOnly":18691281,"separate":16773455,"hidden":0,"initial":17157020,"initialPass":false},{"unit":"frames","side":"success","a":2500,"b":50,"total":18691281,"best":8256026,"leftOnly":17891685,"rightOnly":8256026,"separate":8256026,"hidden":0,"initial":14117118,"initialPass":false},{"unit":"frames","side":"success","a":2500,"b":100,"total":18691281,"best":16978149,"leftOnly":17891685,"rightOnly":17248760,"separate":17248760,"hidden":270611,"initial":17465135,"initialPass":false},{"unit":"frames","side":"success","a":2500,"b":200,"total":18691281,"best":17891685,"leftOnly":17891685,"rightOnly":18661534,"separate":17891685,"hidden":0,"initial":18091584,"initialPass":false},{"unit":"frames","side":"success","a":2500,"b":500,"total":18691281,"best":17891685,"leftOnly":17891685,"rightOnly":18691281,"separate":17891685,"hidden":0,"initial":18091584,"initialPass":false},{"unit":"frames","side":"success","a":2500,"b":10000,"total":18691281,"best":17891685,"leftOnly":17891685,"rightOnly":18691281,"separate":17891685,"hidden":0,"initial":18091584,"initialPass":false},{"unit":"frames","side":"success","a":3000,"b":50,"total":18691281,"best":8256026,"leftOnly":18691281,"rightOnly":8256026,"separate":8256026,"hidden":0,"initial":14117118,"initialPass":false},{"unit":"frames","side":"success","a":3000,"b":100,"total":18691281,"best":17248760,"leftOnly":18691281,"rightOnly":17248760,"separate":17248760,"hidden":0,"initial":17465135,"initialPass":false},{"unit":"frames","side":"success","a":3000,"b":200,"total":18691281,"best":18661534,"leftOnly":18691281,"rightOnly":18661534,"separate":18661534,"hidden":0,"initial":18662129,"initialPass":false},{"unit":"frames","side":"success","a":3000,"b":500,"total":18691281,"best":18691281,"leftOnly":18691281,"rightOnly":18691281,"separate":18691281,"hidden":0,"initial":18691281,"initialPass":true},{"unit":"frames","side":"success","a":3000,"b":10000,"total":18691281,"best":18691281,"leftOnly":18691281,"rightOnly":18691281,"separate":18691281,"hidden":0,"initial":18691281,"initialPass":true},{"unit":"frames","side":"success","a":4000,"b":50,"total":18691281,"best":8256026,"leftOnly":18691281,"rightOnly":8256026,"separate":8256026,"hidden":0,"initial":14117118,"initialPass":false},{"unit":"frames","side":"success","a":4000,"b":100,"total":18691281,"best":17248760,"leftOnly":18691281,"rightOnly":17248760,"separate":17248760,"hidden":0,"initial":17465135,"initialPass":false},{"unit":"frames","side":"success","a":4000,"b":200,"total":18691281,"best":18661534,"leftOnly":18691281,"rightOnly":18661534,"separate":18661534,"hidden":0,"initial":18662129,"initialPass":false},{"unit":"frames","side":"success","a":4000,"b":500,"total":18691281,"best":18691281,"leftOnly":18691281,"rightOnly":18691281,"separate":18691281,"hidden":0,"initial":18691281,"initialPass":true},{"unit":"frames","side":"success","a":4000,"b":10000,"total":18691281,"best":18691281,"leftOnly":18691281,"rightOnly":18691281,"separate":18691281,"hidden":0,"initial":18691281,"initialPass":true},{"unit":"frames","side":"success","a":5000,"b":50,"total":18691281,"best":8256026,"leftOnly":18691281,"rightOnly":8256026,"separate":8256026,"hidden":0,"initial":14117118,"initialPass":false},{"unit":"frames","side":"success","a":5000,"b":100,"total":18691281,"best":17248760,"leftOnly":18691281,"rightOnly":17248760,"separate":17248760,"hidden":0,"initial":17465135,"initialPass":false},{"unit":"frames","side":"success","a":5000,"b":200,"total":18691281,"best":18661534,"leftOnly":18691281,"rightOnly":18661534,"separate":18661534,"hidden":0,"initial":18662129,"initialPass":false},{"unit":"frames","side":"success","a":5000,"b":500,"total":18691281,"best":18691281,"leftOnly":18691281,"rightOnly":18691281,"separate":18691281,"hidden":0,"initial":18691281,"initialPass":true},{"unit":"frames","side":"success","a":5000,"b":10000,"total":18691281,"best":18691281,"leftOnly":18691281,"rightOnly":18691281,"separate":18691281,"hidden":0,"initial":18691281,"initialPass":true},{"unit":"frames","side":"success","a":10000,"b":50,"total":18691281,"best":8256026,"leftOnly":18691281,"rightOnly":8256026,"separate":8256026,"hidden":0,"initial":14117118,"initialPass":false},{"unit":"frames","side":"success","a":10000,"b":100,"total":18691281,"best":17248760,"leftOnly":18691281,"rightOnly":17248760,"separate":17248760,"hidden":0,"initial":17465135,"initialPass":false},{"unit":"frames","side":"success","a":10000,"b":200,"total":18691281,"best":18661534,"leftOnly":18691281,"rightOnly":18661534,"separate":18661534,"hidden":0,"initial":18662129,"initialPass":false},{"unit":"frames","side":"success","a":10000,"b":500,"total":18691281,"best":18691281,"leftOnly":18691281,"rightOnly":18691281,"separate":18691281,"hidden":0,"initial":18691281,"initialPass":true},{"unit":"frames","side":"success","a":10000,"b":10000,"total":18691281,"best":18691281,"leftOnly":18691281,"rightOnly":18691281,"separate":18691281,"hidden":0,"initial":18691281,"initialPass":true},{"unit":"frames","side":"failure","a":1000,"b":50,"total":3721431,"best":289600,"leftOnly":1746011,"rightOnly":944214,"separate":944214,"hidden":654614,"initial":2555057,"initialPass":false},{"unit":"frames","side":"failure","a":1000,"b":100,"total":3721431,"best":1494950,"leftOnly":1746011,"rightOnly":3203667,"separate":1746011,"hidden":251061,"initial":2998592,"initialPass":false},{"unit":"frames","side":"failure","a":1000,"b":200,"total":3721431,"best":1746011,"leftOnly":1746011,"rightOnly":3641677,"separate":1746011,"hidden":0,"initial":3054079,"initialPass":false},{"unit":"frames","side":"failure","a":1000,"b":500,"total":3721431,"best":1746011,"leftOnly":1746011,"rightOnly":3721431,"separate":1746011,"hidden":0,"initial":3054079,"initialPass":false},{"unit":"frames","side":"failure","a":1000,"b":10000,"total":3721431,"best":1746011,"leftOnly":1746011,"rightOnly":3721431,"separate":1746011,"hidden":0,"initial":3054079,"initialPass":false},{"unit":"frames","side":"failure","a":1500,"b":50,"total":3721431,"best":944214,"leftOnly":3316617,"rightOnly":944214,"separate":944214,"hidden":0,"initial":2555057,"initialPass":false},{"unit":"frames","side":"failure","a":1500,"b":100,"total":3721431,"best":3136040,"leftOnly":3316617,"rightOnly":3203667,"separate":3203667,"hidden":67627,"initial":3323855,"initialPass":false},{"unit":"frames","side":"failure","a":1500,"b":200,"total":3721431,"best":3316617,"leftOnly":3316617,"rightOnly":3641677,"separate":3316617,"hidden":0,"initial":3428796,"initialPass":false},{"unit":"frames","side":"failure","a":1500,"b":500,"total":3721431,"best":3316617,"leftOnly":3316617,"rightOnly":3721431,"separate":3316617,"hidden":0,"initial":3428796,"initialPass":false},{"unit":"frames","side":"failure","a":1500,"b":10000,"total":3721431,"best":3316617,"leftOnly":3316617,"rightOnly":3721431,"separate":3316617,"hidden":0,"initial":3428796,"initialPass":false},{"unit":"frames","side":"failure","a":2000,"b":50,"total":3721431,"best":944214,"leftOnly":3588227,"rightOnly":944214,"separate":944214,"hidden":0,"initial":2555057,"initialPass":false},{"unit":"frames","side":"failure","a":2000,"b":100,"total":3721431,"best":3203667,"leftOnly":3588227,"rightOnly":3203667,"separate":3203667,"hidden":0,"initial":3343572,"initialPass":false},{"unit":"frames","side":"failure","a":2000,"b":200,"total":3721431,"best":3588227,"leftOnly":3588227,"rightOnly":3641677,"separate":3588227,"hidden":0,"initial":3614868,"initialPass":false},{"unit":"frames","side":"failure","a":2000,"b":500,"total":3721431,"best":3588227,"leftOnly":3588227,"rightOnly":3721431,"separate":3588227,"hidden":0,"initial":3614868,"initialPass":false},{"unit":"frames","side":"failure","a":2000,"b":10000,"total":3721431,"best":3588227,"leftOnly":3588227,"rightOnly":3721431,"separate":3588227,"hidden":0,"initial":3614868,"initialPass":false},{"unit":"frames","side":"failure","a":2500,"b":50,"total":3721431,"best":944214,"leftOnly":3721431,"rightOnly":944214,"separate":944214,"hidden":0,"initial":2555057,"initialPass":false},{"unit":"frames","side":"failure","a":2500,"b":100,"total":3721431,"best":3203667,"leftOnly":3721431,"rightOnly":3203667,"separate":3203667,"hidden":0,"initial":3343572,"initialPass":false},{"unit":"frames","side":"failure","a":2500,"b":200,"total":3721431,"best":3641677,"leftOnly":3721431,"rightOnly":3641677,"separate":3641677,"hidden":0,"initial":3646462,"initialPass":false},{"unit":"frames","side":"failure","a":2500,"b":500,"total":3721431,"best":3721431,"leftOnly":3721431,"rightOnly":3721431,"separate":3721431,"hidden":0,"initial":3721431,"initialPass":true},{"unit":"frames","side":"failure","a":2500,"b":10000,"total":3721431,"best":3721431,"leftOnly":3721431,"rightOnly":3721431,"separate":3721431,"hidden":0,"initial":3721431,"initialPass":true},{"unit":"frames","side":"failure","a":3000,"b":50,"total":3721431,"best":944214,"leftOnly":3721431,"rightOnly":944214,"separate":944214,"hidden":0,"initial":2555057,"initialPass":false},{"unit":"frames","side":"failure","a":3000,"b":100,"total":3721431,"best":3203667,"leftOnly":3721431,"rightOnly":3203667,"separate":3203667,"hidden":0,"initial":3343572,"initialPass":false},{"unit":"frames","side":"failure","a":3000,"b":200,"total":3721431,"best":3641677,"leftOnly":3721431,"rightOnly":3641677,"separate":3641677,"hidden":0,"initial":3646462,"initialPass":false},{"unit":"frames","side":"failure","a":3000,"b":500,"total":3721431,"best":3721431,"leftOnly":3721431,"rightOnly":3721431,"separate":3721431,"hidden":0,"initial":3721431,"initialPass":true},{"unit":"frames","side":"failure","a":3000,"b":10000,"total":3721431,"best":3721431,"leftOnly":3721431,"rightOnly":3721431,"separate":3721431,"hidden":0,"initial":3721431,"initialPass":true},{"unit":"frames","side":"failure","a":4000,"b":50,"total":3721431,"best":944214,"leftOnly":3721431,"rightOnly":944214,"separate":944214,"hidden":0,"initial":2555057,"initialPass":false},{"unit":"frames","side":"failure","a":4000,"b":100,"total":3721431,"best":3203667,"leftOnly":3721431,"rightOnly":3203667,"separate":3203667,"hidden":0,"initial":3343572,"initialPass":false},{"unit":"frames","side":"failure","a":4000,"b":200,"total":3721431,"best":3641677,"leftOnly":3721431,"rightOnly":3641677,"separate":3641677,"hidden":0,"initial":3646462,"initialPass":false},{"unit":"frames","side":"failure","a":4000,"b":500,"total":3721431,"best":3721431,"leftOnly":3721431,"rightOnly":3721431,"separate":3721431,"hidden":0,"initial":3721431,"initialPass":true},{"unit":"frames","side":"failure","a":4000,"b":10000,"total":3721431,"best":3721431,"leftOnly":3721431,"rightOnly":3721431,"separate":3721431,"hidden":0,"initial":3721431,"initialPass":true},{"unit":"frames","side":"failure","a":5000,"b":50,"total":3721431,"best":944214,"leftOnly":3721431,"rightOnly":944214,"separate":944214,"hidden":0,"initial":2555057,"initialPass":false},{"unit":"frames","side":"failure","a":5000,"b":100,"total":3721431,"best":3203667,"leftOnly":3721431,"rightOnly":3203667,"separate":3203667,"hidden":0,"initial":3343572,"initialPass":false},{"unit":"frames","side":"failure","a":5000,"b":200,"total":3721431,"best":3641677,"leftOnly":3721431,"rightOnly":3641677,"separate":3641677,"hidden":0,"initial":3646462,"initialPass":false},{"unit":"frames","side":"failure","a":5000,"b":500,"total":3721431,"best":3721431,"leftOnly":3721431,"rightOnly":3721431,"separate":3721431,"hidden":0,"initial":3721431,"initialPass":true},{"unit":"frames","side":"failure","a":5000,"b":10000,"total":3721431,"best":3721431,"leftOnly":3721431,"rightOnly":3721431,"separate":3721431,"hidden":0,"initial":3721431,"initialPass":true},{"unit":"frames","side":"failure","a":10000,"b":50,"total":3721431,"best":944214,"leftOnly":3721431,"rightOnly":944214,"separate":944214,"hidden":0,"initial":2555057,"initialPass":false},{"unit":"frames","side":"failure","a":10000,"b":100,"total":3721431,"best":3203667,"leftOnly":3721431,"rightOnly":3203667,"separate":3203667,"hidden":0,"initial":3343572,"initialPass":false},{"unit":"frames","side":"failure","a":10000,"b":200,"total":3721431,"best":3641677,"leftOnly":3721431,"rightOnly":3641677,"separate":3641677,"hidden":0,"initial":3646462,"initialPass":false},{"unit":"frames","side":"failure","a":10000,"b":500,"total":3721431,"best":3721431,"leftOnly":3721431,"rightOnly":3721431,"separate":3721431,"hidden":0,"initial":3721431,"initialPass":true},{"unit":"frames","side":"failure","a":10000,"b":10000,"total":3721431,"best":3721431,"leftOnly":3721431,"rightOnly":3721431,"separate":3721431,"hidden":0,"initial":3721431,"initialPass":true}],"proof":{"limit":63422,"trail":[{"threshold":71907,"f":14381,"g":719,"value":65554,"a":1,"b":5,"between":47578,"next":63435},{"threshold":63435,"f":12687,"g":634,"value":63425,"a":1,"b":6,"between":46934,"next":63422},{"threshold":63422,"f":12684,"g":634,"value":63422,"a":1,"b":6,"between":46934,"next":63422}],"target":65000,"old":63828,"new":1172,"days":2,"a":13000,"b":650,"between":47578,"originSide":["S12"],"dateSide":["D080","D200","D202","D218","D219"],"additions":[{"alias":"S08","day":1,"n":586},{"alias":"S08","day":2,"n":586}],"scenarios":{"asIs":{"available":71907,"canCountAtTarget":63828,"deliverNow":63422},"oneDay":{"available":73079,"canCountAtTarget":64478,"deliverNow":64285},"fullOrigin":{"available":73079,"canCountAtTarget":63828,"deliverNow":63422},"twoDays":{"available":73079,"canCountAtTarget":65000,"deliverNow":65000}}}}};
+"use strict";
+const C = globalThis.Coverage,
+  O = globalThis.Orders;
+const $ = (s) => document.querySelector(s),
+  n = (x) => x.toLocaleString("en-US"),
+  bp = (x) => x / 100 + "%";
+const inv = O.fromGrid(O.gridRows(db.grid)),
+  tiny = O.read(db.small);
+const source = "https://github.com/tryu-ai/robot-data-planner";
+const pages = ["", "study", "plan"],
+  main = $("#main");
+let zh = true,
+  section = "",
+  guess = null,
+  pick = null,
+  g = { side: "all", unit: "episodes", a: 2000, b: 100 };
+let input = { v: inv, p: "20", q: "1", k: "65000" },
+  seq = 0;
+const lang = (a, b) => (zh ? a : b),
+  slug = (id) => "#" + (id ? id + "-" : "") + (zh ? "zh" : "en");
+function download(name, value) {
+  const b = new Blob(["\ufeff", value], { type: "text/csv;charset=utf-8" });
+  const href = URL.createObjectURL(b),
+    a = document.createElement("a");
+  a.href = href;
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(href), 20000);
+}
+function bind(id, fn) {
+  const el = $(id);
+  if (el) el.onclick = fn;
+}
+function onAll(s, f) {
+  document.querySelectorAll(s).forEach((x) => (x.onclick = () => f(x)));
+}
+function sign(text) {
+  return `<div class="kicker"><span class="led"></span>${text}</div>`;
+}
+function link(id, label, extra = "") {
+  return `<a class="btn ${extra}" href="${slug(id)}">${label}<span aria-hidden="true">↗</span></a>`;
+}
+function tri(a, b, c) {
+  return `<div class="tri">${[a, b, c].map(([x, y]) => `<div><b>${x}</b>${y}</div>`).join("")}</div>`;
+}
+function collar(text, level = "") {
+  return `<span class="pill ${level}">${text}</span>`;
+}
+function reset(v) {
+  seq++;
+  input = v === tiny ? { v, p: "40", q: "40", k: "50" } : { v, p: "20", q: "1", k: "65000" };
+}
+function render() {
+  seq++;
+  const m = /^#(?:(study|plan)-)?(zh|en)$/.exec(location.hash);
+  zh = m ? m[2] === "zh" : navigator.language.startsWith("zh");
+  section = m?.[1] || "";
+  document.documentElement.lang = zh ? "zh-Hans" : "en";
+  document.title =
+    lang(
+      ["80 条能交 50 条吗", "71,907 条实测", "补采计算器"][pages.indexOf(section)],
+      ["Can 80 fill 50?", "71,907 episodes", "Order planner"][pages.indexOf(section)],
+    ) + " · Can It Ship?";
+  $("#brand").href = slug("");
+  $("#nav").innerHTML = pages
+    .map(
+      (id, i) =>
+        `<a href="${slug(id)}" ${section === id ? 'aria-current="page"' : ""}>${lang(["玩一局", "真实库存", "算补采"][i], ["Puzzle", "Study", "Planner"][i])}</a>`,
+    )
+    .join("");
+  $("#locale").innerHTML =
+    `<a lang="${lang("en", "zh")}" href="#${section ? section + "-" : ""}${lang("en", "zh")}">${lang("EN", "中文")}</a><a class="repo" href="${source}" rel="noreferrer">GitHub ↗</a>`;
+  $("#footer").innerHTML =
+    `<div><b>Can It Ship?</b> &nbsp; · &nbsp; ${lang("机器人数据交付实验", "An experiment in robot data delivery")}</div><div><a href="${source}/blob/main/STUDY.md">${lang("方法与边界", "Methods")}</a> &nbsp; <a href="${source}">GitHub ↗</a></div>`;
+  if (section === "study") study();
+  else if (section === "plan") planner();
+  else puzzle();
+  window.scrollTo(0, 0);
+}
+function puzzle() {
+  const question = lang(
+    "上限按交付总量算。每个场地最多占 40%，每个采集员也最多占 40%。",
+    "Each site can supply at most 40% of the delivery. The same cap applies to each collector.",
+  );
+  main.innerHTML = `<div class="hero">
+ <div class="pitch">${sign(lang("机器人数据 · 15 秒挑战", "ROBOT DATA  /  15 SEC CHALLENGE"))}
+ <h1>${lang("80 条过检，<br>能交 <em>50 条</em>吗？", "80 good clips.<br>Can you ship <em>50?</em>")}</h1>
+ <p class="lead">${question}</p>
+ <div id="answers"><span>${lang("先看库存，再选一个答案。", "Inspect the stock. Make a call.")}</span>
+ <div class="row guesses"><button class="btn light" id="yes">${lang("够，能交 50", "Yes, ship 50")}</button><button class="btn light" id="no">${lang("不够", "No, short")}</button></div></div>
+ <section id="feedback" aria-live="polite"></section></div>
+ <div class="board"><div class="boardtitle"><div>${collar("01 / 03")} <strong>${lang("库存表", "Stock")}</strong></div><span id="qty"></span></div>
+ <div class="pane"><div class="axis">${lang("采集员", "COLLECTOR")} &nbsp; →</div>
+ <div id="tiles"></div><div id="guide"></div></div>
+ <div id="boardbot"></div></div></div>
+ <aside class="under"><div><b>${lang("换成真实库存呢？", "Now try real inventory.")}</b><p>${lang("用 71,907 条公开机器人轨迹，算一笔假设订单。", "Test an illustrative order on 71,907 public robot episodes.")}</p></div><div class="actions">${link("study", lang("看结果", "Study"), "light")}${link("plan", lang("算自己的", "Bring CSV"))}</div></aside>`;
+  const set = (value) => {
+    guess = value;
+    pick = null;
+    board();
+  };
+  bind("#yes", () => set(true));
+  bind("#no", () => set(false));
+  board();
+}
+function board() {
+  const tried = guess !== null,
+    played = pick !== null;
+  const chosen = tried && (played ? pick % 3 !== 0 && pick < 6 : null);
+  const cells = tiny.rows.map((r) => [
+    +tiny.left[r.left].slice(1) - 1,
+    +tiny.right[r.right].slice(1) - 1,
+    r.n,
+  ]);
+  const ns = Array(9).fill(0),
+    used = Array(9).fill(0);
+  for (const [i, j, x] of cells) ns[i * 3 + j] = x;
+  if (played) ns[pick] += 10;
+  const v = {
+    ...C.prepare(ns.map((x, i) => ["S" + (1 + Math.floor(i / 3)), "C" + (1 + (i % 3)), x])),
+    place: true,
+  };
+  const o = O.order(v, 4000, 4000, 50);
+  v.rows.forEach(
+    (r, i) =>
+      (used[(+v.left[r.left].slice(1) - 1) * 3 + (+v.right[r.right].slice(1) - 1)] = o.used[i]),
+  );
+  $("#answers").hidden = tried;
+  $("#qty").textContent = n(v.total) + lang(" 条", " clips");
+  $(".boardtitle .pill").textContent = played ? "03 / 03" : tried ? "02 / 03" : "01 / 03";
+  const bits = ns
+    .map((x, i) => {
+      const active = pick === i,
+        j = i % 3,
+        row = Math.floor(i / 3),
+        gate = j === 0 || row === 2;
+      const dots = Array.from(
+        { length: x / 10 },
+        (_, i) => `<i class="${active && i === x / 10 - 1 ? "fresh" : ""}"></i>`,
+      ).join("");
+      return `${j ? "" : `<div class="sideHead">S${row + 1}</div>`}<button class="tile ${!x ? "empty" : ""} ${gate && tried ? "gate" : ""} ${active ? "active" : ""}" data-cell="${i}" ${!tried ? "disabled" : 'aria-pressed="' + active + '"'} aria-label="S${row + 1} C${j + 1} · ${x}${tried ? lang("，试补十条", "; try ten more") : ""}"><span class="dots">${dots}</span><strong>${x || (tried ? "+" : "0")}</strong>${tried ? `<small>${played ? lang("取用 ", "use ") + used[i] : "+10"}</small>` : ""}</button>`;
+    })
+    .join("");
+  $("#tiles").innerHTML =
+    `<div class="sideAxis">${lang("场地", "Site")}</div><div>C1</div><div>C2</div><div>C3</div>${bits}`;
+  $("#guide").innerHTML = tried
+    ? lang(
+        "橙边标出受限的 S3 行和 C1 列。每次只试一个格子。",
+        "Orange marks row S3 and column C1. Each try replaces the last.",
+      )
+    : lang(
+        "每块代表 10 条。80 条都已单独通过检查。",
+        "Each block is 10 clips. All 80 passed individual checks.",
+      );
+  $("#boardbot").innerHTML = tried
+    ? `<b>${lang("按 50 条的配额，最多能用", "Usable toward 50")}</b> <strong>${o.take} / 50</strong>`
+    : `<b>${lang("每场地上限 20 条", "20 per site")}</b> &nbsp; + &nbsp; <b>${lang("每人上限 20 条", "20 per collector")}</b>`;
+  $("#feedback").innerHTML = tried
+    ? `<div class="status">${!played ? (guess ? lang("差 10 条", "Short by 10") : lang("猜对了", "Correct")) : chosen ? lang("刚好够了", "Order filled") : lang("还是差 10 条", "Still 10 short")}</div>
+ <p>${lang("原来的每一条都来自 S3 场地或 C1 采集员，两者合计最多占交付量的 80%。不补采的话，连一小单也交不了。", "Every original clip came from site S3 or collector C1. Together they can supply at most 80% of any delivery. Even a smaller order is impossible.")}</p>
+ <div class="question">${played ? (chosen ? lang("20 + 20 + 10 = 50。两道限制都满足了。", "20 + 20 + 10 = 50. Both caps met.") : lang("新增的 10 条还在受限行列里，再试一次。", "Those 10 still belong to S3 or C1. Try another cell.")) : lang("只有 10 条补采预算。点一个格子，你会加在哪里？", "You can collect 10 more. Choose a cell. Where should they go?")}</div>
+ <div class="actions">${played && chosen ? link("study", lang("挑战真实库存", "Try real stock")) : ""}<button id="again" class="text">${lang("重来", "Restart")} ↺</button></div>`
+    : "";
+  if (tried) {
+    onAll("[data-cell]", (el) => {
+      pick = Number(el.dataset.cell);
+      board();
+      $('[data-cell="' + pick + '"]').focus({ preventScroll: true });
+    });
+    bind("#again", () => {
+      guess = pick = null;
+      board();
+      $("#yes").focus({ preventScroll: true });
+    });
+  }
+}
+
+function study() {
+  const scenarios = db.study.proof.scenarios;
+  main.innerHTML = `<div class="intro">${sign(lang("公开库存 / 假设条款", "PUBLIC INVENTORY / ILLUSTRATIVE TERMS"))}
+ <h1>${lang("少了 <em>1,578</em> 条，<br>为什么只补 1,172 条？", "Short <em>1,578</em> episodes.<br>Why buy just 1,172?")}</h1>
+ <p class="lead">${lang("把 DROID 公开转换版的 71,907 条轨迹都视作合格库存。假设每个来源文件夹最多占交付量的 20%，同一记录日期最多占 1%。", "Assume all 71,907 episodes in a public DROID conversion are eligible. Let each source folder provide at most 20% of the final batch and any one recorded date at most 1%.")}</p></div>
+ <article class="paper wide">
+ <div class="sideBy"><section><span class="index">01 /</span><h2>${lang("先算库存能交多少", "What ships right now?")}</h2><p>${lang("两条规则单独算，取小值会报 65,102。两条一起算，只能交 63,422。差了 1,680 条。", "Checking each rule separately suggests 65,102. Enforcing both allows 63,422. The gap is 1,680.")}</p>
+ <p class="muted">${lang("如果按 71,907 定一次上限，就会选出 65,554 条。交付总量变了，上限也会变。", "Freezing the caps at 71,907 gives 65,554. But a smaller batch also means smaller caps.")}</p></section>
+ <div class="graph">${[71907, 70402, 65102, 63422].map((x, i) => `<div class="gline"><span>${lang(["原始库存", "只限日期", "只限来源", "同时满足"][i], ["Inventory", "Date only", "Source only", "Both"][i])}</span><b>${n(x)}</b><div><i style="width:${(100 * x) / 71907}%"></i></div></div>`).join("")}</div></div>
+ <div class="divide sideBy"><section><span class="index">02 /</span><h2>${lang("再算 65,000 条的单", "Now target 65,000")}</h2><p>${lang("总量提高到 65,000，单来源上限变成 13,000，单日上限变成 650。旧库存能多用 406 条。", "At 65,000, one source can supply 13,000 and one date can supply 650. That unlocks 406 more existing episodes.")}</p>
+ <details><summary>${lang("为什么旧库存最多用 63,828？", "Why cap old stock at 63,828?")}</summary><p>${lang("S12 最多给 13,000 条。其余来源在 D080、D200、D202、D218、D219 五日最多给 3,250 条。其余来源在其余日期一共只有 47,578 条。清单能达到上限。", "S12 can give 13,000. Other sources on D080, D200, D202, D218 and D219 can contribute at most 3,250 together. All other cells outside that row and those dates hold 47,578. The allocation attains the bound.")}</p></details></section>
+ <div class="receipt"><span>${lang("保留旧库存", "OLD STOCK")}</span><b>63,828</b><span>${lang("新采合格记录", "NEW RECORDS")}</span><b>+ 1,172</b><strong>${lang("合计", "TOTAL")}</strong><strong>65,000</strong></div></div>
+ <div class="divide"><span class="index">03 /</span><h2>${lang("补在哪里，比补多少更关键", "Where to collect the next 1,172")}</h2><p>${lang("换一个来源，再分散到两个新日期。用相同的新增量重算可以独立交付的最大数量。", "Try another source, then spread collection across two fresh dates. Recompute the stand-alone maximum each time.")}</p>
+ <div class="tbl"><table><thead><tr><th>${lang("假设新增", "Addition")}</th><th>${lang("最多可交", "Can ship")}</th><th>${lang("距目标", "Short")}</th></tr></thead><tbody>${[
+   "asIs",
+   "fullOrigin",
+   "oneDay",
+   "twoDays",
+ ]
+   .map((k, i) => {
+     const val = scenarios[k].deliverNow;
+     return `<tr><td>${lang(["保持原状", "S12 · 两天各 586", "S08 · 一天 1,172", "S08 · 两天各 586"][i], ["No new stock", "S12 · 586 × 2 days", "S08 · 1,172 × 1 day", "S08 · 586 × 2 days"][i])}</td><td>${n(val)}</td><td>${n(65000 - val)}</td></tr>`;
+   })
+   .join("")}</tbody></table></div>
+ <p class="muted">${lang("选取 65,000 这个目标时已经知道结果。这里假设能按计划采到合格记录，未考虑排产、授权、重复、合格率、真实客户条款和交易。", "The 65,000 target was picked after seeing the results. This assumes every planned record is available and eligible. No scheduling, rights, deduplication, yield, real customer terms or transaction are implied.")}</p><div class="actions">${link("plan", lang("重算这笔订单", "Recompute"), "dark")}<button class="text" id="dl-example">↓ ${lang("订单清单 CSV", "Plan CSV")}</button></div></div>
+ </article>
+ <div class="intro short">${sign(lang("反例和灵敏度", "CHECK THE OTHER SETTINGS"))}<h2>${lang("这类误差有多常见？", "How often does the shortcut fail?")}</h2>
+ <p>${lang("按轨迹算，40 组假设里只有 6 组出现差额，5 组至少差原库存的 1%。试试改变上限。颜色对应两项单算取小和联合结果的差。", "Counting episodes, only 6 of 40 settings show a gap. Five reach 1% of inventory. Color shows the loss from the tighter separate maximum to the joint maximum.")}</p></div>
+ <div class="paper"><div class="actions"><select id="unit" aria-label="${lang("单位", "Units")}"><option value="episodes">${lang("完整轨迹", "Episodes")}</option><option value="frames">${lang("可拆成帧", "Frames")}</option></select><select id="side" aria-label="${lang("子集", "Subset")}">${["all", "success", "failure"].map((s, i) => `<option value="${s}">${lang(["全部", "成功", "失败"][i], ["All outcomes", "Success", "Failure"][i])}</option>`).join("")}</select><button class="text" id="sweep">↓ ${lang("全部 240 组", "240 rows")} CSV</button></div>
+ <div class="sideBy chart"><div><div id="grid"></div><p class="muted">${lang("行是来源上限，列是日期上限，格子是差额占原库存的百分比。", "Row = source cap. Column = date cap. Cell = gap as % of available stock.")}</p></div><section id="info" aria-live="polite"></section></div>
+ </div>
+ <aside class="under"><div><b>${lang("数据边界", "Data boundaries")}</b><p>${lang("NVIDIA Cosmos3-DROID 转换版，13 个来源文件夹，257 个日期字符串。来源不代表真实场地或个人，成功和失败指任务结果。帧可任意拆分时，时长仅为理论上限。", "NVIDIA Cosmos3-DROID conversion. 13 folder labels and 257 date strings. Folders do not identify verified sites or people. Outcomes refer to task completion. Divisible frames only bound duration from above.")}</p><p><a href="https://huggingface.co/datasets/nvidia/Cosmos3-DROID/tree/5c11a20accb11497270a5247a7f1e66ad04c956c">Cosmos3-DROID ↗</a> · <a href="https://arxiv.org/abs/2403.12945">DROID ↗</a> · <a href="${source}/blob/main/plan.md">${lang("原始计划", "Original plan")} ↗</a></p></div></aside>`;
+  $("#unit").value = g.unit;
+  $("#side").value = g.side;
+  $("#unit").onchange = (e) => {
+    g.unit = e.target.value;
+    matrix();
+  };
+  $("#side").onchange = (e) => {
+    g.side = e.target.value;
+    matrix();
+  };
+  bind("#sweep", () => download("sweep.csv", db.sweep));
+  bind("#dl-example", () => {
+    const o = O.order(inv, 2000, 100, 65000);
+    download("delivery.csv", O.allocation(inv, o.used, o.extra));
+  });
+  bind(".divide a.btn", () => reset(inv));
+  matrix();
+}
+function matrix() {
+  const { origins, dates, rows } = db.study;
+  const records = rows.filter((x) => x.unit === g.unit && x.side === g.side);
+  const x = records.find((r) => r.a === g.a && r.b === g.b);
+  $("#grid").innerHTML = `<span>↓ / →</span>${dates.map((x) => `<b>${bp(x)}</b>`).join("")}${origins
+    .map(
+      (a) =>
+        `<b>${bp(a)}</b>${records
+          .filter((r) => r.a === a)
+          .map((r) => {
+            const gap = (r.hidden * 100) / r.total;
+            return `<button class="cell gap${gap >= 5 ? 3 : gap >= 1 ? 2 : gap > 0 ? 1 : 0}" data-a="${r.a}" data-b="${r.b}" aria-label="${bp(r.a)} × ${bp(r.b)} · ${gap.toFixed(3)}%" aria-pressed="${r === x}">${!r.hidden ? "0" : gap < 0.1 ? "‹0.1" : gap.toFixed(1)}</button>`;
+          })
+          .join("")}`,
+    )
+    .join("")}`;
+  $("#info").innerHTML =
+    `<h3>${bp(x.a)} × ${bp(x.b)}</h3><dl>${[x.total, x.leftOnly, x.rightOnly, x.best, x.hidden].map((v, i) => `<dt>${lang(["库存", "只限来源", "只限日期", "一起算", "额外差额"][i], ["Available", "Source only", "Date only", "Both", "Extra loss"][i])}</dt><dd>${n(v)}</dd>`).join("")}</dl>
+ <p>${g.unit === "frames" ? lang("每秒 15 帧，理论最多 ", "At 15 fps, at most ") + (x.best / 54000).toFixed(3) + lang(" 小时。", " hours.") : lang("最多可交 ", "At most ") + n(x.best) + lang(" 条完整轨迹。", " complete episodes.")}</p>
+ <p class="muted">${lang("只按原库存计算一次上限，选出 ", "A single pass on raw stock picks ") + n(x.initial) + lang("，", ", ") + (x.initialPass ? lang("仍合规。", "within caps.") : lang("超出最终上限。", "over final caps."))}</p>`;
+  onAll(".cell", (el) => {
+    g.a = Number(el.dataset.a);
+    g.b = Number(el.dataset.b);
+    matrix();
+    $('.cell[aria-pressed="true"]').focus({ preventScroll: true });
+  });
+}
+
+const F = globalThis.Offers;
+function issue(err) {
+  const map = {
+    size: ["最多 1 MB 或 30,000 行。", "Maximum 1 MB and 30,000 cells."],
+    empty: ["没有可用的库存。", "No stock found."],
+    header: ["表头不符。请使用示例表头。", "Unexpected header. Use an example header."],
+    record: ["记录格式不符。请检查代号和数量。", "Check aliases and positive whole counts."],
+    repeated: ["同一组合出现多次，先汇总。", "Duplicate pair. Sum stock by pair first."],
+    limit: ["库存合计不得超过十亿。", "Stock cannot exceed a billion units."],
+    groups: ["两轴分组合计最多 1,800 个。", "Use at most 1,800 groups across both axes."],
+    percent: [
+      "上限应为 0.01 到 100，最多两位小数。",
+      "Caps must be 0.01 to 100 with up to two decimal places.",
+    ],
+    target: ["目标应为 1 至十亿的整数。", "Target must be a whole number from 1 to a billion."],
+    zero: ["目标太小，至少一项整数上限为零。", "The target rounds at least one allowance to zero."],
+    few: [
+      "现有第一列分组不够。请增加分组或放宽比例。",
+      "Too few first-axis groups. Add groups or adjust caps.",
+    ],
+    fewRight: [
+      "现有采集员不够。请增加人选或放宽比例。",
+      "Too few collectors. Add collectors or adjust caps.",
+    ],
+    offers: [
+      "报价格式错误或超过 1,000 行、64 KB。检查表头、代号、数量和单价。",
+      "Check quote headers, aliases, counts and prices. Maximum 1,000 offers and 64 kB.",
+    ],
+    complex: ["报价组合过于复杂，未给出结果。", "Too many price levels. No result."],
+  };
+  return (
+    (err.line ? lang("第 " + err.line + " 行 · ", "Line " + err.line + " · ") : "") +
+    lang(...(map[err.code] || ["文件无法读取或计算未完成。", "Could not read or solve."]))
+  );
+}
+function planner() {
+  const { v } = input;
+  const left = lang(v.place ? "场地" : "来源", v.place ? "Site" : "Origin"),
+    right = lang(v.place ? "采集员" : "日期", v.place ? "Collector" : "Day");
+  main.innerHTML = `<div class="intro short top">${sign(lang("离线计算 / 无需上传", "LOCAL CALCULATION / NO UPLOAD"))}<h1>${lang("下单前，<em>算一下。</em>", "Before you <em>buy.</em>")}</h1><p>${lang("把已通过单条检查的记录按两个维度汇总。工具只算两种占比上限，按最终交付数量向下取整。", "Group individually eligible units by two attributes. Both percentage caps apply to the final delivery and round down.")}</p></div>
+ <div class="paper"><div class="actions stock"><button id="full" class="choice" aria-pressed="${v === inv}">DROID · 71,907</button><button id="mini" class="choice" aria-pressed="${v === tiny}">${lang("谜题", "Puzzle")} · 80</button><label class="file btn dark">${lang("读本地 CSV", "Open local CSV")}<input id="file" type="file" accept=".csv,text/csv"></label><button id="template" class="text">↓ ${lang("当前库存", "Stock")} CSV</button></div>
+ <div id="readStatus" role="status"></div>
+ <details><summary>${lang("自己的表怎么填？", "What goes in my CSV?")}</summary><p>${lang("只保留汇总数量。先在本地把真实名称换成固定编号，字母后跟 1 至 6 位数字。按下面任一表头填写，每个组合只写一行正整数。不加引号。UTF-8，最多 1 MB、30,000 行数据、两种分组合计 1,800 个，库存总量不超过十亿。", "Use aggregates only. Replace names locally with stable aliases, each a letter plus 1–6 digits. Choose either header. One positive whole count per pair. Unquoted UTF-8, up to 1 MB, 30,000 cells, 1,800 combined groups and a billion total units.")}</p>
+ <div class="examples"><code>site,collector,units<br>S1,C2,100<br>S3,C1,20</code><code>origin,day,units<br>S1,D1,100<br>S3,D2,20</code></div>
+ <p>${lang("更换库存会清除报价。新文件沿用当前数值，请核对。文件留在本页内存，导出的清单也包含代号和数量。敏感业务请下载单文件离线运行。", "Changing inventory resets quotes. New files keep current settings. Check them. Data stay in tab memory. Exports contain aliases and counts. For sensitive work, download the single HTML file and open offline.")}</p></details>
+ <div class="divider"></div><div class="meta" id="input-summary">${collar(v === inv || v === tiny ? lang("示例", "Example") : lang("本地", "Local"))} ${n(v.total)} ${lang("条", "units")} · ${v.left.length} ${left} × ${v.right.length} ${right}</div>
+ <div class="controls">${[
+   ["p", left + lang("上限 %", " cap %")],
+   ["q", right + lang("上限 %", " cap %")],
+   ["k", lang("订单数量", "Order size")],
+ ]
+   .map(
+     ([id, name]) =>
+       `<label>${name}<input id="${id}" inputmode="${id === "k" ? "numeric" : "decimal"}" maxlength="12" autocomplete="off" spellcheck="false" type="text"></label>`,
+   )
+   .join(
+     "",
+   )}<button id="run" class="btn dark">${lang("计算", "Compute")} →</button></div><section id="result" aria-live="polite"></section>
+ </div>
+ <div class="paper quote"><div class="meta">${collar(lang("可选", "Optional"))}</div><h2>${lang("供应商有报价和限量？", "Have price quotes and limits?")}</h2>
+ <p>${lang("考虑限量和单价。买得更多也可能总价更低。价格单位自行统一，例如分。示例单价和可供量均为虚构。", "Buying more can cost less. Minimize price under offer limits. Use one price unit throughout, such as cents. Demo offers and prices are fictitious.")}</p>
+ <div class="actions"><label class="btn dark file">${lang("读报价 CSV", "Open quotes CSV")}<input type="file" accept=".csv,text/csv" id="quoteFile"></label>${v === tiny || v === inv ? `<button id="sample" class="choice">${lang("试算虚构报价", "Use demo prices")}</button>` : ""}<button class="text" id="dl-quotes">↓ ${lang("报价模板", "Quote template")} CSV</button><button id="clear" class="text">${lang("清除报价", "Clear offers")}</button></div>
+ <details><summary>${lang("报价格式和假设", "Offer format and assumptions")}</summary><div class="examples"><code>${F.header(v)}<br>${v.place ? "S1,C2,300,5" : "S1,N2,300,5"}</code></div>
+ <p>${lang(v.place ? "代号 S 和 C 与库存一致，也可增加新场地或新采集员。" : "S 与库存一致，也可增加新来源。用 N1、N2 指明新的日期，同一天沿用相同代号，不能回填旧日期。", v.place ? "Use the same site and collector IDs as in stock. New IDs are allowed." : "Match origin aliases to inventory or add new ones. N1, N2 etc. denote fresh dates. Use the same alias for the same day. No backdating.")}</p>
+ <p>${lang("每行是一份独立可叠加的报价，依次是两个代号、最多可买数（正整数，至多十亿）、单价（整数 1 至 999,999）。不含起订量、固定成本、折扣或跨行共享产能。已持有库存的新增成本为零。各行应互不重叠，1,000 行、64 KB 以内。", "Every row adds independent supply. After the two aliases give a limit (1–1 billion) and unit price (1–999,999), both integers. No order minimums, setup costs, discounts or shared capacity. Stock has zero incremental cost. Avoid overlapping offers. At most 1,000 rows and 64 kB.")}</p></details>
+ <section id="value" aria-live="polite"></section></div>
+ <aside class="under"><div><b>${lang("适用范围", "Scope")}</b><p>${lang("只考虑两项占比。不能判断素材的质量、重复、权利、实际交期或买方是否收货。每条记录须等权。请独立核验后再决策。", "Only two share caps on equally weighted records. Check quality, duplication, rights, lead time and buyer acceptance separately before making decisions.")}</p></div>${link("study", lang("看案例", "Study"), "light")}</aside>`;
+  for (const id of ["p", "q", "k"]) {
+    const node = $("#" + id);
+    node.value = input[id];
+    node.oninput = () => {
+      input[id] = node.value;
+      $("#result").replaceChildren();
+      $("#value").textContent = lang("参数已更改，请重新计算。", "Inputs changed. Recompute.");
+    };
+    node.onkeydown = (e) => {
+      if (e.key === "Enter") calculate();
+    };
+  }
+  bind("#full", () => {
+    reset(inv);
+    planner();
+  });
+  bind("#mini", () => {
+    reset(tiny);
+    planner();
+  });
+  bind("#run", calculate);
+  bind("#template", () => download("stock.csv", O.csv(v)));
+  bind("#dl-quotes", () => download("offers.csv", v.place ? db.miniQuotes : db.quotes));
+  bind("#sample", () => {
+    input.offers = F.read(v, v === tiny ? db.miniQuotes : db.quotes);
+    input.demo = true;
+    calculate();
+  });
+  bind("#clear", () => {
+    seq++;
+    delete input.offers;
+    input.demo = false;
+    $("#value").replaceChildren();
+  });
+  $("#file").onchange = (e) => readLocal(e, false);
+  $("#quoteFile").onchange = (e) => readLocal(e, true);
+  calculate();
+}
+async function readLocal(e, isQuote) {
+  const control = e.currentTarget,
+    f = control.files[0];
+  if (!f) return;
+  const token = ++seq;
+  control.value = "";
+  const outlet = isQuote ? "#value" : "#readStatus";
+  delete input.offers;
+  input.demo = false;
+  $("#value").replaceChildren();
+  if (!isQuote) $("#result").replaceChildren();
+  $(outlet).textContent = lang("正在本地读取…", "Reading locally…");
+  try {
+    if (f.size > (isQuote ? 64000 : O.MAX)) throw new C.PlanError(isQuote ? "offers" : "size");
+    const s = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
+      await f.arrayBuffer(),
+    );
+    if (token !== seq) return;
+    if (isQuote) {
+      input.offers = F.read(input.v, s);
+      calculate();
+    } else {
+      input.v = O.read(s);
+      planner();
+    }
+  } catch (err) {
+    if (token !== seq) return;
+    $(outlet).textContent =
+      issue(err) +
+      lang(
+        isQuote ? " 未加载报价。" : " 当前仍是之前的库存。",
+        isQuote ? " No quotes loaded." : " Previous stock retained.",
+      );
+  }
+}
+
+function calculate() {
+  const { v } = input;
+  const result = $("#result"),
+    offer = $("#value");
+  result.replaceChildren();
+  offer.replaceChildren();
+  try {
+    const p = O.percent(input.p),
+      q = O.percent(input.q),
+      k = O.units(input.k);
+    const x = C.solve(v, p, q),
+      o = O.order(v, p, q, k);
+    const tag = o.need
+      ? o.blocker
+        ? lang("现有分组下无法补齐", "Blocked with current groups")
+        : lang("需补采", "New stock needed")
+      : lang("可从库存交齐", "In stock");
+    result.innerHTML = `<div class="total">${collar(tag, o.need ? "orange" : "green")}
+ ${tri([n(x.best), lang("现货最大交付量", "Max from stock")], [n(o.take), lang("按订单最多用旧货", "Stock usable at target")], [n(o.need), lang("至少要新增", "Minimum new units")])}
+ <p>${lang("单独只看一条限制，最大可交 ", "With one cap at a time, maxima are ")}${n(x.leftOnly)} / ${n(x.rightOnly)}${lang("。要交 ", ". To fill ")}${n(k)}${lang("，两项每组限额分别为 ", ", group limits are ")}${n(o.net.f)} / ${n(o.net.g)}.</p>
+ ${
+   o.blocker
+     ? `<p class="warning">${issue(new C.PlanError(o.blocker))} ${lang("下方可用实际报价测试新增分组。", "Test new groups with quotes below.")}</p>`
+     : o.need
+       ? `<div class="budget"><b>${lang("一种最低补采量方案", "One minimum-volume option")}</b><p>${lang(v.place ? "允许在所有现有场地与采集员间任意搭配。" : "假设现有来源都能在新日期采集，最少需要 " + n(o.days) + " 个新日期。", v.place ? "Assumes every current site and collector can pair up." : "Assumes all origins can collect on fresh dates. Needs at least " + n(o.days) + " new dates.")}</p>
+ <div class="rows">${o.extra
+   .slice(0, 5)
+   .map(
+     (r) => `<span>${r.alias} × ${v.place ? r.collector : "NEXT" + r.day} <b>+${n(r.n)}</b></span>`,
+   )
+   .join("")}</div>
+ ${o.extra.length > 5 ? `<p>${lang("清单共 ", "All ")}${n(o.extra.length)}${lang(" 行新增，见下载。", " additions in the CSV.")}</p>` : ""}</div>`
+       : ""
+ }
+ <div class="actions"><button id="stock" class="text">↓ ${lang("现货最大量清单", "Stock maximum")} CSV</button>${o.blocker ? "" : `<button id="delivery" class="btn">↓ ${lang("按订单配单", "Target plan")} CSV</button>`}</div></div>
+ <details><summary>${lang("为什么达不到更大数量？", "Why can’t I ship more?")}</summary><p>${lang("交付量变化时，每组上限也会变。每次按当前候选量计算，排除不可能的数量，直到同时满足两条限制。", "Group sizes change with the batch. Recompute quotas at the candidate size. Discard impossible sizes until both caps hold.")}</p>
+ <div class="tbl"><table><thead><tr><th>${lang("候选总量", "Try")}</th><th>${lang("可用库存上限", "Stock bound")}</th><th>${lang("下一候选", "Next")}</th></tr></thead><tbody>${x.trail.map((row) => `<tr><td>${n(row.threshold)}</td><td>${n(row.value)}</td><td>${n(row.next)}</td></tr>`).join("")}</tbody></table></div>
+ <p>${lang("按订单上限，旧库存可用量不超过以下各项之和。第一组、第二组以及它们之外的所有库存。", "At the requested size, count stock under these first and second group caps, then add all stock outside both.")}</p>
+ <b>${o.net.a} × ${n(o.net.f)} + ${o.net.b} × ${n(o.net.g)} + ${n(o.net.between)} = ${n(o.net.value)}</b><p class="muted">${o.net.leftCut.map((i) => v.left[i]).join(", ") || "—"} / ${o.net.rightCut.map((i) => v.right[i]).join(", ") || "—"}</p></details>`;
+    bind("#stock", () => download("maximum.csv", O.allocation(v, x.last.selected)));
+    bind("#delivery", () => download("plan.csv", O.allocation(v, o.used, o.extra)));
+    if (!input.offers) return;
+    try {
+      const z = F.solve(v, input.offers, p, q, k);
+      const supplied = z.counts.slice(v.rows.length);
+      const note = collar(
+        input.demo ? lang("虚构报价", "Demo offers") : lang("本地报价", "Local offers"),
+        input.demo ? "orange" : "",
+      );
+      offer.innerHTML = `<div class="priced">${note} <b>${input.offers.length} ${lang("份", "rows")}</b>${
+        z.fulfilled
+          ? tri(
+              [n(z.take - z.buy), lang("取自库存", "From stock")],
+              [n(z.buy), lang("购买", "Purchase")],
+              [n(z.cost), lang("最低总价", "Minimum cost")],
+            ) +
+            `<div class="tbl"><table><thead><tr><th>${lang("组合", "Pair")}</th><th>${lang("单价", "Price")}</th><th>${lang("采购 / 上限", "Buy / Limit")}</th></tr></thead><tbody>${supplied.map(({ a, b, ticks, qty, limit }) => `<tr><td>${a} · ${b}</td><td>${n(ticks)}</td><td>${n(qty)} / ${n(limit)}</td></tr>`).join("")}</tbody></table></div><button id="buy" class="btn dark">↓ ${lang("最低价配单", "Lowest-cost plan")} CSV</button>`
+          : `<p class="warning">${lang("报价不够。按订单限制最多可用 ", "Insufficient offers. Under target caps only ")}${n(z.take)}${lang(" 条，仍缺 ", " available. Still short ")}${n(z.short)}${lang(" 条。这个数量未必能单独交付。", ". A smaller batch could have different limits.")}</p>`
+      }</div>`;
+      bind("#buy", () => download("purchase-plan.csv", F.csv(v, z)));
+    } catch (err) {
+      offer.textContent = issue(err);
+    }
+  } catch (err) {
+    result.textContent = issue(err);
+    if (input.offers)
+      offer.textContent = lang(
+        "报价已加载。请修改订单参数。",
+        "Offers loaded. Check order settings.",
+      );
+  }
+}
+window.addEventListener("hashchange", render);
+render();
+
+})();</script>
+</body>
+</html>
