@@ -1,0 +1,602 @@
+.leadblock,
+.bar,
+.ledgerMain,
+.delay,
+.financial,
+.labels,
+.batch {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+}
+.leadblock .intro {
+  max-width: 760px;
+}
+.leadblock h1,
+.intro h1 {
+  font-size: clamp(39px, 5vw, 65px);
+}
+.tools {
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 170px;
+  gap: 4px;
+}
+.bar {
+  flex-wrap: wrap;
+}
+.bar h2 {
+  margin: 0;
+}
+#dash,
+.ledgerMain,
+.financial,
+.delay,
+.band,
+.cutoffs,
+#journal,
+#counts,
+#cross,
+#pilot,
+#judge {
+  margin-top: 22px;
+}
+#dash:empty,
+#notice:empty,
+#msg:empty {
+  display: none;
+}
+#notice:not(:empty),
+#msg:not(:empty) {
+  border-radius: 12px;
+  background: #ffd8bc;
+  color: var(--ink);
+  margin: 14px 0;
+  padding: 12px 20px;
+}
+.tri b {
+  font-size: clamp(24px, 3.6vw, 46px);
+  overflow-wrap: anywhere;
+}
+.gain {
+  color: var(--teal);
+}
+.loss {
+  color: #b94717;
+}
+.ledgerMain {
+  align-items: stretch;
+  gap: clamp(20px, 4vw, 48px);
+  margin: 25px 0 31px;
+}
+.ledgerMain > * {
+  min-width: 0;
+}
+.chartbox {
+  flex: 1.35;
+  background: var(--ink);
+  border-radius: 17px;
+  padding: 20px 24px;
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.chartbox svg {
+  display: block;
+  width: 100%;
+  margin: 18px 0;
+}
+.chartbox .bar {
+  font-size: 13px;
+  color: #cad3de;
+}
+.chartbox .bar b {
+  font-size: 19px;
+  color: var(--orange);
+}
+.verdict {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.verdict > b {
+  font-size: 18px;
+  line-height: 1.4;
+}
+dl {
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+}
+dd,
+dt {
+  overflow-wrap: anywhere;
+}
+.verdict dd {
+  max-width: 200px;
+}
+.delay,
+.financial {
+  justify-content: flex-start;
+}
+.delay {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  flex-wrap: wrap;
+}
+.delay .choice,
+.cutoffs .choice {
+  font-size: 14px;
+  padding: 8px 16px;
+  min-height: 39px;
+}
+.financial,
+.batch,
+.labels {
+  display: grid;
+}
+.financial {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+label {
+  font-weight: 620;
+  color: var(--dim);
+  font-size: 14px;
+  min-width: 0;
+}
+input[type="text"] {
+  width: 100%;
+  display: block;
+  font-size: 17px;
+  margin-top: 5px;
+}
+.band {
+  display: flex;
+  height: 19px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.band i {
+  display: block;
+  height: 19px;
+}
+.legend i {
+  display: inline-block;
+  height: 12px;
+  width: 12px;
+  border-radius: 3px;
+  margin-right: 10px;
+}
+.b0 {
+  background: #137261;
+}
+.b1 {
+  background: #e8813d;
+}
+.b2 {
+  background: #8497ce;
+}
+.b3 {
+  background: #cfcfc8;
+}
+#detail .sideBy {
+  gap: 5%;
+}
+#detail h2 span {
+  display: inline-block;
+}
+.tbl {
+  min-width: 0;
+}
+#detail table td:last-child,
+#detail table td:nth-child(2),
+td.diag {
+  font-weight: 690;
+}
+.mark {
+  background: var(--orange);
+  font-weight: 760;
+}
+#detail .divide {
+  font-size: 15px;
+  line-height: 1.54;
+}
+#detail ol {
+  padding: 0 0 0 18px;
+}
+#detail li {
+  margin-bottom: 6px;
+}
+#detail .divide .actions {
+  margin-top: 22px;
+}
+.editor {
+  margin: 20px 0 12px;
+}
+.batch,
+.labels {
+  grid-template-columns: 0.7fr repeat(5, 1fr) 42px;
+  gap: 10px;
+}
+.labels {
+  font-size: 13px;
+  color: var(--dim);
+}
+.batch label span {
+  display: none;
+}
+.batch input[type="text"] {
+  padding: 7px 10px;
+  font-size: 16px;
+}
+.batch .choice {
+  margin-top: 5px;
+  min-height: 42px;
+  font-size: 19px;
+  padding: 4px;
+}
+button:disabled {
+  opacity: 0.55;
+}
+#instructions code {
+  display: block;
+  margin-top: 14px;
+}
+#instructions {
+  margin-top: 21px;
+}
+.steps {
+  margin: 13px 0;
+}
+.licenses {
+  font-size: 13px;
+}
+@media (max-width: 880px) {
+  .ledgerMain,
+  .leadblock {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .leadblock {
+    padding-bottom: 24px;
+    gap: 0;
+  }
+  .tools {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+  .chartbox {
+    max-width: 100%;
+  }
+  .leadblock .intro {
+    padding-bottom: 18px;
+  }
+  .tri b {
+    font-size: clamp(24px, 3.4vw, 36px);
+  }
+  .delay {
+    gap: 8px;
+  }
+  .batch,
+  .labels {
+    gap: 6px;
+  }
+}
+@media (max-width: 680px) {
+  .labels {
+    display: none;
+  }
+  .batch {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 39px;
+    gap: 6px;
+    border-top: 1px solid var(--line);
+    padding: 15px 0;
+  }
+  .batch .choice {
+    grid-row: 1 / span 2;
+    grid-column: 4;
+  }
+  .batch label span {
+    display: block;
+    font-size: 12px;
+  }
+  .financial {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 9px;
+  }
+  .financial input[type="text"] {
+    padding: 0 8px;
+    font-size: 16px;
+  }
+  .financial label {
+    font-size: 12.5px;
+  }
+  .bar {
+    gap: 10px;
+  }
+  .chartbox {
+    padding: 17px;
+  }
+  .chartbox .bar {
+    font-size: 12px;
+  }
+  .chartbox .bar b {
+    font-size: 16px;
+  }
+  .chartbox svg {
+    margin: 14px 0;
+  }
+  .ledgerMain {
+    margin-top: 21px;
+  }
+  .tri b {
+    font-size: 24px;
+  }
+  .leadblock h1,
+  .intro h1 {
+    font-size: clamp(33px, 8vw, 44px);
+  }
+  .topcard .bar .actions {
+    gap: 6px;
+  }
+  .tools {
+    gap: 5px 12px;
+  }
+  .tools .btn {
+    font-size: 14px;
+  }
+  .tools .text {
+    font-size: 13px;
+  }
+  .verdict,
+  .legend {
+    font-size: 14px;
+  }
+  #journal {
+    max-width: 100%;
+  }
+  .delay .choice,
+  .cutoffs .choice {
+    font-size: 14px;
+    padding: 7px 11px;
+    min-height: 40px;
+  }
+  .cutoffs {
+    gap: 6px;
+  }
+  .delay strong {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 365px) {
+  .leadblock h1,
+  .intro h1 {
+    font-size: 31px;
+  }
+  .tools .btn {
+    padding: 9px;
+  }
+  .bar {
+    gap: 8px;
+  }
+  .topcard .bar .choice {
+    font-size: 13px;
+  }
+  .delay .choice,
+  .cutoffs .choice {
+    padding: 6px 9px;
+  }
+  .chartbox .bar {
+    gap: 6px;
+    font-size: 10px;
+  }
+  .verdict dd {
+    max-width: 135px;
+  }
+  .chartbox .bar b {
+    font-size: 14px;
+  }
+  .tools {
+    gap: 4px;
+  }
+  .tools .text,
+  .tools .btn {
+    font-size: 12px;
+  }
+}
+@page {
+  size: A4;
+  margin: 13mm;
+}
+@media print {
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  body,
+  html,
+  .paper,
+  .shell {
+    background: white !important;
+    color: #101820 !important;
+    max-width: none;
+    width: 100%;
+    font-size: 11pt;
+  }
+  header,
+  footer,
+  .leadblock,
+  .licenses,
+  .under,
+  #instructions,
+  .editor,
+  .steps,
+  #msg,
+  #notice,
+  .financial,
+  .delay,
+  .actions,
+  .bar > .actions,
+  #sheet,
+  #main > article,
+  #main > .intro,
+  #detail .muted:not(.summary) {
+    display: none !important;
+  }
+  #main {
+    width: 100%;
+  }
+  #main:before {
+    display: block;
+    font-size: 16pt;
+    font-weight: 760;
+    content: "Trial Ledger  /  Can It Ship?";
+  }
+  .paper {
+    padding: 0;
+    margin: 0 0 7px;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .paper p,
+  .legend,
+  .verdict,
+  .chartbox,
+  .muted,
+  #detail .divide {
+    font-size: 9pt;
+    line-height: 1.3;
+    margin: 6px 0;
+  }
+  .bar {
+    gap: 5px;
+  }
+  .topcard {
+    margin-top: 8px;
+  }
+  .ledgerMain {
+    display: flex;
+    flex-direction: row;
+    margin: 8px 0 10px;
+    gap: 15px;
+  }
+  #detail .sideBy {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .tri {
+    margin: 5px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .tri b {
+    font-size: 17pt;
+  }
+  .tri > div {
+    font-size: 10pt;
+    display: block;
+  }
+  .tri b {
+    display: block;
+  }
+  #dash,
+  .divide,
+  .band {
+    margin: 6px 0;
+    padding-top: 0;
+  }
+  .band {
+    height: 10px;
+  }
+  .chartbox {
+    padding: 10px 16px;
+  }
+  .chartbox svg {
+    margin: 2px 0;
+  }
+  .chartbox .bar,
+  .chartbox .bar b {
+    font-size: 9pt;
+  }
+  h2,
+  h3 {
+    font-size: 15pt;
+  }
+  .verdict > b {
+    font-size: 10pt;
+  }
+  .verdict dl,
+  .legend {
+    margin: 5px 0;
+  }
+  td,
+  th,
+  dt,
+  dd {
+    padding: 4px;
+    font-size: 9pt;
+  }
+  .tbl {
+    overflow: visible;
+    max-height: none;
+  }
+  #detail ol {
+    padding-left: 18px;
+  }
+  #detail li {
+    margin-bottom: 3px;
+  }
+  #main:has(#judge) > article,
+  #main:has(#judge) > .intro {
+    display: block !important;
+    break-inside: avoid;
+  }
+  #main:has(#judge) h1 {
+    font-size: 23pt;
+  }
+  .intro p,
+  em,
+  .kicker {
+    color: #222;
+  }
+}
+
+.pad {
+  display: none;
+}
+@media print {
+  :root {
+    color-scheme: light !important;
+  }
+  .pad {
+    display: block;
+    break-inside: avoid;
+    margin-top: 14px;
+    font-size: 10pt;
+  }
+  .pad > div {
+    padding: 12px 0 10px;
+    border-bottom: 1px solid #9fa8ac;
+  }
+  #detail h3 {
+    font-size: 14pt;
+  }
+  #detail .divide {
+    margin-top: 10px;
+  }
+  .legend dt,
+  .legend dd,
+  td,
+  th {
+    font-size: 9.7pt;
+  }
+  .tri b {
+    margin-bottom: 1mm;
+  }
+  .summary {
+    font-size: 10pt !important;
+  }
+}

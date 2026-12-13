@@ -1,0 +1,404 @@
+{
+  "audit": {
+    "full_opus5": {
+      "attempts": 53088,
+      "failedAttempts": 2496,
+      "frames": 23741626,
+      "groups": 981,
+      "keys": 50612,
+      "records": 50592,
+      "unresolved": 20
+    },
+    "pilot_haiku": {
+      "attempts": 1962,
+      "failedAttempts": 82,
+      "frames": 1052419,
+      "groups": 978,
+      "keys": 1962,
+      "records": 1880,
+      "unresolved": 82
+    },
+    "pilot_opus": {
+      "attempts": 1976,
+      "failedAttempts": 15,
+      "frames": 1098609,
+      "groups": 981,
+      "keys": 1962,
+      "records": 1961,
+      "unresolved": 1
+    },
+    "pilot_opus5": {
+      "attempts": 1962,
+      "failedAttempts": 67,
+      "frames": 1028784,
+      "groups": 976,
+      "keys": 1962,
+      "records": 1895,
+      "unresolved": 67
+    },
+    "review_worksheet": {
+      "rows": 75,
+      "withHumanCompletion": 0,
+      "withHumanVerdict": 0
+    }
+  },
+  "pilots": {
+    "commonHaikuNew": {
+      "atLeastFive": 0,
+      "matrix": {
+        "discard": {
+          "discard": [
+            5,
+            2269
+          ],
+          "keep": [
+            61,
+            27275
+          ],
+          "review": [
+            14,
+            6270
+          ]
+        },
+        "keep": {
+          "discard": [
+            1,
+            441
+          ],
+          "keep": [
+            99,
+            44411
+          ],
+          "review": [
+            10,
+            4516
+          ]
+        },
+        "review": {
+          "discard": [
+            0,
+            0
+          ],
+          "keep": [
+            17,
+            7603
+          ],
+          "review": [
+            2,
+            883
+          ]
+        }
+      },
+      "n": 209,
+      "overlap": 1814,
+      "sourceGroups": 141,
+      "unequalSamples": 1605
+    },
+    "commonHaikuOld": {
+      "atLeastFive": 0,
+      "matrix": {
+        "discard": {
+          "discard": [
+            26,
+            11630
+          ],
+          "keep": [
+            35,
+            15662
+          ],
+          "review": [
+            19,
+            8522
+          ]
+        },
+        "keep": {
+          "discard": [
+            4,
+            1783
+          ],
+          "keep": [
+            88,
+            39510
+          ],
+          "review": [
+            18,
+            8075
+          ]
+        },
+        "review": {
+          "discard": [
+            1,
+            436
+          ],
+          "keep": [
+            12,
+            5375
+          ],
+          "review": [
+            6,
+            2675
+          ]
+        }
+      },
+      "n": 209,
+      "overlap": 1814,
+      "sourceGroups": 141,
+      "unequalSamples": 1605
+    },
+    "commonOpus": {
+      "atLeastFive": 0,
+      "matrix": {
+        "discard": {
+          "discard": [
+            5,
+            2269
+          ],
+          "keep": [
+            18,
+            8028
+          ],
+          "review": [
+            8,
+            3552
+          ]
+        },
+        "keep": {
+          "discard": [
+            0,
+            0
+          ],
+          "keep": [
+            129,
+            57852
+          ],
+          "review": [
+            6,
+            2695
+          ]
+        },
+        "review": {
+          "discard": [
+            1,
+            441
+          ],
+          "keep": [
+            30,
+            13409
+          ],
+          "review": [
+            12,
+            5422
+          ]
+        }
+      },
+      "n": 209,
+      "overlap": 1814,
+      "sourceGroups": 141,
+      "unequalSamples": 1605
+    },
+    "opus": {
+      "atLeastFive": 0,
+      "matrix": {
+        "discard": {
+          "discard": [
+            5,
+            2269
+          ],
+          "keep": [
+            19,
+            8477
+          ],
+          "review": [
+            8,
+            3552
+          ]
+        },
+        "keep": {
+          "discard": [
+            0,
+            0
+          ],
+          "keep": [
+            137,
+            61430
+          ],
+          "review": [
+            6,
+            2695
+          ]
+        },
+        "review": {
+          "discard": [
+            1,
+            441
+          ],
+          "keep": [
+            31,
+            13849
+          ],
+          "review": [
+            12,
+            5422
+          ]
+        }
+      },
+      "n": 219,
+      "overlap": 1894,
+      "sourceGroups": 144,
+      "unequalSamples": 1675
+    },
+    "opusAllOverlap": {
+      "atLeastFive": 0,
+      "matrix": {
+        "discard": {
+          "discard": [
+            27,
+            13339
+          ],
+          "keep": [
+            85,
+            47007
+          ],
+          "review": [
+            83,
+            41583
+          ]
+        },
+        "keep": {
+          "discard": [
+            0,
+            0
+          ],
+          "keep": [
+            1246,
+            671107
+          ],
+          "review": [
+            76,
+            47509
+          ]
+        },
+        "review": {
+          "discard": [
+            7,
+            2428
+          ],
+          "keep": [
+            224,
+            123567
+          ],
+          "review": [
+            146,
+            81927
+          ]
+        }
+      },
+      "n": 1894,
+      "overlap": 1894,
+      "sourceGroups": 976,
+      "unequalSamples": 1675
+    },
+    "sameSamplesHaikuNew": {
+      "atLeastFive": 0,
+      "matrix": {
+        "discard": {
+          "discard": [
+            5,
+            2269
+          ],
+          "keep": [
+            61,
+            27275
+          ],
+          "review": [
+            14,
+            6270
+          ]
+        },
+        "keep": {
+          "discard": [
+            1,
+            441
+          ],
+          "keep": [
+            99,
+            44411
+          ],
+          "review": [
+            10,
+            4516
+          ]
+        },
+        "review": {
+          "discard": [
+            0,
+            0
+          ],
+          "keep": [
+            17,
+            7603
+          ],
+          "review": [
+            2,
+            883
+          ]
+        }
+      },
+      "n": 209,
+      "overlap": 1815,
+      "sourceGroups": 141,
+      "unequalSamples": 1606
+    },
+    "sameSamplesHaikuOld": {
+      "atLeastFive": 0,
+      "matrix": {
+        "discard": {
+          "discard": [
+            128,
+            72057
+          ],
+          "keep": [
+            174,
+            99433
+          ],
+          "review": [
+            140,
+            83310
+          ]
+        },
+        "keep": {
+          "discard": [
+            47,
+            25358
+          ],
+          "keep": [
+            1001,
+            545038
+          ],
+          "review": [
+            182,
+            104017
+          ]
+        },
+        "review": {
+          "discard": [
+            26,
+            13428
+          ],
+          "keep": [
+            114,
+            70130
+          ],
+          "review": [
+            67,
+            39331
+          ]
+        }
+      },
+      "n": 1879,
+      "overlap": 1879,
+      "sourceGroups": 978,
+      "unequalSamples": 0
+    }
+  }
+}

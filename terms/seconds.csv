@@ -1,0 +1,4 @@
+day,paid_sec,recorded_sec,old_sec,new_sec,both_sec
+1,600,540,420,340,310
+2,900,835,187,211,7
+2,300,251,0,0,0

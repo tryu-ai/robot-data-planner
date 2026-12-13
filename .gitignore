@@ -14,3 +14,5 @@ __pycache__/
 !tiny-quotes.csv
 !tiny.csv
 !with-top-up.csv
+*.tar.gz
+!terms/*.csv

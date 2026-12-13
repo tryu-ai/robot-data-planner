@@ -1,0 +1,2786 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'sha256-B+z2B93JeuL1Jo8HpF+LKCnfxw8mf4LilVvYBY5V90U='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
+<meta name="theme-color" content="#1d2331">
+<meta name="description" content="A profitable robot data order can run out of cash on day four. Compare two acceptance rules and payment delays from one offline CSV. Includes a separate study of 50,592 public model judgments.">
+<meta property="og:title" content="Would you accept this robot data order?">
+<meta property="og:description" content="6 days of work. 2 acceptance rules. A surprise on day 4.">
+<meta property="og:image" content="https://tryu-ai.github.io/robot-data-planner/terms/preview.png">
+<title>Trial Ledger · Can It Ship?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect width='32' height='32' rx='5' fill='%231d2331'/%3E%3Cpath d='M6 6h9v9H6zm11 0h9v9h-9zM6 17h9v9H6z' fill='%23d7fa83'/%3E%3Ccircle cx='21.5' cy='21.5' r='4.5' fill='%23ffac76'/%3E%3C/svg%3E">
+<style>:root {
+  --ink: #1d2331;
+  --navy: #2a3344;
+  --paper: #fcfcf6;
+  --mint: #d9fa80;
+  --orange: #ffae75;
+  --grey: #aeb9cb;
+  --soft: #e9ece5;
+  --dim: #536171;
+  --teal: #006152;
+  --line: rgba(116, 128, 143, 0.31);
+  color-scheme: dark;
+  font:
+    16px/1.56 system-ui,
+    -apple-system,
+    "Segoe UI",
+    "PingFang SC",
+    "Noto Sans CJK SC",
+    sans-serif;
+  color: var(--paper);
+  background: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+button,
+a,
+select,
+input {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+a {
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.23em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+button,
+.file,
+select,
+summary {
+  cursor: pointer;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+}
+button,
+input,
+select {
+  border-radius: 10px;
+}
+button {
+  font-weight: 680;
+}
+button:disabled {
+  cursor: default;
+}
+button:hover:not(:disabled),
+.btn:hover,
+.file:focus-within {
+  filter: brightness(0.92);
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+select:focus-visible,
+.file:focus-within {
+  outline: 3px solid #549cff;
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+.shell {
+  width: min(1120px, 91%);
+  margin: auto;
+}
+.row,
+.actions,
+.under,
+footer,
+.boardtitle,
+#boardbot,
+.meta {
+  display: flex;
+  align-items: center;
+}
+.row {
+  gap: clamp(9px, 2vw, 23px);
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+header > .row {
+  height: 76px;
+  justify-content: space-between;
+}
+header a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+}
+header a:hover {
+  color: var(--mint);
+}
+#brand {
+  font-size: 20px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  letter-spacing: -0.6px;
+  gap: 12px;
+}
+#brand i {
+  background: var(--mint);
+  width: 10px;
+  height: 10px;
+  box-shadow:
+    13px 0 var(--mint),
+    0 13px var(--mint);
+  position: relative;
+  margin: -12px 13px 0 0;
+}
+#brand i:after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+nav a {
+  color: var(--grey);
+  padding: 6px 0;
+}
+nav [aria-current] {
+  color: var(--mint);
+  border-bottom: 2px solid;
+}
+#locale a {
+  font-size: 14px;
+}
+.repo {
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+}
+.hero,
+.sideBy,
+.examples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 6vw, 90px);
+}
+.hero {
+  padding: clamp(40px, 6vw, 77px) 0;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 4.5%;
+  align-items: center;
+}
+.pitch,
+.board,
+.sideBy > * {
+  min-width: 0;
+}
+.kicker,
+.index,
+.axis {
+  font-size: 13px;
+  font-weight: 760;
+  letter-spacing: 0.13em;
+}
+.kicker {
+  color: var(--mint);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 5px #d9fa801e;
+  flex: none;
+  margin-left: 4px;
+}
+h1 {
+  font-size: clamp(42px, 5.65vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -0.056em;
+  margin: 24px 0;
+  text-wrap: balance;
+}
+:lang(zh) h1 {
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+.pitch h1 {
+  font-size: clamp(46px, 5.1vw, 66px);
+}
+.pitch h1:lang(zh) {
+  font-size: clamp(44px, 5.3vw, 70px);
+}
+em {
+  font-style: normal;
+  color: var(--mint);
+}
+h2 {
+  font-size: clamp(27px, 3.2vw, 39px);
+  letter-spacing: -0.04em;
+  line-height: 1.17;
+  text-wrap: balance;
+}
+h3 {
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+.lead,
+.intro p,
+.under p,
+#feedback p,
+#answers > span {
+  color: #cbd2df;
+  max-width: 720px;
+}
+.lead {
+  font-size: clamp(17px, 1.75vw, 21px);
+}
+.pitch .lead {
+  max-width: 475px;
+}
+#answers {
+  margin-top: 36px;
+}
+#answers > span {
+  font-size: 15px;
+}
+.guesses {
+  margin-top: 14px;
+  gap: 12px;
+}
+.btn,
+.choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 730;
+  padding: 11px 19px;
+  line-height: 1.35;
+  color: var(--ink);
+  background: var(--mint);
+  border-radius: 11px;
+  text-decoration: none;
+  min-height: 46px;
+}
+.guesses .btn {
+  min-width: 140px;
+  font-size: 18px;
+  min-height: 56px;
+}
+.btn.dark {
+  color: var(--paper);
+  background: var(--ink);
+}
+.btn.light {
+  border-color: #ffffff56;
+  background: transparent;
+  color: var(--paper);
+}
+.btn.light:hover {
+  background: var(--mint);
+  color: var(--ink);
+}
+.choice {
+  border: 1px solid var(--line);
+  background: white;
+}
+.choice[aria-pressed="true"] {
+  background: var(--mint);
+  border-color: var(--ink);
+}
+.text {
+  font-size: 14px;
+  padding: 7px 3px;
+  border-radius: 4px;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.board,
+.paper {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 24px;
+  overflow: hidden;
+  color-scheme: light;
+}
+.board {
+  padding: 26px 32px 0;
+  box-shadow: 0 21px 45px #11172340;
+}
+.boardtitle,
+#boardbot,
+.under,
+footer {
+  justify-content: space-between;
+  gap: 12px;
+}
+.boardtitle strong {
+  margin-left: 6px;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+#qty {
+  font-size: 16px;
+  color: var(--dim);
+  font-weight: 650;
+}
+.pill {
+  font-weight: 740;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: var(--soft);
+  color: var(--ink);
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+.pill.green {
+  background: var(--mint);
+}
+.pill.orange {
+  background: var(--orange);
+}
+.axis {
+  text-align: center;
+  padding: 20px 0 3px 55px;
+  color: var(--dim);
+  font-size: 11px;
+}
+#tiles {
+  display: grid;
+  grid-template-columns: 38px repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto repeat(3, clamp(83px, 7.7vw, 103px));
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 680;
+}
+.sideAxis {
+  font-size: 11px;
+  color: var(--dim);
+}
+.tile {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #e1efd6;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  color: #223929;
+  gap: 3px;
+}
+.tile.empty {
+  background: #eff0eb;
+  color: #778287;
+}
+.tile:not(:disabled):hover {
+  background: #edf8c8;
+  border-color: var(--ink);
+}
+.tile.gate {
+  border-color: #e99f62;
+}
+.tile.active,
+.tile.active:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--ink);
+}
+.tile strong {
+  font-size: clamp(22px, 2.4vw, 31px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+.tile small {
+  font-size: 12px;
+  font-weight: 620;
+  line-height: 1.2;
+}
+.dots {
+  display: flex;
+  gap: 3px;
+}
+.dots i {
+  display: block;
+  height: 9px;
+  width: 15px;
+  border-radius: 2px;
+  background: #508457;
+}
+.active .dots i {
+  background: var(--paper);
+}
+.active .dots .fresh {
+  background: var(--mint);
+}
+#guide,
+.muted {
+  font-size: 14px;
+  color: var(--dim);
+  line-height: 1.5;
+}
+#guide {
+  text-align: center;
+  margin: 18px auto;
+}
+#boardbot {
+  background: var(--mint);
+  padding: 17px 32px;
+  margin: 0 -32px;
+  justify-content: center;
+  min-height: 64px;
+  font-weight: 700;
+}
+#boardbot strong {
+  font-size: 24px;
+  line-height: 1.2;
+}
+#feedback:empty {
+  display: none;
+}
+#feedback {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  max-width: 470px;
+}
+.status {
+  color: var(--orange);
+  font-size: 20px;
+  font-weight: 730;
+  margin-bottom: 5px;
+}
+.question {
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 12px 0;
+  font-weight: 660;
+}
+.actions {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.under,
+footer {
+  border-top: 1px solid var(--line);
+  padding: 32px 0;
+  flex-wrap: wrap;
+}
+.under b {
+  font-size: 19px;
+}
+.under p {
+  margin: 5px 0;
+}
+footer {
+  color: var(--grey);
+  font-size: 14px;
+  margin-top: 24px !important;
+}
+.intro {
+  padding: 63px 0 36px;
+}
+.intro.short {
+  max-width: 790px;
+  padding: 46px 0 30px;
+}
+.intro.short h2 {
+  margin: 18px 0;
+}
+.intro.short p {
+  font-size: 18px;
+}
+.paper {
+  padding: clamp(24px, 4vw, 52px);
+  margin-bottom: 32px;
+}
+.paper p,
+.paper .actions + details,
+.graph,
+.paper details {
+  margin-top: 14px;
+}
+.paper p,
+.total,
+.meta,
+.under {
+  overflow-wrap: anywhere;
+}
+.paper .divide,
+.divider,
+.priced {
+  border-top: 1px solid var(--line);
+  margin-top: 30px;
+  padding-top: 30px;
+}
+.index {
+  display: block;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+.sideBy {
+  align-items: center;
+}
+.gline {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px;
+  margin-bottom: 15px;
+}
+.gline > div,
+.gline i {
+  height: 12px;
+  background: var(--soft);
+  border-radius: 6px;
+  grid-column: 1/-1;
+  display: block;
+}
+.gline i {
+  background: #aabad0;
+}
+.gline:last-child i {
+  background: var(--teal);
+}
+.gline:last-child {
+  font-weight: 730;
+  color: var(--teal);
+}
+details summary {
+  font-weight: 660;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 15px;
+}
+details p {
+  color: var(--dim);
+  font-size: 15px;
+}
+.receipt,
+.total {
+  background: var(--ink);
+  padding: 28px;
+  color: var(--paper);
+  border-radius: 18px;
+}
+.receipt,
+dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 18px;
+  align-items: baseline;
+}
+.receipt b,
+.receipt strong,
+.receipt span {
+  padding: 10px 0;
+}
+.receipt b,
+.receipt strong:last-child {
+  font-size: 30px;
+  text-align: right;
+  letter-spacing: -0.035em;
+}
+.receipt span,
+.receipt strong:first-of-type {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.receipt strong {
+  border-top: 1px dashed var(--line);
+  color: var(--mint);
+}
+.tbl {
+  overflow: auto;
+  margin: 20px 0;
+  max-height: 450px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 1.33;
+}
+th,
+td {
+  padding: 14px 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+th {
+  font-size: 13px;
+  color: var(--dim);
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+}
+.wide tbody tr:last-child td {
+  background: var(--mint);
+  font-weight: 730;
+}
+.divide > .actions,
+.total > .actions {
+  margin-top: 23px;
+}
+select,
+input[type="text"] {
+  height: 46px;
+  border: 1px solid #94a094;
+  padding: 0 12px;
+  background: white;
+  color: var(--ink);
+  font-weight: 650;
+  min-width: 0;
+}
+.chart {
+  margin-top: 18px;
+  grid-template-columns: 1.4fr 0.85fr;
+}
+#grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  font-size: 14px;
+}
+.cell {
+  height: 42px;
+  color: var(--ink);
+  border-radius: 7px;
+}
+.cell[aria-pressed="true"] {
+  outline: 3px solid var(--ink);
+  outline-offset: 1px;
+}
+.cell.gap0 {
+  background: var(--soft);
+  color: var(--dim);
+}
+.cell.gap1 {
+  background: #e9f7bd;
+}
+.cell.gap2 {
+  background: #faca84;
+}
+.cell.gap3 {
+  background: #aa4721;
+  color: var(--paper);
+}
+dl {
+  margin-top: 8px;
+}
+dt,
+dd {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+dd {
+  font-weight: 710;
+  text-align: right;
+}
+.file {
+  position: relative;
+}
+.file input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  left: 10px;
+}
+.examples {
+  margin-top: 15px;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+}
+code {
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 14px;
+  overflow: auto;
+  font-size: 14px;
+}
+.meta {
+  font-weight: 630;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.quote h2 {
+  margin-top: 18px;
+}
+.quote > .actions {
+  margin: 22px 0;
+}
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr auto;
+  gap: 15px;
+  align-items: end;
+  margin: 23px 0;
+}
+.controls label {
+  font-size: 14px;
+  color: var(--dim);
+  font-weight: 650;
+  min-width: 0;
+}
+.controls input {
+  width: 100%;
+  display: block;
+  margin-top: 5px;
+  font-size: 18px;
+}
+.tri {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 15px 0;
+}
+.tri > div {
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+}
+.tri b {
+  font-size: clamp(22px, 3.75vw, 47px);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+.total .tri div:last-child b {
+  color: var(--mint);
+}
+.total p {
+  color: #d6dbe4;
+}
+.priced .tri div:last-child {
+  color: var(--teal);
+}
+.total .warning {
+  color: var(--orange);
+}
+.budget {
+  background: #ffffff0e;
+  padding: 18px;
+  margin-top: 24px;
+  border-radius: 12px;
+}
+.budget p {
+  margin-top: 5px;
+}
+.rows {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+}
+.rows span {
+  padding: 5px 10px;
+  background: var(--navy);
+  border-radius: 9px;
+  font-size: 14px;
+}
+.rows b {
+  color: var(--mint);
+}
+#readStatus:not(:empty) {
+  color: #9a3c18;
+  margin-top: 12px;
+}
+@media (max-width: 920px) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pitch h1,
+  .pitch h1:lang(zh) {
+    font-size: clamp(36px, 5.4vw, 49px);
+  }
+  .board {
+    padding: 20px 19px 0;
+  }
+  #boardbot {
+    padding: 15px;
+    margin: 0 -19px;
+    font-size: 14px;
+    gap: 5px;
+  }
+  #tiles {
+    gap: 6px;
+    grid-template-columns: 27px repeat(3, minmax(0, 1fr));
+  }
+  .chart {
+    grid-template-columns: 1.3fr 1fr;
+    gap: 24px;
+  }
+  .tri b {
+    font-size: clamp(20px, 3vw, 28px);
+  }
+  .tri > div {
+    font-size: 14px;
+  }
+}
+@media (max-width: 740px) {
+  .shell {
+    width: min(91%, 590px);
+  }
+  header > .row {
+    height: 63px;
+  }
+  .repo {
+    display: none;
+  }
+  nav a,
+  #locale a {
+    font-size: 14px;
+  }
+  #brand {
+    font-size: 17px;
+    gap: 8px;
+  }
+  #brand i {
+    transform: scale(0.83);
+  }
+  .hero,
+  .sideBy,
+  .chart {
+    display: flex;
+    flex-direction: column;
+    gap: 27px;
+    align-items: stretch;
+  }
+  .pitch h1,
+  .pitch h1:lang(zh) {
+    font-size: clamp(38px, 9.5vw, 54px);
+  }
+  .hero {
+    padding: 32px 0;
+  }
+  h1 {
+    margin: 15px 0;
+  }
+  .kicker {
+    font-size: 11px;
+  }
+  #answers {
+    margin-top: 18px;
+  }
+  .guesses {
+    margin-top: 9px;
+  }
+  .guesses .btn {
+    min-width: 110px;
+    min-height: 46px;
+    font-size: 16px;
+  }
+  .board,
+  .paper {
+    border-radius: 17px;
+  }
+  #tiles {
+    grid-template-rows: auto repeat(3, clamp(78px, 19vw, 88px));
+  }
+  .axis {
+    padding-top: 12px;
+  }
+  #boardbot {
+    min-height: 54px;
+  }
+  .intro,
+  .intro.short {
+    padding: 36px 0 23px;
+  }
+  .paper {
+    padding: 24px 19px;
+  }
+  .intro.short p {
+    font-size: 16px;
+  }
+  .controls {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .tri {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .tri > div {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    padding: 5px 0;
+  }
+  .tri b {
+    font-size: 22px;
+  }
+  .total {
+    padding: 19px;
+    margin: 0 -7px;
+  }
+  .budget {
+    padding: 12px;
+  }
+  .actions {
+    gap: 9px;
+  }
+  .btn,
+  .choice {
+    padding: 11px 14px;
+  }
+  #grid {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .cell {
+    height: 40px;
+  }
+  .under {
+    padding: 22px 0;
+  }
+  th,
+  td {
+    font-size: 14px;
+    padding: 12px 6px;
+  }
+  th {
+    font-size: 12px;
+  }
+  select {
+    font-size: 16px;
+    max-width: 100%;
+  }
+}
+@media (max-width: 440px) {
+  .row {
+    gap: 12px;
+  }
+  #brand {
+    font-size: 15px;
+    gap: 5px;
+  }
+  #brand i {
+    transform: scale(0.7);
+    margin-left: -3px;
+  }
+  header .row {
+    gap: 7px;
+  }
+  nav.row {
+    gap: 13px;
+  }
+  #locale a,
+  nav a {
+    font-size: 13px;
+  }
+  .boardtitle strong {
+    font-size: 16px;
+  }
+  .actions .choice {
+    font-size: 14px;
+    padding: 9px;
+  }
+  .intro h1 {
+    font-size: clamp(33px, 9.3vw, 43px);
+  }
+  .board {
+    padding-top: 16px;
+  }
+  #grid {
+    font-size: 11px;
+  }
+  .tri b {
+    font-size: 20px;
+  }
+}
+@media (max-width: 360px) {
+  #brand i {
+    display: none;
+  }
+  #brand {
+    font-size: 14px;
+  }
+  nav.row {
+    gap: 8px;
+  }
+  #locale a,
+  nav a {
+    font-size: 12px;
+  }
+  .pitch h1,
+  .pitch h1:lang(zh) {
+    font-size: 34px;
+  }
+  .boardtitle strong {
+    font-size: 14px;
+  }
+  #qty {
+    font-size: 13px;
+  }
+  .paper {
+    padding: 20px 13px;
+  }
+  .receipt {
+    padding: 19px;
+  }
+  .receipt b,
+  .receipt strong:last-child {
+    font-size: 26px;
+  }
+  .guesses .btn {
+    min-width: 104px;
+  }
+  .tbl td {
+    font-size: 13px;
+  }
+}
+
+.licenses {
+  padding-bottom: 35px;
+  color: var(--grey);
+}
+.licenses summary {
+  font-size: 13px;
+}
+.licenses pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+.leadblock,
+.bar,
+.ledgerMain,
+.delay,
+.financial,
+.labels,
+.batch {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+}
+.leadblock .intro {
+  max-width: 760px;
+}
+.leadblock h1,
+.intro h1 {
+  font-size: clamp(39px, 5vw, 65px);
+}
+.tools {
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 170px;
+  gap: 4px;
+}
+.bar {
+  flex-wrap: wrap;
+}
+.bar h2 {
+  margin: 0;
+}
+#dash,
+.ledgerMain,
+.financial,
+.delay,
+.band,
+.cutoffs,
+#journal,
+#counts,
+#cross,
+#pilot,
+#judge {
+  margin-top: 22px;
+}
+#dash:empty,
+#notice:empty,
+#msg:empty {
+  display: none;
+}
+#notice:not(:empty),
+#msg:not(:empty) {
+  border-radius: 12px;
+  background: #ffd8bc;
+  color: var(--ink);
+  margin: 14px 0;
+  padding: 12px 20px;
+}
+.tri b {
+  font-size: clamp(24px, 3.6vw, 46px);
+  overflow-wrap: anywhere;
+}
+.gain {
+  color: var(--teal);
+}
+.loss {
+  color: #b94717;
+}
+.ledgerMain {
+  align-items: stretch;
+  gap: clamp(20px, 4vw, 48px);
+  margin: 25px 0 31px;
+}
+.ledgerMain > * {
+  min-width: 0;
+}
+.chartbox {
+  flex: 1.35;
+  background: var(--ink);
+  border-radius: 17px;
+  padding: 20px 24px;
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.chartbox svg {
+  display: block;
+  width: 100%;
+  margin: 18px 0;
+}
+.chartbox .bar {
+  font-size: 13px;
+  color: #cad3de;
+}
+.chartbox .bar b {
+  font-size: 19px;
+  color: var(--orange);
+}
+.verdict {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.verdict > b {
+  font-size: 18px;
+  line-height: 1.4;
+}
+dl {
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+}
+dd,
+dt {
+  overflow-wrap: anywhere;
+}
+.verdict dd {
+  max-width: 200px;
+}
+.delay,
+.financial {
+  justify-content: flex-start;
+}
+.delay {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  flex-wrap: wrap;
+}
+.delay .choice,
+.cutoffs .choice {
+  font-size: 14px;
+  padding: 8px 16px;
+  min-height: 39px;
+}
+.financial,
+.batch,
+.labels {
+  display: grid;
+}
+.financial {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+label {
+  font-weight: 620;
+  color: var(--dim);
+  font-size: 14px;
+  min-width: 0;
+}
+input[type="text"] {
+  width: 100%;
+  display: block;
+  font-size: 17px;
+  margin-top: 5px;
+}
+.band {
+  display: flex;
+  height: 19px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.band i {
+  display: block;
+  height: 19px;
+}
+.legend i {
+  display: inline-block;
+  height: 12px;
+  width: 12px;
+  border-radius: 3px;
+  margin-right: 10px;
+}
+.b0 {
+  background: #137261;
+}
+.b1 {
+  background: #e8813d;
+}
+.b2 {
+  background: #8497ce;
+}
+.b3 {
+  background: #cfcfc8;
+}
+#detail .sideBy {
+  gap: 5%;
+}
+#detail h2 span {
+  display: inline-block;
+}
+.tbl {
+  min-width: 0;
+}
+#detail table td:last-child,
+#detail table td:nth-child(2),
+td.diag {
+  font-weight: 690;
+}
+.mark {
+  background: var(--orange);
+  font-weight: 760;
+}
+#detail .divide {
+  font-size: 15px;
+  line-height: 1.54;
+}
+#detail ol {
+  padding: 0 0 0 18px;
+}
+#detail li {
+  margin-bottom: 6px;
+}
+#detail .divide .actions {
+  margin-top: 22px;
+}
+.editor {
+  margin: 20px 0 12px;
+}
+.batch,
+.labels {
+  grid-template-columns: 0.7fr repeat(5, 1fr) 42px;
+  gap: 10px;
+}
+.labels {
+  font-size: 13px;
+  color: var(--dim);
+}
+.batch label span {
+  display: none;
+}
+.batch input[type="text"] {
+  padding: 7px 10px;
+  font-size: 16px;
+}
+.batch .choice {
+  margin-top: 5px;
+  min-height: 42px;
+  font-size: 19px;
+  padding: 4px;
+}
+button:disabled {
+  opacity: 0.55;
+}
+#instructions code {
+  display: block;
+  margin-top: 14px;
+}
+#instructions {
+  margin-top: 21px;
+}
+.steps {
+  margin: 13px 0;
+}
+.licenses {
+  font-size: 13px;
+}
+@media (max-width: 880px) {
+  .ledgerMain,
+  .leadblock {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .leadblock {
+    padding-bottom: 24px;
+    gap: 0;
+  }
+  .tools {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+  .chartbox {
+    max-width: 100%;
+  }
+  .leadblock .intro {
+    padding-bottom: 18px;
+  }
+  .tri b {
+    font-size: clamp(24px, 3.4vw, 36px);
+  }
+  .delay {
+    gap: 8px;
+  }
+  .batch,
+  .labels {
+    gap: 6px;
+  }
+}
+@media (max-width: 680px) {
+  .labels {
+    display: none;
+  }
+  .batch {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 39px;
+    gap: 6px;
+    border-top: 1px solid var(--line);
+    padding: 15px 0;
+  }
+  .batch .choice {
+    grid-row: 1 / span 2;
+    grid-column: 4;
+  }
+  .batch label span {
+    display: block;
+    font-size: 12px;
+  }
+  .financial {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 9px;
+  }
+  .financial input[type="text"] {
+    padding: 0 8px;
+    font-size: 16px;
+  }
+  .financial label {
+    font-size: 12.5px;
+  }
+  .bar {
+    gap: 10px;
+  }
+  .chartbox {
+    padding: 17px;
+  }
+  .chartbox .bar {
+    font-size: 12px;
+  }
+  .chartbox .bar b {
+    font-size: 16px;
+  }
+  .chartbox svg {
+    margin: 14px 0;
+  }
+  .ledgerMain {
+    margin-top: 21px;
+  }
+  .tri b {
+    font-size: 24px;
+  }
+  .leadblock h1,
+  .intro h1 {
+    font-size: clamp(33px, 8vw, 44px);
+  }
+  .topcard .bar .actions {
+    gap: 6px;
+  }
+  .tools {
+    gap: 5px 12px;
+  }
+  .tools .btn {
+    font-size: 14px;
+  }
+  .tools .text {
+    font-size: 13px;
+  }
+  .verdict,
+  .legend {
+    font-size: 14px;
+  }
+  #journal {
+    max-width: 100%;
+  }
+  .delay .choice,
+  .cutoffs .choice {
+    font-size: 14px;
+    padding: 7px 11px;
+    min-height: 40px;
+  }
+  .cutoffs {
+    gap: 6px;
+  }
+  .delay strong {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 365px) {
+  .leadblock h1,
+  .intro h1 {
+    font-size: 31px;
+  }
+  .tools .btn {
+    padding: 9px;
+  }
+  .bar {
+    gap: 8px;
+  }
+  .topcard .bar .choice {
+    font-size: 13px;
+  }
+  .delay .choice,
+  .cutoffs .choice {
+    padding: 6px 9px;
+  }
+  .chartbox .bar {
+    gap: 6px;
+    font-size: 10px;
+  }
+  .verdict dd {
+    max-width: 135px;
+  }
+  .chartbox .bar b {
+    font-size: 14px;
+  }
+  .tools {
+    gap: 4px;
+  }
+  .tools .text,
+  .tools .btn {
+    font-size: 12px;
+  }
+}
+@page {
+  size: A4;
+  margin: 13mm;
+}
+@media print {
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  body,
+  html,
+  .paper,
+  .shell {
+    background: white !important;
+    color: #101820 !important;
+    max-width: none;
+    width: 100%;
+    font-size: 11pt;
+  }
+  header,
+  footer,
+  .leadblock,
+  .licenses,
+  .under,
+  #instructions,
+  .editor,
+  .steps,
+  #msg,
+  #notice,
+  .financial,
+  .delay,
+  .actions,
+  .bar > .actions,
+  #sheet,
+  #main > article,
+  #main > .intro,
+  #detail .muted:not(.summary) {
+    display: none !important;
+  }
+  #main {
+    width: 100%;
+  }
+  #main:before {
+    display: block;
+    font-size: 16pt;
+    font-weight: 760;
+    content: "Trial Ledger  /  Can It Ship?";
+  }
+  .paper {
+    padding: 0;
+    margin: 0 0 7px;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .paper p,
+  .legend,
+  .verdict,
+  .chartbox,
+  .muted,
+  #detail .divide {
+    font-size: 9pt;
+    line-height: 1.3;
+    margin: 6px 0;
+  }
+  .bar {
+    gap: 5px;
+  }
+  .topcard {
+    margin-top: 8px;
+  }
+  .ledgerMain {
+    display: flex;
+    flex-direction: row;
+    margin: 8px 0 10px;
+    gap: 15px;
+  }
+  #detail .sideBy {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .tri {
+    margin: 5px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .tri b {
+    font-size: 17pt;
+  }
+  .tri > div {
+    font-size: 10pt;
+    display: block;
+  }
+  .tri b {
+    display: block;
+  }
+  #dash,
+  .divide,
+  .band {
+    margin: 6px 0;
+    padding-top: 0;
+  }
+  .band {
+    height: 10px;
+  }
+  .chartbox {
+    padding: 10px 16px;
+  }
+  .chartbox svg {
+    margin: 2px 0;
+  }
+  .chartbox .bar,
+  .chartbox .bar b {
+    font-size: 9pt;
+  }
+  h2,
+  h3 {
+    font-size: 15pt;
+  }
+  .verdict > b {
+    font-size: 10pt;
+  }
+  .verdict dl,
+  .legend {
+    margin: 5px 0;
+  }
+  td,
+  th,
+  dt,
+  dd {
+    padding: 4px;
+    font-size: 9pt;
+  }
+  .tbl {
+    overflow: visible;
+    max-height: none;
+  }
+  #detail ol {
+    padding-left: 18px;
+  }
+  #detail li {
+    margin-bottom: 3px;
+  }
+  #main:has(#judge) > article,
+  #main:has(#judge) > .intro {
+    display: block !important;
+    break-inside: avoid;
+  }
+  #main:has(#judge) h1 {
+    font-size: 23pt;
+  }
+  .intro p,
+  em,
+  .kicker {
+    color: #222;
+  }
+}
+
+.pad {
+  display: none;
+}
+@media print {
+  :root {
+    color-scheme: light !important;
+  }
+  .pad {
+    display: block;
+    break-inside: avoid;
+    margin-top: 14px;
+    font-size: 10pt;
+  }
+  .pad > div {
+    padding: 12px 0 10px;
+    border-bottom: 1px solid #9fa8ac;
+  }
+  #detail h3 {
+    font-size: 14pt;
+  }
+  #detail .divide {
+    margin-top: 10px;
+  }
+  .legend dt,
+  .legend dd,
+  td,
+  th {
+    font-size: 9.7pt;
+  }
+  .tri b {
+    margin-bottom: 1mm;
+  }
+  .summary {
+    font-size: 10pt !important;
+  }
+}
+</style>
+</head>
+<body>
+<header><div class="shell row"><a id="brand"><i aria-hidden="true"></i>Can It Ship?</a><nav id="nav" class="row"></nav><div class="row" id="locale"></div></div></header>
+<main id="main" class="shell"><noscript>Please enable JavaScript to use the local calculator. 请启用脚本。</noscript></main>
+<footer id="footer" class="shell"></footer>
+<details class="shell licenses"><summary>Credits &amp; license · 来源与许可</summary><pre>Trial Ledger · Can It Ship?
+Original software and documentation by tryu-ai, 2026. Apache License 2.0.
+Developed with AI assistance. No affiliation or endorsement.
+
+Derived counts and durations from mcobzarenco, Community Curated v0 (2026),
+Apache-2.0. Dataset contributor attribution remains with the original
+LeRobot community contributors. The data card attributes annotations to
+Anthropic models. All model names are journal labels.
+https://huggingface.co/datasets/mcobzarenco/community_curated_v0/tree/a9f652f4df65eb096ba9f96d325e27a3a089cb06
+https://github.com/huggingface/lerobot
+
+Changes made in December 2026
+We read selected curation journals, distinguished failed attempts from
+judgments, paired compatible records, evaluated hypothetical acceptance
+policies and summarized break-even classifications. Only aggregate counts,
+frame totals and analysis code are included. No videos, task text, user
+names, unaggregated records or raw judgments distributed. Original
+demonstrations remain the work of their respective creators.
+The day-by-day business example is fictitious and separate from this study.
+For both the source license and original software see ../LICENSE.
+
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets &quot;[]&quot;
+      replaced with your own identifying information. (Don&#x27;t include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same &quot;printed page&quot; as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</pre></details>
+<script>/* All monetary products remain in cent-minutes or cent-seconds.
+   Display rounds once. Cash flows are net of the listed direct inputs only. */
+(function (root) {
+  "use strict";
+  const HEADER = "day,paid_min,recorded_min,old_min,new_min,both_min",
+    SECOND = HEADER.replaceAll("_min", "_sec"),
+    MAX = 500000;
+  class Invalid extends Error {
+    constructor(code, line = 0) {
+      super(code);
+      this.code = code;
+      this.line = line;
+    }
+  }
+  function check(ok, code, line = 0) {
+    if (!ok) throw new Invalid(code, line);
+  }
+  function parse(s) {
+    check(
+      typeof s === "string" && s.length <= MAX && new TextEncoder().encode(s).length <= MAX,
+      "size",
+    );
+    s = s
+      .replace(/^\uFEFF/, "")
+      .replace(/\r\n/g, "\n")
+      .replace(/\n$/, "");
+    const [header, ...list] = s.split("\n", 5002);
+    const seconds = header === SECOND;
+    check(header === HEADER || seconds, "header");
+    check(list.length >= 1 && list.length <= 5000, "size");
+    let total = 0;
+    const out = list.map((line, i) => {
+      const k = i + 2;
+      check(/^[1-9]\d{0,3}(?:,(?:0|[1-9]\d{0,7})){5}$/.test(line), "row", k);
+      const [day, paid, recorded, a, b, both] = line.split(",").map(Number);
+      check(day <= 3650 && paid > 0 && recorded <= paid, "paid", k);
+      check(both <= Math.min(a, b) && a + b - both <= recorded, "overlap", k);
+      total += paid;
+      check(total <= (seconds ? 90000000 : 10000000), "volume", k);
+      return { day, paid, recorded, a, b, both };
+    });
+    if (seconds) out.seconds = true;
+    return out;
+  }
+  function csv(rows) {
+    return (
+      [
+        rows.seconds ? SECOND : HEADER,
+        ...rows.map((r) => [r.day, r.paid, r.recorded, r.a, r.b, r.both].join(",")),
+      ].join("\n") + "\n"
+    );
+  }
+  function cents(s, max, positive = false) {
+    check(typeof s === "string" && /^(0|[1-9]\d{0,8})(?:\.\d{1,2})?$/.test(s), "money");
+    const [a, b = ""] = s.split(".");
+    const amount = +a * 100 + Number(b.padEnd(2, "0"));
+    check(amount <= max * 100 && (!positive || amount > 0), "money");
+    return amount;
+  }
+  function settings(o, seconds = false) {
+    const unit = seconds ? 3600 : 60;
+    check(/^(?:0|[1-9]\d{0,2})$/.test(o.lag) && Number(o.lag) <= 365, "lag");
+    return {
+      unit,
+      price: cents(o.price, 100000, true),
+      labor: cents(o.labor, 100000),
+      extra: cents(o.extra, 100000),
+      setup: cents(o.setup, 100000000) * unit,
+      buffer: cents(o.buffer, 100000000) * unit,
+      lag: +o.lag,
+    };
+  }
+  function integer(x) {
+    check(Number.isSafeInteger(x), "math");
+    return x;
+  }
+  function format(amount, seconds = false) {
+    const unit = seconds === true ? 3600 : 60;
+    let v = integer(amount);
+    const m = Math.floor((Math.abs(v) + unit / 2) / unit);
+    return (v < 0 && m ? "-" : "") + Math.floor(m / 100) + "." + String(m % 100).padStart(2, "0");
+  }
+  function observations(rows, o) {
+    const by = new Map();
+    let all = { paid: 0, recorded: 0, a: 0, b: 0, both: 0, cost: o.setup };
+    for (const x of rows) {
+      if (!by.has(x.day)) by.set(x.day, { day: x.day, out: 0, a: 0, b: 0 });
+      const line = by.get(x.day),
+        cost = (o.labor + o.extra) * x.paid;
+      line.out += cost;
+      line.a += x.a * o.price;
+      line.b += x.b * o.price;
+      for (const k of ["paid", "recorded", "a", "b", "both"]) all[k] += x[k];
+      all.cost += cost;
+    }
+    return { daily: [...by.values()].sort((a, b) => a.day - b.day), all };
+  }
+  // Group by work day. Pay setup up front, then outflows before receipts on each day.
+  function cash(daily, which, o, lag, keep = false) {
+    let balance = -o.setup,
+      peak = o.setup,
+      peakDay = 0,
+      miss = o.setup > o.buffer ? 0 : null;
+    const events = keep
+      ? [{ day: 0, out: o.setup, income: 0, before: balance, after: balance }]
+      : [];
+    let i = 0,
+      j = 0;
+    while (i < daily.length || j < daily.length) {
+      const w = i < daily.length ? daily[i].day : Infinity,
+        t = j < daily.length ? daily[j].day + lag : Infinity;
+      const day = Math.min(w, t),
+        out = w === day ? daily[i++].out : 0,
+        income = t === day ? daily[j++][which] : 0;
+      balance -= out;
+      if (-balance > peak) {
+        peak = -balance;
+        peakDay = day;
+      }
+      if (miss === null && -balance > o.buffer) miss = day;
+      if (keep) events.push({ day, out, income, before: balance, after: balance + income });
+      balance += income;
+    }
+    return {
+      peak: integer(peak),
+      peakDay,
+      miss,
+      events,
+      final: integer(balance),
+      gap: Math.max(0, peak - o.buffer),
+    };
+  }
+  function maximumLag(daily, which, o) {
+    let lo = -1,
+      hi = 366;
+    while (hi > lo + 1) {
+      const mid = (lo + hi) >> 1;
+      if (cash(daily, which, o, mid).gap > 0) hi = mid;
+      else lo = mid;
+    }
+    return lo;
+  }
+  function analyze(rows, o) {
+    check((rows.seconds ? 3600 : 60) === o.unit, "header");
+    const { daily, all } = observations(rows, o);
+    const requiredUnits = Math.ceil(all.cost / o.price);
+    function evaluate(which) {
+      const accepted = all[which],
+        revenue = integer(accepted * o.price),
+        contribution = revenue - all.cost;
+      const ledger = cash(daily, which, o, o.lag, true);
+      check(ledger.final === contribution, "math");
+      return {
+        accepted,
+        revenue,
+        contribution,
+        minimumPrice: accepted ? Math.ceil(all.cost / accepted) : all.cost ? null : 0,
+        requiredUnits,
+        ledger,
+        maximumLag: maximumLag(daily, which, o),
+      };
+    }
+    return {
+      all,
+      days: daily.length,
+      a: evaluate("a"),
+      b: evaluate("b"),
+      lost: all.a - all.both,
+      gained: all.b - all.both,
+      neither: all.recorded - all.a - all.b + all.both,
+      change: integer((all.b - all.a) * o.price),
+    };
+  }
+  function exportCSV(r, o) {
+    const head =
+      "rule,day,paid_out,received,net_before_receipt,net_after_receipt,available_before_receipt,available_after_receipt";
+    const lines = [head];
+    for (const key of ["a", "b"]) {
+      for (const e of r[key].ledger.events) {
+        lines.push(
+          [
+            key === "a" ? "A" : "B",
+            e.day,
+            ...[e.out, e.income, e.before, e.after, e.before + o.buffer, e.after + o.buffer].map(
+              (v) => format(v, o.unit === 3600),
+            ),
+          ].join(","),
+        );
+      }
+    }
+    return lines.join("\n") + "\n";
+  }
+  const api = Object.freeze({
+    HEADER,
+    SECOND,
+    MAX,
+    parse,
+    csv,
+    settings,
+    analyze,
+    format,
+    exportCSV,
+    Invalid,
+  });
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.Trial = api;
+})(globalThis);
+
+/* Deduplicate accepted intervals without keeping recording IDs in the ledger. */
+(function (root) {
+  "use strict";
+  const T = typeof module !== "undefined" && module.exports ? require("./core.js") : root.Trial;
+  const HEADER = "day,batch,paid_s,recorded_s,rule,start_s,end_s";
+  function reduce(segments) {
+    // Simultaneous events add or remove coverage at one boundary.
+    const positions = new Map();
+    for (const [kind, start, end] of segments) {
+      if (kind === "none") continue;
+      for (const [t, step] of [
+        [start, 1],
+        [end, -1],
+      ]) {
+        const v = positions.get(t) || [0, 0];
+        v[kind === "A" ? 0 : 1] += step;
+        positions.set(t, v);
+      }
+    }
+    let last = 0,
+      n = 0,
+      m = 0,
+      a = 0,
+      b = 0,
+      both = 0;
+    for (const position of [...positions.keys()].sort((i, j) => i - j)) {
+      const d = position - last;
+      if (n > 0) a += d;
+      if (m > 0) b += d;
+      if (n > 0 && m > 0) both += d;
+      const [x, y] = positions.get(position);
+      n += x;
+      m += y;
+      last = position;
+    }
+    if (n !== 0 || m !== 0) throw new T.Invalid("cuts");
+    return { a, b, both };
+  }
+  function load(text) {
+    if (
+      typeof text !== "string" ||
+      text.length > T.MAX ||
+      new TextEncoder().encode(text).length > T.MAX
+    )
+      throw new T.Invalid("size");
+    if (text.replace(/^\uFEFF/, "").split(/\r?\n/, 1)[0] !== HEADER) return T.parse(text);
+    const rows = text.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n", 5002).slice(1);
+    if (!rows.length || rows.length > 5000) throw new T.Invalid("size");
+    const batches = new Map();
+    for (const [i, line] of rows.entries()) {
+      const fail = () => {
+        throw new T.Invalid("cuts", i + 2);
+      };
+      if (
+        !/^[1-9]\d{0,3},B[1-9]\d{0,5},[1-9]\d{0,7},(?:0|[1-9]\d{0,7}),(A|B|none),(?:0|[1-9]\d{0,7}),(?:0|[1-9]\d{0,7})$/.test(
+          line,
+        )
+      )
+        fail();
+      const [day, id, paid, rec, kind, start, end] = line.split(",");
+      if (+day > 3650 || +rec > +paid || +end > +rec) fail();
+      if (kind === "none" ? +start !== 0 || +end !== 0 : +start >= +end) fail();
+      const g = batches.get(id) || { day: +day, paid: +paid, recorded: +rec, segments: [] };
+      if (g.day !== +day || g.paid !== +paid || g.recorded !== +rec) fail();
+      if (g.segments.length && (kind === "none" || g.segments[0][0] === "none")) fail();
+      g.segments.push([kind, +start, +end]);
+      batches.set(id, g);
+    }
+    const output = [...batches.values()].map(({ segments, ...meta }) => ({
+      ...meta,
+      ...reduce(segments),
+    }));
+    output.seconds = true;
+    return T.parse(T.csv(output));
+  }
+  const api = Object.freeze({ HEADER, reduce, load });
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.Segments = api;
+})(globalThis);
+
+;(()=>{
+const db={"example":"day,paid_min,recorded_min,old_min,new_min,both_min\n1,3600,3240,2880,2520,2340\n2,3600,3240,2760,2280,2040\n3,3600,3240,2520,2040,1740\n4,3600,3240,2640,1920,1620\n5,3600,3240,2280,1680,1260\n6,3600,3240,2040,1440,1260\n","cuts":"day,batch,paid_s,recorded_s,rule,start_s,end_s\n1,B1,600,540,A,0,270\n1,B1,600,540,A,240,420\n1,B1,600,540,B,0,160\n1,B1,600,540,B,270,450\n2,B2,900,835,A,140,327\n2,B2,900,835,B,320,531\n2,B3,300,251,none,0,0\n","p":{"audit":{"full_opus5":{"attempts":53088,"failedAttempts":2496,"frames":23741626,"groups":981,"keys":50612,"records":50592,"unresolved":20},"pilot_haiku":{"attempts":1962,"failedAttempts":82,"frames":1052419,"groups":978,"keys":1962,"records":1880,"unresolved":82},"pilot_opus":{"attempts":1976,"failedAttempts":15,"frames":1098609,"groups":981,"keys":1962,"records":1961,"unresolved":1},"pilot_opus5":{"attempts":1962,"failedAttempts":67,"frames":1028784,"groups":976,"keys":1962,"records":1895,"unresolved":67},"review_worksheet":{"rows":75,"withHumanCompletion":0,"withHumanVerdict":0}},"pilots":{"commonHaikuNew":{"atLeastFive":0,"matrix":{"discard":{"discard":[5,2269],"keep":[61,27275],"review":[14,6270]},"keep":{"discard":[1,441],"keep":[99,44411],"review":[10,4516]},"review":{"discard":[0,0],"keep":[17,7603],"review":[2,883]}},"n":209,"overlap":1814,"sourceGroups":141,"unequalSamples":1605},"commonHaikuOld":{"atLeastFive":0,"matrix":{"discard":{"discard":[26,11630],"keep":[35,15662],"review":[19,8522]},"keep":{"discard":[4,1783],"keep":[88,39510],"review":[18,8075]},"review":{"discard":[1,436],"keep":[12,5375],"review":[6,2675]}},"n":209,"overlap":1814,"sourceGroups":141,"unequalSamples":1605},"commonOpus":{"atLeastFive":0,"matrix":{"discard":{"discard":[5,2269],"keep":[18,8028],"review":[8,3552]},"keep":{"discard":[0,0],"keep":[129,57852],"review":[6,2695]},"review":{"discard":[1,441],"keep":[30,13409],"review":[12,5422]}},"n":209,"overlap":1814,"sourceGroups":141,"unequalSamples":1605},"opus":{"atLeastFive":0,"matrix":{"discard":{"discard":[5,2269],"keep":[19,8477],"review":[8,3552]},"keep":{"discard":[0,0],"keep":[137,61430],"review":[6,2695]},"review":{"discard":[1,441],"keep":[31,13849],"review":[12,5422]}},"n":219,"overlap":1894,"sourceGroups":144,"unequalSamples":1675},"opusAllOverlap":{"atLeastFive":0,"matrix":{"discard":{"discard":[27,13339],"keep":[85,47007],"review":[83,41583]},"keep":{"discard":[0,0],"keep":[1246,671107],"review":[76,47509]},"review":{"discard":[7,2428],"keep":[224,123567],"review":[146,81927]}},"n":1894,"overlap":1894,"sourceGroups":976,"unequalSamples":1675},"sameSamplesHaikuNew":{"atLeastFive":0,"matrix":{"discard":{"discard":[5,2269],"keep":[61,27275],"review":[14,6270]},"keep":{"discard":[1,441],"keep":[99,44411],"review":[10,4516]},"review":{"discard":[0,0],"keep":[17,7603],"review":[2,883]}},"n":209,"overlap":1815,"sourceGroups":141,"unequalSamples":1606},"sameSamplesHaikuOld":{"atLeastFive":0,"matrix":{"discard":{"discard":[128,72057],"keep":[174,99433],"review":[140,83310]},"keep":{"discard":[47,25358],"keep":[1001,545038],"review":[182,104017]},"review":{"discard":[26,13428],"keep":[114,70130],"review":[67,39331]}},"n":1879,"overlap":1879,"sourceGroups":978,"unequalSamples":0}}},"decisions":[{"policy":"full-all","rate":50,"PPGroups":753,"PPFrames":18174470,"PZGroups":0,"PZFrames":0,"PNGroups":91,"PNFrames":2151185,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":0,"NPFrames":0,"NZGroups":0,"NZFrames":0,"NNGroups":110,"NNFrames":3345448},{"policy":"full-all","rate":60,"PPGroups":726,"PPFrames":17304620,"PZGroups":0,"PZFrames":0,"PNGroups":91,"PNFrames":2401087,"ZPGroups":0,"ZPFrames":0,"ZZGroups":1,"ZZFrames":4450,"ZNGroups":0,"ZNFrames":0,"NPGroups":0,"NPFrames":0,"NZGroups":0,"NZFrames":0,"NNGroups":136,"NNFrames":3960946},{"policy":"full-all","rate":70,"PPGroups":683,"PPFrames":15705652,"PZGroups":0,"PZFrames":0,"PNGroups":97,"PNFrames":3105417,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":2,"NPFrames":23720,"NZGroups":0,"NZFrames":0,"NNGroups":172,"NNFrames":4836314},{"policy":"full-all","rate":80,"PPGroups":622,"PPFrames":14583947,"PZGroups":0,"PZFrames":0,"PNGroups":102,"PNFrames":2051605,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":1,"NPFrames":5815,"NZGroups":0,"NZFrames":0,"NNGroups":229,"NNFrames":7029736},{"policy":"full-all","rate":90,"PPGroups":507,"PPFrames":11265794,"PZGroups":0,"PZFrames":0,"PNGroups":116,"PNFrames":2524868,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":3,"NPFrames":41516,"NZGroups":0,"NZFrames":0,"NNGroups":328,"NNFrames":9838925},{"policy":"full-small","rate":50,"PPGroups":272,"PPFrames":1894048,"PZGroups":0,"PZFrames":0,"PNGroups":30,"PNFrames":240285,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":0,"NPFrames":0,"NZGroups":0,"NZFrames":0,"NNGroups":31,"NNFrames":221328},{"policy":"full-small","rate":60,"PPGroups":266,"PPFrames":1840452,"PZGroups":0,"PZFrames":0,"PNGroups":27,"PNFrames":213746,"ZPGroups":0,"ZPFrames":0,"ZZGroups":1,"ZZFrames":4450,"ZNGroups":0,"ZNFrames":0,"NPGroups":0,"NPFrames":0,"NZGroups":0,"NZFrames":0,"NNGroups":39,"NNFrames":297013},{"policy":"full-small","rate":70,"PPGroups":252,"PPFrames":1722274,"PZGroups":0,"PZFrames":0,"PNGroups":29,"PNFrames":207307,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":1,"NPFrames":5815,"NZGroups":0,"NZFrames":0,"NNGroups":51,"NNFrames":420265},{"policy":"full-small","rate":80,"PPGroups":224,"PPFrames":1538249,"PZGroups":0,"PZFrames":0,"PNGroups":42,"PNFrames":288296,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":1,"NPFrames":5815,"NZGroups":0,"NZFrames":0,"NNGroups":66,"NNFrames":523301},{"policy":"full-small","rate":90,"PPGroups":181,"PPFrames":1180825,"PZGroups":0,"PZFrames":0,"PNGroups":48,"PNFrames":339982,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":2,"NPFrames":23693,"NZGroups":0,"NZFrames":0,"NNGroups":102,"NNFrames":811161},{"policy":"full-large","rate":50,"PPGroups":481,"PPFrames":16280422,"PZGroups":0,"PZFrames":0,"PNGroups":61,"PNFrames":1910900,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":0,"NPFrames":0,"NZGroups":0,"NZFrames":0,"NNGroups":79,"NNFrames":3124120},{"policy":"full-large","rate":60,"PPGroups":460,"PPFrames":15464168,"PZGroups":0,"PZFrames":0,"PNGroups":64,"PNFrames":2187341,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":0,"NPFrames":0,"NZGroups":0,"NZFrames":0,"NNGroups":97,"NNFrames":3663933},{"policy":"full-large","rate":70,"PPGroups":431,"PPFrames":13983378,"PZGroups":0,"PZFrames":0,"PNGroups":68,"PNFrames":2898110,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":1,"NPFrames":17905,"NZGroups":0,"NZFrames":0,"NNGroups":121,"NNFrames":4416049},{"policy":"full-large","rate":80,"PPGroups":398,"PPFrames":13045698,"PZGroups":0,"PZFrames":0,"PNGroups":60,"PNFrames":1763309,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":0,"NPFrames":0,"NZGroups":0,"NZFrames":0,"NNGroups":163,"NNFrames":6506435},{"policy":"full-large","rate":90,"PPGroups":326,"PPFrames":10084969,"PZGroups":0,"PZFrames":0,"PNGroups":68,"PNFrames":2184886,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":1,"NPFrames":17823,"NZGroups":0,"NZFrames":0,"NNGroups":226,"NNFrames":9027764},{"policy":"withPilot-all","rate":50,"PPGroups":770,"PPFrames":18997482,"PZGroups":1,"PZFrames":9000,"PNGroups":89,"PNFrames":2197309,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":2,"ZNFrames":38710,"NPGroups":0,"NPFrames":0,"NZGroups":0,"NZFrames":0,"NNGroups":119,"NNFrames":3527909},{"policy":"withPilot-all","rate":60,"PPGroups":736,"PPFrames":18049056,"PZGroups":3,"PZFrames":38860,"PNGroups":94,"PNFrames":2490442,"ZPGroups":0,"ZPFrames":0,"ZZGroups":2,"ZZFrames":13430,"ZNGroups":1,"ZNFrames":9000,"NPGroups":0,"NPFrames":0,"NZGroups":0,"NZFrames":0,"NNGroups":145,"NNFrames":4169622},{"policy":"withPilot-all","rate":70,"PPGroups":694,"PPFrames":16471969,"PZGroups":1,"PZFrames":8980,"PNGroups":99,"PNFrames":3210744,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":2,"ZNFrames":23920,"NPGroups":1,"NPFrames":6619,"NZGroups":0,"NZFrames":0,"NNGroups":184,"NNFrames":5048178},{"policy":"withPilot-all","rate":80,"PPGroups":635,"PPFrames":15261121,"PZGroups":1,"PZFrames":13440,"PNGroups":100,"PNFrames":2102171,"ZPGroups":0,"ZPFrames":0,"ZZGroups":4,"ZZFrames":38520,"ZNGroups":2,"ZNFrames":16200,"NPGroups":1,"NPFrames":6619,"NZGroups":0,"NZFrames":0,"NNGroups":238,"NNFrames":7332339},{"policy":"withPilot-all","rate":90,"PPGroups":515,"PPFrames":11870428,"PZGroups":3,"PZFrames":35910,"PNGroups":113,"PNFrames":2388564,"ZPGroups":0,"ZPFrames":0,"ZZGroups":1,"ZZFrames":5980,"ZNGroups":2,"ZNFrames":31330,"NPGroups":2,"NPFrames":25026,"NZGroups":0,"NZFrames":0,"NNGroups":345,"NNFrames":10413172},{"policy":"withPilot-small","rate":50,"PPGroups":205,"PPFrames":1336406,"PZGroups":0,"PZFrames":0,"PNGroups":22,"PNFrames":173985,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":1,"ZNFrames":8960,"NPGroups":0,"NPFrames":0,"NZGroups":0,"NZFrames":0,"NNGroups":35,"NNFrames":246819},{"policy":"withPilot-small","rate":60,"PPGroups":195,"PPFrames":1259182,"PZGroups":0,"PZFrames":0,"PNGroups":28,"PNFrames":227011,"ZPGroups":0,"ZPFrames":0,"ZZGroups":1,"ZZFrames":4450,"ZNGroups":0,"ZNFrames":0,"NPGroups":0,"NPFrames":0,"NZGroups":0,"NZFrames":0,"NNGroups":39,"NNFrames":275527},{"policy":"withPilot-small","rate":70,"PPGroups":187,"PPFrames":1208288,"PZGroups":0,"PZFrames":0,"PNGroups":23,"PNFrames":163252,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":1,"ZNFrames":5980,"NPGroups":1,"NPFrames":6619,"NZGroups":0,"NZFrames":0,"NNGroups":51,"NNFrames":382031},{"policy":"withPilot-small","rate":80,"PPGroups":170,"PPFrames":1076882,"PZGroups":1,"PZFrames":13440,"PNGroups":27,"PNFrames":185423,"ZPGroups":0,"ZPFrames":0,"ZZGroups":2,"ZZFrames":22380,"ZNGroups":0,"ZNFrames":0,"NPGroups":1,"NPFrames":6619,"NZGroups":0,"NZFrames":0,"NNGroups":62,"NNFrames":461426},{"policy":"withPilot-small","rate":90,"PPGroups":134,"PPFrames":826403,"PZGroups":1,"PZFrames":14930,"PNGroups":37,"PNFrames":226941,"ZPGroups":0,"ZPFrames":0,"ZZGroups":1,"ZZFrames":5980,"ZNGroups":0,"ZNFrames":0,"NPGroups":1,"NPFrames":6619,"NZGroups":0,"NZFrames":0,"NNGroups":89,"NNFrames":685297},{"policy":"withPilot-large","rate":50,"PPGroups":565,"PPFrames":17661076,"PZGroups":1,"PZFrames":9000,"PNGroups":67,"PNFrames":2023324,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":1,"ZNFrames":29750,"NPGroups":0,"NPFrames":0,"NZGroups":0,"NZFrames":0,"NNGroups":84,"NNFrames":3281090},{"policy":"withPilot-large","rate":60,"PPGroups":541,"PPFrames":16789874,"PZGroups":3,"PZFrames":38860,"PNGroups":66,"PNFrames":2263431,"ZPGroups":0,"ZPFrames":0,"ZZGroups":1,"ZZFrames":8980,"ZNGroups":1,"ZNFrames":9000,"NPGroups":0,"NPFrames":0,"NZGroups":0,"NZFrames":0,"NNGroups":106,"NNFrames":3894095},{"policy":"withPilot-large","rate":70,"PPGroups":507,"PPFrames":15263681,"PZGroups":1,"PZFrames":8980,"PNGroups":76,"PNFrames":3047492,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":1,"ZNFrames":17940,"NPGroups":0,"NPFrames":0,"NZGroups":0,"NZFrames":0,"NNGroups":133,"NNFrames":4666147},{"policy":"withPilot-large","rate":80,"PPGroups":465,"PPFrames":14184239,"PZGroups":0,"PZFrames":0,"PNGroups":73,"PNFrames":1916748,"ZPGroups":0,"ZPFrames":0,"ZZGroups":2,"ZZFrames":16140,"ZNGroups":2,"ZNFrames":16200,"NPGroups":0,"NPFrames":0,"NZGroups":0,"NZFrames":0,"NNGroups":176,"NNFrames":6870913},{"policy":"withPilot-large","rate":90,"PPGroups":381,"PPFrames":11044025,"PZGroups":2,"PZFrames":20980,"PNGroups":76,"PNFrames":2161623,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":2,"ZNFrames":31330,"NPGroups":1,"NPFrames":18407,"NZGroups":0,"NZFrames":0,"NNGroups":256,"NNFrames":9727875}],"comparisons":[{"scope":"full","threshold":5,"inInEpisodes":41361,"inInFrames":19328793,"inOutEpisodes":0,"inOutFrames":0,"outInEpisodes":6439,"outInFrames":3245683,"outOutEpisodes":2792,"outOutFrames":1167150},{"scope":"full","threshold":6,"inInEpisodes":41359,"inInFrames":19328266,"inOutEpisodes":2,"inOutFrames":527,"outInEpisodes":3804,"outInFrames":1966603,"outOutEpisodes":5427,"outOutFrames":2446230},{"scope":"full","threshold":7,"inInEpisodes":38003,"inInFrames":17417989,"inOutEpisodes":3358,"inOutFrames":1910804,"outInEpisodes":70,"outInFrames":29154,"outOutEpisodes":9161,"outOutFrames":4383679},{"scope":"full","threshold":8,"inInEpisodes":16898,"inInFrames":6891549,"inOutEpisodes":24463,"inOutFrames":12437244,"outInEpisodes":0,"outInFrames":0,"outOutEpisodes":9231,"outOutFrames":4412833},{"scope":"full","threshold":9,"inInEpisodes":82,"inInFrames":48173,"inOutEpisodes":41279,"inOutFrames":19280620,"outInEpisodes":0,"outInFrames":0,"outOutEpisodes":9231,"outOutFrames":4412833},{"scope":"withPilot","threshold":5,"inInEpisodes":42917,"inInFrames":20170791,"inOutEpisodes":0,"inOutFrames":0,"outInEpisodes":6666,"outInFrames":3382035,"outOutEpisodes":2904,"outOutFrames":1217584},{"scope":"withPilot","threshold":6,"inInEpisodes":42915,"inInFrames":20170264,"inOutEpisodes":2,"inOutFrames":527,"outInEpisodes":3950,"outInFrames":2059015,"outOutEpisodes":5620,"outOutFrames":2540604},{"scope":"withPilot","threshold":7,"inInEpisodes":39407,"inInFrames":18162263,"inOutEpisodes":3510,"inOutFrames":2008528,"outInEpisodes":70,"outInFrames":29154,"outOutEpisodes":9500,"outOutFrames":4570465},{"scope":"withPilot","threshold":8,"inInEpisodes":17375,"inInFrames":7114221,"inOutEpisodes":25542,"inOutFrames":13056570,"outInEpisodes":0,"outInFrames":0,"outOutEpisodes":9570,"outOutFrames":4599619},{"scope":"withPilot","threshold":9,"inInEpisodes":87,"inInFrames":50315,"inOutEpisodes":42830,"inOutFrames":20120476,"outInEpisodes":0,"outInFrames":0,"outOutEpisodes":9570,"outOutFrames":4599619}],"held":[{"rule":"keep","rate":50,"YYYGroups":507,"YYYFrames":14420464,"YYNGroups":13,"YYNFrames":352511,"YNYGroups":6,"YNYFrames":95073,"YNNGroups":5,"YNNFrames":386267,"NYYGroups":8,"NYYFrames":253404,"NYNGroups":3,"NYNFrames":148950,"NNYGroups":17,"NNYFrames":397743,"NNNGroups":62,"NNNFrames":1923939},{"rule":"keep","rate":60,"YYYGroups":478,"YYYFrames":13279885,"YYNGroups":13,"YYNFrames":301942,"YNYGroups":13,"YNYFrames":255074,"YNNGroups":5,"YNNFrames":407014,"NYYGroups":14,"NYYFrames":284957,"NYNGroups":2,"NYNFrames":44217,"NNYGroups":20,"NNYFrames":1095039,"NNNGroups":76,"NNNFrames":2310223},{"rule":"keep","rate":70,"YYYGroups":448,"YYYFrames":12364305,"YYNGroups":23,"YYNFrames":593767,"YNYGroups":12,"YNYFrames":270520,"YNNGroups":5,"YNNFrames":144993,"NYYGroups":13,"NYYFrames":413091,"NYNGroups":1,"NYNFrames":49415,"NNYGroups":27,"NNYFrames":1139510,"NNNGroups":92,"NNNFrames":3002750},{"rule":"keep","rate":80,"YYYGroups":403,"YYYFrames":10666067,"YYNGroups":29,"YYNFrames":975386,"YNYGroups":4,"YNYFrames":60930,"YNNGroups":7,"YNNFrames":212422,"NYYGroups":21,"NYYFrames":865907,"NYNGroups":9,"NYNFrames":252863,"NNYGroups":34,"NNYFrames":852650,"NNNGroups":114,"NNNFrames":4092126},{"rule":"keep","rate":90,"YYYGroups":336,"YYYFrames":8343042,"YYNGroups":49,"YYNFrames":2054904,"YNYGroups":17,"YNYFrames":513253,"YNNGroups":18,"YNNFrames":400834,"NYYGroups":4,"NYYFrames":42871,"NYNGroups":6,"NYNFrames":204878,"NNYGroups":40,"NNYFrames":1337987,"NNNGroups":151,"NNNFrames":5080582},{"rule":"seven","rate":50,"YYYGroups":445,"YYYFrames":12349193,"YYNGroups":11,"YYNFrames":201591,"YNYGroups":5,"YNYFrames":96227,"YNNGroups":10,"YNNFrames":306156,"NYYGroups":11,"NYYFrames":339754,"NYNGroups":5,"NYNFrames":217167,"NNYGroups":21,"NNYFrames":1015256,"NNNGroups":113,"NNNFrames":3453007},{"rule":"seven","rate":60,"YYYGroups":413,"YYYFrames":11280474,"YYNGroups":19,"YYNFrames":602172,"YNYGroups":7,"YNYFrames":195429,"YNNGroups":6,"YNNFrames":161894,"NYYGroups":15,"NYYFrames":415930,"NYNGroups":1,"NYNFrames":24051,"NNYGroups":27,"NNYFrames":1224542,"NNNGroups":133,"NNNFrames":4073859},{"rule":"seven","rate":70,"YYYGroups":386,"YYYFrames":10512577,"YYNGroups":29,"YYNFrames":1009907,"YNYGroups":7,"YNYFrames":189438,"YNNGroups":6,"YNNFrames":110009,"NYYGroups":10,"NYYFrames":201891,"NYNGroups":0,"NYNFrames":0,"NNYGroups":30,"NNYFrames":799778,"NNNGroups":153,"NNNFrames":5154751},{"rule":"seven","rate":80,"YYYGroups":340,"YYYFrames":9189359,"YYNGroups":31,"YYNFrames":1040098,"YNYGroups":4,"YNYFrames":113761,"YNNGroups":9,"YNNFrames":190764,"NYYGroups":21,"NYYFrames":447439,"NYNGroups":6,"NYNFrames":143671,"NNYGroups":35,"NNYFrames":1319721,"NNNGroups":175,"NNNFrames":5533538},{"rule":"seven","rate":90,"YYYGroups":274,"YYYFrames":6875182,"YYNGroups":49,"YYNFrames":1990998,"YNYGroups":17,"YNYFrames":534753,"YNNGroups":19,"YNNFrames":515463,"NYYGroups":9,"NYYFrames":150491,"NYNGroups":5,"NYNFrames":67534,"NNYGroups":27,"NNYFrames":1022420,"NNNGroups":221,"NNNFrames":6821510}],"trials":[{"policy":"keep-first5","rate":50,"PPGroups":518,"PPFrames":15997571,"PZGroups":0,"PZFrames":0,"PNGroups":13,"PNFrames":668672,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":23,"NPFrames":693118,"NZGroups":1,"NZFrames":8064,"NNGroups":66,"NNFrames":2274565},{"policy":"keep-first5","rate":60,"PPGroups":494,"PPFrames":14874368,"PZGroups":0,"PZFrames":0,"PNGroups":15,"PNFrames":715978,"ZPGroups":4,"ZPFrames":99963,"ZZGroups":0,"ZZFrames":0,"ZNGroups":3,"ZNFrames":81685,"NPGroups":28,"NPFrames":1313044,"NZGroups":0,"NZFrames":0,"NNGroups":77,"NNFrames":2556952},{"policy":"keep-first5","rate":70,"PPGroups":461,"PPFrames":13907432,"PZGroups":0,"PZFrames":0,"PNGroups":27,"PNFrames":754546,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":35,"NPFrames":1571640,"NZGroups":0,"NZFrames":0,"NNGroups":98,"NNFrames":3408372},{"policy":"keep-first5","rate":80,"PPGroups":406,"PPFrames":11732640,"PZGroups":0,"PZFrames":0,"PNGroups":37,"PNFrames":1337952,"ZPGroups":5,"ZPFrames":164936,"ZZGroups":0,"ZZFrames":0,"ZNGroups":8,"ZNFrames":197493,"NPGroups":45,"NPFrames":1646714,"NZGroups":0,"NZFrames":0,"NNGroups":120,"NNFrames":4562255},{"policy":"keep-first5","rate":90,"PPGroups":363,"PPFrames":10006350,"PZGroups":0,"PZFrames":0,"PNGroups":57,"PNFrames":2417333,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":38,"NPFrames":1332045,"NZGroups":0,"NZFrames":0,"NNGroups":163,"NNFrames":5886262},{"policy":"keep-last5","rate":50,"PPGroups":515,"PPFrames":15782698,"PZGroups":0,"PZFrames":0,"PNGroups":13,"PNFrames":621524,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":23,"NPFrames":904085,"NZGroups":1,"NZFrames":37548,"NNGroups":69,"NNFrames":2360228},{"policy":"keep-last5","rate":60,"PPGroups":487,"PPFrames":14530298,"PZGroups":0,"PZFrames":0,"PNGroups":20,"PNFrames":813000,"ZPGroups":5,"ZPFrames":116398,"ZZGroups":0,"ZZFrames":0,"ZNGroups":1,"ZNFrames":5382,"NPGroups":32,"NPFrames":1686982,"NZGroups":0,"NZFrames":0,"NNGroups":76,"NNFrames":2554023},{"policy":"keep-last5","rate":70,"PPGroups":461,"PPFrames":13929851,"PZGroups":0,"PZFrames":0,"PNGroups":26,"PNFrames":673007,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":36,"NPFrames":1625704,"NZGroups":0,"NZFrames":0,"NNGroups":98,"NNFrames":3477521},{"policy":"keep-last5","rate":80,"PPGroups":409,"PPFrames":11885874,"PZGroups":0,"PZFrames":0,"PNGroups":40,"PNFrames":1814720,"ZPGroups":7,"ZPFrames":140566,"ZZGroups":0,"ZZFrames":0,"ZNGroups":5,"ZNFrames":103570,"NPGroups":45,"NPFrames":1763415,"NZGroups":0,"NZFrames":0,"NNGroups":115,"NNFrames":3997938},{"policy":"keep-last5","rate":90,"PPGroups":351,"PPFrames":10227827,"PZGroups":0,"PZFrames":0,"PNGroups":64,"PNFrames":2667059,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":44,"NPFrames":1044751,"NZGroups":0,"NZFrames":0,"NNGroups":162,"NNFrames":5766446},{"policy":"keep-first10","rate":50,"PPGroups":515,"PPFrames":14673868,"PZGroups":2,"PZFrames":41402,"PNGroups":14,"PNFrames":460059,"ZPGroups":1,"ZPFrames":3887,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":22,"NPFrames":488929,"NZGroups":0,"NZFrames":0,"NNGroups":67,"NNFrames":2310206},{"policy":"keep-first10","rate":60,"PPGroups":492,"PPFrames":13564842,"PZGroups":0,"PZFrames":0,"PNGroups":15,"PNFrames":346159,"ZPGroups":2,"ZPFrames":26756,"ZZGroups":0,"ZZFrames":0,"ZNGroups":2,"ZNFrames":41402,"NPGroups":31,"NPFrames":1323357,"NZGroups":0,"NZFrames":0,"NNGroups":79,"NNFrames":2675835},{"policy":"keep-first10","rate":70,"PPGroups":461,"PPFrames":12777396,"PZGroups":0,"PZFrames":0,"PNGroups":24,"PNFrames":643182,"ZPGroups":1,"ZPFrames":22648,"ZZGroups":0,"ZZFrames":0,"ZNGroups":1,"ZNFrames":22800,"NPGroups":38,"NPFrames":1387382,"NZGroups":0,"NZFrames":0,"NNGroups":96,"NNFrames":3124943},{"policy":"keep-first10","rate":80,"PPGroups":424,"PPFrames":11531974,"PZGroups":0,"PZFrames":0,"PNGroups":38,"PNFrames":1228249,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":3,"ZNFrames":79522,"NPGroups":38,"NPFrames":913580,"NZGroups":0,"NZFrames":0,"NNGroups":118,"NNFrames":4225026},{"policy":"keep-first10","rate":90,"PPGroups":340,"PPFrames":8385913,"PZGroups":0,"PZFrames":0,"PNGroups":55,"PNFrames":2259782,"ZPGroups":4,"ZPFrames":40745,"ZZGroups":0,"ZZFrames":0,"ZNGroups":1,"ZNFrames":28412,"NPGroups":53,"NPFrames":1810495,"NZGroups":0,"NZFrames":0,"NNGroups":168,"NNFrames":5453004},{"policy":"seven-first5","rate":50,"PPGroups":451,"PPFrames":13627203,"PZGroups":0,"PZFrames":0,"PNGroups":20,"PNFrames":557168,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":31,"NPFrames":1429295,"NZGroups":0,"NZFrames":0,"NNGroups":119,"NNFrames":4028324},{"policy":"seven-first5","rate":60,"PPGroups":423,"PPFrames":12640864,"PZGroups":0,"PZFrames":0,"PNGroups":22,"PNFrames":747233,"ZPGroups":1,"ZPFrames":24387,"ZZGroups":0,"ZZFrames":0,"ZNGroups":3,"ZNFrames":88210,"NPGroups":38,"NPFrames":1663007,"NZGroups":0,"NZFrames":0,"NNGroups":134,"NNFrames":4478289},{"policy":"seven-first5","rate":70,"PPGroups":395,"PPFrames":11780875,"PZGroups":0,"PZFrames":0,"PNGroups":33,"PNFrames":1146242,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":35,"NPFrames":1014902,"NZGroups":0,"NZFrames":0,"NNGroups":158,"NNFrames":5699971},{"policy":"seven-first5","rate":80,"PPGroups":346,"PPFrames":10189704,"PZGroups":0,"PZFrames":0,"PNGroups":38,"PNFrames":1330304,"ZPGroups":5,"ZPFrames":187979,"ZZGroups":0,"ZZFrames":0,"ZNGroups":9,"ZNFrames":199606,"NPGroups":47,"NPFrames":1657777,"NZGroups":0,"NZFrames":0,"NNGroups":176,"NNFrames":6076620},{"policy":"seven-first5","rate":90,"PPGroups":298,"PPFrames":8243694,"PZGroups":0,"PZFrames":0,"PNGroups":61,"PNFrames":2597415,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":37,"NPFrames":1220091,"NZGroups":0,"NZFrames":0,"NNGroups":225,"NNFrames":7580790},{"policy":"seven-last5","rate":50,"PPGroups":451,"PPFrames":14136208,"PZGroups":0,"PZFrames":0,"PNGroups":22,"PNFrames":605834,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":26,"NPFrames":844651,"NZGroups":0,"NZFrames":0,"NNGroups":122,"NNFrames":4119390},{"policy":"seven-last5","rate":60,"PPGroups":420,"PPFrames":12610830,"PZGroups":0,"PZFrames":0,"PNGroups":28,"PNFrames":960652,"ZPGroups":5,"ZPFrames":94566,"ZZGroups":0,"ZZFrames":0,"ZNGroups":1,"ZNFrames":38613,"NPGroups":35,"NPFrames":1643809,"NZGroups":0,"NZFrames":0,"NNGroups":132,"NNFrames":4357613},{"policy":"seven-last5","rate":70,"PPGroups":394,"PPFrames":11404286,"PZGroups":0,"PZFrames":0,"PNGroups":33,"PNFrames":1725156,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":38,"NPFrames":1537533,"NZGroups":0,"NZFrames":0,"NNGroups":156,"NNFrames":5039108},{"policy":"seven-last5","rate":80,"PPGroups":345,"PPFrames":10243971,"PZGroups":0,"PZFrames":0,"PNGroups":47,"PNFrames":2088704,"ZPGroups":7,"ZPFrames":110729,"ZZGroups":0,"ZZFrames":0,"ZNGroups":5,"ZNFrames":89573,"NPGroups":47,"NPFrames":1738186,"NZGroups":0,"NZFrames":0,"NNGroups":170,"NNFrames":5434920},{"policy":"seven-last5","rate":90,"PPGroups":291,"PPFrames":8489189,"PZGroups":0,"PZFrames":0,"PNGroups":63,"PNFrames":2263355,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":0,"ZNFrames":0,"NPGroups":43,"NPFrames":1036928,"NZGroups":0,"NZFrames":0,"NNGroups":224,"NNFrames":7916611},{"policy":"seven-first10","rate":50,"PPGroups":456,"PPFrames":12688947,"PZGroups":0,"PZFrames":0,"PNGroups":16,"PNFrames":418758,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":3,"ZNFrames":54909,"NPGroups":26,"NPFrames":1111483,"NZGroups":0,"NZFrames":0,"NNGroups":120,"NNFrames":3704254},{"policy":"seven-first10","rate":60,"PPGroups":428,"PPFrames":11696404,"PZGroups":0,"PZFrames":0,"PNGroups":20,"PNFrames":626223,"ZPGroups":2,"ZPFrames":26756,"ZZGroups":0,"ZZFrames":0,"ZNGroups":2,"ZNFrames":56771,"NPGroups":32,"NPFrames":1393215,"NZGroups":0,"NZFrames":0,"NNGroups":137,"NNFrames":4178982},{"policy":"seven-first10","rate":70,"PPGroups":396,"PPFrames":10714468,"PZGroups":0,"PZFrames":0,"PNGroups":29,"PNFrames":1009907,"ZPGroups":1,"ZPFrames":14360,"ZZGroups":0,"ZZFrames":0,"ZNGroups":1,"ZNFrames":11424,"NPGroups":36,"NPFrames":974856,"NZGroups":0,"NZFrames":0,"NNGroups":158,"NNFrames":5253336},{"policy":"seven-first10","rate":80,"PPGroups":361,"PPFrames":9636798,"PZGroups":0,"PZFrames":0,"PNGroups":37,"PNFrames":1183769,"ZPGroups":0,"ZPFrames":0,"ZZGroups":0,"ZZFrames":0,"ZNGroups":4,"ZNFrames":75298,"NPGroups":39,"NPFrames":1433482,"NZGroups":1,"NZFrames":7770,"NNGroups":179,"NNFrames":5641234},{"policy":"seven-first10","rate":90,"PPGroups":283,"PPFrames":7025673,"PZGroups":0,"PZFrames":0,"PNGroups":54,"PNFrames":2058532,"ZPGroups":2,"ZPFrames":16722,"ZZGroups":0,"ZZFrames":0,"ZNGroups":5,"ZNFrames":93420,"NPGroups":42,"NPFrames":1540451,"NZGroups":0,"NZFrames":0,"NNGroups":235,"NNFrames":7243553}]};
+"use strict";
+const T = globalThis.Trial,
+  $ = (s) => document.querySelector(s),
+  main = $("#main");
+const source = "https://github.com/tryu-ai/robot-data-planner";
+const inventory = "https://tryu-ai.github.io/robot-data-planner/";
+const dataCard =
+  "https://huggingface.co/datasets/mcobzarenco/community_curated_v0/blob/a9f652f4df65eb096ba9f96d325e27a3a089cb06/README.md";
+let zh = true,
+  study = false,
+  rule = "a",
+  page = 0,
+  seq = 0,
+  rate = 60,
+  score = 7,
+  trial = "keep",
+  detail = "opus";
+const blank = () => ({
+  price: "40",
+  labor: "20",
+  extra: "4",
+  setup: "600",
+  buffer: "5000",
+  lag: "14",
+});
+let args = blank(),
+  book = T.parse(db.example),
+  example = true;
+const l = (x, y) => (zh ? x : y);
+const num = (x) => x.toLocaleString("en-US");
+function amount(x) {
+  const [a, b] = T.format(x, !!book.seconds).split(".");
+  return (a === "-0" ? "-0" : num(+a)) + (b === "00" ? "" : "." + b);
+}
+const unitName = () => (book.seconds ? l("秒", "seconds") : l("分钟", "minutes"));
+const priceDisplay = (x) =>
+  num(Math.floor(x / 100)) + (x % 100 ? "." + String(x % 100).padStart(2, "0") : "");
+const signed = (x) => (x > 0 ? "+" : "") + amount(x);
+const hours = (t) =>
+  (t / (book.seconds ? 3600 : 60)).toLocaleString("en-US", {
+    maximumFractionDigits: book.seconds ? 4 : 2,
+  });
+const pct = (a, b) => (b ? ((100 * a) / b).toFixed(1) + "%" : "—");
+const when = (d) =>
+  d === null
+    ? l("未超", "None")
+    : d === 0
+      ? l("开工前", "Setup")
+      : l("第 " + d + " 天", "Day " + d);
+const bind = (s, fn) => {
+  if ($(s)) $(s).onclick = fn;
+};
+const bindAll = (s, fn) =>
+  document.querySelectorAll(s).forEach((el) => (el.onclick = () => fn(el)));
+const heading = (k, h, p) =>
+  `<div class="intro short"><div class="kicker"><span class="led"></span>${k}</div><h1>${h}</h1><p>${p}</p></div>`;
+function download(name, s) {
+  const url = URL.createObjectURL(new Blob(["\ufeff", s], { type: "text/csv;charset=utf-8" })),
+    a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 20000);
+}
+function recordsCsv(v) {
+  return (
+    [Object.keys(v[0]).join(","), ...v.map((x) => Object.values(x).join(","))].join("\n") + "\n"
+  );
+}
+function show() {
+  seq++;
+  const hit = /^#(study-)?(zh|en)$/.exec(location.hash);
+  study = !!hit?.[1];
+  zh = hit ? hit[2] === "zh" : navigator.language.startsWith("zh");
+  const lang = l("zh", "en");
+  document.documentElement.lang = l("zh-Hans", "en");
+  document.title =
+    (study ? l("换验收规则的代价", "The cost of review changes") : l("试采账本", "Trial Ledger")) +
+    " · Can It Ship?";
+  $("#brand").href = inventory + "#" + lang;
+  $("#nav").innerHTML =
+    `<a ${study ? "" : 'aria-current="page"'} href="#${lang}">${l("试采账本", "Ledger")}</a><a ${study ? 'aria-current="page"' : ""} href="#study-${lang}">${l("换规则", "Study")}</a>`;
+  $("#locale").innerHTML =
+    `<a href="#${study ? "study-" : ""}${l("en", "zh")}">${l("EN", "中文")}</a><a class="repo" href="${source}">GitHub ↗</a>`;
+  $("#footer").innerHTML =
+    `<div>Trial Ledger &nbsp; · &nbsp; <a href="${inventory}#plan-${lang}">${l("回到补采配单", "Order planner")} ↗</a></div><div><a href="${source}/tree/main/terms">${l("数据、假设和源码", "Methods & code")}</a> · <a href="${dataCard}">Community Curated v0 ↗</a></div>`;
+  if (study) analysisPage();
+  else ledger();
+  scrollTo(0, 0);
+}
+function issue(x) {
+  const errors = {
+    size: ["只接受 1 至 5,000 行数据，最大 500 KB。", "Use 1 to 5,000 rows, up to 500 kB."],
+    cuts: [
+      "区间表不符合要求。请检查批次、时间、标签和起止秒数。",
+      "Check batch, times, rule and interval boundaries.",
+    ],
+    header: ["表头不对，请按模板填写。", "Use the exact template header."],
+    row: ["需要六个非负整数，首列从 1 开始。", "Use six whole numbers and start days at 1."],
+    paid: [
+      "在场计薪时间要大于零且不少于记录时长，日期编号最多 3650。",
+      "Use a positive paid duration at least as long as recorded time. Day limit is 3,650.",
+    ],
+    overlap: [
+      "两边均通过的时长不能超过任一方，取并集不能大于记录时长。",
+      "Overlap must fit both accepted totals. The union cannot exceed recorded time.",
+    ],
+    volume: ["最多一千万分钟或九千万秒。", "Limit 10 million minutes or 90 million seconds."],
+    money: [
+      "检查金额。小时价至多 100,000，开工与周转金额至多 100,000,000。非负、最多两位小数，验收报价须大于零。",
+      "Use nonnegative amounts up to 100,000 per hour or 100,000,000 for setup and buffer, with up to two decimals. Price must be positive.",
+    ],
+    lag: ["回款天数为 0 至 365 的整数。", "Use a payment delay from 0 to 365 whole days."],
+  };
+  return (
+    (x.line ? l("第 " + x.line + " 行 · ", "Line " + x.line + " · ") : "") +
+    l(...(errors[x.code] || ["未能读取或计算。", "Could not read or compute."]))
+  );
+}
+function ledger() {
+  const first =
+    example && rule === "a" && JSON.stringify(args) === JSON.stringify(blank())
+      ? l(
+          "一单能赚 <em>840</em>，<br>第 4 天却没钱了？",
+          "Earn <em>840</em> on the job.<br>Run out on day 4?",
+        )
+      : l("试采之后，<em>要扩量吗？</em>", "After a pilot, <em>scale up?</em>");
+  main.innerHTML = `<div class="leadblock">${heading(l("试采账本 / 本地计算", "TRIAL LEDGER / OFFLINE"), first, example ? l("六天的虚构订单。按在场时间付钱，按验收时间收钱。切换验收规则，再把回款从 14 天改成 2 天。", "A fictional six-day order. Pay for time worked. Get paid for time accepted. Switch the rule, then try a 2-day payment delay.") : l("下方为本次在浏览器内打开的汇总时长。请先核对单价、成本、付款口径和天数。", "This tab is using your duration totals. Check price, costs, timing and payment assumptions."))}
+ <div class="actions tools"><label class="btn file">${l("用自己的 CSV", "Open CSV")}<input type="file" id="file" accept=".csv,text/csv"></label><button class="text" id="sample">↓ ${l("示例", "Example")} CSV</button><button class="text" id="cuts">↓ ${l("区间模板", "Intervals")} CSV</button><button class="text" id="reset">${l("清空并还原", "Reset")} ↺</button></div></div>
+ <div id="notice" role="alert"></div>
+ <div class="paper topcard">
+ <div class="bar"><span id="tag" class="pill">${example ? l("虚构示例", "Fictional example") : l("本地数据", "Local totals")}</span><div class="actions"><button class="choice" data-rule="a">${l("规则 A", "Rule A")}</button><button class="choice" data-rule="b">${l("规则 B", "Rule B")}</button></div></div>
+ <div id="dash" aria-live="polite"></div>
+ <div class="delay"><strong>${l("回款间隔", "Paid after")}</strong>${[0, 2, 7, 14, 30].map((x) => `<button class="choice" data-delay="${x}">${x} ${l("天", "d")}</button>`).join("")}</div>
+ <div class="financial">${Object.keys(args)
+   .map(
+     (k, i) =>
+       `<label>${l(["每验收小时收入", "每计薪小时人力", "每计薪小时杂费", "开工前一次支出", "可用周转金", "回款间隔（天）"][i], ["Per accepted h", "Labor / paid h", "Other / paid h", "Upfront cost", "Cash available", "Delay (days)"][i])}<input type="text" id="${k}" autocomplete="off" inputmode="${k === "lag" ? "numeric" : "decimal"}" maxlength="14"></label>`,
+   )
+   .join("")}</div>
+ <p class="muted">${l("金额统一用同一币种。第 0 天付开工费，此后每个工作日先付全部当日费用，再收当日到期款。回款从记录当天算。只含列出的直接成本，不含税费、融资、坏账或其他费用。", "Use one currency. Setup on day 0. Pay each day's costs before collecting receipts due that day. Delay runs from each work day. Only the listed costs count. No taxes, financing, defaults or other expenses.")}</p>
+ </div>
+ <div id="detail"></div>
+ <article class="paper"><div class="bar"><h2>${l("一行一批", "One row per batch")}</h2><span id="rows"></span></div>
+ <p>${l("同一批记录用两套规则判断。可直接改数或在顶部导入 CSV。下表的时长单位为", "Review the same work under two rules. Edit directly or open a CSV above. Time unit in table")} <b>${unitName()}</b></p>
+ <div id="sheet"></div><div class="actions"><button id="more" class="choice">+ ${l("加一行", "Add row")}</button><button id="save" class="text">↓ ${l("当前记录", "Current rows")} CSV</button></div>
+ <details id="instructions"><summary>${l("字段、限制和隐私", "Columns, limits and privacy")}</summary><code>${T.HEADER}<br>1,600,540,420,330,280<br>${T.SECOND}<br>1,600,540,420,330,280</code>
+ <p>${l("首列为相对工作日编号 1–3650，可重复。后面按表头统一用分钟或秒，依次是计薪、录下、按 A 接受、按 B 接受、两种规则接受的同一段时间。若只有一套规则且知道接受时长，最后三列都填这一数值。若有两套规则但不知道交集，不能假定是较小者。", "Day is a relative work day 1–3,650. Multiple rows per day are fine. Then give paid, recorded, accepted A, accepted B and accepted by both on the same intervals, in minutes or seconds, as specified in the header. With one known rule repeat its accepted minutes in the last three columns. With two rules you must know the overlap.")}</p>
+ <p>${l("也可以读区间模板。每个独立批次用唯一的 B 加正整数编号，每行重复工作日、整批计薪秒数和记录秒数。A 或 B 的通过区间包含起点、不含终点。相同批次内自动合并重叠区间，再取交集。两边都无通过片段时只填一行 none,0,0。导出仅保留汇总秒数。", "You can also open the intervals template. Use one B plus a positive integer per unique batch. Repeat day, paid seconds and recorded seconds on each row. A and B ranges include the start and exclude the end. Overlap is merged within a batch. If neither rule accepts anything use one none,0,0 row. Export retains only totals in seconds.")}</p><p>${l("请先去掉重叠录制和多机位重复计数。假设记录分钟数不超过计薪分钟数。仅接受整数、UTF-8、无引号或空格。最多 5,000 行，500 KB，合计 1,000 万计薪分钟或 9,000 万计薪秒。输入不上传，不储存到浏览器。公开托管服务会收到常规访问请求。敏感数据请使用下载的单文件离线计算。", "Deduplicate overlap and simultaneous camera views first. Recorded minutes must fit paid minutes. Use whole numbers, UTF-8 without quotes or spaces. Limit 5,000 rows, 500 kB and ten million paid minutes or 90 million paid seconds. Inputs stay in tab memory. Hosted visits have normal request logs. For sensitive work use the downloaded HTML offline.")}</p>
+ </details></article>
+ <aside class="under"><div><b>${l("同一批 50,592 条模型判断，改规则影响多大？", "What changes across 50,592 model judgments?")}</b><p>${l("独立的公开数据复算，不使用你的账本。", "A separate replay with public data. Your workbook stays separate.")}</p></div><a class="btn" href="#study-${l("zh", "en")}">${l("看实测", "See study")} ↗</a></aside>`;
+  for (const k of Object.keys(args)) {
+    const x = $("#" + k);
+    x.value = args[k];
+    x.oninput = () => {
+      args[k] = x.value;
+      update();
+    };
+  }
+  bindAll("[data-rule]", (el) => {
+    rule = el.dataset.rule;
+    update();
+  });
+  bindAll("[data-delay]", (el) => {
+    args.lag = el.dataset.delay;
+    $("#lag").value = args.lag;
+    update();
+  });
+  bind("#cuts", () => download("cuts.csv", db.cuts));
+  bind("#sample", () => download("example.csv", db.example));
+  bind("#reset", () => {
+    seq++;
+    book = T.parse(db.example);
+    args = blank();
+    page = 0;
+    rule = "a";
+    example = true;
+    ledger();
+    scrollTo(0, 0);
+  });
+  bind("#more", () => {
+    if (book.length >= 5000) return;
+    book.push({
+      day: Math.min(3650, 1 + Math.max(0, ...book.map((x) => Number(x.day) || 0))),
+      paid: book.seconds ? 3600 : 60,
+      recorded: 0,
+      a: 0,
+      b: 0,
+      both: 0,
+    });
+    editBook();
+    page = Math.floor((book.length - 1) / 10);
+    sheet();
+    update();
+  });
+  bind("#save", () => {
+    if (!$("#save").disabled) download("inputs.csv", T.csv(book));
+  });
+  $("#file").onchange = async (e) => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    const token = ++seq;
+    try {
+      if (f.size > T.MAX) throw new T.Invalid("size");
+      const v = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
+        await f.arrayBuffer(),
+      );
+      if (seq !== token) return;
+      book = globalThis.Segments.load(v);
+      example = false;
+      page = 0;
+      ledger();
+    } catch (err) {
+      if (seq !== token) return;
+      $("#notice").textContent = issue(err) + l(" 仍显示之前的数据。", " Previous rows retained.");
+    }
+  };
+  sheet();
+  update();
+}
+function editBook() {
+  seq++;
+  if (!example) return;
+  example = false;
+  $("#tag").textContent = l("已编辑", "Edited");
+  $(".leadblock .intro h1").innerHTML = l(
+    "试采之后，<em>要扩量吗？</em>",
+    "After a pilot, <em>scale up?</em>",
+  );
+  $(".leadblock .intro p").textContent = l(
+    "正在对比编辑后的时长。输入仅保存在本页内存。",
+    "Comparing edited times. Values stay in this tab.",
+  );
+}
+function sheet() {
+  const count = Math.ceil(book.length / 10);
+  page = Math.min(count - 1, Math.max(page, 0));
+  const head = l(
+    ["天", "计薪", "录下", "A 通过", "B 通过", "都通过"],
+    ["Day", "Paid", "Rec", "A", "B", "Both"],
+  );
+  $("#rows").textContent = book.length + l(" 批", " batches");
+  $("#sheet").innerHTML =
+    `<div class="editor"><div class="labels">${head.map((a) => `<b>${a}</b>`).join("")}<span></span></div>${book
+      .slice(10 * page, 10 * page + 10)
+      .map((x, j) => {
+        const i = page * 10 + j;
+        return `<div class="batch">${["day", "paid", "recorded", "a", "b", "both"].map((k, h) => `<label><span>${head[h]}</span><input type="text" maxlength="8" inputmode="numeric" autocomplete="off" data-i="${i}" data-k="${k}" aria-label="${head[h]} · ${i + 1}"></label>`).join("")}<button class="choice" data-rm="${i}" ${book.length === 1 ? "disabled" : ""} aria-label="${l("删掉第 ", "Remove ")}${i + 1}${l(" 行", "")}">×</button></div>`;
+      })
+      .join(
+        "",
+      )}</div>${count > 1 ? `<div class="actions steps"><button id="prev" class="choice" ${!page ? "disabled" : ""}>←</button>${page + 1} / ${count}<button id="next" class="choice" ${page + 1 === count ? "disabled" : ""}>→</button></div>` : ""}<div id="msg" role="alert"></div>`;
+  for (const x of document.querySelectorAll("[data-i]")) {
+    const { i, k } = x.dataset;
+    x.value = book[i][k];
+    x.oninput = () => {
+      editBook();
+      book[i][k] = x.value;
+      update();
+    };
+  }
+  bindAll("[data-rm]", (el) => {
+    if (book.length > 1) {
+      book.splice(+el.dataset.rm, 1);
+      editBook();
+      sheet();
+      update();
+    }
+  });
+  bind("#prev", () => {
+    page--;
+    sheet();
+    update();
+  });
+  bind("#next", () => {
+    page++;
+    sheet();
+    update();
+  });
+  $("#more").disabled = book.length >= 5000;
+}
+
+function three(parts) {
+  return `<div class="tri">${parts.map(([label, v, col = ""]) => `<div><b class="${col}">${v}</b>${label}</div>`).join("")}</div>`;
+}
+function graph(ledger, o) {
+  const rows = ledger.events,
+    W = 640,
+    H = 170,
+    plotW = W - 18,
+    plotH = H - 20;
+  const points = rows.flatMap((e) => [
+    [e.day, e.before + o.buffer],
+    [e.day, e.after + o.buffer],
+  ]);
+  const max = Math.max(6000, o.buffer, ...points.map((x) => x[1])),
+    min = Math.min(0, ...points.map((x) => x[1])),
+    end = rows.at(-1).day;
+  const sx = (d) => 9 + (d / end) * plotW,
+    sy = (y) => 10 + (plotH * (max - y)) / (max - min),
+    f = (x) => x.toFixed(2);
+  let path = `M9 ${f(sy(o.buffer))}`;
+  for (const [day, v] of points) path += `H${f(sx(day))}V${f(sy(v))}`;
+  const bottom = sy(o.buffer - ledger.peak),
+    zero = sy(0);
+  return `<div class="chartbox"><div class="bar"><span>${l("周转金余额", "Remaining cash")}</span><b>${l("最低 ", "Low ")}${amount(o.buffer - ledger.peak)}</b></div>
+ <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${l("每天先付款后的余额变化", "Cash after each payment and receipt")}">
+ <rect x="0" y="${f(zero)}" width="640" height="${f(H - zero)}" fill="#61393d" opacity=".65"/>
+ <path d="M0 ${f(zero)}H640" stroke="#ffb483" stroke-dasharray="6 5" stroke-width="2"/>
+ <path d="${path}" stroke="#d9fa80" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/>
+ <circle cx="${f(sx(ledger.peakDay))}" cy="${f(bottom)}" r="6" fill="#ffb483" stroke="#1d2331" stroke-width="2"/>
+ </svg>
+ <div class="bar"><span>${when(0)}</span><span>${l("虚线 = 0", "Dashed = 0")}</span><span>${when(end)}</span></div></div>`;
+}
+function update() {
+  for (const x of document.querySelectorAll("[data-rule]"))
+    x.setAttribute("aria-pressed", x.dataset.rule === rule);
+  for (const x of document.querySelectorAll("[data-delay]"))
+    x.setAttribute("aria-pressed", x.dataset.delay === args.lag);
+  const dash = $("#dash"),
+    detail = $("#detail");
+  dash.replaceChildren();
+  detail.replaceChildren();
+  $("#save").disabled = true;
+  $("#msg").textContent = "";
+  let z, o;
+  try {
+    const numeric = book.every((row) =>
+      Object.values(row).every((x) => /^\d{1,8}$/.test(String(x))),
+    );
+    if (!numeric)
+      throw new T.Invalid(
+        "row",
+        book.findIndex((row) => Object.values(row).some((x) => !/^\d{1,8}$/.test(String(x)))) + 2,
+      );
+    const fixed = T.parse(T.csv(book));
+    $("#save").disabled = false;
+    o = T.settings(args, !!book.seconds);
+    z = T.analyze(fixed, o);
+  } catch (err) {
+    $("#msg").textContent = dash.textContent = issue(err);
+    return;
+  }
+  if (example) {
+    $(".leadblock h1").innerHTML =
+      rule === "a" && JSON.stringify(args) === JSON.stringify(blank())
+        ? l(
+            "一单能赚 <em>840</em>，<br>第 4 天却没钱了？",
+            "Earn <em>840</em> on the job.<br>Run out on day 4?",
+          )
+        : l("换了条件，<br><em>这单能接吗？</em>", "New terms.<br><em>Take the order?</em>");
+  }
+  const x = z[rule],
+    c = x.ledger,
+    total = z.all;
+  const money = (v) => (v < 0 ? "loss" : "gain");
+  const lag =
+    x.maximumLag < 0
+      ? l("当日收也不足", "Even same-day falls short")
+      : x.maximumLag === 365
+        ? l("至少 365 天", "365+ days")
+        : x.maximumLag + l(" 天", " days");
+  const go = x.contribution > 0,
+    short = c.gap > 0;
+  const message =
+    short && go
+      ? l(
+          "收入覆盖直接成本，但现有周转金撑不到收款。",
+          "Contribution is positive. Cash runs short before receipts.",
+        )
+      : short
+        ? l(
+            "资金有缺口，提早收钱也无法让这单产生正贡献。",
+            "Cash is short. Earlier payment alone cannot produce a positive contribution.",
+          )
+        : go
+          ? l(
+              "在给定假设下，收入覆盖直接成本，周转金也够。",
+              "These inputs cover both direct costs and timing.",
+            )
+          : l(
+              "周转金够用，收入仍未高于直接成本。",
+              "Cash covers the schedule, but revenue does not exceed direct costs.",
+            );
+  dash.innerHTML =
+    three([
+      [l("收款减直接成本", "Contribution"), signed(x.contribution), money(x.contribution)],
+      [l("最多需先垫", "Peak cash needed"), amount(c.peak)],
+      [l("首次超出周转金", "First shortfall"), when(c.miss), short ? "loss" : "gain"],
+    ]) +
+    `<div class="ledgerMain">${graph(c, o)}<div class="verdict"><b>${message}</b><dl><dt>${l("资金缺口", "Funding gap")}</dt><dd>${amount(c.gap)}</dd><dt>${l("能等多久", "Delay covered")}</dt><dd>${lag}</dd><dt>${l("保本单价 / 通过小时", "Break-even / accepted h")}</dt><dd>${x.minimumPrice === null ? l("无通过时长", "No hours") : priceDisplay(x.minimumPrice)}</dd></dl></div></div>`;
+  const compare = [
+    [l("验收通过小时", "Accepted hours"), (k) => hours(k.accepted)],
+    [l("占记录时长", "Of recorded time"), (k) => pct(k.accepted, total.recorded)],
+    [l("占计薪时长", "Of paid time"), (k) => pct(k.accepted, total.paid)],
+    [l("按规则可收", "Receivable"), (k) => amount(k.revenue)],
+    [l("直接成本", "Direct costs"), () => amount(total.cost)],
+    [l("收款减成本", "Contribution"), (k) => signed(k.contribution)],
+    [l("资金缺口", "Cash shortfall"), (k) => amount(k.ledger.gap)],
+  ];
+  const moved = [total.both, z.lost, z.gained, z.neither];
+  detail.innerHTML = `<div class="paper"><div class="sideBy"><div><div class="index">A → B</div><h2>${l("验收规则一换，<br>收入变 ", "Change in revenue<br>")}<span class="${money(z.change)}">${signed(z.change)}</span></h2>
+ <p>${l("计薪 ", "Paid ")}${hours(total.paid)} h · ${l("实际记录 ", "Recorded ")}${hours(total.recorded)} h</p>
+ <div class="band">${total.recorded ? moved.map((v, i) => `<i class="b${i}" style="width:${(100 * v) / total.recorded}%"></i>`).join("") : ""}</div>
+ <dl class="legend">${moved.map((v, i) => `<dt><i class="b${i}"></i>${l(["两边都通过", "只在 A 通过", "只在 B 通过", "两边都没过"][i], ["Both rules", "A only", "B only", "Neither"][i])}</dt><dd>${hours(v)} h</dd>`).join("")}</dl></div>
+ <div class="tbl"><table><thead><tr><th>${l("按同一批记录", "Same work")}</th><th>A</th><th>B</th></tr></thead><tbody>${compare.map(([s, v]) => `<tr><td>${s}</td><td>${v(z.a)}</td><td>${v(z.b)}</td></tr>`).join("")}</tbody></table></div></div>
+ <div class="divide"><h3>${l("签单前先核实", "Before agreeing terms")}</h3>
+ <ol><li>${l("每条数据的起止点由谁定？待复核、重采、设备归位和重复片段分别如何处理？", "Who defines start and stop? How do holds, retries, resets and duplicates count?")}</li>
+ <li>${l("新标准能否追溯到已交付的批次？保留带规则版本、批次和复核截止日的结算回执。", "Can a change apply retroactively? Keep a receipt with a batch reference, rule version and review deadline.")}</li>
+ <li>${l("周转金应从哪一天算？合同用交付日、验收日还是开票日？把中间等待一并计入回款间隔。", "When does the clock start? Include all time to review, invoice and pay in the delay.")}</li></ol>
+ <p class="muted">${l("按当前价格至少要通过 ", "At this price, break-even needs at least ")}<b>${num(x.requiredUnits)} ${unitName()}</b>${x.requiredUnits > total.recorded ? l("，已经超过本批全部录制时长。", " — more than all recorded time.") : l("。", ".")} ${l("结果按输入时间单位计算，金额显示到分，保本价向上取到分。可等待天数仅看周转金，最多试算到 365 天。", "Use whole minutes or whole seconds. Amounts display to cents. The break-even unit price rounds up. Delay tests liquidity through day 365 of lag, independently of profitability.")}</p><div class="actions"><button class="btn dark" id="cash">↓ ${l("每日收付明细", "Daily cash")} CSV</button><button class="text" id="print">${l("打印复核单", "Print review")}</button></div>
+ <p class="muted summary">${l("规则", "Rule")} ${rule.toUpperCase()} · ${l("每小时验收单价 / 人力 / 其他", "Hourly price / labor / other")} ${args.price} / ${args.labor} / ${args.extra} · ${l("开工", "Setup")} ${args.setup} · ${l("周转金", "Available")} ${args.buffer} · ${l("回款", "Delay")} ${args.lag} ${l("天", "days")} · ${book.length} ${l("批", "batches")}</p></div></div>`;
+  bind("#cash", () => download("ledger.csv", T.exportCSV(z, o)));
+  const pad = document.createElement("div");
+  pad.className = "pad";
+  for (const caption of l(
+    [
+      "规则版本及生效批次",
+      "验收回执、未计入原因与复核截止日",
+      "开票条件与最晚回款日",
+      "下一步与暂停条件",
+    ],
+    [
+      "Rule version and first affected batch",
+      "Acceptance receipt, hold reasons and review deadline",
+      "Invoice trigger and latest payment day",
+      "Next step and stop condition",
+    ],
+  )) {
+    const div = document.createElement("div");
+    div.textContent = caption;
+    pad.append(div);
+  }
+  detail.append(pad);
+  bind("#print", () => window.print());
+}
+
+const hrs = (f) => (f / 108000).toFixed(2);
+const names = {
+  opus: "Opus 4.8 → Opus 5",
+  opusAllOverlap: "Opus 4.8 → Opus 5 · " + l("放宽", "relaxed"),
+  commonOpus: "Opus 4.8 → Opus 5",
+  commonHaikuOld: "Haiku 4.5 → Opus 4.8",
+  commonHaikuNew: "Haiku 4.5 → Opus 5",
+  sameSamplesHaikuOld: "Haiku 4.5 → Opus 4.8",
+  sameSamplesHaikuNew: "Haiku 4.5 → Opus 5",
+};
+function analysisPage() {
+  main.innerHTML =
+    heading(
+      l("公开数据复算 / 假设计价", "PUBLIC REPLAY / HYPOTHETICAL PRICING"),
+      l(
+        "换一条验收规则，<br><em>91 组</em>从盈转亏。",
+        "A rule change puts<br><em>91 groups</em> in the red.",
+      ),
+      l(
+        "同一批机器人记录，比较按模型的「保留」标签和按至少 7 分计费。以 60% 的通过时长保本，954 个数据集有 91 个从正变负。数据集不是企业，研究没有真实收款。",
+        "Use the judge’s keep label or require a score of 7. At 60% break-even, 91 of 954 datasets move from positive to negative contribution. These are datasets. No real invoices were observed.",
+      ),
+    ) +
+    `<article class="paper">
+ <div class="index">01 / 50,592</div><h2>${l("同一轮判断，改一个条件", "Same judgments, different cutoff")}</h2><p>${l("主日志有 50,592 条有效判断，全部为每秒 30 帧。整段按计费或不计费处理。基准只认 keep，review 和 discard 暂时都不算。点分数选择另一条规则。", "The main journal has 50,592 valid judgments at 30 fps. Count a clip in full or hold it out. Rule A accepts keep. Review and discard earn nothing immediately. Choose a score cutoff for B.")}</p>
+ <div class="actions cutoffs">${[5, 6, 7, 8, 9].map((v) => `<button class="choice" data-score="${v}">≥ ${v}</button>`).join("")}</div>
+ <div id="counts" aria-live="polite"></div>
+ <div class="actions"><button class="text" id="comparisons">↓ ${l("规则对照", "Score comparison")} CSV</button></div>
+ </article>
+ <article class="paper"><div class="index">02 / 954</div><h2>${l("多少批次会改变决定？", "How many change sign?")}</h2>
+ <p>${l("这一步固定比较 keep 和至少 7 分。主日志按原始数据集分组，保留至少 5 条有效判断的 954 组。假设计薪时长与记录时长相等，每通过一小时收入 40。只改变每计薪小时成本。", "Here B is fixed at 7. Use the 954 source datasets with at least 5 valid records in the main journal. Assume paid time equals recorded time and revenue is 40 per accepted hour. Vary the paid-hour cost.")}</p>
+ <div class="actions cutoffs">${[50, 60, 70, 80, 90].map((v) => `<button class="choice" data-rate="${v}">${v}%</button>`).join("")}</div><section id="cross" aria-live="polite"></section><div class="actions"><button class="text" id="decisions">↓ ${l("全部分组", "Group counts")} CSV</button></div>
+ </article>
+ <article class="paper"><div class="index">03 / 621</div><h2>${l("多试 5 条，能少看错几次？", "Does a larger pilot help?")}</h2>
+ <p>${l("主日志中至少有 20 条的 621 组。按轨迹编号排序，先用前 5 条、再用前 10 条判断是否扩量。两次都拿第 11 条起的相同记录复核，只有正贡献才扩量。编号不一定是时间顺序。", "Take the 621 groups with at least 20 records. Sort by episode index. Decide using the first 5, then 10. Test both on the same records starting at position 11. Expand only if contribution is positive. Index order need not match time.")}</p>
+ <div class="actions cutoffs"><button class="choice" data-trial="keep">Keep</button><button class="choice" data-trial="seven">${l("评分", "Score")} ≥ 7</button></div>
+ <div id="pilot" aria-live="polite"></div><div class="actions"><button class="text" id="held">↓ ${l("同一留出集", "Same holdout")} CSV</button><button class="text" id="trials">↓ ${l("其他切分", "Other splits")} CSV</button></div></article>
+ <article class="paper"><div class="index">04 / 219</div><h2>${l("两个评审真的看了同样的东西？", "Did the judges see the same inputs?")}</h2>
+ <p>${l("两个 Opus 试验日志有 1,894 条重合，1,675 条的抽帧数不同。只留下相同任务、相机、长度、采样数、图像尺寸上限和提示版本的 219 条。相同采样数不能证明采样位置和像素相同。", "The two Opus pilot journals overlap on 1,894 valid episodes. Sample counts differ for 1,675. The 219 strict pairs match on task, cameras, length, sample count, image limit and prompt version. Frame positions and pixel identity remain unverified.")}</p>
+ <select id="journal" aria-label="${l("选择日志", "Choose journals")}">${Object.keys(names)
+   .map(
+     (k) =>
+       `<option value="${k}">${k.startsWith("common") ? l("三方共同 · ", "All three · ") : k === "opusAllOverlap" ? l("放宽 · ", "Relaxed · ") : l("严格 · ", "Strict · ")}${names[k].split(" · ")[0]}</option>`,
+   )
+   .join("")}</select>
+ <div id="judge"></div><p class="muted">${l("这些名字照录自数据作者的日志。没有官方模型核验或人的正确答案。试验每个数据集最多两条，不能做原计划的五条起分组比较。", "Model names come from journal entries. No official model verification or human ground truth. Each pilot group has at most two episodes, too few for the planned five-record comparison.")}</p>
+ </article>
+ <aside class="under"><div><b>${l("哪些结论不能推？", "Limits")}</b><p>${l("数据在进入日志前已经过筛。20 条全程未得到有效判断，未计成失败。试验和主日志不混用，附表另列合并结果。结论对应这批数据与假设规则，不能预测收款、客户需求、模型准确率或未来的回报。", "Pre-filtered data. Twenty unresolved episodes are excluded, with separate pooled counts in the downloads. Results describe these journals under illustrative rules. They cannot predict payments, demand, model accuracy or future returns.")}</p>
+ <p><a href="${dataCard}">Community Curated v0</a> · <a href="${source}/blob/main/terms/protocol.md">${l("原始计划", "Initial protocol")}</a> · <a href="${source}/blob/main/terms/extension.md">${l("追加分析", "Extension")}</a></p></div>
+ <a class="btn" href="#${l("zh", "en")}">${l("试算账本", "Open ledger")} ↗</a></aside>`;
+  bindAll("[data-rate]", (el) => {
+    rate = +el.dataset.rate;
+    computeThreshold();
+  });
+  bindAll("[data-score]", (el) => {
+    score = +el.dataset.score;
+    computeCounts();
+  });
+  bindAll("[data-trial]", (el) => {
+    trial = el.dataset.trial;
+    computeThreshold();
+  });
+  $("#journal").value = detail;
+  $("#journal").onchange = (e) => {
+    detail = e.target.value;
+    judge();
+  };
+  for (const id of ["decisions", "comparisons", "trials", "held"]) {
+    bind("#" + id, () => download(id + ".csv", recordsCsv(db[id])));
+  }
+  computeCounts();
+  computeThreshold();
+  judge();
+}
+function select(attr, value) {
+  document
+    .querySelectorAll("[data-" + attr + "]")
+    .forEach((x) => x.setAttribute("aria-pressed", x.dataset[attr] === String(value)));
+}
+function computeCounts() {
+  select("score", score);
+  const r = db.comparisons.find((x) => x.scope === "full" && x.threshold === score);
+  const sum = (s) => ["inIn", "inOut", "outIn", "outOut"].reduce((a, k) => a + r[k + s], 0);
+  const a = r.inInFrames + r.inOutFrames,
+    b = r.inInFrames + r.outInFrames;
+  $("#counts").innerHTML =
+    three([
+      ["A · Keep", pct(a, sum("Frames"))],
+      ["B · ≥ " + score, pct(b, sum("Frames"))],
+      [
+        l("净变化 / 小时", "Net change / h"),
+        (b > a ? "+" : "") + hrs(b - a),
+        b < a ? "loss" : "gain",
+      ],
+    ]) +
+    `<p class="muted">${l("百分比按记录时长计算，合计 ", "Shares are duration-weighted. Total ")}${hrs(sum("Frames"))} h</p>
+ <div class="tbl"><table><thead><tr><th>${l("计入哪边", "Accepted by")}</th><th>${l("条数", "Episodes")}</th><th>${l("小时", "Hours")}</th></tr></thead><tbody>${["inIn", "inOut", "outIn", "outOut"].map((k, i) => `<tr><td>${l(["两边", "只在 A", "只在 B", "两边都不"][i], ["Both", "A only", "B only", "Neither"][i])}</td><td>${num(r[k + "Episodes"])}</td><td>${hrs(r[k + "Frames"])}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function computeThreshold() {
+  select("rate", rate);
+  select("trial", trial);
+  const c = db.decisions.find((x) => x.policy === "full-all" && x.rate === rate);
+  const b = ["P", "Z", "N"];
+  const label = (i) => l(["正", "持平", "负"][i], ["Positive", "Zero", "Negative"][i]);
+  $("#cross").innerHTML =
+    `<p>${l("每计薪小时成本 ", "Cost per paid hour ")}<b>${rate * 0.4}</b> · ${l("通过 ", "Break-even ")}${rate}%${l(" 保本。", "")}</p>
+ <div class="tbl"><table><thead><tr><th>A ↓ / B →</th>${b.map((k, i) => `<th>${label(i)}</th>`).join("")}</tr></thead><tbody>${b.map((k, i) => `<tr><td>${label(i)}</td>${b.map((y) => `<td class="${k === "P" && y === "N" ? "mark" : ""}">${num(c[k + y + "Groups"])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+ <p>${l("正转负的 ", "The ")}<b>${c.PNGroups}</b>${l(" 组含全部记录时长 ", " groups moving from positive to negative contain ")}${hrs(c.PNFrames)} h${l("。这段时间包含通过和未通过的记录。", " of work across all outcomes.")}</p>`;
+  const y = db.held.find((x) => x.rule === trial && x.rate === rate);
+  const fixed = y.YNNGroups + y.NYYGroups,
+    broken = y.YNYGroups + y.NYNGroups;
+  $("#pilot").innerHTML =
+    `<p>${l("沿用上面的 ", "Using ")}${rate}%${l(" 保本线。把原先看错的改对 ", " break-even. Corrected ")}<b>${fixed}</b>${l(" 组，同时又把原先对的改错 ", ", introduced ")}<b>${broken}</b>${l(" 组。", " new errors.")}</p>
+ <div class="tbl"><table><thead><tr><th>${l("用多少条试采", "Pilot size")}</th><th>${l("5 条", "5")}</th><th>${l("10 条", "10")}</th></tr></thead>
+ <tbody><tr><td>${l("误扩量", "False expansion")}</td><td>${y.YYNGroups + y.YNNGroups}</td><td>${y.YYNGroups + y.NYNGroups}</td></tr>
+ <tr><td>${l("错过正贡献", "Missed upside")}</td><td>${y.NYYGroups + y.NNYGroups}</td><td>${y.YNYGroups + y.NNYGroups}</td></tr>
+ <tr><td>${l("误扩涉及小时", "False expansion h")}</td><td>${hrs(y.YYNFrames + y.YNNFrames)}</td><td>${hrs(y.YYNFrames + y.NYNFrames)}</td></tr></tbody></table></div>`;
+}
+function judge() {
+  const data = db.p.pilots[detail],
+    labels = ["keep", "review", "discard"],
+    m = data.matrix;
+  const up = m.review.keep[1] + m.discard.keep[1],
+    down = m.keep.review[1] + m.keep.discard[1];
+  $("#judge").innerHTML =
+    three([
+      [l("配对记录", "Paired episodes"), num(data.n)],
+      [l("新增分钟", "New minutes"), (up / 1800).toFixed(2)],
+      [l("失去分钟", "Lost minutes"), (down / 1800).toFixed(2)],
+    ]) +
+    `<p class="muted">${detail === "opusAllOverlap" ? l("这行保留采样数不同的记录，只作敏感性分析。", "Relaxed pairs include unequal sampling. Sensitivity analysis only.") : l("限采样数相同。", "Same sample count only.")}</p>
+ <div class="tbl"><table><thead><tr><th>1 ↓ / 2 →</th>${labels.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${labels.map((a) => `<tr><td>${a}</td>${labels.map((b) => `<td class="${a === b ? "diag" : ""}">${m[a][b][0]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+window.addEventListener("hashchange", show);
+show();
+
+})();</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+Trial Ledger · Can It Ship?
+Original software and documentation by tryu-ai, 2026. Apache License 2.0.
+Developed with AI assistance. No affiliation or endorsement.
+
+Derived counts and durations from mcobzarenco, Community Curated v0 (2026),
+Apache-2.0. Dataset contributor attribution remains with the original
+LeRobot community contributors. The data card attributes annotations to
+Anthropic models. All model names are journal labels.
+https://huggingface.co/datasets/mcobzarenco/community_curated_v0/tree/a9f652f4df65eb096ba9f96d325e27a3a089cb06
+https://github.com/huggingface/lerobot
+
+Changes made in December 2026
+We read selected curation journals, distinguished failed attempts from
+judgments, paired compatible records, evaluated hypothetical acceptance
+policies and summarized break-even classifications. Only aggregate counts,
+frame totals and analysis code are included. No videos, task text, user
+names, unaggregated records or raw judgments distributed. Original
+demonstrations remain the work of their respective creators.
+The day-by-day business example is fictitious and separate from this study.
+For both the source license and original software see ../LICENSE.

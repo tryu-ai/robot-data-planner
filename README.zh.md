@@ -2,7 +2,7 @@
 
 **手里有多少能交？还差多少？拿到限量报价之后，怎么买最便宜？**
 
-[先玩 15 秒](https://tryu-ai.github.io/robot-data-planner/#zh) · [直接配单](https://tryu-ai.github.io/robot-data-planner/#plan-zh) · [看公开库存](https://tryu-ai.github.io/robot-data-planner/#study-zh) · [English](README.md)
+[先玩 15 秒](https://tryu-ai.github.io/robot-data-planner/#zh) · [直接配单](https://tryu-ai.github.io/robot-data-planner/#plan-zh) · [看公开库存](https://tryu-ai.github.io/robot-data-planner/#study-zh) · [试采账本](https://tryu-ai.github.io/robot-data-planner/terms/#zh) · [English](README.md)
 
 假设有 80 条分别过检的轨迹，每个场地、每个采集员都不能超过交付量的 40%。两条限制分开算都能交 66 条。[这张库存表](tiny.csv)同时满足两条限制时，**一条都交不了**。因为所有记录都来自场地 S3 或采集员 C1，两者的总额度最多只有 80%。挑对组合补采 10 条，就能交满 50 条。
 
@@ -11,6 +11,8 @@
 1. **最多能承诺多少。** 交付总量变化，两种上限同步变化。导出现货最大交付量和一份取货清单。
 2. **给定数量能不能交。** 按订单总量重算上限，尽量多用库存。假设可以自由安排补采，算至少要新增多少条。
 3. **给定报价怎么买。** 输入每个组合独立可供的数量和单价，重新分配库存并求最低总价。可能多买几条反而便宜。配不齐会显示差额，不导出未完成的采购清单。
+
+**按通过的小时数结算？** [试采账本](terms/README.zh.md)能在同一批录制上对比新旧验收规则，算直接收支与首次回款前的资金缺口。另用 [50,592 条公开判断](terms/STUDY.md)看换规则的影响。
 
 ## 65,000 条的假设订单
 
