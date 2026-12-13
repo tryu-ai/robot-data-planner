@@ -73,7 +73,7 @@ function render() {
   $("#locale").innerHTML =
     `<a lang="${lang("en", "zh")}" href="#${section ? section + "-" : ""}${lang("en", "zh")}">${lang("EN", "中文")}</a><a class="repo" href="${source}" rel="noreferrer">GitHub ↗</a>`;
   $("#footer").innerHTML =
-    `<div><b>Can It Ship?</b> &nbsp; · &nbsp; ${lang("机器人数据交付实验", "An experiment in robot data delivery")}</div><div><a href="https://tryu-ai.github.io/robot-data-planner/terms/${slug("")}">${lang("试采账本", "Trial Ledger")} ↗</a> &nbsp; <a href="${source}/blob/main/STUDY.md">${lang("方法与边界", "Methods")}</a> &nbsp; <a href="${source}">GitHub ↗</a></div>`;
+    `<div><b>Can It Ship?</b> &nbsp; · &nbsp; ${lang("机器人数据交付实验", "An experiment in robot data delivery")}</div><div><a href="https://tryu-ai.github.io/robot-data-planner/terms/index.html${slug("")}">${lang("试采账本", "Trial Ledger")} ↗</a> &nbsp; <a href="${source}/blob/main/STUDY.md">${lang("方法与边界", "Methods")}</a> &nbsp; <a href="${source}">GitHub ↗</a></div>`;
   if (section === "study") study();
   else if (section === "plan") planner();
   else puzzle();
@@ -322,7 +322,7 @@ function planner() {
  <p>${lang("每行是一份独立可叠加的报价，依次是两个代号、最多可买数（正整数，至多十亿）、单价（整数 1 至 999,999）。不含起订量、固定成本、折扣或跨行共享产能。已持有库存的新增成本为零。各行应互不重叠，1,000 行、64 KB 以内。", "Every row adds independent supply. After the two aliases give a limit (1–1 billion) and unit price (1–999,999), both integers. No order minimums, setup costs, discounts or shared capacity. Stock has zero incremental cost. Avoid overlapping offers. At most 1,000 rows and 64 kB.")}</p></details>
  <section id="value" aria-live="polite"></section></div>
  <aside class="under"><div><b>${lang("适用范围", "Scope")}</b><p>${lang("只考虑两项占比。不能判断素材的质量、重复、权利、实际交期或买方是否收货。每条记录须等权。请独立核验后再决策。", "Only two share caps on equally weighted records. Check quality, duplication, rights, lead time and buyer acceptance separately before making decisions.")}</p></div>${link("study", lang("看案例", "Study"), "light")}</aside>
- <aside class="under"><div><b>${lang("按验收时长结算？","Paid only for accepted hours?")}</b><p>${lang("录制、验收、计薪分开算。看看换规则后还能赚多少，第一笔回款前差多少钱。","Compare accepted hours with paid time. Check costs and the gap before the first receipt.")}</p></div><a class="btn" href="https://tryu-ai.github.io/robot-data-planner/terms/${slug("")}">${lang("试采账本", "Trial Ledger")} ↗</a></aside>`;
+ <aside class="under"><div><b>${lang("按验收时长结算？","Paid only for accepted hours?")}</b><p>${lang("录制、验收、计薪分开算。看看换规则后还能赚多少，第一笔回款前差多少钱。","Compare accepted hours with paid time. Check costs and the gap before the first receipt.")}</p></div><a class="btn" href="https://tryu-ai.github.io/robot-data-planner/terms/index.html${slug("")}">${lang("试采账本", "Trial Ledger")} ↗</a></aside>`;
   for (const id of ["p", "q", "k"]) {
     const node = $("#" + id);
     node.value = input[id];

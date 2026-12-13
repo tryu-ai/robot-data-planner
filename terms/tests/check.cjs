@@ -190,3 +190,108 @@ test("1,000 interval sets against independent one-second bitsets", () => {
     assert.deepEqual(S.reduce(items.reverse()), r);
   }
 });
+
+test("single final receipt, fixed advance, day conversion and refund", () => {
+  const final = (advance, lag = "0") => T.analyze(rows, terms({ mode: "final", lag, advance }));
+  const now = final("0"),
+    later = final("0", "2");
+  assert.equal(now.a.ledger.gap, 4240 * 6000);
+  assert.equal(now.a.maximumLag, -1);
+  assert.equal(now.a.minimumAdvance, 424000);
+  assert.deepEqual([now.a.minimumBlockPrice, now.b.minimumBlockPrice], [16500, 21000]);
+  assert.equal(now.a.ledger.events.length, 7);
+  assert.equal(now.a.ledger.events.at(-1).income, 10080 * 6000);
+  assert.equal(later.a.ledger.events.at(-1).day, 8);
+  assert.equal(later.a.ledger.peak, now.a.ledger.peak);
+  assert.equal(final("4239.99").a.ledger.gap, 60);
+  const exact = final("4240", "365");
+  assert.deepEqual(
+    [exact.a.maximumLag, exact.b.maximumLag, exact.b.ledger.peak],
+    [365, 365, 5000 * 6000],
+  );
+  assert.equal(exact.b.contribution, -1320 * 6000);
+  assert.equal(
+    T.exportCSV(final("4240", "2"), terms({ mode: "final", advance: "4240", lag: "2" })),
+    read("final.csv"),
+  );
+  const excess = final("8800", "2");
+  assert.equal(excess.b.refund, 880 * 6000);
+  assert.equal(excess.a.refund, 0);
+  assert.equal(excess.b.ledger.events.at(-1).out, excess.b.refund);
+  assert.equal(excess.b.ledger.events[0].before, 0);
+  assert.equal(excess.b.ledger.events[0].after, 8200 * 6000);
+  assert.equal(excess.b.ledger.peak, 1320 * 6000);
+  assert.equal(excess.b.ledger.final, now.b.ledger.final);
+  assert.throws(() => terms({ mode: "typo" }), T.Invalid);
+  assert.throws(() => terms({ mode: "daily", advance: "1" }), T.Invalid);
+  assert.throws(() => terms({ mode: "final", advance: "-1" }), T.Invalid);
+  const noIncome = T.analyze(
+    T.parse(T.SECOND + "\n3650,90000000,1,1,0,0"),
+    T.settings(
+      {
+        ...defaults,
+        mode: "final",
+        advance: "100000000",
+        setup: "100000000",
+        labor: "100000",
+        extra: "100000",
+      },
+      true,
+    ),
+  );
+  assert.equal(noIncome.b.minimumBlockPrice, null);
+  assert.equal(
+    BigInt(noIncome.a.minimumBlockPrice),
+    ((10000000000n * 3600n + 20000000n * 90000000n) * 9n) / 2n,
+  );
+  assert.equal(noIncome.b.ledger.peak, noIncome.all.cost);
+  assert.equal(noIncome.b.ledger.events.at(-1).day, 3664);
+});
+test("1,500 final settlements vs an independent cash walk, with and without seconds", () => {
+  let x = 387;
+  const r = (n) => (x = (Math.imul(x, 1664525) + 1013904223) >>> 0) % n;
+  for (let i = 0; i < 1500; i++) {
+    const d = Array.from({ length: r(17) + 1 }, () => {
+      const paid = r(567) + 1,
+        recorded = r(paid + 1),
+        a = r(recorded + 1);
+      return { paid, recorded, a, b: recorded - a, both: 0, day: r(26) + 1 };
+    });
+    if (i % 2 === 0) d.seconds = true;
+    const o = T.settings(
+      {
+        ...defaults,
+        mode: "final",
+        advance: (r(250000) / 100).toFixed(2),
+        buffer: (r(105000) / 100).toFixed(2),
+        lag: String(r(6)),
+      },
+      !!d.seconds,
+    );
+    const z = T.analyze(d, o);
+    for (const k of ["a", "b"]) {
+      let v = o.advance - o.setup,
+        low = Math.min(0, v),
+        first = v < -o.buffer ? 0 : null;
+      const end = Math.max(...d.map((v) => v.day)) + o.lag;
+      const earned = d.reduce((t, q) => t + q[k] * o.price, 0);
+      const debit = d.reduce((t, q) => t + (o.labor + o.extra) * q.paid, o.setup);
+      for (let point = 1; point <= end; point++) {
+        for (const w of d) if (w.day === point) v -= (o.labor + o.extra) * w.paid;
+        low = Math.min(v, low);
+        if (point === end) v += earned - o.advance;
+        low = Math.min(v, low);
+        if (first === null && low < -o.buffer) first = point;
+      }
+      assert.equal(z[k].ledger.peak, low === 0 ? 0 : -low);
+      assert.equal(z[k].ledger.final, earned - debit);
+      assert.equal(z[k].ledger.final, v);
+      assert.equal(z[k].ledger.miss, first);
+      assert.equal(z[k].maximumLag, first === null ? 365 : -1);
+      assert.equal(
+        z[k].ledger.events.reduce((v, q) => v + q.income - q.out, 0),
+        v,
+      );
+    }
+  }
+});

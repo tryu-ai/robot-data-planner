@@ -2,7 +2,7 @@
 
 **手里有多少能交？还差多少？拿到限量报价之后，怎么买最便宜？**
 
-[先玩 15 秒](https://tryu-ai.github.io/robot-data-planner/#zh) · [直接配单](https://tryu-ai.github.io/robot-data-planner/#plan-zh) · [看公开库存](https://tryu-ai.github.io/robot-data-planner/#study-zh) · [试采账本](https://tryu-ai.github.io/robot-data-planner/terms/#zh) · [English](README.md)
+[先玩 15 秒](https://tryu-ai.github.io/robot-data-planner/#zh) · [直接配单](https://tryu-ai.github.io/robot-data-planner/#plan-zh) · [看公开库存](https://tryu-ai.github.io/robot-data-planner/#study-zh) · [试采账本](https://tryu-ai.github.io/robot-data-planner/terms/index.html#zh) · [English](README.md)
 
 假设有 80 条分别过检的轨迹，每个场地、每个采集员都不能超过交付量的 40%。两条限制分开算都能交 66 条。[这张库存表](tiny.csv)同时满足两条限制时，**一条都交不了**。因为所有记录都来自场地 S3 或采集员 C1，两者的总额度最多只有 80%。挑对组合补采 10 条，就能交满 50 条。
 

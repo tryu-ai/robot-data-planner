@@ -1,6 +1,6 @@
 # Trial Ledger
 
-[Open the calculator](https://tryu-ai.github.io/robot-data-planner/terms/#en) · [Study review changes](https://tryu-ai.github.io/robot-data-planner/terms/#study-en) · [中文](README.zh.md) · [Plan new collection](../README.md)
+[Open the calculator](https://tryu-ai.github.io/robot-data-planner/terms/index.html#en) · [Study review changes](https://tryu-ai.github.io/robot-data-planner/terms/index.html#study-en) · [中文](README.zh.md) · [Plan new collection](../README.md)
 
 **Can a profitable pilot run out of cash before the first receipt?** Try the six-day example. Toggle the acceptance rule. Move the payment delay from 14 days to 2. Which problem disappears?
 
@@ -24,6 +24,14 @@ The [example](example.csv) is fictional. One currency throughout. Six days of 60
 
 This illustrates the difference between paid attendance, recorded time and accepted hours. That distinction is also described in [a report interviewing operators](https://www.jiemian.com/article/15322425.html). No real order, wage recommendation or industry conversion rate is assumed.
 
+### What if the buyer pays once?
+
+Try **One settlement** with no advance and a delay of zero. The first cash shortfall is still on day 4, and the peak gap is 4,240 even though the buyer settles on the day work ends. Select **Per day** at two days and both gaps disappear. The two receipt schedules have identical contribution.
+
+In the [one-settlement example](final.csv) 4,240 arrives before setup. Two days after the last work day, rule A yields 5,840 more or B yields 3,680 more. B still loses 1,320. Change the advance to 8,800 and B requires a refund of 880. If the same work were billed per 4.5 accepted hours, with fractions allowed, A qualifies for 56 units and B for 44. The respective unit prices covering all listed costs are 165 and 210.
+
+The 4.5-hour conversion and final payment are motivated by [one published procurement brief](https://www.hnhxzx.com/index.php?a=index&aid=11975&c=View&m=home). It provides for review after delivery and payment after acceptance subject to invoicing. [A different supplier describes an advance](https://mctechnologies.io/) on first custom collections. **None of the above prices, conditions, payment delays, refund rules or examples describe an actual deal.** Keep the workday count and the payment clock separate.
+
 ## CSV
 
 ```csv
@@ -39,7 +47,10 @@ UTF-8, exact unquoted header and nonnegative whole numbers, paid time positive. 
 
 ## What the calculation means
 
-- Pay setup on day 0. Each workday pay all labor and other listed costs before collecting any receipts due that day. Revenue for a day is received in full after the common delay, from 0 to 365 calendar days. Include all waiting, review and invoice time. A contract with a single end-of-project payment or variable milestones needs a different schedule.
+- Pay setup on day 0. Each workday pay all labor and other listed costs before collecting any receipts due that day. Revenue for a day is received in full after the common delay, from 0 to 365 calendar days. Include all waiting, review and invoice time. This is the default per-day mode.
+- In one-settlement mode, receive any fixed advance **before** paying setup. Enter cash available separately, excluding this advance. Settle on the last work day plus the delay, after all expenses that day. Pay back any advance above eligible revenue as a cash outflow on that date, assuming it is fully refundable. Day 0 in the export has opening balance zero before an advance and closes after setup. An advance does not change the price, earned amount or contribution. Costs and advance have the same 100,000,000 limit per non-hourly field. Use the same advance for both rules.
+- Without intermediate income, the peak cash need is the greater of zero, total cost less the advance, and total cost less revenue. Payment delay after work cannot reduce it. The minimum advance shown is the total cost short of the available buffer, rounded up to a cent and floored at zero. If the final balance would be negative, the screen warns that prepayment cannot fix it. A required amount can exceed the input limit. Variable milestones, retention and non-refundable deposits require a different model.
+- The 4.5-hour conversion illustrates fractional billing units. Enter price per **accepted hour**. The displayed per-unit break-even amount uses unrounded total costs divided by units, then rounds up to a cent. An hourly rate that cannot be represented in cents cannot be entered exactly.
 - Contribution is eligible revenue minus the listed direct costs across all work. It excludes any unlisted overhead, taxes, interest, cancellation, defaults and disputes. Zero is break-even. Estimated project balance starts at zero. Available cash adds the specified buffer.
 - Peak cash needed is the greatest cumulative deficit before a day's receipts, including setup. A shortfall is the amount beyond the buffer. Exactly zero available is allowed. The latest covered delay asks only whether cash is sufficient. A money-losing project can pass that test. With nonnegative receipts, postponing collection never improves the minimum balance.
 - Multiply integer minor units by whole minutes or seconds. Retain sixtieths or 3,600ths of a minor unit until display. Positive and negative ties display away from zero. Price to cover direct costs rounds up to the next minor unit. With positive cost and zero accepted minutes there is no finite break-even price. No guarantee of net income, contracting terms or available credit.

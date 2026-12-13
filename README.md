@@ -2,7 +2,7 @@
 
 **How many robot demonstrations can you actually deliver, and what is the cheapest way to fill the remaining order?**
 
-[Play for 15 seconds](https://tryu-ai.github.io/robot-data-planner/#en) · [Plan an order](https://tryu-ai.github.io/robot-data-planner/#plan-en) · [See the study](https://tryu-ai.github.io/robot-data-planner/#study-en) · [Trial Ledger](https://tryu-ai.github.io/robot-data-planner/terms/#en) · [中文](README.zh.md)
+[Play for 15 seconds](https://tryu-ai.github.io/robot-data-planner/#en) · [Plan an order](https://tryu-ai.github.io/robot-data-planner/#plan-en) · [See the study](https://tryu-ai.github.io/robot-data-planner/#study-en) · [Trial Ledger](https://tryu-ai.github.io/robot-data-planner/terms/index.html#en) · [中文](README.zh.md)
 
 **Paid by the accepted hour?** Compare two rules on the same recordings. Check costs and the cash gap before the first receipt in the [offline ledger](terms/README.md). Explore how the choice of rule changes eligibility across [50,592 public judgments](terms/STUDY.md).
 

@@ -1,6 +1,6 @@
 # If the acceptance rule changes, does the decision change?
 
-[Explore the counts](https://tryu-ai.github.io/robot-data-planner/terms/#study-en) · [中文导读](README.zh.md) · [Try an invented six-day order](https://tryu-ai.github.io/robot-data-planner/terms/#en)
+[Explore the counts](https://tryu-ai.github.io/robot-data-planner/terms/index.html#study-en) · [中文导读](README.zh.md) · [Try an invented six-day order](https://tryu-ai.github.io/robot-data-planner/terms/index.html#en)
 
 A robot data operator might pay for attendance but get paid only for footage a reviewer accepts. [A report interviewing operators](https://www.jiemian.com/article/15322425.html) motivated the question. Here we replay **two hypothetical rules applied to one set of machine judgments**. At an assumed break-even point of 60% of recorded duration, **91 of 954** eligible source datasets cross from positive to negative direct contribution. None cross the other way. These groupings have no known correspondence to invoices, customers or actual collection sites.
 

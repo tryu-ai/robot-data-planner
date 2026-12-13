@@ -60,8 +60,14 @@
   function settings(o, seconds = false) {
     const unit = seconds ? 3600 : 60;
     check(/^(?:0|[1-9]\d{0,2})$/.test(o.lag) && Number(o.lag) <= 365, "lag");
+    const mode = o.mode === undefined ? "daily" : o.mode;
+    check(mode === "daily" || mode === "final", "cashMode");
+    const advance = cents(o.advance === undefined ? "0" : o.advance, 100000000) * unit;
+    check(!advance || mode === "final", "cashMode");
     return {
       unit,
+      mode,
+      advance,
       price: cents(o.price, 100000, true),
       labor: cents(o.labor, 100000),
       extra: cents(o.extra, 100000),
@@ -97,21 +103,35 @@
   }
   // Group by work day. Pay setup up front, then outflows before receipts on each day.
   function cash(daily, which, o, lag, keep = false) {
-    let balance = -o.setup,
-      peak = o.setup,
+    const receipts =
+      o.mode === "final"
+        ? [{ day: daily.at(-1).day, amount: daily.reduce((s, v) => s + v[which], 0) - o.advance }]
+        : daily.map((v) => ({ day: v.day, amount: v[which] }));
+    // Only at setup can money arrive before the cost. Refund any excess at final settlement.
+    let balance = o.advance - o.setup,
+      peak = Math.max(0, -balance),
       peakDay = 0,
-      miss = o.setup > o.buffer ? 0 : null;
+      miss = peak > o.buffer ? 0 : null;
     const events = keep
-      ? [{ day: 0, out: o.setup, income: 0, before: balance, after: balance }]
+      ? [
+          {
+            day: 0,
+            out: o.setup,
+            income: o.advance,
+            before: o.advance ? 0 : balance,
+            after: balance,
+          },
+        ]
       : [];
     let i = 0,
       j = 0;
-    while (i < daily.length || j < daily.length) {
+    while (i < daily.length || j < receipts.length) {
       const w = i < daily.length ? daily[i].day : Infinity,
-        t = j < daily.length ? daily[j].day + lag : Infinity;
+        t = j < receipts.length ? receipts[j].day + lag : Infinity;
       const day = Math.min(w, t),
-        out = w === day ? daily[i++].out : 0,
-        income = t === day ? daily[j++][which] : 0;
+        settlement = t === day ? receipts[j++].amount : 0,
+        out = (w === day ? daily[i++].out : 0) + Math.max(-settlement, 0),
+        income = Math.max(settlement, 0);
       balance -= out;
       if (-balance > peak) {
         peak = -balance;
@@ -131,6 +151,7 @@
     };
   }
   function maximumLag(daily, which, o) {
+    if (o.mode === "final") return cash(daily, which, o, 0).gap > 0 ? -1 : 365;
     let lo = -1,
       hi = 366;
     while (hi > lo + 1) {
@@ -153,6 +174,15 @@
       return {
         accepted,
         revenue,
+        refund: o.mode === "final" ? Math.max(0, o.advance - revenue) : 0,
+        // Linear amount per 4.5 accepted hours. Avoid rounding the hourly
+        // break-even point before conversion, even for sub-cent results.
+        minimumBlockPrice: accepted
+          ? Number((BigInt(all.cost) * 9n + BigInt(accepted) * 2n - 1n) / (BigInt(accepted) * 2n))
+          : all.cost
+            ? null
+            : 0,
+        minimumAdvance: Math.max(0, Math.ceil((all.cost - o.buffer) / o.unit)),
         contribution,
         minimumPrice: accepted ? Math.ceil(all.cost / accepted) : all.cost ? null : 0,
         requiredUnits,

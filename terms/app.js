@@ -9,6 +9,8 @@ const dataCard =
 let zh = true,
   study = false,
   rule = "a",
+  mode = "daily",
+  advance = "0",
   page = 0,
   seq = 0,
   rate = 60,
@@ -109,8 +111,8 @@ function issue(x) {
     ],
     volume: ["最多一千万分钟或九千万秒。", "Limit 10 million minutes or 90 million seconds."],
     money: [
-      "检查金额。小时价至多 100,000，开工与周转金额至多 100,000,000。非负、最多两位小数，验收报价须大于零。",
-      "Use nonnegative amounts up to 100,000 per hour or 100,000,000 for setup and buffer, with up to two decimals. Price must be positive.",
+      "检查金额。小时价至多 100,000，开工、预收与周转金额至多 100,000,000。非负、最多两位小数，验收报价须大于零。",
+      "Use nonnegative amounts up to 100,000 per hour or 100,000,000 for setup, advance and buffer, with up to two decimals. Price must be positive.",
     ],
     lag: ["回款天数为 0 至 365 的整数。", "Use a payment delay from 0 to 365 whole days."],
   };
@@ -121,7 +123,7 @@ function issue(x) {
 }
 function ledger() {
   const first =
-    example && rule === "a" && JSON.stringify(args) === JSON.stringify(blank())
+    example && rule === "a" && mode === "daily" && JSON.stringify(args) === JSON.stringify(blank())
       ? l(
           "一单能赚 <em>840</em>，<br>第 4 天却没钱了？",
           "Earn <em>840</em> on the job.<br>Run out on day 4?",
@@ -133,22 +135,23 @@ function ledger() {
  <div class="paper topcard">
  <div class="bar"><span id="tag" class="pill">${example ? l("虚构示例", "Fictional example") : l("本地数据", "Local totals")}</span><div class="actions"><button class="choice" data-rule="a">${l("规则 A", "Rule A")}</button><button class="choice" data-rule="b">${l("规则 B", "Rule B")}</button></div></div>
  <div id="dash" aria-live="polite"></div>
- <div class="delay"><strong>${l("回款间隔", "Paid after")}</strong>${[0, 2, 7, 14, 30].map((x) => `<button class="choice" data-delay="${x}">${x} ${l("天", "d")}</button>`).join("")}</div>
+ <div class="delay settlement"><strong>${l("付款方式", "Payment")}</strong><button class="choice" data-mode="daily">${l("逐日回款", "Per day")}</button><button class="choice" data-mode="final">${l("整单结算", "One settlement")}</button><label id="advanceLabel" hidden>${l("开工前实收预付款", "Advance before setup")}<input type="text" autocomplete="off" inputmode="decimal" maxlength="14" id="advance"></label></div>
+ <div class="delay spacing"><strong>${l("回款间隔", "Paid after")}</strong>${[0, 2, 7, 14, 30].map((x) => `<button class="choice" data-delay="${x}">${x} ${l("天", "d")}</button>`).join("")}</div>
  <div class="financial">${Object.keys(args)
    .map(
      (k, i) =>
        `<label>${l(["每验收小时收入", "每计薪小时人力", "每计薪小时杂费", "开工前一次支出", "可用周转金", "回款间隔（天）"][i], ["Per accepted h", "Labor / paid h", "Other / paid h", "Upfront cost", "Cash available", "Delay (days)"][i])}<input type="text" id="${k}" autocomplete="off" inputmode="${k === "lag" ? "numeric" : "decimal"}" maxlength="14"></label>`,
    )
    .join("")}</div>
- <p class="muted">${l("金额统一用同一币种。第 0 天付开工费，此后每个工作日先付全部当日费用，再收当日到期款。回款从记录当天算。只含列出的直接成本，不含税费、融资、坏账或其他费用。", "Use one currency. Setup on day 0. Pay each day's costs before collecting receipts due that day. Delay runs from each work day. Only the listed costs count. No taxes, financing, defaults or other expenses.")}</p>
+ <p id="flowNote" class="muted"></p>
  </div>
  <div id="detail"></div>
  <article class="paper"><div class="bar"><h2>${l("一行一批", "One row per batch")}</h2><span id="rows"></span></div>
  <p>${l("同一批记录用两套规则判断。可直接改数或在顶部导入 CSV。下表的时长单位为", "Review the same work under two rules. Edit directly or open a CSV above. Time unit in table")} <b>${unitName()}</b></p>
  <div id="sheet"></div><div class="actions"><button id="more" class="choice">+ ${l("加一行", "Add row")}</button><button id="save" class="text">↓ ${l("当前记录", "Current rows")} CSV</button></div>
  <details id="instructions"><summary>${l("字段、限制和隐私", "Columns, limits and privacy")}</summary><code>${T.HEADER}<br>1,600,540,420,330,280<br>${T.SECOND}<br>1,600,540,420,330,280</code>
- <p>${l("首列为相对工作日编号 1–3650，可重复。后面按表头统一用分钟或秒，依次是计薪、录下、按 A 接受、按 B 接受、两种规则接受的同一段时间。若只有一套规则且知道接受时长，最后三列都填这一数值。若有两套规则但不知道交集，不能假定是较小者。", "Day is a relative work day 1–3,650. Multiple rows per day are fine. Then give paid, recorded, accepted A, accepted B and accepted by both on the same intervals, in minutes or seconds, as specified in the header. With one known rule repeat its accepted minutes in the last three columns. With two rules you must know the overlap.")}</p>
- <p>${l("也可以读区间模板。每个独立批次用唯一的 B 加正整数编号，每行重复工作日、整批计薪秒数和记录秒数。A 或 B 的通过区间包含起点、不含终点。相同批次内自动合并重叠区间，再取交集。两边都无通过片段时只填一行 none,0,0。导出仅保留汇总秒数。", "You can also open the intervals template. Use one B plus a positive integer per unique batch. Repeat day, paid seconds and recorded seconds on each row. A and B ranges include the start and exclude the end. Overlap is merged within a batch. If neither rule accepts anything use one none,0,0 row. Export retains only totals in seconds.")}</p><p>${l("请先去掉重叠录制和多机位重复计数。假设记录分钟数不超过计薪分钟数。仅接受整数、UTF-8、无引号或空格。最多 5,000 行，500 KB，合计 1,000 万计薪分钟或 9,000 万计薪秒。输入不上传，不储存到浏览器。公开托管服务会收到常规访问请求。敏感数据请使用下载的单文件离线计算。", "Deduplicate overlap and simultaneous camera views first. Recorded minutes must fit paid minutes. Use whole numbers, UTF-8 without quotes or spaces. Limit 5,000 rows, 500 kB and ten million paid minutes or 90 million paid seconds. Inputs stay in tab memory. Hosted visits have normal request logs. For sensitive work use the downloaded HTML offline.")}</p>
+ <p>${l("首列为相对工作日编号 1–3650，可重复。后面按表头统一用分钟或秒，依次是计薪、录下、按 A 接受、按 B 接受、两种规则接受的同一段时间。若只有一套规则且知道接受时长，最后三列都填这一数值。若有两套规则但不知道交集，不能假定是较小者。", "Day is a relative work day 1–3,650. Multiple rows per day are fine. Then give paid, recorded, accepted A, accepted B and accepted by both on the same intervals, in minutes or seconds, as specified in the header. With one known rule repeat its accepted duration in the last three columns. With two rules you must know the overlap.")}</p>
+ <p>${l("也可以读区间模板。每个独立批次用唯一的 B 加正整数编号，每行重复工作日、整批计薪秒数和记录秒数。A 或 B 的通过区间包含起点、不含终点。相同批次内自动合并重叠区间，再取交集。两边都无通过片段时只填一行 none,0,0。导出仅保留汇总秒数。", "You can also open the intervals template. Use one B plus a positive integer per unique batch. Repeat day, paid seconds and recorded seconds on each row. A and B ranges include the start and exclude the end. Overlap is merged within a batch. If neither rule accepts anything use one none,0,0 row. Export retains only totals in seconds.")}</p><p>${l("请先去掉重叠录制和多机位重复计数。假设记录时长不超过计薪时长。仅接受整数、UTF-8、无引号或空格。最多 5,000 行，500 KB，合计 1,000 万计薪分钟或 9,000 万计薪秒。输入不上传，不储存到浏览器。公开托管服务会收到常规访问请求。敏感数据请使用下载的单文件离线计算。", "Deduplicate overlap and simultaneous camera views first. Recorded time must fit paid time. Use whole numbers, UTF-8 without quotes or spaces. Limit 5,000 rows, 500 kB and ten million paid minutes or 90 million paid seconds. Inputs stay in tab memory. Hosted visits have normal request logs. For sensitive work use the downloaded HTML offline.")}</p>
  </details></article>
  <aside class="under"><div><b>${l("同一批 50,592 条模型判断，改规则影响多大？", "What changes across 50,592 model judgments?")}</b><p>${l("独立的公开数据复算，不使用你的账本。", "A separate replay with public data. Your workbook stays separate.")}</p></div><a class="btn" href="#study-${l("zh", "en")}">${l("看实测", "See study")} ↗</a></aside>`;
   for (const k of Object.keys(args)) {
@@ -163,6 +166,15 @@ function ledger() {
     rule = el.dataset.rule;
     update();
   });
+  bindAll("[data-mode]", (el) => {
+    mode = el.dataset.mode;
+    update();
+  });
+  $("#advance").value = advance;
+  $("#advance").oninput = () => {
+    advance = $("#advance").value;
+    update();
+  };
   bindAll("[data-delay]", (el) => {
     args.lag = el.dataset.delay;
     $("#lag").value = args.lag;
@@ -174,6 +186,8 @@ function ledger() {
     seq++;
     book = T.parse(db.example);
     args = blank();
+    mode = "daily";
+    advance = "0";
     page = 0;
     rule = "a";
     example = true;
@@ -316,6 +330,24 @@ function graph(ledger, o) {
  <div class="bar"><span>${when(0)}</span><span>${l("虚线 = 0", "Dashed = 0")}</span><span>${when(end)}</span></div></div>`;
 }
 function update() {
+  const final = mode === "final";
+  for (const x of document.querySelectorAll("[data-mode]"))
+    x.setAttribute("aria-pressed", x.dataset.mode === mode);
+  $("#advanceLabel").hidden = !final;
+  $("#flowNote").textContent =
+    (final
+      ? l(
+          "第 0 天先收固定预付款，再付开工费。最后一个工作日加上回款间隔后，整单收余款，多收则退。验收和开票时间一并计入间隔，天数按自然日。",
+          "Receive a fixed advance before setup on day 0. Settle once after the last work day. Deduct the advance or refund any excess. Include review and invoicing in the calendar-day delay.",
+        )
+      : l(
+          "第 0 天付开工费。每个工作日先支付当天费用，再收当日到期款。每批回款间隔从该批工作日算。",
+          "Pay setup on day 0. Pay each day's costs before collecting receipts due that day. Count delay from each work day.",
+        )) +
+    l(
+      "金额统一用同一币种。只含列出的直接成本，未计税费、融资、坏账等。",
+      " Use one currency. Listed costs only. Excludes taxes, financing and defaults.",
+    );
   for (const x of document.querySelectorAll("[data-rule]"))
     x.setAttribute("aria-pressed", x.dataset.rule === rule);
   for (const x of document.querySelectorAll("[data-delay]"))
@@ -338,7 +370,7 @@ function update() {
       );
     const fixed = T.parse(T.csv(book));
     $("#save").disabled = false;
-    o = T.settings(args, !!book.seconds);
+    o = T.settings({ ...args, mode, advance: mode === "final" ? advance : "0" }, !!book.seconds);
     z = T.analyze(fixed, o);
   } catch (err) {
     $("#msg").textContent = dash.textContent = issue(err);
@@ -346,7 +378,7 @@ function update() {
   }
   if (example) {
     $(".leadblock h1").innerHTML =
-      rule === "a" && JSON.stringify(args) === JSON.stringify(blank())
+      rule === "a" && mode === "daily" && JSON.stringify(args) === JSON.stringify(blank())
         ? l(
             "一单能赚 <em>840</em>，<br>第 4 天却没钱了？",
             "Earn <em>840</em> on the job.<br>Run out on day 4?",
@@ -359,32 +391,39 @@ function update() {
   const money = (v) => (v < 0 ? "loss" : "gain");
   const lag =
     x.maximumLag < 0
-      ? l("当日收也不足", "Even same-day falls short")
+      ? final
+        ? l("完工当天也不足", "Short even at completion")
+        : l("当日收也不足", "Even same-day falls short")
       : x.maximumLag === 365
         ? l("至少 365 天", "365+ days")
         : x.maximumLag + l(" 天", " days");
   const go = x.contribution > 0,
     short = c.gap > 0;
   const message =
-    short && go
+    final && short && go
       ? l(
-          "收入覆盖直接成本，但现有周转金撑不到收款。",
-          "Contribution is positive. Cash runs short before receipts.",
+          "能覆盖直接成本。即使完工就结清，开工时的钱也不够。",
+          "Positive contribution. Even immediate payment at completion would leave a cash gap.",
         )
-      : short
+      : short && go
         ? l(
-            "资金有缺口，提早收钱也无法让这单产生正贡献。",
-            "Cash is short. Earlier payment alone cannot produce a positive contribution.",
+            "收入覆盖直接成本，但现有周转金撑不到收款。",
+            "Contribution is positive. Cash runs short before receipts.",
           )
-        : go
+        : short
           ? l(
-              "在给定假设下，收入覆盖直接成本，周转金也够。",
-              "These inputs cover both direct costs and timing.",
+              "资金有缺口，提早收钱也无法让这单产生正贡献。",
+              "Cash is short. Earlier payment alone cannot produce a positive contribution.",
             )
-          : l(
-              "周转金够用，收入仍未高于直接成本。",
-              "Cash covers the schedule, but revenue does not exceed direct costs.",
-            );
+          : go
+            ? l(
+                "在给定假设下，收入覆盖直接成本，周转金也够。",
+                "These inputs cover both direct costs and timing.",
+              )
+            : l(
+                "周转金够用，收入仍未高于直接成本。",
+                "Cash covers the schedule, but revenue does not exceed direct costs.",
+              );
   dash.innerHTML =
     three([
       [l("收款减直接成本", "Contribution"), signed(x.contribution), money(x.contribution)],
@@ -402,17 +441,22 @@ function update() {
     [l("资金缺口", "Cash shortfall"), (k) => amount(k.ledger.gap)],
   ];
   const moved = [total.both, z.lost, z.gained, z.neither];
+  const endNote = final
+    ? `<div class="termsNote" id="settled"><strong>${l("整单结算", "One settlement")} · ${when(c.events.at(-1).day)} · ${x.refund ? l("需退 ", "Refund ") + amount(x.refund) : l("尾款 ", "Balance due ") + amount(x.revenue - o.advance)}</strong><p>${x.contribution + o.buffer < 0 ? l("即使全部提前收款，项目结束后资金仍会为负。", "Even full prepayment would leave a negative ending balance.") : l("只考虑已填支出，开工前至少预收 ", "To cover the schedule, receive at least ") + priceDisplay(x.minimumAdvance) + l(" 才够周转。若不付预款，完工后再快结账也无法减少所需垫资。", " before setup. Without an advance, a faster final payment cannot lower peak cash needs.")}</p>
+   <p>${l("若每 4.5 通过小时折一个计费人天，允许按比例结算，折合约 ", "If one unit is 4.5 accepted hours, with fractions allowed, this is about ")}${(x.accepted / (o.unit * 4.5)).toLocaleString("en-US", { maximumFractionDigits: 5 })}${l(" 人天。每人天的直接成本保本价为 ", " units. Cost-covering price per unit is ")}${x.minimumBlockPrice === null ? l("无可行价格", "unavailable") : priceDisplay(x.minimumBlockPrice)}${l("。仅为换算示例。", ". Illustrative conversion.")}</p></div>`
+    : "";
+
   detail.innerHTML = `<div class="paper"><div class="sideBy"><div><div class="index">A → B</div><h2>${l("验收规则一换，<br>收入变 ", "Change in revenue<br>")}<span class="${money(z.change)}">${signed(z.change)}</span></h2>
  <p>${l("计薪 ", "Paid ")}${hours(total.paid)} h · ${l("实际记录 ", "Recorded ")}${hours(total.recorded)} h</p>
  <div class="band">${total.recorded ? moved.map((v, i) => `<i class="b${i}" style="width:${(100 * v) / total.recorded}%"></i>`).join("") : ""}</div>
  <dl class="legend">${moved.map((v, i) => `<dt><i class="b${i}"></i>${l(["两边都通过", "只在 A 通过", "只在 B 通过", "两边都没过"][i], ["Both rules", "A only", "B only", "Neither"][i])}</dt><dd>${hours(v)} h</dd>`).join("")}</dl></div>
  <div class="tbl"><table><thead><tr><th>${l("按同一批记录", "Same work")}</th><th>A</th><th>B</th></tr></thead><tbody>${compare.map(([s, v]) => `<tr><td>${s}</td><td>${v(z.a)}</td><td>${v(z.b)}</td></tr>`).join("")}</tbody></table></div></div>
- <div class="divide"><h3>${l("签单前先核实", "Before agreeing terms")}</h3>
+ ${endNote}<div class="divide"><h3>${l("签单前先核实", "Before agreeing terms")}</h3>
  <ol><li>${l("每条数据的起止点由谁定？待复核、重采、设备归位和重复片段分别如何处理？", "Who defines start and stop? How do holds, retries, resets and duplicates count?")}</li>
  <li>${l("新标准能否追溯到已交付的批次？保留带规则版本、批次和复核截止日的结算回执。", "Can a change apply retroactively? Keep a receipt with a batch reference, rule version and review deadline.")}</li>
  <li>${l("周转金应从哪一天算？合同用交付日、验收日还是开票日？把中间等待一并计入回款间隔。", "When does the clock start? Include all time to review, invoice and pay in the delay.")}</li></ol>
  <p class="muted">${l("按当前价格至少要通过 ", "At this price, break-even needs at least ")}<b>${num(x.requiredUnits)} ${unitName()}</b>${x.requiredUnits > total.recorded ? l("，已经超过本批全部录制时长。", " — more than all recorded time.") : l("。", ".")} ${l("结果按输入时间单位计算，金额显示到分，保本价向上取到分。可等待天数仅看周转金，最多试算到 365 天。", "Use whole minutes or whole seconds. Amounts display to cents. The break-even unit price rounds up. Delay tests liquidity through day 365 of lag, independently of profitability.")}</p><div class="actions"><button class="btn dark" id="cash">↓ ${l("每日收付明细", "Daily cash")} CSV</button><button class="text" id="print">${l("打印复核单", "Print review")}</button></div>
- <p class="muted summary">${l("规则", "Rule")} ${rule.toUpperCase()} · ${l("每小时验收单价 / 人力 / 其他", "Hourly price / labor / other")} ${args.price} / ${args.labor} / ${args.extra} · ${l("开工", "Setup")} ${args.setup} · ${l("周转金", "Available")} ${args.buffer} · ${l("回款", "Delay")} ${args.lag} ${l("天", "days")} · ${book.length} ${l("批", "batches")}</p></div></div>`;
+ <p class="muted summary">${l("规则", "Rule")} ${rule.toUpperCase()} · ${l("每小时验收单价 / 人力 / 其他", "Hourly price / labor / other")} ${args.price} / ${args.labor} / ${args.extra} · ${l("开工", "Setup")} ${args.setup} · ${l("周转金", "Available")} ${args.buffer} · ${final ? l("整单预收 ", "Advance ") + advance + " · " + l("完工后", "After completion") : l("逐日回款", "Daily delay")} ${args.lag} ${l("天", "days")} · ${book.length} ${l("批", "batches")}</p></div></div>`;
   bind("#cash", () => download("ledger.csv", T.exportCSV(z, o)));
   const pad = document.createElement("div");
   pad.className = "pad";
