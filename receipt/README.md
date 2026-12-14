@@ -4,6 +4,8 @@
 
 A handoff check for LeRobot v3.0. Open [one HTML file](index.html), select a local `meta` folder and see which index rows to reconcile. No installation or account. The checker never edits your files. Review a plain-language question or a JSON report before saving it.
 
+**Know the counts but still need to find a row?** [Search by stored episode ID](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#own). [Try two equal-length episodes with swapped pointers](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#swap). Even a per-file count can miss the difference. [Compare the upstream revisions](locate/README.md)
+
 [![One delivery and three different totals. Six invented index rows give 630 frames summed, 400 by first ID occurrence and 430 by last.](cover.png)](https://tryu-ai.github.io/robot-data-planner/receipt/)
 
 ## Try this without a dataset

@@ -47,6 +47,8 @@ def verify(pw, name):
             ("firstDoor", "merge"),
             ("secondDoor", "receipt"),
             ("thirdDoor", "motion"),
+            ("locateMine", "receipt/locate"),
+            ("locateExample", "receipt/locate"),
         ]:
             p.goto(URL + "#tools-" + lang)
             expected = (
@@ -59,6 +61,11 @@ def verify(pw, name):
                 expect(p.locator("#pick")).to_be_visible()
             if key == "thirdDoor":
                 expect(p.locator("#match")).to_have_text("39")
+            if key == "locateMine":
+                expect(p.locator("#tryExercise")).to_be_visible()
+            if key == "locateExample":
+                expect(p.locator("#file")).to_have_text("file-001.parquet")
+                expect(p.locator("#version")).to_have_value("before")
             if key == "firstDoor":
                 assert p.url.endswith("#find")
         for prefix in ["", "study-", "plan-"]:

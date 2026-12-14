@@ -1,0 +1,26 @@
+Episode Finder · Robot Data Planner
+Original software and analysis by tryu-ai, 2026.
+Licensed under the Apache License, Version 2.0. Developed with AI assistance.
+
+Independent of LIBERO, LeRobot, Hugging Face and the cited authors.
+The page includes derived file locations and size information calculated
+from HuggingFaceVLA/libero at 86958911c0f959db2bbbdb107eb3e17c5f9c798e.
+Source: https://huggingface.co/datasets/HuggingFaceVLA/libero
+It also includes derived results for https://huggingface.co/datasets/lerobot/libero,
+revisions 1595a93b43aa055e55c127a4f0b4a99bb8035447 and
+a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4. See the upstream index
+correction by CarolinePascal in the latter commit.
+Both dataset cards declare Apache-2.0. The derived lookup
+table and range descriptions were prepared by tryu-ai. They are not
+the original episode table. No original images, actions, task names,
+states or frame files are included. See study/README.md for credit.
+The four small exercise files in tests/exercise.json are invented.
+
+The browser page reuses the parent project's header and Parquet readers.
+It incorporates hyparquet 1.35.1 (https://github.com/hyparam/hyparquet),
+MIT, including the Snappy decompressor derived from snappyjs by
+zhipeng-jia. Copyright (c) 2016 Zhipeng Jia, MIT.
+It also includes fzstd 0.1.1 (https://github.com/101arrowz/fzstd),
+Copyright (c) 2020 Arjun Barrett, MIT. See ../vendor/HYPARQUET-MIT.txt
+and ../vendor/FZSTD-MIT.txt. These notices and licenses are included
+in the standalone pages.

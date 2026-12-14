@@ -137,8 +137,10 @@ if (isMainThread) {
       process.exitCode = 2;
     }
   }
-} else {
+} else if (require.main === module) {
   check(...workerData)
     .then((v) => parentPort.postMessage(v))
     .catch(() => parentPort.postMessage(null));
 }
+
+module.exports = Object.freeze({ directory, entries, frameFiles, load });

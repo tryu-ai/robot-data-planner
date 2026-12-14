@@ -1281,15 +1281,17 @@ html.tools {
 }
 .sampleBar i {
   height: 22px;
+  width: 0.17720%;
+  min-width: 1px;
   background: #126353;
   border-radius: 4px;
 }
 .sampleBar div:nth-child(2) i {
-  width: 63.49206%;
+  width: 10.33668%;
   background: #f49d62;
 }
 .sampleBar div:nth-child(3) i {
-  width: 68.25397%;
+  width: 100%;
   background: #599378;
 }
 .sampleBar b {

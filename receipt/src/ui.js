@@ -41,6 +41,9 @@
       a.setAttribute("aria-label", WORDS[a.dataset.aria][zh ? 0 : 1]);
     $("locale").textContent = t("English", "中文");
     $("locale").lang = t("en", "zh-Hans");
+    const locator = "https://tryu-ai.github.io/robot-data-planner/receipt/locate/" + (zh ? "zh/" : "");
+    $("getRows").href = locator + "#own";
+    $("compareRuns").href = locator + "#swap";
     $("nextStep").href = "https://tryu-ai.github.io/robot-data-planner/motion/" + t("zh/", "");
     $("compareHeaders").href = "https://tryu-ai.github.io/robot-data-planner/merge/" + t("zh/", "");
     $("savePage").hidden = location.protocol === "file:";

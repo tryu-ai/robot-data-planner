@@ -19,7 +19,7 @@
 <code>meta/ · data/</code>
 <p>[[查重复编号、重叠和缺口。可选帧文件，逐份核对行数，导出不含原始记录的复核说明。|Check for repeated IDs and gaps, compare each file’s row count with the index, then save a note without raw records.]]</p>
 <a id="secondDoor" class="go" href="https://tryu-ai.github.io/robot-data-planner/receipt/#own" data-route="receipt/" data-end="#own">[[核对帧数|Check counts]] <span aria-hidden="true">→</span></a>
-<a class="secondary" href="https://tryu-ai.github.io/robot-data-planner/receipt/#files" data-route="receipt/" data-end="#files">[[总数相同，逐份对不上|How matching totals hide a mismatch]]</a>
+<a id="locateMine" class="secondary" href="https://tryu-ai.github.io/robot-data-planner/receipt/locate/#own" data-route="receipt/locate/" data-end="#own">[[用轨迹编号查文件和行号|Find a file by episode ID]]</a>
 </section>
 <section class="door">
 <div class="symbol" aria-hidden="true"><svg viewBox="0 0 57 48"><path d="M1.5 11h8l6-8 8 18 6-10h26M1.5 38h8l6-9 8 15 6-6h8l6-10 6 10h6"/></svg></div>
@@ -32,14 +32,14 @@
 </div>
 <p class="quiet">[[本机检查不上传数据，也不改文件。仅凭通过这些检查无法保证可训练性。页面访问、打开外链及主动读取公开仓库会产生普通网页请求。|Local checks do not upload or change your files. Passing them cannot establish training suitability. Visits, links and optional public lookups make normal web requests.]]</p>
 <section class="demoDoor">
-<div><div class="eyebrow">[[从这里试用　/　虚构示例|TRY AN EXAMPLE　/　INVENTED]]</div>
-<h2>[[同一批轨迹，三个总数？|One delivery. Three totals?]]</h2>
-<p>[[表头写着 400 帧，六行索引对应四个编号。选择一种数法，看看哪些记录被算进去了。|The header says 400 frames. Six index rows share four IDs. Pick a counting rule to see what it includes.]]</p>
-<a href="https://tryu-ai.github.io/robot-data-planner/receipt/" data-route="receipt/">[[打开交互示例|Open the interactive example]] →</a></div>
+<div><div class="eyebrow">[[公开复验　/　LEROBOT/LIBERO · 1595A93|PUBLIC REPLAY　/　LEROBOT/LIBERO · 1595A93]]</div>
+<h2>[[同一批文件，能找到几条轨迹？|Same files. How many episodes can you find?]]</h2>
+<p>[[对 1,693 个编号，按旧索引逐条只查指定文件能找到 3 条。把索引指向的文件放在一起查，能找到 175 条。维护者更正索引后，逐条查也能全部找到。|For 1,693 IDs, checking each listed file separately finds 3. Pooling all listed files finds 175. After the maintainer corrected the index, all 1,693 IDs resolve individually.]]</p>
+<a id="locateExample" href="https://tryu-ai.github.io/robot-data-planner/receipt/locate/#before-3" data-route="receipt/locate/" data-end="#before-3">[[查看编号 3，切换版本|Find ID 3 and compare versions]] →</a></div>
 <div class="sampleBar">
-<div><span>[[逐行相加|All rows]]</span><i></i><b>630</b></div>
-<div><span>[[同号取首|First per ID]]</span><i></i><b>400</b></div>
-<div><span>[[同号取末|Last per ID]]</span><i></i><b>430</b></div>
+<div><span>[[旧索引逐查|One by one]]</span><i></i><b>3</b></div>
+<div><span>[[所列文件合查|Pooled]]</span><i></i><b>175</b></div>
+<div><span>[[更正后逐查|After fix]]</span><i></i><b>1,693</b></div>
 </div>
 </section>
 <section class="oldDoor"><div><h2>[[准备接下一笔采集订单？|Planning a collection order?]]</h2>

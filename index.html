@@ -1300,15 +1300,17 @@ html.tools {
 }
 .sampleBar i {
   height: 22px;
+  width: 0.17720%;
+  min-width: 1px;
   background: #126353;
   border-radius: 4px;
 }
 .sampleBar div:nth-child(2) i {
-  width: 63.49206%;
+  width: 10.33668%;
   background: #f49d62;
 }
 .sampleBar div:nth-child(3) i {
-  width: 68.25397%;
+  width: 100%;
   background: #599378;
 }
 .sampleBar b {
@@ -1502,7 +1504,7 @@ html.tools {
 <code>meta/ · data/</code>
 <p><span data-cn="查重复编号、重叠和缺口。可选帧文件，逐份核对行数，导出不含原始记录的复核说明。" data-en="Check for repeated IDs and gaps, compare each file’s row count with the index, then save a note without raw records.">Check for repeated IDs and gaps, compare each file’s row count with the index, then save a note without raw records.</span></p>
 <a id="secondDoor" class="go" href="https://tryu-ai.github.io/robot-data-planner/receipt/#own" data-route="receipt/" data-end="#own"><span data-cn="核对帧数" data-en="Check counts">Check counts</span> <span aria-hidden="true">→</span></a>
-<a class="secondary" href="https://tryu-ai.github.io/robot-data-planner/receipt/#files" data-route="receipt/" data-end="#files"><span data-cn="总数相同，逐份对不上" data-en="How matching totals hide a mismatch">How matching totals hide a mismatch</span></a>
+<a id="locateMine" class="secondary" href="https://tryu-ai.github.io/robot-data-planner/receipt/locate/#own" data-route="receipt/locate/" data-end="#own"><span data-cn="用轨迹编号查文件和行号" data-en="Find a file by episode ID">Find a file by episode ID</span></a>
 </section>
 <section class="door">
 <div class="symbol" aria-hidden="true"><svg viewBox="0 0 57 48"><path d="M1.5 11h8l6-8 8 18 6-10h26M1.5 38h8l6-9 8 15 6-6h8l6-10 6 10h6"/></svg></div>
@@ -1515,14 +1517,14 @@ html.tools {
 </div>
 <p class="quiet"><span data-cn="本机检查不上传数据，也不改文件。仅凭通过这些检查无法保证可训练性。页面访问、打开外链及主动读取公开仓库会产生普通网页请求。" data-en="Local checks do not upload or change your files. Passing them cannot establish training suitability. Visits, links and optional public lookups make normal web requests.">Local checks do not upload or change your files. Passing them cannot establish training suitability. Visits, links and optional public lookups make normal web requests.</span></p>
 <section class="demoDoor">
-<div><div class="eyebrow"><span data-cn="从这里试用　/　虚构示例" data-en="TRY AN EXAMPLE　/　INVENTED">TRY AN EXAMPLE　/　INVENTED</span></div>
-<h2><span data-cn="同一批轨迹，三个总数？" data-en="One delivery. Three totals?">One delivery. Three totals?</span></h2>
-<p><span data-cn="表头写着 400 帧，六行索引对应四个编号。选择一种数法，看看哪些记录被算进去了。" data-en="The header says 400 frames. Six index rows share four IDs. Pick a counting rule to see what it includes.">The header says 400 frames. Six index rows share four IDs. Pick a counting rule to see what it includes.</span></p>
-<a href="https://tryu-ai.github.io/robot-data-planner/receipt/" data-route="receipt/"><span data-cn="打开交互示例" data-en="Open the interactive example">Open the interactive example</span> →</a></div>
+<div><div class="eyebrow"><span data-cn="公开复验　/　LEROBOT/LIBERO · 1595A93" data-en="PUBLIC REPLAY　/　LEROBOT/LIBERO · 1595A93">PUBLIC REPLAY　/　LEROBOT/LIBERO · 1595A93</span></div>
+<h2><span data-cn="同一批文件，能找到几条轨迹？" data-en="Same files. How many episodes can you find?">Same files. How many episodes can you find?</span></h2>
+<p><span data-cn="对 1,693 个编号，按旧索引逐条只查指定文件能找到 3 条。把索引指向的文件放在一起查，能找到 175 条。维护者更正索引后，逐条查也能全部找到。" data-en="For 1,693 IDs, checking each listed file separately finds 3. Pooling all listed files finds 175. After the maintainer corrected the index, all 1,693 IDs resolve individually.">For 1,693 IDs, checking each listed file separately finds 3. Pooling all listed files finds 175. After the maintainer corrected the index, all 1,693 IDs resolve individually.</span></p>
+<a id="locateExample" href="https://tryu-ai.github.io/robot-data-planner/receipt/locate/#before-3" data-route="receipt/locate/" data-end="#before-3"><span data-cn="查看编号 3，切换版本" data-en="Find ID 3 and compare versions">Find ID 3 and compare versions</span> →</a></div>
 <div class="sampleBar">
-<div><span><span data-cn="逐行相加" data-en="All rows">All rows</span></span><i></i><b>630</b></div>
-<div><span><span data-cn="同号取首" data-en="First per ID">First per ID</span></span><i></i><b>400</b></div>
-<div><span><span data-cn="同号取末" data-en="Last per ID">Last per ID</span></span><i></i><b>430</b></div>
+<div><span><span data-cn="旧索引逐查" data-en="One by one">One by one</span></span><i></i><b>3</b></div>
+<div><span><span data-cn="所列文件合查" data-en="Pooled">Pooled</span></span><i></i><b>175</b></div>
+<div><span><span data-cn="更正后逐查" data-en="After fix">After fix</span></span><i></i><b>1,693</b></div>
 </div>
 </section>
 <section class="oldDoor"><div><h2><span data-cn="准备接下一笔采集订单？" data-en="Planning a collection order?">Planning a collection order?</span></h2>

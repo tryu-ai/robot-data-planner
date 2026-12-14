@@ -4,10 +4,13 @@
 
 [Open the tools](https://tryu-ai.github.io/robot-data-planner/#tools-en) · [中文](README.zh.md) · [Collection planner](#planning-a-collection)
 
-[![Match headers, check counts and inspect zero runs on your computer](tools.png)](https://tryu-ai.github.io/robot-data-planner/#tools-en)
+**[Which file holds episode 3?](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#before-3)** The same 377 frame files. After [one upstream index change](https://huggingface.co/datasets/lerobot/libero/commit/a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4), the number of episodes found in their listed files went from 3 to 1,693. [Switch revisions](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#after-3) · [Reproduce it](receipt/locate/study/README.md)
+
+[![Same 377 frame files. One index changed. Look up any ID.](receipt/locate/cover.png)](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#before-3)
 
 | What do you have? | What can you learn? | Go straight to it |
 | --- | --- | --- |
+| An episode ID or frame files | Which file and rows hold that ID? Does the listed path agree? | [Look up LIBERO](https://tryu-ai.github.io/robot-data-planner/receipt/locate/) · [Check my copy](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#own) · [CLI](receipt/locate/README.md) |
 | One `meta/info.json` | Which of 128 public references match the fields checked? Why do the rest differ? | [Find candidates](https://tryu-ai.github.io/robot-data-planner/merge/#find) · [Compare up to 24](merge/README.md) |
 | A `meta/` directory, optionally `data/` | Do IDs, lengths and positions agree? Do frame files report the rows the index says they contain? | [Check my files](https://tryu-ai.github.io/robot-data-planner/receipt/#own) · [CLI](receipt/README.md) |
 | A header and frame tables | Where do readings stay at exactly zero? Did the same-named action change in the longest run? | [Replay the public case](https://tryu-ai.github.io/robot-data-planner/motion/) · [CLI for larger files](motion/README.md#local-cli) |

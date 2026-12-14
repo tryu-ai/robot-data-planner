@@ -4,10 +4,13 @@
 
 [直接使用](https://tryu-ai.github.io/robot-data-planner/#tools-zh) · [English](README.md) · [配单与补采](#配单与补采)
 
-[![本机工具。对比表头、核对帧数、定位连续零值](tools-zh.png)](https://tryu-ai.github.io/robot-data-planner/#tools-zh)
+**[轨迹编号 3 在哪个文件？](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#before-3)** 377 份帧表没变。[上游更正一份索引](https://huggingface.co/datasets/lerobot/libero/commit/a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4)后，按指定路径逐条能查到的轨迹从 3 条变成 1,693 条。[切换版本](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#after-3) · [复算过程](receipt/locate/study/README.md)
+
+[![同一批帧表，两种索引。按编号查文件和行号。](receipt/locate/cover-zh.png)](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#before-3)
 
 | 手里有什么 | 可以回答的问题 | 打开工具 |
 | --- | --- | --- |
+| 轨迹编号、一个或多个帧表 | 在哪个文件，哪几行？索引指向能否对上？ | [查 LIBERO](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/) · [查本地文件](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#own) · [命令行](receipt/locate/README.zh.md) |
 | 一份 `meta/info.json` | 128 份公开参考里，哪些表头的指定字段一致？其他的差在哪里？ | [找候选](https://tryu-ai.github.io/robot-data-planner/merge/zh/#find) · [对比最多 24 份](merge/README.zh.md) |
 | `meta/` 目录，可再选 `data/` | 编号、长度和位置能否对上？每份文件的行数与索引是否相符？ | [查自己的数据](https://tryu-ai.github.io/robot-data-planner/receipt/zh/#own) · [命令行](receipt/README.zh.md) |
 | 表头和帧文件 | 哪个通道连续读数为零？最长区间内同名动作的值变过吗？ | [公开复算](https://tryu-ai.github.io/robot-data-planner/motion/zh/) · [较大的文件](motion/README.zh.md) |

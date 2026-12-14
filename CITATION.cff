@@ -6,7 +6,7 @@ authors:
   - name: "tryu-ai"
 repository-code: "https://github.com/tryu-ai/robot-data-planner"
 url: "https://tryu-ai.github.io/robot-data-planner/"
-abstract: "Open-source tools for comparing LeRobot dataset headers, reconciling episode indexes with frame-file counts, inspecting consecutive zero readings, and planning robotics data collection."
+abstract: "Open-source tools for comparing LeRobot dataset headers, finding episode rows, reconciling episode indexes with frame-file counts, inspecting consecutive zero readings, and planning robotics data collection."
 keywords:
   - robotics
   - LeRobot

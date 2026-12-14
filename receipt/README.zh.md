@@ -4,6 +4,8 @@
 
 交接 LeRobot v3.0 数据时，收发双方可以用[同一份离线网页](zh/index.html)核对表头和轨迹索引。选本机 `meta` 目录，找到需要核对的文件与行号，预览一段给对方的复核说明或一份 JSON。无需安装、登录或上传。工具不修改原件。
 
+**知道有多少帧，还要查它们在哪？** [按轨迹编号定位文件和行号](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#own)。[试两条等长轨迹互换指向](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#swap)，每个文件的行数都对，仍可能读错文件。[公开更正前后对照](locate/README.zh.md)
+
 [![六行索引，四个不同编号。按行加得到 630 帧，同号取首是 400 帧，取末是 430 帧。均为虚构示例。](cover-zh.png)](https://tryu-ai.github.io/robot-data-planner/receipt/zh/)
 
 ## 手边没有数据也能试

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="@lang@" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@sha@'; style-src 'unsafe-inline'; img-src data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>@title@ · Robot Data Planner</title>
+<meta name="description" content="@description@">
+<link rel="canonical" href="@url@">
+<link rel="alternate" hreflang="en" href="@base@">
+<link rel="alternate" hreflang="zh-Hans" href="@base@zh/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2311332f'/%3E%3Cpath d='M5 8h22v6H5ZM5 18h22v6H5Z' fill='%23e2ffa1'/%3E%3Cpath d='M12 16h8v10h-8z' fill='%23ffa66a'/%3E%3C/svg%3E">
+<meta property="og:url" content="@url@">
+<meta property="og:title" content="@title@">
+<meta property="og:description" content="@description@">
+<meta property="og:type" content="website">
+<meta property="og:image" content="@base@@poster@">
+<meta property="og:image:alt" content="@alt@">
+<style>@css@</style>
+</head>
+<body spellcheck="false">
+<header>
+<div class="wrap bar">
+<a class="brand" href="https://tryu-ai.github.io/robot-data-planner/" id="home" rel="noreferrer noopener" target="_blank"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#11332f"/><path d="M5 8h22v6H5ZM5 18h22v6H5Z" fill="#e2ffa1"/><path d="M12 16h8v10h-8z" fill="#ffa66a"/></svg>Robot Data Planner</a>
+<nav><a id="savePage" href="index.html" download="episode-finder.html">[[离线版|Offline HTML]] ↓</a><button type="button" id="language"></button><a id="git" href="@repo@" rel="noreferrer noopener" target="_blank">GitHub ↗</a></nav>
+</div>
+</header>
+<main class="wrap">
+<noscript>需开启 JavaScript 才能查询。Enable JavaScript to use the finder.</noscript>
+<section class="intro">
+<div>
+<p class="label">LEROBOT V3.0 <span class="dot"></span> [[轨迹定位|EPISODE FINDER]]</p>
+<h1>[[这条轨迹在哪个文件？|Which file holds this episode?]]</h1>
+</div>
+<div class="modes">
+<button id="public" type="button" aria-pressed="true">[[查 LIBERO|LIBERO]]</button>
+<button id="own" type="button" aria-pressed="false">[[查自己的文件|My files]]</button>
+</div>
+</section>
+<div id="source" class="between">
+<div class="versions"><label for="version">[[版本|Revision]]</label>
+<select id="version">
+<option value="inline">HuggingFaceVLA/libero · 8695891</option>
+<option value="before">lerobot/libero · 1595a93</option>
+<option value="after">lerobot/libero · a1aaacb</option>
+</select>
+<a rel="noreferrer noopener" target="_blank" id="sourceLink" href="@pinurl@">[[查看原版|Source]] ↗</a>
+</div>
+<p class="sub details" id="versionsInfo"></p>
+<a class="sub" id="toMethod" href="#method">[[怎么核实的？|How was it checked?]] ↓</a>
+</div>
+<section id="local" class="sheet" hidden>
+<div class="between">
+<h2>[[在本机找轨迹|Find an episode on this device]]</h2>
+<button id="clear" type="button" class="text" hidden>[[清除选择与结果|Clear files and results]]</button>
+</div>
+<p>[[选择可信的本机副本。文件留在本机。浏览器可能把选择目录称为“上传”。|Choose a trusted local copy. Files stay on this device. Your browser may call folder access an upload.]]</p>
+<div class="sources">
+<div><button type="button" class="primary file" data-picker="rootPicker">[[选数据集根目录|Choose dataset folder]]</button>
+<p>[[含|With]] <code>meta</code> [[和|and]] <code>data</code>[[，可比对索引与实际位置。|. Compare the index with stored IDs.]]</p></div>
+<div><button type="button" class="secondary file" data-picker="dataPicker">[[只选 data 目录|Choose data folder]]</button>
+<p>[[文件不全也能查。在所选范围内搜索。|Search the supplied files, even a partial copy.]]</p></div>
+<div><button type="button" class="secondary file" data-picker="onePicker">[[只选一个帧表|Choose one frame file]]</button>
+<p>[[选择含三列编号的 Parquet 文件。|One Parquet file with the three ID columns.]]</p></div>
+</div>
+<input type="file" id="rootPicker" webkitdirectory multiple hidden>
+<input type="file" id="dataPicker" webkitdirectory multiple hidden>
+<input type="file" id="onePicker" accept=".parquet" hidden>
+<div class="lab"><button type="button" class="text" id="tryExercise">[[试一组模拟文件|Try sample files]] →</button><span>[[两个文件各 8 行，两条轨迹的指向互换。|Two 8-row files with two pointers swapped.]]</span></div>
+<details id="limits"><summary>[[读取哪些内容？|What does the checker read?]]</summary>
+<p>[[浏览器会列出所选目录中的文件名。根目录方式会读取 meta/info.json 和 meta/episodes 中的完整 Parquet 索引。帧表只请求首尾标记、页脚与三列编号所占的字节。此页不修改文件，不读取视频，也不会发送结果。|The picker lists names in the selected folder. Dataset mode reads meta/info.json and complete episode index files under meta/episodes. For frame files it requests only markers, footers and the three ID columns. It does not edit files, read videos or send results.]]</p>
+<p>[[根目录要求标准 v3.0 路径和一致的轨迹索引。最多 8,192 份帧表、每份 150 万行、合计 2,500 万行。仅支持普通整数编号及未压缩、Snappy、Zstd 编码。若索引本身矛盾，可单独选 data 目录。|Dataset mode requires standard v3.0 paths and a consistent episode index. Up to 8,192 frame files, 1.5 million rows per file and 25 million rows total. Plain integers stored uncompressed or with Snappy or Zstd. Select data alone if the index conflicts.]]</p>
+</details>
+<div id="work" hidden><progress id="meter" max="1" value="0"></progress><span id="progress" role="status"></span><button type="button" class="text" id="cancel">[[停止|Stop]]</button></div>
+<p id="fail" class="error" role="alert" hidden></p>
+</section>
+<div id="localSummary" class="notice" hidden>
+<div><b id="localTitle"></b><p id="localStats"></p></div>
+<button type="button" class="secondary" id="nextFlag" hidden>[[下一个差异|Next difference]] →</button>
+</div>
+<section id="desk" aria-label="[[定位结果|Location]]">
+<div id="picker">
+<div class="field">
+<label for="idInput">[[轨迹编号|Episode ID]]</label>
+<div class="controls">
+<button id="previous" type="button" aria-label="[[上一个编号|Previous ID]]">←</button>
+<input inputmode="numeric" autocomplete="off" id="idInput" aria-describedby="range" maxlength="13" value="3">
+<button id="next" type="button" aria-label="[[下一个编号|Next ID]]">→</button>
+<button id="find" type="button" class="primary">[[定位|Find]]</button>
+</div>
+</div>
+<div class="presets"><span id="range"></span><div id="shortcuts"></div></div>
+</div>
+<p class="error" id="idError" role="alert" hidden></p>
+<div id="answer" aria-live="polite" aria-atomic="true">
+<div class="resolved">
+<div>
+<div class="label" id="where"></div>
+<div id="folder"></div>
+<h2 id="file"></h2>
+<p id="offset"></p>
+</div>
+<div id="targetActions">
+<button class="lime" type="button" id="copyPath">[[复制文件路径|Copy file path]]</button>
+<a class="plain" href="#plan" id="get">[[查看取数代码 ↓|Get the Python code ↓]]</a>
+</div>
+</div>
+<div id="status" class="explain"></div>
+</div>
+<div class="diagram">
+<div class="between"><h3 id="compareHeading"></h3><span class="small" id="highlight"></span></div>
+<div id="tracks"></div>
+<p class="sub note" id="plotNote"></p>
+</div>
+</section>
+<div id="localFooter" hidden class="note">
+<p>[[只报告所选文件中观察到的位置。编号和行号均从 0 开始。单个文件看不到其他分片。遇到多段或顺序冲突时保留各段，先核对版本。|Only positions seen in the selected files are reported. IDs and row numbers start at zero. A file can be one part of a longer episode. Keep all runs and check the revision before resolving conflicts.]]</p>
+</div>
+
+<section id="history" class="sheet">
+<div class="between"><h2>[[同一编号，换个版本|Same ID, different revision]]</h2><button type="button" id="share" class="text">[[复制当前编号的链接|Copy link to ID]]</button></div>
+<p id="versionsPrompt"></p>
+<div id="compare"></div>
+<p class="sub" id="comparisonNote"></p>
+</section>
+<section id="plan" class="sheet">
+<div class="between">
+<h2 id="planTitle">[[只取需要的分片|Get only the files you need]]</h2>
+<button type="button" class="text" id="resetList">[[用当前编号|Use current ID]] ↺</button>
+</div>
+<label for="list">[[填写编号或范围，例如 3, 4, 8-10。范围包含两端。|Enter IDs or ranges such as 3, 4, 8-10. Both ends are included.]]</label>
+<div class="entry"><input id="list" autocomplete="off" maxlength="8192" value="3"><button type="button" class="primary" id="apply">[[计算|Check]]</button></div>
+<p class="error" id="listError" role="alert" hidden></p>
+<div id="planBody" hidden>
+<div class="selection"><div><b id="picked"></b><p class="sub" id="cost"></p></div>
+<button type="button" id="toggleCode" aria-expanded="false" aria-controls="codeBox" class="secondary">[[查看 Python|Show Python]]</button></div>
+<div id="policy" hidden>
+<p class="label">[[同一批编号，分别能找到多少条？|SAME IDs, DIFFERENT LOOKUPS]]</p>
+<div id="bars"></div>
+<p id="policyText" class="small"></p>
+</div>
+<div id="files"></div>
+<div id="codeBox" hidden><div class="between"><h3>[[核验并读取编号|Check the file and read IDs]]</h3><button class="secondary" type="button" id="copyCode">[[复制代码|Copy code]]</button></div>
+<p id="codeHint">[[需要 huggingface_hub 和 pyarrow。运行以下代码会从 Hugging Face 下载并缓存完整帧表，核对文件 SHA-256，然后只解码编号列。|Requires huggingface_hub and pyarrow. Running this code downloads and caches whole frame files from Hugging Face, verifies their SHA-256 hashes and decodes only ID columns.]]</p>
+<pre id="python" tabindex="0"></pre></div>
+<p id="tooMany" class="small" hidden>[[一次最多为 6 个文件和 64 个编号生成取数代码。更大的选择可先导出清单。|Limit the code to 6 files and 64 IDs at a time. Use CSV for larger selections.]]</p>
+<details id="csvBox"><summary>[[预览与下载位置表 CSV|Preview and download CSV]]</summary>
+<p id="exportNote"></p><p class="small">[[行号从 0 开始，row_stop 是下一行的位置。一个编号若有多段，每段单独一行。|Rows start at zero. The row_stop position is excluded. Separate runs of one ID get separate rows.]]</p>
+<pre id="csv" tabindex="0"></pre>
+<div class="csvButtons"><button id="saveSelection" class="primary" type="button"></button><button id="saveAll" class="secondary" type="button"></button></div>
+</details>
+</div>
+</section>
+<section id="insight">
+<p class="label">[[同一批文件，两种读取结果|ONE SNAPSHOT, TWO WAYS TO READ]]</p>
+<h2 id="caseTitle"></h2>
+<p id="caseText"></p>
+<div class="lesson"><button id="allJump" type="button" class="primary">[[试全部 1,693 条|Compare all 1,693 IDs]] ↑</button><button id="demoJump" type="button" class="secondary">[[看第 3 号|See ID 3]] ↑</button>
+<button id="batchJump" type="button" class="text">[[试编号 0–9|Try IDs 0–9]] ↑</button></div>
+</section>
+<section id="method">
+<h2>[[怎样复核|Check the evidence]]</h2>
+<details open><summary>[[为何看起来像少了轨迹？|Why can an episode seem to be missing?]]</summary>
+<p>[[在 HuggingFaceVLA/libero 的 8695891 版本里，轨迹 3 的索引写着 file-000。该文件的实际编号只有 0、1、2。file-001 的前 285 行才是轨迹 3。如果只按列出的路径找这条轨迹，就会看不到它。|In HuggingFaceVLA/libero at 8695891 the index lists file-000 for ID 3. That file contains only IDs 0, 1 and 2. The first 285 rows of file-001 hold ID 3. A lookup limited to the listed path misses it.]]</p>
+<p>[[发现线索来自|The initial report came from]] <a href="https://huggingface.co/datasets/HuggingFaceVLA/libero/discussions/5" target="_blank" rel="noreferrer noopener">arieli13 · Hugging Face #5 ↗</a>[[。完整下载或使用其他加载路径可能得到不同结果。|. A full download or a different loading path may behave differently.]]</p></details>
+<details><summary>[[检查过什么，又没检查什么？|What was checked and what remains unknown?]]</summary>
+<p>[[每版均用两个 Parquet 读取器复算。对每一行核实三个编号|Two Parquet readers checked every row in each revision using]] <code>index</code>, <code>episode_index</code>, <code>frame_index</code>[[。HuggingFaceVLA 的帧表仅核对页脚和编号列。另一个仓库的帧表完整核对了 SHA-256。未验证动作、图像、视频、物理质量或训练效果。|. For HuggingFaceVLA we checked footer and ID byte ranges. For lerobot we verified whole frame file hashes. No action, image, video, physical quality or training checks.]]</p>
+<p>[[在另一个仓库，CarolinePascal 已经修正了索引。|In the separate lerobot repository, CarolinePascal already corrected the index.]] <a href="https://huggingface.co/datasets/lerobot/libero/commit/a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4" rel="noreferrer noopener" target="_blank">[[查看这次修改|See the change]] ↗</a></p>
+<div id="pins"></div></details>
+<p class="refs"><a href="@repo@/study" target="_blank" rel="noreferrer noopener">[[复算方法与字节范围|Reproduction and byte ranges]] ↗</a>
+<a href="@repo@" target="_blank" rel="noreferrer noopener">[[命令行与格式说明|CLI and file formats]] ↗</a>
+<a id="counts" href="https://tryu-ai.github.io/robot-data-planner/receipt/#files" rel="noreferrer noopener" target="_blank">[[只查行数|Check row counts]] ↗</a></p>
+</section>
+</main>
+<footer class="wrap">
+<p>[[独立开源工具。页面计算不联网。打开托管页、下载离线版或访问外链会发起普通网页请求。|Independent open-source tool. Calculations stay on your device. Visiting the hosted page, saving the offline HTML or opening external links makes ordinary web requests.]]</p>
+<details><summary>[[许可与致谢|Licenses and credits]]</summary><pre>@notice@</pre></details>
+</footer>
+<div id="toast" role="status"></div>
+<script>@script@</script>
+</body>
+</html>
