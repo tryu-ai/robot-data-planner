@@ -4,6 +4,8 @@
 
 Two recordings can describe the same robot, frame rate and six-dimensional action while disagreeing about which joint is in column three. Before pulling videos, compare only their `meta/info.json` files. Find groups that match one LeRobot metadata check, then inspect the differences.
 
+**Only one file?** [Search 128 public headers offline](https://tryu-ai.github.io/robot-data-planner/merge/#find). A limited SO-101 experiment. Try a real dataset in one click or use your own header. No account or upload.
+
 [![Two six-dimensional actions with elbow and pitch labels reversed in the synthetic example](cover.png)](https://tryu-ai.github.io/robot-data-planner/merge/#axes)
 
 **This tool neither merges nor edits data.** It models three checks in one pinned revision on raw metadata. A match cannot establish that files will load, data have the same meaning, or rights permit reuse. It does not download episodes, videos or models.
@@ -13,6 +15,20 @@ Two recordings can describe the same robot, frame rate and six-dimensional actio
 1. [Start with the fabricated swap](https://tryu-ai.github.io/robot-data-planner/merge/#axes). In A and C, `action.names[2]` and `[3]` disagree. Inspect the controls, units and actual values. Changing labels alone cannot move the recorded values.
 2. [Compare A with B](https://tryu-ai.github.io/robot-data-planner/merge/#encoder). The difference in `video.crf` is ignored by this revision. A byte comparison or strict feature comparison would reject the pair.
 3. [Load the public example](https://tryu-ai.github.io/robot-data-planner/merge/#public). Review the three pinned IDs and click **Read public headers**. Nothing is requested from the Hub until you click. All three report `aloha`, 50 fps and action shape `[14]`. At the sampled commits the first two pass this check. Select C on the right and the top camera switches from video to image. This is a representation difference, not a quality ranking. If the service is unavailable, use the built-in samples or local files.
+
+## Start with one header
+
+[Open the finder](https://tryu-ai.github.io/robot-data-planner/merge/#find). The default example is `lerobot/so101_sim_blue_cube`. Excluding that entry leaves 127 references. Of those, 67 share the robot label, 59 also share fps, action shape and names, and 13 pass the full header check. Another 25 only coincide after removing the association between camera keys and descriptors. They fail the actual test. Never rename cameras on this evidence. Real and simulated setups can share a format.
+
+Select a local `meta/info.json` or paste one object to compare against all 128 records in the browser. Inputs with warnings are skipped. Identical file digests are separated and tell you nothing about trajectory duplication. The TXT includes only the other matching public IDs and revisions. A shortlist may reveal your setup. Keep it private. Lookup requires browser Web Crypto. Opening links contacts external sites.
+
+```sh
+node find.cjs batch-a/meta/info.json > candidates.txt
+```
+
+Node.js 20+ prints the same list on stdout and counts on stderr. Exit codes for `find.cjs` are 0 for hits, 1 for no hits and 2 for unchecked inputs. To verify public candidates, paste 2–12 lines into Public repos and review the destinations before requesting data.
+
+[Replay 12,768 header decisions](study/find/README.md). Among two additional groups of 60 previously unseen publishing accounts each, 15 SO101 download selections and only four recent general LeRobot selections found a match. These are small selected samples. A miss does not imply no relevant data exists.
 
 ## Use your own data
 
@@ -54,10 +70,10 @@ Visiting a hosted page, following links and downloading files make ordinary web 
 
 ```sh
 python3 build.py --check
-node --test tests/check.cjs
+node --test tests/check.cjs tests/find.cjs
 ```
 
-Rebuild with `python3 build.py`. Optional UI tests use Python Playwright with Chromium, Firefox and WebKit. Run `python3 tests/browser.py` or pass `--chrome` for installed Chrome. The test intercepts public requests. See [study](study/README.md) for separate data replay instructions.
+Rebuild with `python3 build.py`. Optional UI tests use Python Playwright with Chromium, Firefox and WebKit. Run `python3 tests/browser.py` and `python3 tests/finder.py`, or pass `--chrome` for installed Chrome. The test intercepts public requests. See [study](study/README.md) for separate data replay instructions.
 
 Found a difference? A tiny invented pair and a version are enough for an issue. Please keep private data, repository names and real robot logs out of reports.
 

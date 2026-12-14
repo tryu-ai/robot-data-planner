@@ -40,6 +40,18 @@
   const modeBar = Array.from(document.querySelectorAll("[data-mode]"));
   const options = Array.from(document.querySelectorAll("[data-variant]"));
   const pair = () => state[mode];
+  const finder = createLookup({
+    $,
+    el,
+    zhText: t,
+    fmt: string,
+    issue,
+    number,
+    getRows: () => sets["local"],
+    openLocal: () => activate("local"),
+    choose: () => $("files").click(),
+    urls,
+  });
 
   function language() {
     document.documentElement.lang = zh ? "zh-Hans" : "en";
@@ -534,16 +546,19 @@
       $(b.dataset.mode).hidden = !on;
     }
     const n = list().length;
-    $("results").hidden = !n;
+    finder.paint(mode === "local" && !active);
     refreshErase();
-    $("empty").hidden = !!n;
+    $("empty").hidden = !!n || !$("find").hidden;
     $("empty").textContent =
       mode === "web"
         ? t(
             "可先填入三份公开样例。点击读取才会联网。",
             "Try the three public IDs. Only the read button contacts the Hub.",
           )
-        : t("先加两份文件。不会读取整个文件夹。", "Add two files to begin. Folders are never scanned.");
+        : t(
+            "一份可查找公开候选。两份起逐项比较。",
+            "Use one header to find public candidates, two or more to compare.",
+          );
     $("results").hidden = !n;
     $("pending").hidden = !active;
     $("problem").hidden = !$("problem").textContent;
@@ -592,6 +607,7 @@
   }
   function initialize() {
     halt();
+    finder.pause();
     clearReport();
     problem();
     announce("");
@@ -611,6 +627,7 @@
       sets[mode] = fresh;
       lastRead = $("repos").value;
     } else sets[mode].push(...fresh);
+    if (mode === "local") finder.updated();
     isListOpen = list().length <= 4;
     state[mode] = [0, 1];
     render();
@@ -627,6 +644,13 @@
           : ""),
     );
     render();
+    if (mode === "local") {
+      if (!list().length) {
+        finder.pause();
+        $("empty").hidden = false;
+      }
+      $("problem").scrollIntoView({ block: "nearest" });
+    }
   }
   async function local(files) {
     if (!files.length) return;
@@ -651,7 +675,9 @@
         const doc = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(raw);
         if (raw.byteLength !== f.size) throw Error();
         const result = H.candidate(doc);
-        fresh.push({ data: result });
+        const probe = await HeaderFinder.identify(result, raw).catch(() => null);
+        if (token !== serial) return;
+        fresh.push({ data: result, probe });
       }
       if (token === serial) $("json").value = "";
       done(token, fresh);
@@ -740,6 +766,7 @@
   };
   function clearInputs() {
     halt();
+    finder.clear();
     clearReport();
     for (const k of inputs) sets[k] = [];
     for (const u of urls) URL.revokeObjectURL(u);
@@ -802,6 +829,7 @@
   if (location.hash === "#axes") updateLeft(0, 2);
   if (location.hash === "#encoder") updateLeft(0, 1);
   if (location.hash === "#local") activate("local");
+  if (location.hash === "#find") finder.launch();
   if (WEB && location.hash === "#public") {
     activate("web");
     $("repos").value = exampleRepo;

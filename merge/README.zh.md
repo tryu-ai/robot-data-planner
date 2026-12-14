@@ -4,6 +4,8 @@
 
 两批数据都写着同一型号、30 帧、6 维动作，第三列却可能指向不同的关节。下载视频前，先比较各自的 `meta/info.json`，按元数据检查结果分组，再看每一对差在哪里。
 
+**手上只有一份？** [用一个表头离线找公开候选](https://tryu-ai.github.io/robot-data-planner/merge/zh/#find)。内置 128 份公开记录，偏向 SO-101。无需登录或上传。
+
 [![虚构示例，动作形状同为六维，肘关节和俯仰标签却对调了](cover-zh.png)](https://tryu-ai.github.io/robot-data-planner/merge/zh/#axes)
 
 **这里只模拟固定版本的三项元数据检查。** 工具不会合并或修改文件，不下载轨迹、视频或模型。即使元数据相符，也要核实文件能否加载、动作含义是否相同、许可是否允许使用。
@@ -13,6 +15,20 @@
 1. [互换动作标签](https://tryu-ai.github.io/robot-data-planner/merge/zh/#axes)。虚构样例 A 和 C 的 `action.names[2]`、`[3]` 对调了。核对控制方式、单位和实际录制的数值。修改标签不会让原始数据换列。
 2. [改变压缩参数](https://tryu-ai.github.io/robot-data-planner/merge/zh/#encoder)。A 和 B 的 `video.crf` 不同。对照的 LeRobot 版本忽略这项。若直接要求所有特征字典完全一致，会把这对也排除掉。
 3. [试三份公开仓库](https://tryu-ai.github.io/robot-data-planner/merge/zh/#public)。检查预填的固定版本，点击**读取公开元数据**才向 Hugging Face 发出请求。三份都写着 `aloha`、50 帧、动作形状 `[14]`。前两份通过检查。把右侧换成 C，可以看到同一相机字段一边是视频，另一边是图片。这是保存方式的差异，无法据此评价质量。如果网络不通，可以直接试虚构样例或本地文件。
+
+## 一份表头可以做什么
+
+[打开查找](https://tryu-ai.github.io/robot-data-planner/merge/zh/#find)，默认选中 `lerobot/so101_sim_blue_cube`。排除它自己，另 127 份中有 67 份机器人标签相同，59 份连帧率、动作形状和名称也相同，13 份通过完整表头检查。还有 25 份必须忽略相机键和描述的对应关系才一致，检查结果仍为失败。不能自动改名。特别留意仿真和实机可能使用相同格式。
+
+选择本机的一份 `meta/info.json` 或在本地文件栏粘贴内容，在浏览器里比对全部 128 份记录。带警告的输入会被跳过。文件摘要相同者单列，不能据此推断轨迹是否重复。TXT 只含其余相符候选的公开 ID 和固定版本。列表可能透露你的设备特征，请妥善保管。查找无需联网，打开外链才会访问目标站点。需要支持 Web Crypto 的浏览器。
+
+```sh
+node find.cjs batch-a/meta/info.json > candidates.txt
+```
+
+命令行需要 Node.js 20 以上。标准输出与网页 TXT 一致，统计写入标准错误。退出码 0 表示有候选，1 表示没有，2 表示无法检查。可以复制其中 2 至 12 行到公开仓库栏复核。点击读取前请检查请求目标。
+
+[独立复验 12,768 次表头判断](study/find/README.md)。另选此前未纳入的发布账号各 60 个。SO101 下载量组有 15 个查到相符候选，一般 LeRobot 更新组仅 4 个。小样本无法说明全站命中率，找不到不等于没有可用数据。
 
 ## 用于自己的数据
 
@@ -52,10 +68,10 @@ node check.cjs --json batch-a/meta/info.json batch-b/meta/info.json > report.jso
 
 ```sh
 python3 build.py --check
-node --test tests/check.cjs
+node --test tests/check.cjs tests/find.cjs
 ```
 
-使用 `python3 build.py` 重新生成网页。可选浏览器测试需要 Python Playwright 及 Chromium、Firefox、WebKit，运行 `python3 tests/browser.py`。加 `--chrome` 可改用已安装的 Chrome。测试拦截公开请求。公开样本的复核步骤另见[研究记录](study/README.md)。
+使用 `python3 build.py` 重新生成网页。可选浏览器测试需要 Python Playwright 及 Chromium、Firefox、WebKit，运行 `python3 tests/browser.py` 与 `python3 tests/finder.py`。加 `--chrome` 可改用已安装的 Chrome。测试拦截公开请求。公开样本的复核步骤另见[研究记录](study/README.md)。
 
 如有不同结果，可以用两份最小虚构样例和版本说明问题。请勿提交真实私有数据、内部仓库名或机器人日志。
 

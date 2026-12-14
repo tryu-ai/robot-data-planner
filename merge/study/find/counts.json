@@ -1,0 +1,57 @@
+{
+  "reference": 152,
+  "visiblePool": 128,
+  "excluded": {
+    "robot": 21,
+    "labels": 1,
+    "action": 1,
+    "count": 1
+  },
+  "rule": "aa0428e97b1cb2e31e4a5215d93f6972fab59cee",
+  "stats": {
+    "S": {
+      "selected": 60,
+      "unavailable": 2,
+      "otherVersion": 19,
+      "readable": 39,
+      "clean": 39,
+      "sameRobot": 35,
+      "sameRate": 33,
+      "namedAction": 33,
+      "matches": 15,
+      "atLeastTwoPublishers": 12,
+      "otherLabels": 12,
+      "hitsOtherLabels": 1,
+      "pairs": 5928,
+      "matchingPairs": 127,
+      "actionPairs": 1639,
+      "matchingActionPairs": 127,
+      "visible": 15,
+      "visibleTwo": 12,
+      "sameBytesQueries": 1,
+      "cameraOnlyIfNoMatch": 9
+    },
+    "G": {
+      "selected": 60,
+      "unavailable": 13,
+      "otherVersion": 2,
+      "readable": 45,
+      "clean": 44,
+      "sameRobot": 32,
+      "sameRate": 32,
+      "namedAction": 31,
+      "matches": 4,
+      "atLeastTwoPublishers": 3,
+      "otherLabels": 14,
+      "hitsOtherLabels": 0,
+      "pairs": 6840,
+      "matchingPairs": 20,
+      "actionPairs": 1832,
+      "matchingActionPairs": 20,
+      "visible": 4,
+      "visibleTwo": 3,
+      "sameBytesQueries": 0,
+      "cameraOnlyIfNoMatch": 23
+    }
+  }
+}

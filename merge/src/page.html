@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src @connect@; script-src 'sha256-@hash@'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
 <title>@title@</title>
 <meta name="description" content="@description@">
@@ -31,6 +32,7 @@
 <div class="kicker">LEROBOT <span>V3.0</span></div>
 <h1>[[这些数据能合并吗？|Can these datasets merge?]]</h1>
 <p>[[下载视频前，先比对几份|Before downloading videos, compare]] <code>meta/info.json</code>[[。找出能归到一组的文件，逐项看差异。| files. Group matching headers and see exactly what differs.]]</p>
+<button id="findLaunch" type="button">[[只有一份？离线找公开候选|Just one file? Find public candidates offline]] →</button>
 </div><div id="tiny"><b>[[只查元数据|Metadata only]]</b><span>[[不下载视频，不改原文件|No video downloads or edits]]</span></div></div>
 <div class="board">
 <div class="switch" role="group" aria-label="[[数据来源|Inputs]]">
@@ -62,6 +64,38 @@
 <p id="outdated" hidden>[[输入已有更改。以下是上次成功读取的结果。|Input changed. Results below are from the last successful read.]]</p>
 <div id="problem" role="alert" hidden></div>
 <div id="notice" role="status" class="sr"></div>
+<section id="find" aria-labelledby="findTitle" hidden>
+<div class="row"><span class="sub">[[SO-101 实验　/　2026.12.14|SO-101 EXPERIMENT　/　14 DEC 2026]]</span><button id="hideFind" type="button" class="link">[[收起|Collapse]] ↑</button></div>
+<h2 id="findTitle" tabindex="-1">[[哪些公开数据和你相符？|Which public headers match yours?]]</h2>
+<p class="fLead">[[本机比较 128 份固定表头，偏向 SO-101。请另查视角、仿真或实机、动作含义、授权和文件可读性。|128 frozen headers, weighted toward SO-101. Local comparison only. Check camera views, simulation versus hardware, action semantics, licenses and file integrity.]]</p>
+<div class="fInputs">
+<label for="pickSource" id="sourceCaption"></label>
+<div class="fPick"><select id="pickSource"></select><button type="button" class="minor" id="findFile">[[选择本地文件|Choose local file]]</button></div>
+<p id="originInfo"></p>
+</div>
+<p id="findStatus" role="status"></p>
+<div id="finderResult" hidden>
+<div id="fCounts"></div>
+<div class="fDecision" id="fDecision"></div>
+<div id="fTabs" role="group" aria-label="[[结果类型|Result type]]">
+<button type="button" id="fExact"></button>
+<button type="button" id="fCamera"></button>
+<button type="button" id="fSame"></button>
+</div>
+<p id="fExplain"></p>
+<div id="finderRows"></div>
+<div class="fBottom">
+<div id="fPager"><button id="fPrev" type="button" class="minor">[[上一页|Previous]]</button><span id="fPage"></span><button id="fNext" type="button" class="minor">[[下一页|Next]]</button></div>
+<button type="button" class="minor" id="fExport">[[保存相符项 ID 与版本|Save matching IDs and revisions]] ↓</button>
+</div>
+<p class="fNote">[[下载的 TXT 只含表头相符且原文件摘要不同的公开 ID 和版本。结果也可能透露设备特征。外链会联网，目标网站会看到访问。选择文件或查找均不联网。|The TXT lists public IDs and revisions with matching metadata and a different file digest. Even a list can reveal setup details. Opening a link contacts the destination. File selection and lookup stay offline.]]</p>
+</div>
+<details id="findEvidence"><summary>[[查不到怎么办？这些候选可靠吗？|No hits? How reliable is this sample?]]</summary>
+<p>[[样本来自四次公开索引筛选。152 份受支持的 v3.0 表头中，24 份存在未说明机器人类型等问题，留下 128 份。68 份的机器人标签为 so_follower。找不到仅表示本样本没有结果。不要为凑匹配改写动作名或跳过失败数据。|Four public samples provided 152 supported v3.0 headers. We set aside 24 with warnings such as an unspecified robot. Of the remaining 128, 68 use the so_follower label. No result only means no hit in this sample. Do not edit action labels to force a match.]]</p>
+<p>[[再取两批此前未纳入的发布账号。SO101 下载量组 60 份中有 39 份受支持，15 份找到相符候选。一般 LeRobot 更新组 60 份中有 45 份受支持，4 份找到候选。发布账号不代表独立团队，表头相同也不表示轨迹相同。|Two new sets of 60 publishers each gave 39 supported headers and 15 with a match in a SO101 download sample, and 45 supported with four hits in a broader recent LeRobot sample. Publishing accounts need not represent independent teams. Equal headers do not imply equal trajectories.]]</p>
+<a href="@repo@/study/find" target="_blank" rel="noreferrer noopener">[[来源、版本和 12,768 次核验|Sources, versions and 12,768 checks]] ↗</a>
+</details>
+</section>
 <div id="empty" hidden></div>
 <div id="results" hidden>
 <div class="row" id="overview"><strong id="summary"></strong><div class="row"><button class="link" id="showList" type="button" aria-expanded="false" aria-controls="roster"></button></div></div>

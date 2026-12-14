@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Opt in to direct, anonymous downloads of the study's 221 pinned public JSON files."""
+"""Opt in to direct, anonymous downloads of one set of pinned public JSON files."""
 
 import argparse
 import hashlib
@@ -65,22 +65,34 @@ def main():
         required=True,
         help="Contact huggingface.co for each missing public metadata file. The service can see these requests and your IP.",
     )
+    arg.add_argument(
+        "--challenge",
+        action="store_true",
+        help="Read the 105 held-out headers in find/queries.json instead of the 221 original headers.",
+    )
     args = arg.parse_args()
     dest = args.directory
     if dest.is_symlink():
         raise SystemExit("Choose a regular directory.")
     dest.mkdir(parents=True, exist_ok=True)
-    listing = json.loads((HERE / "sources.json").read_bytes())
+    manifest = "find/queries.json" if args.challenge else "sources.json"
+    listing = json.loads((HERE / manifest).read_bytes())
+    pattern = r"[SG][0-9]{3}" if args.challenge else r"[MXY][0-9]{3}"
+    totals = (105, 15) if args.challenge else (221, 3)
+    if len(listing) != sum(totals) or len({row[0] for row in listing}) != len(listing):
+        raise SystemExit("Incomplete or duplicate identifiers.")
     opener = build_opener(Direct())
     count = 0
     misses = []
     skipped = 0
     for tag, repo, sha, digest, _ in listing:
+        if not re.fullmatch(pattern, tag):
+            raise SystemExit("Invalid tag.")
+        if args.challenge and not any([repo, sha, digest]):
+            skipped += 1
+            continue
         if (
-            not re.fullmatch(r"[MXY]\d{3}", tag)
-            or not re.fullmatch(
-                r"[A-Za-z0-9_][\w.-]*/[A-Za-z0-9_][\w.-]*", repo, re.ASCII
-            )
+            not re.fullmatch(r"[A-Za-z0-9_][\w.-]*/[A-Za-z0-9_][\w.-]*", repo, re.ASCII)
             or ".." in repo
             or not re.fullmatch("[0-9a-f]{40}", sha)
         ):
@@ -121,8 +133,8 @@ def main():
                 print("Verified", count, flush=True)
         time.sleep(0.45)
     print("Verified", count, "files. Skipped", skipped, "historical misses.")
-    if misses or count != 221 or skipped != 3:
-        raise SystemExit("Incomplete. See sources.json and the availability notes.")
+    if misses or (count, skipped) != totals:
+        raise SystemExit(f"Incomplete. See {manifest} and the availability notes.")
 
 
 if __name__ == "__main__":

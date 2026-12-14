@@ -11,3 +11,7 @@ See study/README.md and study/sources.json for public source identifiers,
 versions, checksums, scope and limitations. The study distributes analysis
 and references only. Original datasets, metadata files, upstream code and
 third-party marks are not included and remain subject to their own terms.
+
+The one-header lookup includes derived digests and limited public facts.
+See study/find/README.md, study/find/catalog.json and study/find/queries.json
+for scope, public references and revisions. Review each dataset's own terms.

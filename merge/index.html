@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://huggingface.co/datasets/; script-src 'sha256-8TlGp6eYKCma9I09QuANIFChshoUQvteMJad89e4LW4='; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://huggingface.co/datasets/; script-src 'sha256-FixPhEYDjQVlbY4MKbhaQWN7Y82Cqr+Sm2nKlxX0bds='; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
 <title>Can these LeRobot datasets merge? · Robot Data Planner</title>
 <meta name="description" content="Compare LeRobot v3.0 metadata before downloading videos. Group matching headers and check action order, camera keys and encoder settings. Works offline.">
 <link rel="canonical" href="https://tryu-ai.github.io/robot-data-planner/merge/">
@@ -1030,59 +1031,340 @@ pre {
     display: flex;
   }
 }
+
+/* SPDX-License-Identifier: Apache-2.0 */
+#findLaunch {
+  color: var(--green);
+  background: transparent;
+  border: 1px solid #67785a;
+  margin-top: 16px;
+  padding: 10px 15px;
+  text-align: left;
+}
+#findLaunch:hover,
+#findLaunch:focus-visible {
+  background: var(--green);
+  color: var(--ink);
+  outline-color: white;
+}
+#find {
+  scroll-margin-top: 12px;
+  padding: 17px 0 26px;
+  border-bottom: 1px solid var(--line);
+}
+#find .sub {
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+#findTitle {
+  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+  line-height: 1.15;
+  margin: 10px 0;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+#findTitle:lang(zh-Hans) {
+  letter-spacing: 0;
+}
+#findTitle:focus {
+  outline: none;
+}
+.fLead {
+  color: var(--muted);
+  max-width: 78ch;
+}
+.fInputs {
+  margin-top: 20px;
+}
+.fPick,
+.fItem,
+.fBottom,
+#fTabs,
+#fPager {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fPick {
+  margin: 7px 0;
+}
+#pickSource {
+  flex: 1;
+  font-family: var(--mono);
+  text-overflow: ellipsis;
+  font-size: 0.93rem;
+  min-height: 46px;
+}
+#sourceCaption {
+  font-weight: 680;
+  font-size: 0.91rem;
+}
+#originInfo,
+#findStatus,
+.fNote,
+#fExplain,
+#findEvidence p,
+.fItem p,
+.fItem code,
+#fPage {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+#findStatus {
+  margin: 2px 0 10px;
+}
+#findStatus:empty,
+#originInfo:empty {
+  display: none;
+}
+#fCounts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--night);
+  color: white;
+  border-radius: 15px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+.fCount {
+  padding: 17px clamp(12px, 2.3vw, 24px);
+  display: grid;
+  gap: 4px;
+  border-right: 1px solid #414958;
+}
+.fCount strong {
+  font: 680 clamp(1.9rem, 4vw, 2.8rem) / 1.1 var(--mono);
+  letter-spacing: -0.045em;
+}
+.fCount span {
+  font-size: 0.86rem;
+}
+.fCount:last-child {
+  color: var(--ink);
+  background: var(--green);
+  border: none;
+}
+#fDecision {
+  margin: 14px 0 18px;
+}
+#fDecision strong {
+  font-size: 1.18rem;
+}
+#fDecision p {
+  margin-top: 3px;
+}
+#fTabs {
+  scroll-margin-top: 16px;
+  flex-wrap: wrap;
+}
+#fTabs button[aria-pressed="true"] {
+  color: white;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+#fExplain {
+  margin: 12px 0;
+  max-width: 80ch;
+}
+#fCamera[aria-pressed="true"] {
+  background: #754125;
+  color: #fff;
+  border-color: #754125;
+}
+#finderRows {
+  border-top: 1px solid var(--line);
+}
+.fItem {
+  padding: 14px 0;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.fItem a {
+  display: inline-block;
+  font-weight: 690;
+}
+.fItem p {
+  margin-top: 2px;
+}
+.fItem .fCam,
+.fItem code {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+.fItem code {
+  flex: none;
+  background: #eff2f1;
+  padding: 4px 7px;
+  border-radius: 6px;
+}
+.fEmpty {
+  background: #f5f6f1;
+  border-radius: 10px;
+  padding: 20px 16px;
+  margin: 12px 0;
+}
+.fBottom {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 16px 0;
+}
+#fPager {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#fPager button:disabled {
+  cursor: default;
+}
+#fExport {
+  white-space: normal;
+}
+#fPage {
+  font-variant-numeric: tabular-nums;
+}
+.fNote {
+  border-left: 3px solid var(--line);
+  padding-left: 12px;
+  max-width: 90ch;
+}
+#findEvidence {
+  margin: 20px 0 3px;
+}
+#findEvidence summary {
+  font-weight: 650;
+  color: var(--link);
+}
+#findEvidence p {
+  max-width: 90ch;
+  margin: 10px 0;
+}
+@media (max-width: 650px) {
+  #fCounts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fCount {
+    padding: 12px;
+    border-bottom: 1px solid #414958;
+  }
+  .fPick,
+  .fItem {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  #pickSource {
+    width: 100%;
+    max-width: 100%;
+    flex-basis: auto;
+  }
+  .fItem code {
+    align-self: flex-start;
+  }
+  #fTabs {
+    gap: 7px;
+  }
+  #fTabs button,
+  #fPager button,
+  #fExport {
+    font-size: 0.86rem;
+    padding: 10px 9px;
+  }
+  #fPager,
+  #fExport {
+    width: 100%;
+    justify-content: space-between;
+  }
+  #fPager {
+    gap: 5px;
+  }
+  #fPage {
+    font-size: 0.79rem;
+  }
+}
 </style>
 </head>
 <body spellcheck="false">
 <header><div class="wrap top"><div class="brand">
 <svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><path d="M7 9V25M7 17H24" stroke="currentColor" stroke-width="2.5"/><path d="M2 3h11v11H2zM2 20h11v11H2zM20 11h12v12H20z" fill="#d9fa80" stroke="#1d2331" stroke-width="2"/></svg>
 <span>Robot Data Planner</span></div>
-<nav><a id="download" href="offline.html" download="lerobot-merge-en.html"><span data-t="5">Offline HTML</span> ↓</a><button class="link" type="button" id="locale"></button><a id="code" href="https://github.com/tryu-ai/robot-data-planner/tree/main/merge" target="_blank" rel="noreferrer noopener">GitHub ↗</a></nav></div></header>
+<nav><a id="download" href="offline.html" download="lerobot-merge-en.html"><span data-t="6">Offline HTML</span> ↓</a><button class="link" type="button" id="locale"></button><a id="code" href="https://github.com/tryu-ai/robot-data-planner/tree/main/merge" target="_blank" rel="noreferrer noopener">GitHub ↗</a></nav></div></header>
 <main class="wrap">
 <noscript>JavaScript is required. 本机检查需要启用 JavaScript。</noscript>
 <div id="intro"><div>
 <div class="kicker">LEROBOT <span>V3.0</span></div>
-<h1><span data-t="6">Can these datasets merge?</span></h1>
-<p><span data-t="7">Before downloading videos, compare</span> <code>meta/info.json</code><span data-t="8"> files. Group matching headers and see exactly what differs.</span></p>
-</div><div id="tiny"><b><span data-t="9">Metadata only</span></b><span><span data-t="10">No video downloads or edits</span></span></div></div>
+<h1><span data-t="7">Can these datasets merge?</span></h1>
+<p><span data-t="8">Before downloading videos, compare</span> <code>meta/info.json</code><span data-t="9"> files. Group matching headers and see exactly what differs.</span></p>
+<button id="findLaunch" type="button"><span data-t="10">Just one file? Find public candidates offline</span> →</button>
+</div><div id="tiny"><b><span data-t="11">Metadata only</span></b><span><span data-t="12">No video downloads or edits</span></span></div></div>
 <div class="board">
 <div class="switch" role="group" data-aria="0" aria-label="Inputs">
-<button id="demoMode" data-mode="demo" type="button"><span data-t="11">Try a sample</span></button>
-<button id="localMode" data-mode="local" type="button"><span data-t="12">Local files</span></button>
-<button id="webMode" data-mode="web" type="button"><span data-t="13">Public repos</span></button>
+<button id="demoMode" data-mode="demo" type="button"><span data-t="13">Try a sample</span></button>
+<button id="localMode" data-mode="local" type="button"><span data-t="14">Local files</span></button>
+<button id="webMode" data-mode="web" type="button"><span data-t="15">Public repos</span></button>
 </div>
 <div class="inputArea" id="demo">
 <div class="row"><div id="presets" role="group" data-aria="1" aria-label="Examples">
-<button data-variant="3" type="button"><span data-t="14">Renamed camera</span></button>
-<button data-variant="1" type="button"><span data-t="15">Encoder setting</span></button>
-<button data-variant="2" type="button"><span data-t="16">Swapped labels</span></button>
-</div><span class="muted"><span data-t="17">Four invented headers</span></span></div>
+<button data-variant="3" type="button"><span data-t="16">Renamed camera</span></button>
+<button data-variant="1" type="button"><span data-t="17">Encoder setting</span></button>
+<button data-variant="2" type="button"><span data-t="18">Swapped labels</span></button>
+</div><span class="muted"><span data-t="19">Four invented headers</span></span></div>
 </div>
 <div class="inputArea" id="local" hidden>
-<div id="drop"><div><h2><span data-t="18">Drop or add info.json files</span></h2>
-<p><span data-t="19">Letters follow input order and change after removal. Add same-name files one by one and assign aliases. Up to 24 files of 256 KiB each. Names and contents stay in this page.</span></p></div>
-<div><input id="files" type="file" accept=".json,application/json" multiple hidden><button id="choose" type="button" class="primary"><span data-t="20">Add files</span></button></div></div>
-<details id="pastebox"><summary><span data-t="21">Or paste one JSON object</span></summary>
-<textarea id="json" data-aria="2" aria-label="Metadata text" rows="4" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="262145"></textarea><button class="minor" type="button" id="add"><span data-t="22">Add to comparison</span></button></details>
+<div id="drop"><div><h2><span data-t="20">Drop or add info.json files</span></h2>
+<p><span data-t="21">Letters follow input order and change after removal. Add same-name files one by one and assign aliases. Up to 24 files of 256 KiB each. Names and contents stay in this page.</span></p></div>
+<div><input id="files" type="file" accept=".json,application/json" multiple hidden><button id="choose" type="button" class="primary"><span data-t="22">Add files</span></button></div></div>
+<details id="pastebox"><summary><span data-t="23">Or paste one JSON object</span></summary>
+<textarea id="json" data-aria="2" aria-label="Metadata text" rows="4" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="262145"></textarea><button class="minor" type="button" id="add"><span data-t="24">Add to comparison</span></button></details>
 </div>
 <div class="inputArea" id="web" hidden>
-<div class="row"><label for="repos"><span data-t="23">One public dataset ID or repository URL per line</span></label><button class="link" type="button" id="fill"><span data-t="24">Fill three public IDs</span></button></div>
+<div class="row"><label for="repos"><span data-t="25">One public dataset ID or repository URL per line</span></label><button class="link" type="button" id="fill"><span data-t="26">Fill three public IDs</span></button></div>
 <textarea id="repos" rows="3" maxlength="4097" placeholder="lerobot/aloha_sim_transfer_cube_human&#10;lerobot/aloha_sim_insertion_human" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
-<div class="row load"><p><span data-t="25">Public only, up to 12. Defaults to main. Append @ and a 40-character commit to pin an ID. Clicking sends those IDs directly to Hugging Face, which sees your IP and request. No credentials or local files are sent.</span></p><button id="go" class="primary" type="button"><span data-t="26">Read public headers</span></button></div>
+<div class="row load"><p><span data-t="27">Public only, up to 12. Defaults to main. Append @ and a 40-character commit to pin an ID. Clicking sends those IDs directly to Hugging Face, which sees your IP and request. No credentials or local files are sent.</span></p><button id="go" class="primary" type="button"><span data-t="28">Read public headers</span></button></div>
 </div>
-<div id="erase" class="row" hidden><span class="muted"><span data-t="27">Clearing removes both local and public inputs and results.</span></span><button class="link" type="button" id="clear"><span data-t="28">Clear all</span></button></div>
-<div id="pending" hidden class="row"><b id="progress" role="status"></b><button id="stop" class="minor" type="button"><span data-t="29">Cancel</span></button></div>
-<p id="outdated" hidden><span data-t="30">Input changed. Results below are from the last successful read.</span></p>
+<div id="erase" class="row" hidden><span class="muted"><span data-t="29">Clearing removes both local and public inputs and results.</span></span><button class="link" type="button" id="clear"><span data-t="30">Clear all</span></button></div>
+<div id="pending" hidden class="row"><b id="progress" role="status"></b><button id="stop" class="minor" type="button"><span data-t="31">Cancel</span></button></div>
+<p id="outdated" hidden><span data-t="32">Input changed. Results below are from the last successful read.</span></p>
 <div id="problem" role="alert" hidden></div>
 <div id="notice" role="status" class="sr"></div>
+<section id="find" aria-labelledby="findTitle" hidden>
+<div class="row"><span class="sub"><span data-t="33">SO-101 EXPERIMENT　/　14 DEC 2026</span></span><button id="hideFind" type="button" class="link"><span data-t="34">Collapse</span> ↑</button></div>
+<h2 id="findTitle" tabindex="-1"><span data-t="35">Which public headers match yours?</span></h2>
+<p class="fLead"><span data-t="36">128 frozen headers, weighted toward SO-101. Local comparison only. Check camera views, simulation versus hardware, action semantics, licenses and file integrity.</span></p>
+<div class="fInputs">
+<label for="pickSource" id="sourceCaption"></label>
+<div class="fPick"><select id="pickSource"></select><button type="button" class="minor" id="findFile"><span data-t="37">Choose local file</span></button></div>
+<p id="originInfo"></p>
+</div>
+<p id="findStatus" role="status"></p>
+<div id="finderResult" hidden>
+<div id="fCounts"></div>
+<div class="fDecision" id="fDecision"></div>
+<div id="fTabs" role="group" data-aria="3" aria-label="Result type">
+<button type="button" id="fExact"></button>
+<button type="button" id="fCamera"></button>
+<button type="button" id="fSame"></button>
+</div>
+<p id="fExplain"></p>
+<div id="finderRows"></div>
+<div class="fBottom">
+<div id="fPager"><button id="fPrev" type="button" class="minor"><span data-t="38">Previous</span></button><span id="fPage"></span><button id="fNext" type="button" class="minor"><span data-t="39">Next</span></button></div>
+<button type="button" class="minor" id="fExport"><span data-t="40">Save matching IDs and revisions</span> ↓</button>
+</div>
+<p class="fNote"><span data-t="41">The TXT lists public IDs and revisions with matching metadata and a different file digest. Even a list can reveal setup details. Opening a link contacts the destination. File selection and lookup stay offline.</span></p>
+</div>
+<details id="findEvidence"><summary><span data-t="42">No hits? How reliable is this sample?</span></summary>
+<p><span data-t="43">Four public samples provided 152 supported v3.0 headers. We set aside 24 with warnings such as an unspecified robot. Of the remaining 128, 68 use the so_follower label. No result only means no hit in this sample. Do not edit action labels to force a match.</span></p>
+<p><span data-t="44">Two new sets of 60 publishers each gave 39 supported headers and 15 with a match in a SO101 download sample, and 45 supported with four hits in a broader recent LeRobot sample. Publishing accounts need not represent independent teams. Equal headers do not imply equal trajectories.</span></p>
+<a href="https://github.com/tryu-ai/robot-data-planner/tree/main/merge/study/find" target="_blank" rel="noreferrer noopener"><span data-t="45">Sources, versions and 12,768 checks</span> ↗</a>
+</details>
+</section>
 <div id="empty" hidden></div>
 <div id="results" hidden>
 <div class="row" id="overview"><strong id="summary"></strong><div class="row"><button class="link" id="showList" type="button" aria-expanded="false" aria-controls="roster"></button></div></div>
 <div id="roster" hidden></div>
-<div id="groups" role="group" data-aria="3" aria-label="Select a group to inspect a pair"></div>
+<div id="groups" role="group" data-aria="4" aria-label="Select a group to inspect a pair"></div>
 <div id="pair">
 <div class="pairhead">
-<div class="row"><h2><span data-t="31">Compare a pair</span></h2><button id="swap" class="link" type="button"><span data-t="32">Swap</span> ⇄</button></div>
-<div class="selectors"><label><span data-t="33">Left</span><select id="left"></select></label><span>×</span><label><span data-t="34">Right</span><select id="right"></select></label></div>
+<div class="row"><h2><span data-t="46">Compare a pair</span></h2><button id="swap" class="link" type="button"><span data-t="47">Swap</span> ⇄</button></div>
+<div class="selectors"><label><span data-t="48">Left</span><select id="left"></select></label><span>×</span><label><span data-t="49">Right</span><select id="right"></select></label></div>
 </div>
 <div id="marks"></div>
 <div id="verdict" tabindex="-1"><div class="badge" id="sign"></div><div><h3 id="headline"></h3><p id="action"></p></div></div>
@@ -1090,27 +1372,27 @@ pre {
 <div id="notes"></div>
 </div>
 <div class="row footline">
-<p><span data-t="35">Checks three metadata conditions only. Still verify actual files, camera views, calibration, units, action semantics and rights.</span></p>
-<button id="report" class="minor" type="button"><span data-t="36">Review report</span></button></div>
+<p><span data-t="50">Checks three metadata conditions only. Still verify actual files, camera views, calibration, units, action semantics and rights.</span></p>
+<button id="report" class="minor" type="button"><span data-t="51">Review report</span></button></div>
 </div>
 </div>
 <section class="paper" id="evidence">
-<div><div class="sub"><span data-t="37">PUBLIC SAMPLE  /  DEC 2026</span></div>
-<h2><span data-t="38">Same action names. How many pairs match?</span></h2>
-<p><span data-t="39">58 eligible datasets from distinct accounts in one SO101 search. Each file enters multiple pairs. One robot label dominates. These counts describe this sample only.</span></p></div>
+<div><div class="sub"><span data-t="52">PUBLIC SAMPLE  /  DEC 2026</span></div>
+<h2><span data-t="53">Same action names. How many pairs match?</span></h2>
+<p><span data-t="54">58 eligible datasets from distinct accounts in one SO101 search. Each file enters multiple pairs. One robot label dominates. These counts describe this sample only.</span></p></div>
 <div class="funnel" id="bars"></div>
-<div class="narrative"><p id="lesson"></p><a href="https://github.com/tryu-ai/robot-data-planner/tree/main/merge/study" target="_blank" rel="noreferrer noopener"><span data-t="40">Sources, version and limits</span> ↗</a></div>
+<div class="narrative"><p id="lesson"></p><a href="https://github.com/tryu-ai/robot-data-planner/tree/main/merge/study" target="_blank" rel="noreferrer noopener"><span data-t="55">Sources, version and limits</span> ↗</a></div>
 </section>
 <section id="help">
-<details><summary><span data-t="41">What should I verify after a match?</span></summary><p><span data-t="42">Check permissions and duplicates. On independent copies, review camera order and calibration, axis units and signs, time alignment and task meaning in at least one episode per set. Verify video decoding and a small trial with the intended training version before a bulk operation.</span></p></details>
-<details><summary><span data-t="43">Which version and encoder settings count?</span></summary><p><span data-t="44">This models fps, robot_type and features on raw metadata for one LeRobot revision. It skips six encoder settings and reconciles three depth flags. Image vs video, codec, pixel format and depth units can still matter. Keep originals intact when reviewing migration.</span> <a href="https://huggingface.co/docs/lerobot/en/porting_datasets_v3" target="_blank" rel="noreferrer noopener"><span data-t="45">Porting guide</span> ↗</a> · <a href="https://github.com/huggingface/lerobot/blob/aa0428e97b1cb2e31e4a5215d93f6972fab59cee/src/lerobot/datasets/aggregate.py#L123-L157" target="_blank" rel="noreferrer noopener">aa0428e ↗</a></p></details>
-<details><summary><span data-t="46">What uses the network?</span></summary><p><span data-t="47">Visiting the site, downloading a page and following external links use the network. The online public-repo tab anonymously requests meta/info.json only for requested IDs. Samples and local checks work offline. The downloadable offline page disables public reads. No analytics or persistent app storage. Use a trusted offline browser for sensitive material. Check extensions, input methods, screen sharing and downloads.</span></p></details>
+<details><summary><span data-t="56">What should I verify after a match?</span></summary><p><span data-t="57">Check permissions and duplicates. On independent copies, review camera order and calibration, axis units and signs, time alignment and task meaning in at least one episode per set. Verify video decoding and a small trial with the intended training version before a bulk operation.</span></p></details>
+<details><summary><span data-t="58">Which version and encoder settings count?</span></summary><p><span data-t="59">This models fps, robot_type and features on raw metadata for one LeRobot revision. It skips six encoder settings and reconciles three depth flags. Image vs video, codec, pixel format and depth units can still matter. Keep originals intact when reviewing migration.</span> <a href="https://huggingface.co/docs/lerobot/en/porting_datasets_v3" target="_blank" rel="noreferrer noopener"><span data-t="60">Porting guide</span> ↗</a> · <a href="https://github.com/huggingface/lerobot/blob/aa0428e97b1cb2e31e4a5215d93f6972fab59cee/src/lerobot/datasets/aggregate.py#L123-L157" target="_blank" rel="noreferrer noopener">aa0428e ↗</a></p></details>
+<details><summary><span data-t="61">What uses the network?</span></summary><p><span data-t="62">Visiting the site, downloading a page and following external links use the network. The online public-repo tab anonymously requests meta/info.json only for requested IDs. Samples and local checks work offline. The downloadable offline page disables public reads. No analytics or persistent app storage. Use a trusted offline browser for sensitive material. Check extensions, input methods, screen sharing and downloads.</span></p></details>
 </section>
 </main>
-<footer class="wrap row"><span><span data-t="48">Independent project. No affiliation with Hugging Face or LeRobot.</span></span><a id="next" href="https://tryu-ai.github.io/robot-data-planner/" target="_blank" rel="noreferrer noopener"><span data-t="49">Plan an order next</span> ↗</a></footer>
-<dialog id="preview" aria-labelledby="previewTitle"><div class="row"><h2 id="previewTitle"><span data-t="50">Group report</span></h2><button class="link" type="button" id="close"><span data-t="51">Close</span></button></div>
-<p><span data-t="52">0 means A, 1 means B and so on. Counts, groups, categories and revision only. Excludes repository IDs, filenames, field names and raw values. Counts may still be sensitive. Check before saving.</span></p>
-<pre id="dump" tabindex="0" role="region" data-aria="4" aria-label="JSON report"></pre><button class="primary" id="save" type="button"><span data-t="53">Save JSON</span></button></dialog>
+<footer class="wrap row"><span><span data-t="63">Independent project. No affiliation with Hugging Face or LeRobot.</span></span><a id="next" href="https://tryu-ai.github.io/robot-data-planner/" target="_blank" rel="noreferrer noopener"><span data-t="64">Plan an order next</span> ↗</a></footer>
+<dialog id="preview" aria-labelledby="previewTitle"><div class="row"><h2 id="previewTitle"><span data-t="65">Group report</span></h2><button class="link" type="button" id="close"><span data-t="66">Close</span></button></div>
+<p><span data-t="67">0 means A, 1 means B and so on. Counts, groups, categories and revision only. Excludes repository IDs, filenames, field names and raw values. Counts may still be sensitive. Check before saving.</span></p>
+<pre id="dump" tabindex="0" role="region" data-aria="5" aria-label="JSON report"></pre><button class="primary" id="save" type="button"><span data-t="68">Save JSON</span></button></dialog>
 <script type="text/plain" id="credits">Can these LeRobot datasets merge? · Robot Data Planner
 Original software, examples and analysis by tryu-ai, 2026.
 Licensed under the Apache License, Version 2.0. Developed with AI assistance.
@@ -1124,6 +1406,10 @@ See study/README.md and study/sources.json for public source identifiers,
 versions, checksums, scope and limitations. The study distributes analysis
 and references only. Original datasets, metadata files, upstream code and
 third-party marks are not included and remain subject to their own terms.
+
+The one-header lookup includes derived digests and limited public facts.
+See study/find/README.md, study/find/catalog.json and study/find/queries.json
+for scope, public references and revisions. Review each dataset's own terms.
 
 
                                  Apache License
@@ -1329,11 +1615,12 @@ third-party marks are not included and remain subject to their own terms.
    limitations under the License.
 </script>
 <script>"use strict";
-const WORDS=[["数据来源","Inputs"],["比较方式","Examples"],["元数据文字","Metadata text"],["点按分组检查一对文件","Select a group to inspect a pair"],["检查单 JSON","JSON report"],["离线版","Offline HTML"],["这些数据能合并吗？","Can these datasets merge?"],["下载视频前，先比对几份","Before downloading videos, compare"],["。找出能归到一组的文件，逐项看差异。"," files. Group matching headers and see exactly what differs."],["只查元数据","Metadata only"],["不下载视频，不改原文件","No video downloads or edits"],["试一组样例","Try a sample"],["本地文件","Local files"],["公开仓库","Public repos"],["相机改名","Renamed camera"],["改变压缩参数","Encoder setting"],["互换动作标签","Swapped labels"],["四份虚构样例","Four invented headers"],["拖入或逐份添加 info.json","Drop or add info.json files"],["按添加顺序分配字母，移除后重新编号。同名文件可分次添加并取代号。每份最多 256 KiB，共 24 份。仅在本机读取，不发送文件名或内容。","Letters follow input order and change after removal. Add same-name files one by one and assign aliases. Up to 24 files of 256 KiB each. Names and contents stay in this page."],["添加文件","Add files"],["也可粘贴一份 JSON","Or paste one JSON object"],["加入比较","Add to comparison"],["每行一个公开数据集 ID 或仓库首页链接","One public dataset ID or repository URL per line"],["填入三份公开示例","Fill three public IDs"],["仅限公开仓库，最多 12 份。默认 main，可在 ID 后加 @ 和 40 位提交号。点击后浏览器直接向 Hugging Face 请求这些 ID 的元数据，站点能看到 IP 和请求。不发登录信息或本地文件。","Public only, up to 12. Defaults to main. Append @ and a 40-character commit to pin an ID. Clicking sends those IDs directly to Hugging Face, which sees your IP and request. No credentials or local files are sent."],["读取公开元数据","Read public headers"],["清空会移除本地和公开仓库两栏的输入与结果。","Clearing removes both local and public inputs and results."],["全部清空","Clear all"],["取消","Cancel"],["输入已有更改。以下是上次成功读取的结果。","Input changed. Results below are from the last successful read."],["逐对检查","Compare a pair"],["左右互换","Swap"],["左侧","Left"],["右侧","Right"],["这里只检查合并前的三项元数据条件。仍需核实文件、相机视角、标定、单位、动作含义和使用许可。","Checks three metadata conditions only. Still verify actual files, camera views, calibration, units, action semantics and rights."],["查看检查单","Review report"],["公开样本  /  2026 年 12 月","PUBLIC SAMPLE  /  DEC 2026"],["动作名一样，元数据就相符吗？","Same action names. How many pairs match?"],["从公开搜索结果取不同账号的 SO101 相关数据，58 份符合条件。同一份数据会参与多次配对。大量样本使用相同的机器人标签，结果只代表这批文件。","58 eligible datasets from distinct accounts in one SO101 search. Each file enters multiple pairs. One robot label dominates. These counts describe this sample only."],["查看样本、源码版本和限制","Sources, version and limits"],["元数据相符以后，还要做什么？","What should I verify after a match?"],["先确认数据的授权和去重情况。在独立副本中按计划使用的训练版本，逐份抽查一条轨迹的相机顺序、标定、动作单位、方向、时间对齐和任务含义。确认解码器能读视频，并在小样本验证之后再批量处理。","Check permissions and duplicates. On independent copies, review camera order and calibration, axis units and signs, time alignment and task meaning in at least one episode per set. Verify video decoding and a small trial with the intended training version before a bulk operation."],["怎样看待版本和编码差异？","Which version and encoder settings count?"],["只模拟固定版本 LeRobot 在原始字典上的 fps、robot_type 和 features 检查。忽略指定的六个编码设置，统一三种深度标记。图像和视频、编码格式、像素格式和深度单位仍可能影响比较。遇到旧版请保留原件，在副本上查看迁移条件。","This models fps, robot_type and features on raw metadata for one LeRobot revision. It skips six encoder settings and reconciles three depth flags. Image vs video, codec, pixel format and depth units can still matter. Keep originals intact when reviewing migration."],["官方迁移说明","Porting guide"],["哪些内容会联网？","What uses the network?"],["访问网站、下载网页和点击外部链接会联网。在线版的公开仓库功能仅按你输入的 ID 匿名读取 meta/info.json。本地检查和示例不需要联网。离线版禁用仓库读取。没有遥测或持久存储。涉及隐私时请断网使用可信浏览器，留意扩展、输入法、录屏和下载目录。","Visiting the site, downloading a page and following external links use the network. The online public-repo tab anonymously requests meta/info.json only for requested IDs. Samples and local checks work offline. The downloadable offline page disables public reads. No analytics or persistent app storage. Use a trusted offline browser for sensitive material. Check extensions, input methods, screen sharing and downloads."],["独立开源工具，与 Hugging Face 和 LeRobot 无隶属关系。","Independent project. No affiliation with Hugging Face or LeRobot."],["下一步，试算数据交付量","Plan an order next"],["分组检查单","Group report"],["关闭","Close"],["0 对应 A，1 对应 B，以此类推。只含计数、组别、差异类别和版本。不会附带仓库名、文件名、字段名或原始值。统计也可能敏感，保存前请检查。","0 means A, 1 means B and so on. Counts, groups, categories and revision only. Excludes repository IDs, filenames, field names and raw values. Counts may still be sensitive. Check before saving."],["保存 JSON","Save JSON"]];
+const WORDS=[["数据来源","Inputs"],["比较方式","Examples"],["元数据文字","Metadata text"],["结果类型","Result type"],["点按分组检查一对文件","Select a group to inspect a pair"],["检查单 JSON","JSON report"],["离线版","Offline HTML"],["这些数据能合并吗？","Can these datasets merge?"],["下载视频前，先比对几份","Before downloading videos, compare"],["。找出能归到一组的文件，逐项看差异。"," files. Group matching headers and see exactly what differs."],["只有一份？离线找公开候选","Just one file? Find public candidates offline"],["只查元数据","Metadata only"],["不下载视频，不改原文件","No video downloads or edits"],["试一组样例","Try a sample"],["本地文件","Local files"],["公开仓库","Public repos"],["相机改名","Renamed camera"],["改变压缩参数","Encoder setting"],["互换动作标签","Swapped labels"],["四份虚构样例","Four invented headers"],["拖入或逐份添加 info.json","Drop or add info.json files"],["按添加顺序分配字母，移除后重新编号。同名文件可分次添加并取代号。每份最多 256 KiB，共 24 份。仅在本机读取，不发送文件名或内容。","Letters follow input order and change after removal. Add same-name files one by one and assign aliases. Up to 24 files of 256 KiB each. Names and contents stay in this page."],["添加文件","Add files"],["也可粘贴一份 JSON","Or paste one JSON object"],["加入比较","Add to comparison"],["每行一个公开数据集 ID 或仓库首页链接","One public dataset ID or repository URL per line"],["填入三份公开示例","Fill three public IDs"],["仅限公开仓库，最多 12 份。默认 main，可在 ID 后加 @ 和 40 位提交号。点击后浏览器直接向 Hugging Face 请求这些 ID 的元数据，站点能看到 IP 和请求。不发登录信息或本地文件。","Public only, up to 12. Defaults to main. Append @ and a 40-character commit to pin an ID. Clicking sends those IDs directly to Hugging Face, which sees your IP and request. No credentials or local files are sent."],["读取公开元数据","Read public headers"],["清空会移除本地和公开仓库两栏的输入与结果。","Clearing removes both local and public inputs and results."],["全部清空","Clear all"],["取消","Cancel"],["输入已有更改。以下是上次成功读取的结果。","Input changed. Results below are from the last successful read."],["SO-101 实验　/　2026.12.14","SO-101 EXPERIMENT　/　14 DEC 2026"],["收起","Collapse"],["哪些公开数据和你相符？","Which public headers match yours?"],["本机比较 128 份固定表头，偏向 SO-101。请另查视角、仿真或实机、动作含义、授权和文件可读性。","128 frozen headers, weighted toward SO-101. Local comparison only. Check camera views, simulation versus hardware, action semantics, licenses and file integrity."],["选择本地文件","Choose local file"],["上一页","Previous"],["下一页","Next"],["保存相符项 ID 与版本","Save matching IDs and revisions"],["下载的 TXT 只含表头相符且原文件摘要不同的公开 ID 和版本。结果也可能透露设备特征。外链会联网，目标网站会看到访问。选择文件或查找均不联网。","The TXT lists public IDs and revisions with matching metadata and a different file digest. Even a list can reveal setup details. Opening a link contacts the destination. File selection and lookup stay offline."],["查不到怎么办？这些候选可靠吗？","No hits? How reliable is this sample?"],["样本来自四次公开索引筛选。152 份受支持的 v3.0 表头中，24 份存在未说明机器人类型等问题，留下 128 份。68 份的机器人标签为 so_follower。找不到仅表示本样本没有结果。不要为凑匹配改写动作名或跳过失败数据。","Four public samples provided 152 supported v3.0 headers. We set aside 24 with warnings such as an unspecified robot. Of the remaining 128, 68 use the so_follower label. No result only means no hit in this sample. Do not edit action labels to force a match."],["再取两批此前未纳入的发布账号。SO101 下载量组 60 份中有 39 份受支持，15 份找到相符候选。一般 LeRobot 更新组 60 份中有 45 份受支持，4 份找到候选。发布账号不代表独立团队，表头相同也不表示轨迹相同。","Two new sets of 60 publishers each gave 39 supported headers and 15 with a match in a SO101 download sample, and 45 supported with four hits in a broader recent LeRobot sample. Publishing accounts need not represent independent teams. Equal headers do not imply equal trajectories."],["来源、版本和 12,768 次核验","Sources, versions and 12,768 checks"],["逐对检查","Compare a pair"],["左右互换","Swap"],["左侧","Left"],["右侧","Right"],["这里只检查合并前的三项元数据条件。仍需核实文件、相机视角、标定、单位、动作含义和使用许可。","Checks three metadata conditions only. Still verify actual files, camera views, calibration, units, action semantics and rights."],["查看检查单","Review report"],["公开样本  /  2026 年 12 月","PUBLIC SAMPLE  /  DEC 2026"],["动作名一样，元数据就相符吗？","Same action names. How many pairs match?"],["从公开搜索结果取不同账号的 SO101 相关数据，58 份符合条件。同一份数据会参与多次配对。大量样本使用相同的机器人标签，结果只代表这批文件。","58 eligible datasets from distinct accounts in one SO101 search. Each file enters multiple pairs. One robot label dominates. These counts describe this sample only."],["查看样本、源码版本和限制","Sources, version and limits"],["元数据相符以后，还要做什么？","What should I verify after a match?"],["先确认数据的授权和去重情况。在独立副本中按计划使用的训练版本，逐份抽查一条轨迹的相机顺序、标定、动作单位、方向、时间对齐和任务含义。确认解码器能读视频，并在小样本验证之后再批量处理。","Check permissions and duplicates. On independent copies, review camera order and calibration, axis units and signs, time alignment and task meaning in at least one episode per set. Verify video decoding and a small trial with the intended training version before a bulk operation."],["怎样看待版本和编码差异？","Which version and encoder settings count?"],["只模拟固定版本 LeRobot 在原始字典上的 fps、robot_type 和 features 检查。忽略指定的六个编码设置，统一三种深度标记。图像和视频、编码格式、像素格式和深度单位仍可能影响比较。遇到旧版请保留原件，在副本上查看迁移条件。","This models fps, robot_type and features on raw metadata for one LeRobot revision. It skips six encoder settings and reconciles three depth flags. Image vs video, codec, pixel format and depth units can still matter. Keep originals intact when reviewing migration."],["官方迁移说明","Porting guide"],["哪些内容会联网？","What uses the network?"],["访问网站、下载网页和点击外部链接会联网。在线版的公开仓库功能仅按你输入的 ID 匿名读取 meta/info.json。本地检查和示例不需要联网。离线版禁用仓库读取。没有遥测或持久存储。涉及隐私时请断网使用可信浏览器，留意扩展、输入法、录屏和下载目录。","Visiting the site, downloading a page and following external links use the network. The online public-repo tab anonymously requests meta/info.json only for requested IDs. Samples and local checks work offline. The downloadable offline page disables public reads. No analytics or persistent app storage. Use a trusted offline browser for sensitive material. Check extensions, input methods, screen sharing and downloads."],["独立开源工具，与 Hugging Face 和 LeRobot 无隶属关系。","Independent project. No affiliation with Hugging Face or LeRobot."],["下一步，试算数据交付量","Plan an order next"],["分组检查单","Group report"],["关闭","Close"],["0 对应 A，1 对应 B，以此类推。只含计数、组别、差异类别和版本。不会附带仓库名、文件名、字段名或原始值。统计也可能敏感，保存前请检查。","0 means A, 1 means B and so on. Counts, groups, categories and revision only. Excludes repository IDs, filenames, field names and raw values. Counts may still be sensitive. Check before saving."],["保存 JSON","Save JSON"]];
 const INITIAL_ZH=false;
 const HAS_NETWORK=true;
 const FIXED_PUBLIC=[["lerobot/aloha_sim_transfer_cube_human","6a43d500f101255823a9d2b9dc244eeb01a2cd31"],["lerobot/aloha_sim_insertion_human","cc571a3c661df81b566dbfde3d5c1e85fcdf7884"],["lerobot/aloha_sim_insertion_human_image","d93d36acb3494629fcf890e7a359512446d0a7c1"]];
 const STUDY={"files":58,"all":1653,"robot":1235,"fps":1042,"shape":1042,"labels":1042,"keys":150,"match":135,"labelsMatch":135,"rawWouldReject":38,"cameraKeys":892};
+const FROZEN_HEADERS=[{"id":"M001","repo":"lerobot/droid_1.0.1","rev":"71da9dcba338f53889907ac5762a2ebc6c2e55ff","episodes":95658,"robot":"Franka","fps":15,"cameras":["observation.images.exterior_1_left","observation.images.exterior_2_left","observation.images.wrist_left"],"action":"2c5779e39b35c8f3d997c0f23aee395970c53a96863bd1cf84f29fe0697cf96e","blind":"14ab5423f4363087983f4e44dfdf9c8008c64ff8b83247203c3476bce8a9f3a9","signature":"9266e7cdf6e5ccfa2b7f82fba21245c1888eb1a534a49d7ca377978b3119301d","original":"0d05789e6d620c199b59b8c2d6aed07d6b174dd0cba2997d8ff887c287d28a18"},{"id":"M002","repo":"lerobot/abc_130k_v3_train","rev":"68651e4929d9fb00f798937b2d62617cab5c771d","episodes":129225,"robot":"yam_bimanual","fps":30,"cameras":["observation.images.left_wrist","observation.images.right_wrist","observation.images.top"],"action":"7fcdd4719735367f7f0be8fc416967d091ad2e01d2c818883535a38f1d9c7e1d","blind":"542778f2b3218ad5a05bacbdfc8c25a25814640c53687f3e2b7c3a723acac7a0","signature":"cf15c6a6b2a6dfb52a19b3e894fef0a29af5a3c42cd43f006ce7f30bf3054b0f","original":"6c28ba76ecd04adcd3f198208c3a588ef18ab46f4f30f31897d7d90d4243914b"},{"id":"M004","repo":"lerobot/libero","rev":"a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4","episodes":1693,"robot":"panda","fps":10,"cameras":["observation.images.image","observation.images.image2"],"action":"d3075093d26ec95d2afe74308115481ed84e49aaf1822c3be43e80dc07229455","blind":"f29c35930ae9717b35b8cfa5f70c3d88329c395b8d008fcd0a3cab635b161125","signature":"35bd93ed5b2367cb7f01db93d6765fbf109efac584a339170e003fba66c30e7b","original":"630630a1a4f07fc9fc1f1b2b7987ed3bd034bd8cffaaf8a0e6939ae9c468445d"},{"id":"M005","repo":"lerobot/high_quality_folding","rev":"c9eb858d4b84e520edecbda84a3534c3c1e78436","episodes":1200,"robot":"openarms_follower","fps":30,"cameras":["observation.images.base","observation.images.left_wrist","observation.images.right_wrist"],"action":"d4a780591f556ad15a4955602ae4b5c971f3c0d5b6207d3925d76b9f49a8efd6","blind":"997813eab12ad0722f63c8f314a92ea0d47f7c08ac67be9ac84c75b2558ea53e","signature":"501518958a1fe8fce8a2a29b58af76d7e8c2a1aa396e3afa11d9fd79ee396525","original":"3c25448c61e7660fcb0367081007dd7f02e02f5c2600db1da57739758385f85b"},{"id":"M006","repo":"lerobot/svla_so101_pickplace","rev":"f641879e22172be7e8161d5e6c1503c2d2feb657","episodes":50,"robot":"so100_follower","fps":30,"cameras":["observation.images.side","observation.images.up"],"action":"7674b89a7ca35f0e967b83b4b2eacb19a9688d06487c715b655ab95899e631b0","blind":"71684dd266ee59e5febcd91126a5ee893b96ef42602ee24ae3b4dfcd084704e5","signature":"df59c33c36d214c8792d067f4dd000c131d80c0c4a2f838f2de11c626635c8ee","original":"254909942a6cbfb4692a239e4d0aa5c68ec8eb16f81b6593985ea7f2bb2823e3"},{"id":"M007","repo":"lerobot/aloha_sim_transfer_cube_human","rev":"6a43d500f101255823a9d2b9dc244eeb01a2cd31","episodes":50,"robot":"aloha","fps":50,"cameras":["observation.images.top"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"a3960da3a6969e58630c766b0659095d5e5f0b2858ea07b500d69ce12de5474a","signature":"712bd1ab9c7e9416c57c27eebd1bab8462d3529f17b422e965a56062235481a2","original":"3fbcb7c176bed7cb429bc739d9d7451d1611551e7cb714e19b61a6453feedd85"},{"id":"M009","repo":"lerobot/aloha_sim_insertion_human","rev":"cc571a3c661df81b566dbfde3d5c1e85fcdf7884","episodes":50,"robot":"aloha","fps":50,"cameras":["observation.images.top"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"a3960da3a6969e58630c766b0659095d5e5f0b2858ea07b500d69ce12de5474a","signature":"712bd1ab9c7e9416c57c27eebd1bab8462d3529f17b422e965a56062235481a2","original":"e4b2acb5cca409211b4b3b92c5abdadd833e459dcfa3d1bbdfa682fc09d99265"},{"id":"M010","repo":"lerobot/abc_130k_v3_smoke","rev":"b342a0ff262195d49bae3eece6e3f40c6e1dbe15","episodes":85,"robot":"yam_bimanual","fps":30,"cameras":["observation.images.left_wrist","observation.images.right_wrist","observation.images.top"],"action":"7fcdd4719735367f7f0be8fc416967d091ad2e01d2c818883535a38f1d9c7e1d","blind":"542778f2b3218ad5a05bacbdfc8c25a25814640c53687f3e2b7c3a723acac7a0","signature":"cf15c6a6b2a6dfb52a19b3e894fef0a29af5a3c42cd43f006ce7f30bf3054b0f","original":"f864788011d75cdfaf4a98cb21510a4c094ebdc5428e04c0a08053ad6ee56e6e"},{"id":"M012","repo":"lerobot/aloha_sim_transfer_cube_scripted","rev":"c5467ba9059e4c65f27775ced212076980a173fb","episodes":50,"robot":"aloha","fps":50,"cameras":["observation.images.top"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"a3960da3a6969e58630c766b0659095d5e5f0b2858ea07b500d69ce12de5474a","signature":"712bd1ab9c7e9416c57c27eebd1bab8462d3529f17b422e965a56062235481a2","original":"18de12c3529c1d6dcde6fe191891a5c34e4bc8168a22a7bb007c05e4014b6ea7"},{"id":"M014","repo":"lerobot/aloha_sim_insertion_scripted","rev":"8ab660912970111cbb26738b11458e6fc4a4aed1","episodes":50,"robot":"aloha","fps":50,"cameras":["observation.images.top"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"a3960da3a6969e58630c766b0659095d5e5f0b2858ea07b500d69ce12de5474a","signature":"712bd1ab9c7e9416c57c27eebd1bab8462d3529f17b422e965a56062235481a2","original":"3fbcb7c176bed7cb429bc739d9d7451d1611551e7cb714e19b61a6453feedd85"},{"id":"M015","repo":"lerobot/aloha_sim_insertion_human_image","rev":"d93d36acb3494629fcf890e7a359512446d0a7c1","episodes":50,"robot":"aloha","fps":50,"cameras":["observation.images.top"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"66f32dcf24c790bb0e76f1432c037c2eec829ce92f84865c4251889cb2d4726c","signature":"6adb8ca563dc8535504e6e291c5faa707bef60cb6fd9f4fa53e8197460e6a2dd","original":"274b228ac9a7b43791ab37111b3954c69a41f69bad28fd50431c16e68ca7d507"},{"id":"M016","repo":"lerobot/so101_sim_blue_cube","rev":"13510780bd0bd55b45d10dc6a14f0fb22d9e243f","episodes":200,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"33c9ab47bd8bdb768ea3870532e8dea28d98f2f86d09d01b1950a1d470fa583f","original":"e05619dd05679bbd34529e62d99c6c0f32914fe6ce0db8b4ffe99a0218f4096f"},{"id":"M018","repo":"lerobot/aloha_sim_insertion_scripted_image","rev":"04b78b6d1c7b1d27d3b1013bd639b6086e272cfd","episodes":50,"robot":"aloha","fps":50,"cameras":["observation.images.top"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"66f32dcf24c790bb0e76f1432c037c2eec829ce92f84865c4251889cb2d4726c","signature":"6adb8ca563dc8535504e6e291c5faa707bef60cb6fd9f4fa53e8197460e6a2dd","original":"205e1148a05b184298b04b2359585c86e91dc0183eaf6918a7a44117a8c21f5c"},{"id":"M019","repo":"lerobot/aloha_sim_transfer_cube_human_image","rev":"7f12409e382ffd5ffa0e8018d2ef76d0a43d8c67","episodes":50,"robot":"aloha","fps":50,"cameras":["observation.images.top"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"66f32dcf24c790bb0e76f1432c037c2eec829ce92f84865c4251889cb2d4726c","signature":"6adb8ca563dc8535504e6e291c5faa707bef60cb6fd9f4fa53e8197460e6a2dd","original":"205e1148a05b184298b04b2359585c86e91dc0183eaf6918a7a44117a8c21f5c"},{"id":"M020","repo":"lerobot/aloha_sim_transfer_cube_scripted_image","rev":"ac028b2d1a3f26275f4fc6b2d366646bac3c0491","episodes":50,"robot":"aloha","fps":50,"cameras":["observation.images.top"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"66f32dcf24c790bb0e76f1432c037c2eec829ce92f84865c4251889cb2d4726c","signature":"6adb8ca563dc8535504e6e291c5faa707bef60cb6fd9f4fa53e8197460e6a2dd","original":"205e1148a05b184298b04b2359585c86e91dc0183eaf6918a7a44117a8c21f5c"},{"id":"M024","repo":"lerobot/svla_so100_pickplace","rev":"728583b5eaf9e739a7f119e2def466fa1d552402","episodes":50,"robot":"so100","fps":30,"cameras":["observation.images.top","observation.images.wrist"],"action":"ed72bb1061c2f7bff11938732452c03627549d18d311f891f2a1b03538fc619c","blind":"511abb13b83506bb8d6daf9c24a468f52ff68fc0a225eabf9e9f919c6f34e4e6","signature":"841bff64a3e9197a5f9c18df0f1d9678a27a51b6ae7e478adc8de8352fb8e86c","original":"aec8d0c7bd3d2dc693c160bd58f9fb6aabcbb24d4b28e2f09950a3aa6b246eef"},{"id":"M025","repo":"lerobot/aloha_static_coffee","rev":"b144896feb1f37398a862927b22cd3abdf005a6b","episodes":50,"robot":"aloha","fps":50,"cameras":["observation.images.cam_high","observation.images.cam_left_wrist","observation.images.cam_low","observation.images.cam_right_wrist"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"5dfd4de8e7a7af5fed56e57fc2472ea4368af5ef5f749de917debed80368db29","signature":"11d08234878e5f9a30c111be734a82287b013bddc3f90adce5ccb03d3385bafb","original":"b01266672ae75793cfc0ad4d769ae8601a194ec009b0cac4b443df70b517757e"},{"id":"M026","repo":"lerobot/metaworld_mt50","rev":"b46a1c185a2368660650a82ac5a5083a56722f48","episodes":2500,"robot":"metaworld","fps":80,"cameras":["observation.image"],"action":"94544d34d108bf70dfe90f26e12a265075f3727b8f22a918d0d1cb16b99a3ee2","blind":"1aac42567c7872760101c56716c7c316d55f39c190afffc49d4cbf4b8b679227","signature":"dfe69d87b2e26d1a277903767d8dc23e9d57e51f10cda9578edd35f97505c802","original":"75bb576147cf85f68aef5c16f14b20cabb0b85828f501a7fe2bd45f6a2f46be5"},{"id":"M027","repo":"lerobot/aloha_mobile_cabinet","rev":"7a752b39f7e69de7e38aee485a6bab07528a061a","episodes":85,"robot":"aloha","fps":50,"cameras":["observation.images.cam_high","observation.images.cam_left_wrist","observation.images.cam_right_wrist"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"bd7ca338daebe65b7f6d76b619d4da468ab662b5f33a7344de36cba6f0d3253f","signature":"ac52872212d015b83a05ac903b90f952bd869b8c00f09b6d574de380248e413c","original":"871e09f17cd510dfc71c1d7324ae2d693d6f5e8733a6e80912aeac9a95a483f3"},{"id":"M029","repo":"lerobot/aloha_static_cups_open","rev":"d793c969cf716001dcca18a0842c3d7e9de9e41b","episodes":50,"robot":"aloha","fps":50,"cameras":["observation.images.cam_high","observation.images.cam_left_wrist","observation.images.cam_low","observation.images.cam_right_wrist"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"bcd86dde678f4f5ced9bb85c6b5c7957cfccdf1e52812453640d643289d3f6f2","signature":"28bc3786d547bbdf0efa715eae2a077dae7f3673f4c69cbe036ec61ddcb3b321","original":"be87ae6b467494da61ccc14a10118e7918237a8b4b88c5451ada29c7d4062263"},{"id":"M030","repo":"lerobot/aloha_static_candy","rev":"6728831ef9674b74f3ce20bf517890e9ee20b0d9","episodes":50,"robot":"aloha","fps":50,"cameras":["observation.images.cam_high","observation.images.cam_left_wrist","observation.images.cam_low","observation.images.cam_right_wrist"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"bcd86dde678f4f5ced9bb85c6b5c7957cfccdf1e52812453640d643289d3f6f2","signature":"28bc3786d547bbdf0efa715eae2a077dae7f3673f4c69cbe036ec61ddcb3b321","original":"38298d48c35faa24571f76548b95ebbc83da5ffa5732d504d75feb854a75e242"},{"id":"M033","repo":"lerobot/aloha_static_vinh_cup","rev":"1dcb5a15701f6a9f4f90f39ad054b4d525f7883b","episodes":101,"robot":"aloha","fps":50,"cameras":["observation.images.cam_high","observation.images.cam_left_wrist","observation.images.cam_low","observation.images.cam_right_wrist"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"5dfd4de8e7a7af5fed56e57fc2472ea4368af5ef5f749de917debed80368db29","signature":"11d08234878e5f9a30c111be734a82287b013bddc3f90adce5ccb03d3385bafb","original":"3fefd04b01699b2c8fc10ebd1cc6be6a2c62c71d7afd2e1f50d5aeefbdc8bc76"},{"id":"M037","repo":"lerobot/aloha_static_screw_driver","rev":"21eead16760a8d94d449cadf4bc438b322ab528d","episodes":50,"robot":"aloha","fps":50,"cameras":["observation.images.cam_high","observation.images.cam_left_wrist","observation.images.cam_low","observation.images.cam_right_wrist"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"5dfd4de8e7a7af5fed56e57fc2472ea4368af5ef5f749de917debed80368db29","signature":"11d08234878e5f9a30c111be734a82287b013bddc3f90adce5ccb03d3385bafb","original":"86233932f5ee1015a2dfd14b457eb66fb172b2d894c7d7838c609fcbc6f6534f"},{"id":"M038","repo":"lerobot/aloha_static_towel","rev":"13ad96f5ed0e219e48c72471626a2e3d0eb5aeff","episodes":50,"robot":"aloha","fps":50,"cameras":["observation.images.cam_high","observation.images.cam_left_wrist","observation.images.cam_low","observation.images.cam_right_wrist"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"5dfd4de8e7a7af5fed56e57fc2472ea4368af5ef5f749de917debed80368db29","signature":"11d08234878e5f9a30c111be734a82287b013bddc3f90adce5ccb03d3385bafb","original":"15b1b4354007f673ae200b9013940d11469661140cdd69a804bf67e94455d5ea"},{"id":"M042","repo":"lerobot/aloha_mobile_shrimp","rev":"6e828202059d2cc204b61ff968c232d202127a34","episodes":18,"robot":"aloha","fps":50,"cameras":["observation.images.cam_high","observation.images.cam_left_wrist","observation.images.cam_right_wrist"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"3454be3f487779fd75bd3996effbe44f24befeab5fb7253e80b7c56b407b7bba","signature":"d305e8e789ef2e19730669e1da8c3c141e5d6349acd6452f023d00cde80e2392","original":"295df6e97d78c855c1aa68178ff950120edacbeba7d8c93474fc74ecabf04baa"},{"id":"M043","repo":"lerobot/aloha_static_coffee_new","rev":"a6e434c083dbd1e69e195c2f77ecd0a99948378b","episodes":50,"robot":"aloha","fps":50,"cameras":["observation.images.cam_high","observation.images.cam_left_wrist","observation.images.cam_low","observation.images.cam_right_wrist"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"5dfd4de8e7a7af5fed56e57fc2472ea4368af5ef5f749de917debed80368db29","signature":"11d08234878e5f9a30c111be734a82287b013bddc3f90adce5ccb03d3385bafb","original":"610c04ec53d7a95c17c8ecd0f5801c723671d9dc25a1ef3b0ec69e2302e6af2c"},{"id":"M045","repo":"lerobot/aloha_static_ziploc_slide","rev":"ef8fef75fe96d4f35bdd8bf7bb5035709176f1f9","episodes":56,"robot":"aloha","fps":50,"cameras":["observation.images.cam_high","observation.images.cam_left_wrist","observation.images.cam_low","observation.images.cam_right_wrist"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"bcd86dde678f4f5ced9bb85c6b5c7957cfccdf1e52812453640d643289d3f6f2","signature":"28bc3786d547bbdf0efa715eae2a077dae7f3673f4c69cbe036ec61ddcb3b321","original":"789762efbf1037ff6c17a4af5bed76b7ebef1591794f75bd193915c4e540b1a3"},{"id":"M046","repo":"lerobot/aloha_static_vinh_cup_left","rev":"dab1a67546dab14b7d91a3f8c38cd87aa9be5e49","episodes":100,"robot":"aloha","fps":50,"cameras":["observation.images.cam_high","observation.images.cam_left_wrist","observation.images.cam_low","observation.images.cam_right_wrist"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"5dfd4de8e7a7af5fed56e57fc2472ea4368af5ef5f749de917debed80368db29","signature":"11d08234878e5f9a30c111be734a82287b013bddc3f90adce5ccb03d3385bafb","original":"c50b672ec5cf46d675203e01c4ab078c38181d53519a001c1f6aa150263d6ca6"},{"id":"M047","repo":"lerobot/svla_so100_stacking","rev":"933bcc61148b1b560d1a13753b47eac54a085561","episodes":56,"robot":"so100","fps":30,"cameras":["observation.images.top","observation.images.wrist"],"action":"ed72bb1061c2f7bff11938732452c03627549d18d311f891f2a1b03538fc619c","blind":"511abb13b83506bb8d6daf9c24a468f52ff68fc0a225eabf9e9f919c6f34e4e6","signature":"841bff64a3e9197a5f9c18df0f1d9678a27a51b6ae7e478adc8de8352fb8e86c","original":"cab146e1f40c9fdd71b51a5fda817b41644879dd0eef3862bd766b06eb51acaf"},{"id":"M048","repo":"lerobot/svla_so100_sorting","rev":"13870ca969084d8ce4d8a0391b06cead78e804ba","episodes":52,"robot":"so100","fps":30,"cameras":["observation.images.top","observation.images.wrist"],"action":"ed72bb1061c2f7bff11938732452c03627549d18d311f891f2a1b03538fc619c","blind":"511abb13b83506bb8d6daf9c24a468f52ff68fc0a225eabf9e9f919c6f34e4e6","signature":"841bff64a3e9197a5f9c18df0f1d9678a27a51b6ae7e478adc8de8352fb8e86c","original":"d2ec277ac414f6fdbe47680f431ea820018cb318ee4d9f4b350959a70a579d08"},{"id":"M049","repo":"lerobot/aloha_static_pro_pencil","rev":"94650b0ed274ec193005f97a80da738fc02aa928","episodes":25,"robot":"aloha","fps":50,"cameras":["observation.images.cam_high","observation.images.cam_left_wrist","observation.images.cam_low","observation.images.cam_right_wrist"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"5dfd4de8e7a7af5fed56e57fc2472ea4368af5ef5f749de917debed80368db29","signature":"11d08234878e5f9a30c111be734a82287b013bddc3f90adce5ccb03d3385bafb","original":"c39c4f5850b72436ce37e4b154d2616e8a2bf135dccc710f0ce122231e753b23"},{"id":"M050","repo":"lerobot/libero_10","rev":"551d7d86f25edd0ffeda8b60053c15438cfd1d6a","episodes":379,"robot":"panda","fps":10,"cameras":["observation.images.image","observation.images.wrist_image"],"action":"f6614f098149849a03e1d79bf9be97167f473dd2686e18014350345ff75c7d84","blind":"30b0e7587fc8f2cb24cad50130b309e060c357f571b6a4293cba976abc680bfe","signature":"3c0fe798ef8a88d99a61edc22676050162d90136c214c2139ad93c5a7c574c52","original":"23aec8092d2b118817ccbdd94dc1796b716b00023af68ca36c936134c1e4659c"},{"id":"M051","repo":"lerobot/aloha_static_pingpong_test","rev":"fb29aadd5f0c3f78c439913984ef3bec7a297803","episodes":10,"robot":"aloha","fps":50,"cameras":["observation.images.cam_high","observation.images.cam_left_wrist","observation.images.cam_low","observation.images.cam_right_wrist"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"5dfd4de8e7a7af5fed56e57fc2472ea4368af5ef5f749de917debed80368db29","signature":"11d08234878e5f9a30c111be734a82287b013bddc3f90adce5ccb03d3385bafb","original":"13be04c8ea6cfcd8dfc81e5b676c5347d0d026ee7336f4c7d4ec5d1496e104ea"},{"id":"M053","repo":"lerobot/aloha_mobile_wipe_wine","rev":"b57bde2a10c343cbc2be9a0052f126854c4bb091","episodes":50,"robot":"aloha","fps":50,"cameras":["observation.images.cam_high","observation.images.cam_left_wrist","observation.images.cam_right_wrist"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"bd7ca338daebe65b7f6d76b619d4da468ab662b5f33a7344de36cba6f0d3253f","signature":"ac52872212d015b83a05ac903b90f952bd869b8c00f09b6d574de380248e413c","original":"bc1eef2d4349173ea921a375b0a0b76d7d290d8cb76121f72b29a499b2cbcf31"},{"id":"M056","repo":"lerobot/libero_spatial_image","rev":"d86c0b94922572b3b657e1d1a3d01f0952ddeb46","episodes":432,"robot":"panda","fps":10,"cameras":["observation.images.image","observation.images.wrist_image"],"action":"f6614f098149849a03e1d79bf9be97167f473dd2686e18014350345ff75c7d84","blind":"62d9830142c7e90c02aa66503072efc5cb3895aec865d0c6f2a6cb4250b9cf93","signature":"f8ba49ebdf47c332e1df1236d5ca0b9a9973dd90e54647091dc56519ca88ae3c","original":"f7e6a8e514b9e1fd762297e5dcf1365340ccaf20c632dae4a6cecc11cabdf90f"},{"id":"M058","repo":"lerobot/aloha_mobile_chair","rev":"95a969f868bd2179b36dc7a2721697cd49455530","episodes":55,"robot":"aloha","fps":50,"cameras":["observation.images.cam_high","observation.images.cam_left_wrist","observation.images.cam_right_wrist"],"action":"8144258e4d6d535bcffd22dd41eca079d74e175337ed0f5bb84f71671954dca2","blind":"bd7ca338daebe65b7f6d76b619d4da468ab662b5f33a7344de36cba6f0d3253f","signature":"ac52872212d015b83a05ac903b90f952bd869b8c00f09b6d574de380248e413c","original":"031398f7272339a80f4a043fc377b10f6b7b21cf412a6c1dc34fbf18fa770f52"},{"id":"M061","repo":"armnet/armnetbench_v01_lerobot_so101","rev":"1db69c82b589c7172ee31a6b8f7ef58d1fc2c663","episodes":2499,"robot":"so-101","fps":20,"cameras":["observation.images.front","observation.images.top","observation.images.wrist"],"action":"2d21997f29bb43b1db3ef844acdab574589448e5fe201e81caa09eaf530e8e16","blind":"bcc7c7f7cc3f12992a83d78f6ae1cec684118587c764308c6fff051a308fca05","signature":"c212f0a94a2311f9c480a1f1644495aa24ed6eca28e6a445ba548c7c120f514f","original":"2bba6714747f578d6d5afe0376e6dd001e59dcdd600f2d70d8cbdd98a74a8cab"},{"id":"M062","repo":"armnet/armnetbench_v01_lerobot_bimanual_so101","rev":"c4841758bd3fd8a7144105930c16c9aa2b4e6920","episodes":1219,"robot":"so-101","fps":20,"cameras":["observation.images.left_wrist","observation.images.right_wrist","observation.images.top"],"action":"419f1ebc3f9b721fbcbddac5c314777cf11e8442900f642ff8439644b9256554","blind":"899a76fa0d25e370535936e862967c4b2f6d0e5031f5a5f05573ec03c4b44a9b","signature":"97ca390fad50941b8044ae028a4bff6b3ca92d941f7e2caa59f8a063c801ad98","original":"46f5d4077faddd5ca3111ab3e210ae19f337f88a4c9e07dad56dc7882e5a2c33"},{"id":"M064","repo":"StrandsAgents/so101_arm2_fill_wrist","rev":"bfb8905a7f7f0b0bb0aa9eff56c722fd33161212","episodes":65,"robot":"so_follower","fps":30,"cameras":["observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"33f19f6e52043ffede6d7d8f93caeb64a1ef7c2d28f4b60ef275a7203b67df46","signature":"1fb0736b93f927343e9e8d38573caafd6fee892de00b4acbe5529c45d7d7ccdb","original":"6209b6addec860495a0b9dee2da4f0fbeb04241f10ec3edbd2c4cddcdf41f7d5"},{"id":"M065","repo":"StrandsAgents/so101_arm1_fill_trim","rev":"6a75f67dbdbc04c29acf71316997fde85c211e49","episodes":97,"robot":"so_follower","fps":30,"cameras":["observation.images.overhead","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"add3738924a8a3a5dd78d3b46ab3f3b5275214d90bec9fbde1b58b65c53e5217","signature":"d0a79e4c1dae549abe821358fa0100b83f991717b44acab03a98c6c4eb30da2b","original":"a8c353884bafae830980186682dd00d9ace443f04e0d6a3b0c74a8650b55d041"},{"id":"M066","repo":"gpudad/so101_pick_cube_chunked","rev":"e123f74b755f16f54bdb9d629cbc7cc2dc9426b0","episodes":10990,"robot":"so101","fps":30,"cameras":["observation.images.front","observation.images.overhead","observation.images.wrist"],"action":"1231ddfda9dc35867f32cc037c18bd6923ed62b62fea3588315507b86d68de9c","blind":"e516cd3ae8e687543b69a61f0469f6904841d6cabcd2670cfd058f228e242e12","signature":"467fbec4c77155d64bc5b0f92a4be578233c5fd496b05e65aa9f61ddd3eff5b5","original":"9c7befc078cbb30f750076a0b4d3126a074833e57f752a4b24f17038f8848b59"},{"id":"M067","repo":"Towa25/so101_sim_cube_bowl_newton_wrist_depth80_v1","rev":"088b1e24ad566ce95fdf01804b085f34ef0db9c6","episodes":400,"robot":"so101_follower","fps":30,"cameras":["observation.images.center","observation.images.center_depth","observation.images.wrist","observation.images.wrist_depth"],"action":"599814c55aa719b869c039816e86a49d15c704321f88307188867b97b7f706c8","blind":"5c50f7e23a00844e2fae6edf2402f8cd3122eb6aab45395d4e536e1f6a4739b5","signature":"651f0ea007c5b64a3f452e86eed7f44b41842cb75391fa52b992b49ea4a25445","original":"5a9da753f58858a8c30fef5b3d4c9b8521de9d6ef7d854ffb19df51ac820937f"},{"id":"M068","repo":"Cache-SCA/SO101-teleop_stack_RGBblock_on_bluedish_100epi_more","rev":"1b6d5b8334cfbe129a7dcde67006a7564f3686c2","episodes":100,"robot":"so_follower","fps":10,"cameras":["observation.images.left_wrist","observation.images.top"],"action":"71a1fd7947c760e6570392e3180769bfb107094deb58a70384d6b5917dc82bf3","blind":"6d224c7933e4169847e725322a1b31adc3e9f93dd443dac400ef766431d7999c","signature":"a2ec4f858b375afa4c7a964686ca5f22b4a3ae560a3a7da9cf8e551ee4dfcfe0","original":"1b47e726eb353b5da76720a3d19a3888103aa036f89ac8df19c704d2d3200afc"},{"id":"M069","repo":"RoboColosseum/so101-upright-bottle","rev":"de1f89d27d556f6dd3c943f568c7158c3c5822ad","episodes":100,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"88e2d08e1387f036bdc5472ad3580903ce3a440d62dfa3364e7916b305a31630","signature":"681b7d5bea51afad522b403670827a37c1cf415cc35b2b98ed77068267944a40","original":"f80b5c119947e0e3c7fe98c6536d841cdf7956067ef66761900bbd30d42525d3"},{"id":"M071","repo":"IlyaGusev/so101_pick_gum","rev":"82136b23ac2a6bbb9927baca8e79ae98da53db79","episodes":155,"robot":"so_follower","fps":20,"cameras":["observation.images.overhead","observation.images.wrist"],"action":"3620ebf45ad068e3defce563b01ee9c4d539a7eff5a57e32d9004e56e925ff5c","blind":"c9849253e0136ddf0d9a2cd337fd794f20a7bc55fac279ed48a174784d7f0098","signature":"21fa66df1ff5645a6c39b4ab38f6f5469a413cd3a81b5acafb9977c75386ad9b","original":"ee67cf3a0e8107dc480fa740b846a7c4caa818580f4991c7f1a7a6d885ae4ca9"},{"id":"M072","repo":"Towa25/so101_teleop_rgbd","rev":"fd361001b02dd845ffa59f65b92af07da1c7cb66","episodes":5,"robot":"so_follower","fps":30,"cameras":["observation.images.overhead","observation.images.overhead_depth","observation.images.wrist","observation.images.wrist_depth"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"bfbcbab34a0dd2cbfba23ffab565f4f72b5a8af1983a0ccd53866cd3c6b1fb0f","signature":"1d74df643699676a6c901415c714c9506d6c1b5985aaaa31eb9e7f1c759e25cb","original":"e9d8aad0e3bf1f0064bd6021848437ae527050c0616ba453ac5848ccd73cdb44"},{"id":"M074","repo":"hjkso1406/so101-4tasks-100eps","rev":"52df842eec7e9425a87040528f94ab20732e42fb","episodes":400,"robot":"so_follower","fps":30,"cameras":["observation.images.top","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"ef98d4720d30bd020a69122477679ae0e20ccebd2de9a29e9c34f467c3637b6e","original":"748d3bb095c3bb404830e7373cb7d46b8ff585a1bfe76ac9de9ebc070725a531"},{"id":"M075","repo":"RoboColosseum/so101-stack-cubes","rev":"14dfe1059c1c3be29244612d0f1eb0a03aa78a98","episodes":100,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"88e2d08e1387f036bdc5472ad3580903ce3a440d62dfa3364e7916b305a31630","signature":"681b7d5bea51afad522b403670827a37c1cf415cc35b2b98ed77068267944a40","original":"c30126281b13b957c5e9d28b4b0d633fd330be3fef0a5c9c886a0f3d5caf1069"},{"id":"M077","repo":"Towa25/so101_sim_cube_bowl_newton_wrist_view_v2","rev":"161416dbc681ca0b4c8c3f6a946abe5b4ebb2814","episodes":400,"robot":"so101_follower","fps":30,"cameras":["observation.images.center","observation.images.center_depth","observation.images.wrist","observation.images.wrist_depth"],"action":"599814c55aa719b869c039816e86a49d15c704321f88307188867b97b7f706c8","blind":"5c50f7e23a00844e2fae6edf2402f8cd3122eb6aab45395d4e536e1f6a4739b5","signature":"651f0ea007c5b64a3f452e86eed7f44b41842cb75391fa52b992b49ea4a25445","original":"a3ca1ff92a117d37f9740ef4207610315041ac748108e7f8d605779d7ec2b8c8"},{"id":"M078","repo":"purewater0901/so101_isaaclab_pick_and_place","rev":"810bead38a4a39b2440e1496ed41fb1e6efea665","episodes":500,"robot":"so101_follower","fps":30,"cameras":["observation.images.center","observation.images.center_depth","observation.images.wrist","observation.images.wrist_depth"],"action":"599814c55aa719b869c039816e86a49d15c704321f88307188867b97b7f706c8","blind":"361340f2543d293739d3cc309420b190917f5736942979837e5bf4002485bb77","signature":"d2ac5c0c4e118b72939bfee37a324d7ac8c484dd74ffe0feca8add3a7f2ba784","original":"3bdcd83355297d2c74e7e56f35a5321d24039f1ccefb3c5cc439d68076cf04ce"},{"id":"M079","repo":"SalZa2004/so101_stack_cubes_depth","rev":"fc0f8bad6a54aac1bd7b0b67d4ccb9e5b28a74e8","episodes":10,"robot":"so-101","fps":30,"cameras":["observation.images.top","observation.images.top_depth","observation.images.wrist","observation.images.wrist_depth"],"action":"7ef58772149bed93db4dbcb3a86fd5c9a70e5fea34c84824a0bb1fa2de14d1ae","blind":"fab6b6434f5e5490a4733e9527eaa1e0f28652350f2a8d3a3f52b232aa36407a","signature":"4f8d9fa13652c0f20d86fcf145a40237d838803d2c1a672b6c697a4bd2b1fe32","original":"447a682587ab9f4833cfff8650720bf072a55bc17e66272629085f87880f8c13"},{"id":"M080","repo":"RoboColosseum/so101-cube-drawer","rev":"5d07c27a375fadc57132b76d2c13b3864a438e25","episodes":100,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"88e2d08e1387f036bdc5472ad3580903ce3a440d62dfa3364e7916b305a31630","signature":"681b7d5bea51afad522b403670827a37c1cf415cc35b2b98ed77068267944a40","original":"9ddd4e6e2fb41641bdeba59be1d954647864154734a933d3be4957a78a813978"},{"id":"M081","repo":"Towa25/so101_sim_cube_bowl_newton_paired_recovery_v1","rev":"3ef4a69e502561491d0038e63b5afd862dcb38fe","episodes":400,"robot":"so101_follower","fps":30,"cameras":["observation.images.center","observation.images.center_depth","observation.images.wrist","observation.images.wrist_depth"],"action":"599814c55aa719b869c039816e86a49d15c704321f88307188867b97b7f706c8","blind":"5c50f7e23a00844e2fae6edf2402f8cd3122eb6aab45395d4e536e1f6a4739b5","signature":"651f0ea007c5b64a3f452e86eed7f44b41842cb75391fa52b992b49ea4a25445","original":"dc9daf4d5ff8fc13b0237a81be68f889f547f913d9c5ef20701921bbc23192d9"},{"id":"M083","repo":"RebelDot/single_so101_cubes","rev":"69ceb8def2aeb1ffc8a53b37fc23e1f635d9e60d","episodes":200,"robot":"so_follower","fps":25,"cameras":["observation.images.top","observation.images.wrist"],"action":"2e9f86887de5497570b77cda823095b0cc23e1fd96e1e6e9b6ed17b067ef0f9d","blind":"34a86422f508f76efec9267e0df60464ad01ecb52355ceda60f6d76409640df4","signature":"dafe007aab970019fb2aaa3a13f059a2768800c11a69e83c6b5276ee1349bac5","original":"e0a39127eb9a6bcb525af1b68148237f45a508fa1a41e5e4c6eafba519b9a17e"},{"id":"M084","repo":"SalZa2004/so101_track_rails_depth_2","rev":"edd8718da647563ca965b586c9edc195c4064e0b","episodes":60,"robot":"so-101","fps":30,"cameras":["observation.images.top","observation.images.top_depth","observation.images.wrist"],"action":"7ef58772149bed93db4dbcb3a86fd5c9a70e5fea34c84824a0bb1fa2de14d1ae","blind":"4066ef0804eee407a9509424182c760d0012da9e17bd9a5c8137e6eb3db73477","signature":"adaef4dbbd1ddfabf2ba6915ac589acc99f88686dc06469bedb557ced6730b51","original":"0d3140009765e5a4200061aa54ec672271af5514a2e0560d4fe4341ebe0ca665"},{"id":"M085","repo":"zk0bot/armnetbench_v01_lerobot_so101","rev":"4d2b87fbde5d1becaca48e8c1efab27b119e1f05","episodes":2499,"robot":"so-101","fps":20,"cameras":["observation.images.front","observation.images.top","observation.images.wrist"],"action":"2d21997f29bb43b1db3ef844acdab574589448e5fe201e81caa09eaf530e8e16","blind":"bcc7c7f7cc3f12992a83d78f6ae1cec684118587c764308c6fff051a308fca05","signature":"c212f0a94a2311f9c480a1f1644495aa24ed6eca28e6a445ba548c7c120f514f","original":"2bba6714747f578d6d5afe0376e6dd001e59dcdd600f2d70d8cbdd98a74a8cab"},{"id":"M086","repo":"Cache-SCA/Isaaclab-so101_11task_baseCaP_3300epi","rev":"dba8cf9041a4ae3420987e53d9184f97a4d1cf86","episodes":3300,"robot":"so101_follower","fps":30,"cameras":["observation.images.left_wrist","observation.images.top"],"action":"599814c55aa719b869c039816e86a49d15c704321f88307188867b97b7f706c8","blind":"4075aed998b277d2cdaaecda4b45942c1509d24295c499a1a6341a106f78477c","signature":"a4c5fd4ff8719ff22bc2e2e490cde47388d693e70c31f2aede9ef30e88fe15c7","original":"2ab2ceb54bb0adcb19783d6b68ea148e5ba2d5762aa3e0af93899548a46e3882"},{"id":"M088","repo":"Towa25/so101_sim_cube_bowl_newton_motion_v1","rev":"0214d72a835291aa91f518f6a19ca1d5c2e35b65","episodes":400,"robot":"so101_follower","fps":30,"cameras":["observation.images.center","observation.images.center_depth","observation.images.wrist","observation.images.wrist_depth"],"action":"599814c55aa719b869c039816e86a49d15c704321f88307188867b97b7f706c8","blind":"5c50f7e23a00844e2fae6edf2402f8cd3122eb6aab45395d4e536e1f6a4739b5","signature":"651f0ea007c5b64a3f452e86eed7f44b41842cb75391fa52b992b49ea4a25445","original":"ab20cc9d40855d155c9e3dc0f3f873a76dc7c01f23516650e842a7beede7ff9b"},{"id":"M090","repo":"arash2060/so101-generalist-pretrain-v1","rev":"d9fd943b692b8c10ad07017377f65162a9d3d661","episodes":13969,"robot":"so101_follower","fps":30,"cameras":["observation.images.base_0_rgb","observation.images.base_0_rgb_mask","observation.images.left_wrist_0_rgb","observation.images.left_wrist_0_rgb_mask","observation.images.right_wrist_0_rgb","observation.images.right_wrist_0_rgb_mask"],"action":"599814c55aa719b869c039816e86a49d15c704321f88307188867b97b7f706c8","blind":"b3bb9fe38599139ba454aaa626cbfa9d221af1cbe6eb30350a2985ab4ad137f1","signature":"552f5e1cbfe286d545f7add2f2ad82e97f1a2d797ec8b7f7c9ecd4691af017f3","original":"27720503edcd3204a7e6001efd409ad13da2f532ea3f3c1a9147b82d556705df"},{"id":"M091","repo":"dreamscale-labs/so101-pick-place","rev":"6edd907329a36977f71fbca9afe9052639fd6e5f","episodes":50,"robot":"so100_follower","fps":30,"cameras":["observation.images.side","observation.images.up"],"action":"7674b89a7ca35f0e967b83b4b2eacb19a9688d06487c715b655ab95899e631b0","blind":"71684dd266ee59e5febcd91126a5ee893b96ef42602ee24ae3b4dfcd084704e5","signature":"df59c33c36d214c8792d067f4dd000c131d80c0c4a2f838f2de11c626635c8ee","original":"254909942a6cbfb4692a239e4d0aa5c68ec8eb16f81b6593985ea7f2bb2823e3"},{"id":"M092","repo":"Stands99/so101_pickplacepen_box_v1","rev":"d5f2bbdab71db4463a73a369d461d7df5261bb0e","episodes":75,"robot":"so_follower","fps":25,"cameras":["observation.images.top","observation.images.wrist"],"action":"2e9f86887de5497570b77cda823095b0cc23e1fd96e1e6e9b6ed17b067ef0f9d","blind":"34a86422f508f76efec9267e0df60464ad01ecb52355ceda60f6d76409640df4","signature":"dafe007aab970019fb2aaa3a13f059a2768800c11a69e83c6b5276ee1349bac5","original":"01dee922d306d51bd278ce44da34dc69659293da77bd82fb087e8204beba2274"},{"id":"M094","repo":"Towa25/so101_sim_cube_bowl_newton_paired_high_release_v1","rev":"45c9e76549b45487bf51a409d4742cd63c9da314","episodes":400,"robot":"so101_follower","fps":30,"cameras":["observation.images.center","observation.images.center_depth","observation.images.wrist","observation.images.wrist_depth"],"action":"599814c55aa719b869c039816e86a49d15c704321f88307188867b97b7f706c8","blind":"5c50f7e23a00844e2fae6edf2402f8cd3122eb6aab45395d4e536e1f6a4739b5","signature":"651f0ea007c5b64a3f452e86eed7f44b41842cb75391fa52b992b49ea4a25445","original":"91c0fd373c64a024083c3bea8919fa01f21d180e6b2af979164835a1f16facb8"},{"id":"M095","repo":"cagataydev/so101-tic-tac-toe","rev":"b9a751f9641e42294fb57222bbf8f25c8fa3250f","episodes":210,"robot":"so_follower","fps":30,"cameras":["observation.images.top","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"ef98d4720d30bd020a69122477679ae0e20ccebd2de9a29e9c34f467c3637b6e","original":"f48cb30fcabc64e03f05136935e60eba5e074e9d9becb634b4d31fa34f17149d"},{"id":"M096","repo":"Elvinky/bi-so101-insert-screw-562ep","rev":"1d426b48382c82b1afb0689e6f29d037cae3cfb3","episodes":562,"robot":"bi_so_follower","fps":30,"cameras":["observation.images.left_wrist","observation.images.right_front","observation.images.right_wrist"],"action":"8fda78e1a6da685160493fa18ca00d2bfa4e750a2523b62bccad6b241604e002","blind":"0b7c3877ad1dab54a91350d1483258f43c4f5ddb2f216a50efed87dbd57bf1df","signature":"076a7b0771bf4c3b7278ef0372f9d372c551a87995d01b42ea979166ed265109","original":"659f53455861888ee408012b30da510241a4fc3ad1f67e2b9092111638d353f6"},{"id":"M098","repo":"kagachi2018/so101_pick_red_pink_ball","rev":"39d8f75159da8616a87620f38ba7eff2109ebebf","episodes":240,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"33c9ab47bd8bdb768ea3870532e8dea28d98f2f86d09d01b1950a1d470fa583f","original":"2a7dd12054836c16e966515ffe65defe1140cc49e4ce9a9816bd63c2a3ba9252"},{"id":"M099","repo":"dobri420/pick-cube-so101","rev":"87952448c358950c406891e0dc0a04433b281497","episodes":540,"robot":"so_follower","fps":30,"cameras":["observation.images.camera1","observation.images.camera2","observation.images.camera3"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"48311ebbef70873b648547f95a2c2fff41904a44972cdc7487bbec05792901b3","signature":"1a550f0ec6148075bd87c5ddb9c4c32f53e0e89fbb8cef487a94ccf722f611ff","original":"ece74d06434b97e2a3419898e7165df4377f044ac39188036dd53a3bc3ee5525"},{"id":"M101","repo":"dnn1002/so101_cleanup_table_test_20260725_101717","rev":"6093f305be4734703f53ac6cad524a0c19a72082","episodes":401,"robot":"so_follower","fps":30,"cameras":["observation.images.gripper","observation.images.side","observation.images.top"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"48311ebbef70873b648547f95a2c2fff41904a44972cdc7487bbec05792901b3","signature":"5682fa92b4709a16a28ea17a5880a04a76568aba37046efdcaa1741fc273c881","original":"7f7fc435ac95d461c14863f44b44245fd0799356f5a5bb12f32f3efb32cef9e2"},{"id":"M102","repo":"kmg0620/so101_bomb_pick_place_v1","rev":"309fb9563024bbf6da9c86418f90016c60ebe865","episodes":103,"robot":"so_follower","fps":30,"cameras":["observation.images.overhead","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"d78976b85046030469530eb3741593975f8be87cc14330f1bbc8d8093961d9e6","original":"5913b83a3fe819f052a9fc3136425ce76580046d4fa9e84edba9912a71b72c49"},{"id":"M104","repo":"TomasAnderegg/so101_pill_sorting_v3_replay_direct","rev":"f2a0d632c9eb4a3ea151ccea0828fc9f38a645e0","episodes":20,"robot":"so_follower","fps":30,"cameras":["observation.images.front"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"33f19f6e52043ffede6d7d8f93caeb64a1ef7c2d28f4b60ef275a7203b67df46","signature":"5af945a0a9a43adf27a15918816007e49d5b48d18ea369c80304f19934343198","original":"9d1d210b4b41797a73f55ea526a6a81d3c9a67bfc20a09dc2733d02a302e890d"},{"id":"X030","repo":"Kavin60606/so100_bowl_train","rev":"c22b0f0018ebbad923ec7d732ca6cb575dba78f0","episodes":2812,"robot":"so100","fps":30,"cameras":["observation.images.cam0","observation.images.cam1"],"action":"284e0bca011e10b92c7e0e8077d0fd0455b34b9c8d032dbe1755f00a45886091","blind":"7d69e7ff0a44613827772e6c222b4b493d9debdaf8cc665d4e9a9cdad611c987","signature":"78ddd15a90a07e47c6f688e2a80f4456510fb640dafa422ada886dcdecf690f0","original":"0b59c776f614d0d5edb9228455990cb69e9cbe38c18341c1aebb694be81c5e95"},{"id":"Y001","repo":"NuzairNuwais/rollout_smolvla_so101_pickplace_20261214_110821","rev":"e28ed1f937b54847d61243da3e9a74a8b82b1900","episodes":27,"robot":"so_follower","fps":30,"cameras":["observation.images.overhead","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"d7ad054602bd2cb6514da138ae2bcc4d3f90d17c96356661fe2af6dc7599de54","signature":"165d4471e7d2ed68bac30c7ffa5f09a643ce0c3029fd3aae78222c7a54217faa","original":"c2824857673b86bd599010b341e9253013a1f93a917f3731007a5b42d44e6bdb"},{"id":"Y002","repo":"MendelBeans/lerobot_dataset_so101_multitask_8_trim1p5s","rev":"bdf43b21ac6215293c5691ea88703f6ddf7eec36","episodes":446,"robot":"so_follower","fps":30,"cameras":["observation.images.robot","observation.images.side"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"c75c615c24b639473aac50aafa87bdf85686a7c1764fb7032d0ba20e4a8b841c","original":"65ed68958be27446a2bb64e6dba151403f462492fb422c8971e4de49846949c8"},{"id":"Y003","repo":"plzsay/so101_pick_s1219","rev":"b82d4786e23942d1fa8b2b05636b3bb02a3f01bc","episodes":20,"robot":"so_follower","fps":25,"cameras":["observation.images.wrist"],"action":"2e9f86887de5497570b77cda823095b0cc23e1fd96e1e6e9b6ed17b067ef0f9d","blind":"aac830b6da275839245363d8eecb4a98bef69fe26bcf60fbd81374715e0d2024","signature":"a4872f9d768527e296feb132af3438f222dd19ef35c1372653ee84cbce487391","original":"eb91299c0f1a4b20f5c53732516679d8c6274cac2e66889ef3575780db5ab5c1"},{"id":"Y004","repo":"vvujj/so101_pickplace_20261110_203252_clean","rev":"251a9de02a7d7b0f33c7ac37d9f48e898e0f8a3a","episodes":50,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.side"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"b62e5bb8af4ea0808a0013fc5e7cf1c784715719ff36f86225d65c84c9ba6802","original":"09082bceb7bc5066a385f8d19528e131fc94ba07a28cd15b01cffbd10248991c"},{"id":"Y005","repo":"Panchesco4/so101_colores","rev":"de18d467319165bb119a492704e5488a33903391","episodes":100,"robot":"so_follower","fps":30,"cameras":["observation.images.arriba","observation.images.pinza"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"a64f0eae42b7fbf4d0da3c8e5c841b8c7efa6c7ce1e7252eb696f3ab80da171d","original":"11cce6144e83175351808a5d38c2d9b913a6e5f175f8efdb763de0a4585fa99c"},{"id":"Y006","repo":"collin0114/so101_pilot","rev":"6cfd749e7ac42b4691831646e40b182512096976","episodes":10,"robot":"so_follower","fps":30,"cameras":["observation.images.top","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"ef98d4720d30bd020a69122477679ae0e20ccebd2de9a29e9c34f467c3637b6e","original":"92f064a2ba34931044157e50b483eaa1ac4e6be46b86217ad976034998af0ab8"},{"id":"Y007","repo":"mongster7/so101_act_red_dice_v2","rev":"20124326dfa3b3856c490a7b1211cf4d0e04c1d8","episodes":24,"robot":"so_follower","fps":25,"cameras":["observation.images.wrist"],"action":"2e9f86887de5497570b77cda823095b0cc23e1fd96e1e6e9b6ed17b067ef0f9d","blind":"aac830b6da275839245363d8eecb4a98bef69fe26bcf60fbd81374715e0d2024","signature":"a4872f9d768527e296feb132af3438f222dd19ef35c1372653ee84cbce487391","original":"897566598cdf976dd76b77905985411791e791b771e829b7fce72259caf17964"},{"id":"Y008","repo":"KeiEsa/so101_fold_handcachief_20261214_120648","rev":"b7ef7736a39e1c5aa578bed9cabf81fae0ad6c61","episodes":52,"robot":"bi_so_follower","fps":30,"cameras":["observation.images.left_wrist","observation.images.right_wrist","observation.images.top"],"action":"8fda78e1a6da685160493fa18ca00d2bfa4e750a2523b62bccad6b241604e002","blind":"259f1cd9625adddf797c6863b49c6b1fa79698add767e0e2900f04692d627ba2","signature":"43b98ad615d29b9b845e9571e4b00aa38eb2a8e06d879349a68ea3bcd96ea39f","original":"0cc1b1c8eb6bf90c80edd73c8a41d2051619e80ff7023a44dac743dc8b6ab2c1"},{"id":"Y009","repo":"hatakeyama8490836/so101_blacktape_29ep","rev":"7090c147f2f2455f359c3fa8158a6c00ab31ae7a","episodes":29,"robot":"so_follower","fps":30,"cameras":["observation.images.side","observation.images.top","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"c6df73d9ff0fd2020b25a7267f153dbf87d27a32a9f1a6b5d72d9a2d70463eed","signature":"58d772da5ed3cdd9c77c55b119921df7c1e72861dfafe65e4d1ad9753cbbca93","original":"930d9b803522830c36bf355f6129f20d902f83cf45a502d35417ceb803a9dfb0"},{"id":"Y010","repo":"zsoo0o/so101_color_cup_3task_200eps","rev":"a126be2bc262ac2e459e50b35d4168de429c6eae","episodes":200,"robot":"so_follower","fps":30,"cameras":["observation.images.top","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"ef98d4720d30bd020a69122477679ae0e20ccebd2de9a29e9c34f467c3637b6e","original":"73d93e503b97d65bf92720e0863faa42f6a303dfafc3d75fbe9845ff12ad1da3"},{"id":"Y011","repo":"Zeisig15/so101_ball_in_box","rev":"657a49072d2988cbcc13c17e5b6e57bb1c32af0d","episodes":10,"robot":"so_follower","fps":30,"cameras":["observation.images.front"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"33f19f6e52043ffede6d7d8f93caeb64a1ef7c2d28f4b60ef275a7203b67df46","signature":"5af945a0a9a43adf27a15918816007e49d5b48d18ea369c80304f19934343198","original":"9e28f26349b0eec8a7d30abc51e320428b065b4d8c306f6a621c9cd3371f4312"},{"id":"Y012","repo":"mkahl/so101-matchbox-bowl_20261213_131326","rev":"d22538130744c9461f212f0770fc444f952a4811","episodes":50,"robot":"so_follower","fps":30,"cameras":["observation.images.top","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"ef98d4720d30bd020a69122477679ae0e20ccebd2de9a29e9c34f467c3637b6e","original":"9abc68df047c716ce8b9bd27b660bdb0f5eedd7f9f440a53d0919870d39d38fd"},{"id":"Y013","repo":"matheshpitchai/so101_cube_in_box","rev":"6938d5cde657c0cd6dde4a35e8d1118b385df723","episodes":50,"robot":"so_follower","fps":30,"cameras":["observation.images.external","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"a2440a5e0281fb803f587b0f826363727862d74e7f14f70228dcc0cc81fe15d1","original":"047abc8d55719c6b33f382a563183a1bb878a2f1b85521a0e05d2bd400bb85f2"},{"id":"Y014","repo":"allros/so101_front_d435_wrist_uvc_merged_30","rev":"7b25bbc74127beaa8cf6af3af807c8b9bff00adf","episodes":30,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"33c9ab47bd8bdb768ea3870532e8dea28d98f2f86d09d01b1950a1d470fa583f","original":"20ac3ee036e06b383636ce1b22bdabcedb83f77f1bef78f4ae37ef705e592d22"},{"id":"Y015","repo":"bluephysi01/eval_act_so101_test54-1_orin0","rev":"00d966c6aa07ddb68966c6c95ed54c54783f073f","episodes":1,"robot":"so_follower","fps":5,"cameras":["observation.images.top"],"action":"af13d6ebe7520e72867f42220a31af59cf92a272f634df3532489ec932583593","blind":"6c33280e803fb6dc6d8030a712531ee146acbfabe9105e842f0ea40793adb8bb","signature":"d191f33a2a11b73d45c3f90ab0b44470d2e0a148d212ddbd3256932041efa975","original":"99e17d68bfc1650a15e9a72bcd7ff5ee4f42b863131e654189888c8674c7edf2"},{"id":"Y016","repo":"nchph/so101_pickplace_v2","rev":"79aa941eb462843fd3f9f0bea8d210c5f43b4e9f","episodes":29,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"33c9ab47bd8bdb768ea3870532e8dea28d98f2f86d09d01b1950a1d470fa583f","original":"251cb90025342cb516814812db71d35fe8895a757e0bef57a3adaeca761f9a11"},{"id":"Y017","repo":"nonotor67/rollout_g07_act_so101_pickplace_v1_50k","rev":"8c00b7fc728c0e84569789c566cabdd11447e9ff","episodes":5,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"33c9ab47bd8bdb768ea3870532e8dea28d98f2f86d09d01b1950a1d470fa583f","original":"4036fa56466ca84c1b1fd2af08f490915a8762ad4065b5dccbeba0abfba5a5dd"},{"id":"Y018","repo":"Jxy0911/so101_cubelift_movedcams_v1","rev":"fe334baab2146a97cd31bd79730179b34b5e39cd","episodes":51,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.front_depth","observation.images.left","observation.images.left_depth","observation.images.right","observation.images.right_depth"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"ec20aad5d8e26bbb9376c4e67bc595ee5c0f15e83552fa1eeb04c34cd264ef00","signature":"e68a289018c3a4d86dbec55a92e133ac25f30811ade161036c71f5740bd28860","original":"8a9c7c7c8863beca991576906ee20fac21cfa9942e71d90a0152d6d6226814c7"},{"id":"Y019","repo":"tonifuc3m/so101-three-cams-v0-id-stratified","rev":"0130ce13895e6ced06a8e979be130acb5a62d071","episodes":125,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.top","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"dcac5b1ebf87fe1492b171ebce3d03c0084f8ebe03c3f35159a499648927e46d","signature":"55e0b36e687d04e021a12d980d4369b947261d7b41dca925fe49b47c6f30bcb6","original":"2604c8265289a962fc2c356d56a6bc20e57790da82f7bfee3f465d97557462ef"},{"id":"Y020","repo":"GiBaBaAMa/so101_pick_place_1212_merged","rev":"3c2dd4a81ead8eabd3ea6f0d41d5d7019620549f","episodes":21,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.side"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"b62e5bb8af4ea0808a0013fc5e7cf1c784715719ff36f86225d65c84c9ba6802","original":"0569a053ff45d96153cb92f795fa10da071eb6ee652b72b5dba2bce0becce28e"},{"id":"Y021","repo":"johyeongseob/so101-mujoco-scripted-pick-place","rev":"9d8616c3589eb35b4794119db2a415ec7bd7f874","episodes":100,"robot":"MuJoCo_SO101_Follower","fps":30,"cameras":["observation.images.overview","observation.images.wrist"],"action":"d87f458a4c8f56b14aaa3fb415764461ae597dc8004bcd2b38f8c594e5feea46","blind":"673c8e6b81929ca807c8f66459e9572302d55d850a71c04d6a511863d2b3a257","signature":"ce495806683e22995dfd2779a724847bd1b793fc4f2b132c7507dabfd32df2fe","original":"a42cbeb526fd986f2493d617198d9a699353024838256afe289c6797035b90c5"},{"id":"Y022","repo":"pryorwk/so101_chestnut_jar","rev":"a155b39ae37ad8d1033a196c8907973b93f42878","episodes":34,"robot":"so101_follower","fps":30,"cameras":["observation.images.wrist"],"action":"599814c55aa719b869c039816e86a49d15c704321f88307188867b97b7f706c8","blind":"0680b30b0a2c9d4501e2eeae87e28e95b0276e58d974e4e5efedf5dfd8f0edfd","signature":"342523d38825d60ec7dc5b7ea4e675f37b9b082648754d66af608a5007e975c0","original":"fd8bbac30a105a67c1348da2b0e37d3a560fbd308545a70df422a9c4b193fbe9"},{"id":"Y024","repo":"aia-k5-t005-grasp-transfer/so101_pick_orange_combined","rev":"7db64d526ca9f6bffc493140fdb10bc588705326","episodes":120,"robot":"so101_follower","fps":30,"cameras":["observation.images.front","observation.images.wrist"],"action":"599814c55aa719b869c039816e86a49d15c704321f88307188867b97b7f706c8","blind":"c2492991ebd3b907e1a9412b0c0e052c595a02519a540d39dcc004203d909b95","signature":"2d61c1db0efe74edbd45ae9b2e66c302b8994f4998b64e07a6dc881a0b7f466d","original":"5d3b09fb4f36b42a13393e72adcdf4422e5e8bfbf8504400ee8f5b3d68358141"},{"id":"Y025","repo":"ricorprecio/so101_pick_place_block_100episodes","rev":"00f6d76f353209f148d17bd5a05f23ae670263af","episodes":100,"robot":"so_follower","fps":30,"cameras":["observation.images.overhead","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"d78976b85046030469530eb3741593975f8be87cc14330f1bbc8d8093961d9e6","original":"2c798f76bed43a8780fa0b3339985fc1f3a6443c13238bdea9f314361123f050"},{"id":"Y026","repo":"so101-team/so101_color_sort_merged_v2_aruco_rrgg_clean","rev":"ea23b6cdfa4e3a5535917da4dce3deccda717920","episodes":115,"robot":"so_follower","fps":30,"cameras":["observation.images.front"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"33f19f6e52043ffede6d7d8f93caeb64a1ef7c2d28f4b60ef275a7203b67df46","signature":"5af945a0a9a43adf27a15918816007e49d5b48d18ea369c80304f19934343198","original":"4842e410f60ecae1b53f6adbde3f22a4d291fbf8f51332dbeee711d87f3a3ee2"},{"id":"Y027","repo":"FUCTOZO/so101_left_pick_cleaned","rev":"c06714baddcee3b0ec71333cabcfdf4df581e2f1","episodes":67,"robot":"so_follower","fps":30,"cameras":["observation.images.left_cam","observation.images.top_cam"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"6eaceebb69e3f240617286229a558f0ba30c3d99a7020f9ff57899ce0f1742f4","original":"5471ceb8eeedd5bb3d926425f7ec12a1b13962f61b55c913e67388c6d2e3b7f8"},{"id":"Y028","repo":"robosta-tr04/so101_pick_place","rev":"fb49cb9f54bb173b7984a3a4cc3ea81833f9e84e","episodes":10,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"33c9ab47bd8bdb768ea3870532e8dea28d98f2f86d09d01b1950a1d470fa583f","original":"8231b406b5cb58db30ba3894d136eee0117d1835675d7582dca5459d6f289cc3"},{"id":"Y029","repo":"robosta-tr03/so101_pick_place","rev":"21f00cad9d4c9802901db1e34f2746d956ed2f41","episodes":10,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"33c9ab47bd8bdb768ea3870532e8dea28d98f2f86d09d01b1950a1d470fa583f","original":"aef096a3dce04cfd540b6678325d6de12d917d552926484ae9a73ed699b36e8b"},{"id":"Y030","repo":"robosta-tr06/so101_pick_place","rev":"171247efc5e28c74dfa8fed4acfdfb25b7ed1fdb","episodes":10,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"33c9ab47bd8bdb768ea3870532e8dea28d98f2f86d09d01b1950a1d470fa583f","original":"67b942c9a98bdc1d26a90afddca8a9a96290ef893d248d0790b860f3e95d40ef"},{"id":"Y031","repo":"robosta-tr01/so101_pick_place","rev":"20fc392f8e37c8eb24e76284b0f250d26f1856df","episodes":10,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"33c9ab47bd8bdb768ea3870532e8dea28d98f2f86d09d01b1950a1d470fa583f","original":"d972b80ac5171edc54db8b6b587bbca2dbec3517a9202da881d424cad0366f5b"},{"id":"Y032","repo":"robosta-tr08/so101_pick_place","rev":"29d3c505b19607f6682614e8d6d75f11b6d8ee2a","episodes":10,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"33c9ab47bd8bdb768ea3870532e8dea28d98f2f86d09d01b1950a1d470fa583f","original":"15aa002b4042ef7f73897753f784a8fc91e2e87dce25743af717eecedab195ac"},{"id":"Y033","repo":"robosta-tr07/so101_pick_place","rev":"7b944b52ea05038d5a4336eadf77678fc7841053","episodes":10,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"33c9ab47bd8bdb768ea3870532e8dea28d98f2f86d09d01b1950a1d470fa583f","original":"e55ba5f22ed88c70e348262efca372eab5dc75ed4c64436ebb737ce945013106"},{"id":"Y034","repo":"robosta-tr09/so101_pick_place","rev":"3dca189ed29e4dc6092f1312a2e4ac4d7c4073b9","episodes":10,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"33c9ab47bd8bdb768ea3870532e8dea28d98f2f86d09d01b1950a1d470fa583f","original":"e004942205a414c8ee61da8cebf0803c2135642db5382b6a8765dd54f31f9923"},{"id":"Y035","repo":"robosta-tr02/so101_pick_place","rev":"fb0fd8c2ec318ed989f9a4201f31fc4b35e1d870","episodes":10,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"33c9ab47bd8bdb768ea3870532e8dea28d98f2f86d09d01b1950a1d470fa583f","original":"a50bdfd57016988746b4d7647d721af6a8f12229bfd32d4ae0c88df27861262c"},{"id":"Y036","repo":"robosta-tr05/so101_pick_place","rev":"122d4c058bd35840811f269f0e99c6219b021fdc","episodes":10,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"33c9ab47bd8bdb768ea3870532e8dea28d98f2f86d09d01b1950a1d470fa583f","original":"b34146d99d5d1431d7ec97a89f3acc7576e9aa8391d672ccbd77ba7cbaedaf0c"},{"id":"Y037","repo":"hamaguchi001/so101-c2_20261211_094303","rev":"f49574291f2f600c7a5379ce5acbe6af19f21095","episodes":50,"robot":"so_follower","fps":30,"cameras":["observation.images.front","observation.images.top"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"7c7e334d273ff46bdd9333f6e4c89a4c0dae3314b1a6ce090cd3b88351c598b6","original":"aa132f0853da713b0d52c4469e221640f7eb62efe89b80d6625810eb18b50f4b"},{"id":"Y038","repo":"howest-duck-sorting/so101-duck-1210","rev":"1cc2215b6ceb4d7bf2ce79860d069add247e207a","episodes":251,"robot":"so_follower","fps":30,"cameras":["observation.images.front_cam","observation.images.top_cam","observation.images.wrist_cam"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"48311ebbef70873b648547f95a2c2fff41904a44972cdc7487bbec05792901b3","signature":"e1e41843946ca34c452f4aebeeb015f240098b4318d592ecda80f75ccfbb3127","original":"b90f4a580ee0b3b6c6d70d23efb3b81ba66f70bf388428fc1422c5ed3d51daa8"},{"id":"Y039","repo":"GeoGebra2/so101-lego-colors-v3","rev":"eaec9d22054f9e0301177169e3afaf8b93966509","episodes":801,"robot":"so_follower","fps":30,"cameras":["observation.images.desk_view","observation.images.wrist_left"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"bf7599e5b9154c6772a204483ddc25a2a208a7c6da5802dfa75b3aadcb4177a8","original":"064435cad01cbfa0ab62a656c2ca27549f957296143805dac65d4ecbe5fc3a2a"},{"id":"Y040","repo":"mahidsajjad/so101-black-cube-new-view-20ep","rev":"3830a6dd9f67312a7bb3ec45a1f523d3c86b1e11","episodes":20,"robot":"so_follower","fps":30,"cameras":["observation.images.top"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"33f19f6e52043ffede6d7d8f93caeb64a1ef7c2d28f4b60ef275a7203b67df46","signature":"164b7dbabd4d5b76ba01799dd28d40b23f93b50cdf228688be0c5c8734900f99","original":"2fada31267076dd433d80dea1f5dbfbc0785a7d13b4c3e12b8ec233db5770482"},{"id":"Y041","repo":"ducido/so101_demo_insert_block_20261210","rev":"9c43822fc4ce60e86b2470f8bc161c404918288a","episodes":10,"robot":"so_follower","fps":30,"cameras":["observation.images.top","observation.images.top_depth","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"78bff81ae4781b131ee97fe5c245bd723281252a0413915542c747465e178a31","signature":"492bce98d8a38d525acf2fc2ccf5c1b1f547fa5705d319bdb104bbe469142ef3","original":"37424c0e1e7ed635a3978de51fc1245bfc1891d317dc3f6c568df632a1e6abd2"},{"id":"Y042","repo":"WY1007/so101_cube_red_green_blue_v1","rev":"74ed93eefb84445aea1966dc604441f684ca6501","episodes":170,"robot":"so_follower","fps":30,"cameras":["observation.images.top","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"ef98d4720d30bd020a69122477679ae0e20ccebd2de9a29e9c34f467c3637b6e","original":"921d8cd12db54d140c37c95a94a53244580ce89077b64abd5fd68da38c3f5543"},{"id":"Y043","repo":"yeonkk/so101_cube_to_box","rev":"bd691e85760757f41361a740f91b7c6c63b3868e","episodes":31,"robot":"so101_follower","fps":25,"cameras":["observation.images.wrist"],"action":"809d0a5308fa0a7e9a54e4a55c364a966aff7eb25830fb56e35d03735d6b128a","blind":"73e2d4162b2313272e57d16c5104f58cda9db6b0fe2945708d5f23f7b3b6da1e","signature":"294e691ec6bf4cd3c160263248a1547c490c8fb2375d72bec9678c723e1d62c8","original":"3ca360b290ea563b81ece5c0a538ee941b5a1055e3b9b7f7c02a92fc0411ef0d"},{"id":"Y044","repo":"zchn/so101_green_grip_DG44","rev":"0e173ac02e30be39d19bd7856fccc230f4fe8b59","episodes":1651,"robot":"so_follower","fps":10,"cameras":["observation.images.front","observation.images.handeye"],"action":"71a1fd7947c760e6570392e3180769bfb107094deb58a70384d6b5917dc82bf3","blind":"59be3161ad8a4f7bce30d924b9a2728535aeac7539457ee8c22bbaded0a97176","signature":"674ac4951df02e57b590b3c59149ee673ce4249d72590da9e1b1d81ded255f6c","original":"e54b0b3e63fee3db74946d291016a7c57531ffe933a0d3148ab863fe2df05dcd"},{"id":"Y045","repo":"josefbrozovich/so101_pickup_Qualcomm_20261209_183206","rev":"08c53b393002255666b278b1f90d8adf9800a127","episodes":13,"robot":"so_follower","fps":30,"cameras":["observation.images.top","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"925caf2a6479a71c418dc7289913155c0ef06dcf6b088713f9333586d0e97e90","signature":"254ba4f34642f3cc79df56aa57280bea86a416b0b1024462e45d64e2ae37d80c","original":"7bcad956e0278cfded75dfb83ba6091804daf64c70a9dc47dcd09bfc22889edb"},{"id":"Y046","repo":"isaac-stephens/so101_lab_assist_v1","rev":"f51a9a99fb1f114bc32fa33c6d18735c6737521b","episodes":60,"robot":"so_follower","fps":30,"cameras":["observation.images.top","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"ef98d4720d30bd020a69122477679ae0e20ccebd2de9a29e9c34f467c3637b6e","original":"516ff5020677a1eaea0a2ad8426fc695012afeaf0f7a3fede83eeeda3073d25a"},{"id":"Y047","repo":"vanil1/so101_sharpener_cube_lang_synth","rev":"f0c1f80bb96e6d9940556b8d46cc2824f103108f","episodes":240,"robot":"so_follower","fps":30,"cameras":["observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"8e417723e63f23128d44f0d036d9c12983bdc261757f03c4124cf67205f8537d","signature":"fdf5ee30b0ce8fd70e11727b96397c6e10cbc8195ec87f0a8e8040df27870ee6","original":"9d9e3ba956a6eff5c3b7a388d8fc2074e064e4bef936de926dcdde24e73a0467"},{"id":"Y048","repo":"gdaudy123/eval_so101_v5_act_raw","rev":"eb25f3c8786176e481261683d2f145593e637083","episodes":25,"robot":"so_follower","fps":30,"cameras":["observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"33f19f6e52043ffede6d7d8f93caeb64a1ef7c2d28f4b60ef275a7203b67df46","signature":"1fb0736b93f927343e9e8d38573caafd6fee892de00b4acbe5529c45d7d7ccdb","original":"56a719c958374ecc7dcec67629539eb4a6f30c020c591d7064e7fbfb63f5c0db"},{"id":"Y049","repo":"Sadrev25/so101_duplo_mujoco_456_v3","rev":"229a0258b778cf9fb699b44ebb7091b1197f29a3","episodes":456,"robot":"so101","fps":30,"cameras":["observation.images.camera1"],"action":"2b2ae71f0629bacb6bac093e3844026bf703922814b22560ac7780dd8c5b8cef","blind":"0f3add6ca094cac9cd6805eb74ed1740857af0c33b434477350b10e853f33833","signature":"952b3c0dc71c066dd21aca4a60b1ead1fa982206815157b854e9274c119f910f","original":"c25a6cf5aedffb1693cbdcd71c713adf57e319c0bfc007221d3b3b42e1f5a971"},{"id":"Y050","repo":"anondownloader/so101_drawer_v3","rev":"d4c7ad6d0d1c2d0e9d1a9ed53ead60ef4418605e","episodes":60,"robot":"so_follower","fps":30,"cameras":["observation.images.top","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"ef98d4720d30bd020a69122477679ae0e20ccebd2de9a29e9c34f467c3637b6e","original":"e0e0d437a65f1ef6b549a4522aa044a85f9a9ffdea278e57cfb73941ebbec79e"},{"id":"Y051","repo":"filesmuggler/so101_vials_groot_n16_baseline_eval","rev":"5bda3439f16523106e18bc87d61df8358af7b008","episodes":10,"robot":"so101_follower","fps":30,"cameras":["observation.images.ego","observation.images.external_D455"],"action":"599814c55aa719b869c039816e86a49d15c704321f88307188867b97b7f706c8","blind":"c047f98e18bb5442651ba1aabf6ccba6a9688083d4bb4c7828175b471d48ddfd","signature":"3aea160ae09d9905a4ca8c2f7322ba6ffcad79ad59def30e943cab72177411a2","original":"b53fe315f1b2f0b863ffa44e45b0de3512f358ccf72221a3e57ac2ddfccdb9ad"},{"id":"Y052","repo":"swagatk/so101_pick_place_task1","rev":"ba40b07061603152f0be1e5b81885354b0c28c14","episodes":51,"robot":"so_follower","fps":30,"cameras":["observation.images.top","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"ef98d4720d30bd020a69122477679ae0e20ccebd2de9a29e9c34f467c3637b6e","original":"5ddd5182e1a92d5d7ea18a88aff6888a5e5705f018bcf32b084ee4b925958f9b"},{"id":"Y053","repo":"SanderWVintecc/so101-teleop-lego-blocks-demo","rev":"754000da7912eb6c10b0c5c9adc162c5ea186a2e","episodes":5,"robot":"so101_follower","fps":30,"cameras":["observation.images.front","observation.images.wrist"],"action":"599814c55aa719b869c039816e86a49d15c704321f88307188867b97b7f706c8","blind":"a9260e3bd9fe4b399cca426af1ce3731f6eff4c4a759d36454bd2c14f4561f8f","signature":"b700925dd07573589aff956d214541c3cf853dc5ae6ed965fb64a216a4f7959c","original":"33e7bd54db0bef9e31e2f52b4d6f9b56e1206d5df6ff64bff4cc74225902786b"},{"id":"Y054","repo":"swanee22/so101_cube_fixed_20261209","rev":"646d44d0d114e532bcced0255ab0e497abbc9a80","episodes":54,"robot":"so_follower","fps":30,"cameras":["observation.images.top","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"ef98d4720d30bd020a69122477679ae0e20ccebd2de9a29e9c34f467c3637b6e","original":"52effadc7e5deb5052dce5261a9e406aededa9bb40f7548b5b071ef7c50405ad"},{"id":"Y055","repo":"Cjthewestie/so101-venue-scissors_20261209_112458","rev":"3500d2c21c5d0e4c5c9338f5a40ee6743a654c61","episodes":15,"robot":"so_follower","fps":30,"cameras":["observation.images.gripper_cam","observation.images.workspace_cam"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"b8b1aec80ddb49f6c955d723ea14fff99e99161585599ac45414716822194744","original":"c89569460166b4df40a0f8570a8e3c4995f336e61e48e11c850b67e2beb50170"},{"id":"Y056","repo":"Juro2008/so101_jenga_panel_multi","rev":"8a97d422a8ec7fc56ba612a4e0d4e8ac440b44a0","episodes":30,"robot":"so_follower","fps":30,"cameras":["observation.images.top","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"ef98d4720d30bd020a69122477679ae0e20ccebd2de9a29e9c34f467c3637b6e","original":"e8644e1cf41ad31464d625211f5ef2ed721b549d83ef9686649de83512a4f7f1"},{"id":"Y057","repo":"AaronGeissingerSTU/so101_push_v1","rev":"8e8716594b7d9dc63140316fa8718bb2668ecf2d","episodes":77,"robot":"so_follower","fps":30,"cameras":["observation.images.top","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"ef98d4720d30bd020a69122477679ae0e20ccebd2de9a29e9c34f467c3637b6e","original":"12a7114fdd2c0867a584e282e85bc14d3f003d0caaa76c73537148f6ca40d837"},{"id":"Y058","repo":"vineetr196/so101_mytask_v1","rev":"93e5fff88e6cabf1e78d692355f5410c5585c83d","episodes":45,"robot":"so_follower","fps":30,"cameras":["observation.images.top","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"ef98d4720d30bd020a69122477679ae0e20ccebd2de9a29e9c34f467c3637b6e","original":"66319017f7378606b73df1e93eb8226c968d4c4f0a75681fa6900a34ef376aa5"},{"id":"Y060","repo":"jmhf46/so101_sweep_v1","rev":"bdb11a93713b09c6eafee2c752e3d523e1b73e2b","episodes":60,"robot":"so_follower","fps":30,"cameras":["observation.images.top","observation.images.wrist"],"action":"45278e50338942428e75f56f4c52fc95ce84efb453833fe87131d30f910eb00b","blind":"0068f38075e68fc0a964ca8958432796af2ed7d8ac860c8b2df05072ac43aa28","signature":"ef98d4720d30bd020a69122477679ae0e20ccebd2de9a29e9c34f467c3637b6e","original":"ac40fcd2f784ef3cea6c779113a3b59581e6fab153ec8f92c55ccfe2f5193af2"}];
 // SPDX-License-Identifier: Apache-2.0
 // Independent comparison of the three public LeRobot aggregation metadata checks.
 // See study/README.md for the pinned source and the many checks this cannot do.
@@ -1632,6 +1919,370 @@ const HeaderCheck = (() => {
 if (typeof module !== "undefined" && module.exports) module.exports = HeaderCheck;
 
 // SPDX-License-Identifier: Apache-2.0
+// Public metadata discovery. No connection, storage or local-file operations.
+// All calculated digests are used only to compare with a frozen local table.
+"use strict";
+const HeaderFinder = (() => {
+  const camera = (k) => k === "observation.image" || k.startsWith("observation.images.");
+  function cut(m) {
+    if (!m.supported || m.issues.length) return null;
+    const [fps, robot, fields] = JSON.parse(m.signature);
+    const cameras = Object.keys(fields).filter(camera).sort();
+    const bodies = cameras.map((k) => JSON.stringify(fields[k])).sort();
+    const rest = Object.fromEntries(Object.entries(fields).filter(([k]) => !camera(k)));
+    return {
+      robot,
+      fps,
+      cameras,
+      action: JSON.stringify([robot, fps, fields.action.shape, fields.action.names]),
+      // Erasing camera names is a deliberately lossy diagnostic. Even an exact
+      // metadata hit never establishes view, calibration or physical semantics.
+      blind: bodies.length ? JSON.stringify([robot, fps, rest, bodies]) : null,
+      signature: m.signature,
+    };
+  }
+  async function hash(bytes) {
+    if (!globalThis.crypto?.subtle) throw Error("digest");
+    const data = typeof bytes === "string" ? new TextEncoder().encode(bytes) : bytes;
+    const result = await globalThis.crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(result), (c) => c.toString(16).padStart(2, "0")).join("");
+  }
+  async function identify(m, bytes = null) {
+    const core = cut(m);
+    if (!core) return null;
+    const [action, blind, signature, original] = await Promise.all([
+      hash(core.action),
+      core.blind ? hash(core.blind) : null,
+      hash(core.signature),
+      bytes ? hash(bytes) : null,
+    ]);
+    return {
+      robot: core.robot,
+      fps: core.fps,
+      cameras: core.cameras,
+      action,
+      blind,
+      signature,
+      original,
+    };
+  }
+  function lookup(db, probe) {
+    if (!probe) return null;
+    const exact = [],
+      possible = [],
+      sameBytes = [];
+    let base = 0,
+      robot = 0,
+      action = 0;
+    for (const row of db) {
+      if (row.id && row.id === probe.id) continue;
+      base++;
+      if (row.robot !== probe.robot) continue;
+      robot++;
+      if (row.action !== probe.action) continue;
+      action++;
+      if (row.signature === probe.signature) {
+        if (row.original && row.original === probe.original) sameBytes.push(row);
+        else exact.push(row);
+      } else if (probe.blind && row.blind === probe.blind) {
+        possible.push(row);
+      }
+    }
+    return { base, robot, action, exact, possible, sameBytes };
+  }
+  function pinned(item) {
+    link(item);
+    return item.repo + "@" + item.rev;
+  }
+  function link(item) {
+    if (
+      typeof item.repo !== "string" ||
+      typeof item.rev !== "string" ||
+      !/^[A-Za-z0-9_][A-Za-z0-9_.-]*\/[A-Za-z0-9_][A-Za-z0-9_.-]*$/.test(item.repo) ||
+      item.repo.includes("..") ||
+      !/^[0-9a-f]{40}$/.test(item.rev)
+    )
+      throw Error("id");
+    return "https://huggingface.co/datasets/" + item.repo + "/tree/" + item.rev;
+  }
+  function shortlist(found) {
+    if (!found || !found.exact.length) return "";
+    return found.exact.map(pinned).join("\n") + "\n";
+  }
+  return { cut, hash, identify, lookup, pinned, link, shortlist };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = HeaderFinder;
+
+// SPDX-License-Identifier: Apache-2.0
+"use strict";
+function createLookup({ $, el, zhText: t, fmt, issue, number, getRows, openLocal, choose, urls }) {
+  const F = HeaderFinder;
+  const db = FROZEN_HEADERS;
+  const PAGE = 5;
+  const keys = ["exact", "possible", "sameBytes"];
+  const ids = ["fExact", "fCamera", "fSame"];
+  let enabled = false,
+    suppressed = false,
+    source = "M016",
+    selection = 0,
+    kind = 0,
+    cursor = 0,
+    result = null;
+  const menu = $("pickSource");
+  const chip = (value, txt) => {
+    const b = el("div", undefined, "fCount");
+    b.append(el("strong", String(value)), el("span", txt));
+    return b;
+  };
+  function resetResults() {
+    result = null;
+    kind = cursor = 0;
+    $("finderResult").hidden = true;
+    for (const k of [
+      "fCounts",
+      "fDecision",
+      "fExplain",
+      "finderRows",
+      "originInfo",
+      "findStatus",
+      "fPage",
+      ...ids,
+    ])
+      $(k).replaceChildren();
+  }
+  function pause() {
+    resetResults();
+    $("find").hidden = true;
+    menu.replaceChildren();
+  }
+  function clear() {
+    pause();
+    enabled = false;
+    suppressed = false;
+    source = "M016";
+    selection = 0;
+    $("findEvidence").open = false;
+  }
+  function itemCard(r) {
+    const card = el("div", undefined, "fItem");
+    const body = el("div");
+    const a = el("a", r.repo + " ↗");
+    a.href = F.link(r);
+    a.target = "_blank";
+    a.rel = "noreferrer noopener";
+    const aliases = r.cameras.map((k) => k.replace(/^observation\.images\./, ""));
+    const about = [r.robot, r.fps + " fps", number(r.episodes) + t(" 条轨迹", " episodes")];
+    body.append(a, el("p", about.join(" · ")));
+    if (aliases.length) body.append(el("p", t("相机键 ", "Camera keys ") + aliases.join(" · "), "fCam"));
+    const code = el("code", r.rev.slice(0, 8));
+    code.title = r.rev;
+    card.append(body, code);
+    return card;
+  }
+  function page() {
+    if (!result) return;
+    const amounts = keys.map((k) => result[k].length);
+    const names = t(
+      ["表头相符", "需核对相机", "文件摘要相同"],
+      ["Header matches", "Check cameras", "Same file digest"],
+    );
+    for (const [i, key] of ids.entries()) {
+      const tab = $(key);
+      tab.hidden = i === 2 && !amounts[i];
+      tab.textContent = names[i] + " · " + amounts[i];
+      tab.setAttribute("aria-pressed", String(i === kind));
+    }
+    const rows = result[keys[kind]];
+    $("fExplain").textContent = [
+      t(
+        "通过固定版本的三项表头检查。以下链接指向冻结版本，顺序不代表质量。",
+        "Passes three metadata checks at the pinned version. Links open frozen revisions in sample order.",
+      ),
+      t(
+        "这些没有通过检查。忽略相机键与字段的对应关系后，其他条件才相符。即使名字一样也要核对视角、左右、时间同步和标定，切勿自动改名。",
+        "These fail the check. They coincide only after dropping the association between camera keys and descriptors. Verify views, sides, synchronization and calibration. Never rename automatically.",
+      ),
+      t(
+        "与输入的表头文件逐字节摘要相同。可能是同一份文件，不代表它们包含相同轨迹。这些条目不会加入下载清单。",
+        "Identical header file digests may identify the same input. They say nothing about trajectory duplication. These entries are excluded from the download.",
+      ),
+    ][kind];
+    const pieces = rows.slice(cursor * PAGE, (cursor + 1) * PAGE);
+    $("finderRows").replaceChildren(...pieces.map(itemCard));
+    if (!pieces.length)
+      $("finderRows").append(
+        el(
+          "p",
+          kind === 0
+            ? t(
+                "本样本中没有其他相符的表头。可逐项比对自己找到的两份文件。",
+                "No other matching header in this sample. You can still compare files you found elsewhere.",
+              )
+            : t("这个类别中没有记录。", "No records in this category."),
+          "fEmpty",
+        ),
+      );
+    $("fPager").hidden = rows.length <= PAGE;
+    $("fPage").textContent =
+      cursor * PAGE + 1 + "–" + (cursor * PAGE + pieces.length) + " / " + rows.length;
+    $("fPrev").disabled = cursor === 0;
+    $("fNext").disabled = (cursor + 1) * PAGE >= rows.length;
+    $("fExport").hidden = kind !== 0 || !amounts[0];
+  }
+  function draw(probe, sample) {
+    if (!probe) {
+      $("findStatus").textContent = t(
+        "此环境无法计算摘要。可在现代浏览器用离线 HTML 打开，或继续做普通的两两比较。",
+        "Digest support unavailable. Open the offline HTML in a modern browser or continue with pair comparison.",
+      );
+      return;
+    }
+    result = F.lookup(db, probe);
+    const labels = probe.cameras.map((k) => fmt(k.replace(/^observation\.images\./, "")));
+    const lead = sample
+      ? t("公开样例 · 已排除当前条目", "Public example · selected entry excluded")
+      : t("本机文件 · 未发送", "Local file · no upload");
+    $("originInfo").textContent = [
+      lead,
+      fmt(probe.robot),
+      probe.fps + " fps",
+      ...(labels.length ? [t("相机键 ", "Camera keys ") + labels.join(" · ")] : []),
+    ].join("  /  ");
+    $("finderResult").hidden = false;
+    const { base, robot, action, exact, possible, sameBytes } = result;
+    $("fCounts").replaceChildren(
+      chip(base, t("候选池", "Reference pool")),
+      chip(robot, t("机器人标签相同", "Robot label")),
+      chip(action, t("再看帧率和动作名", "Also fps and axes")),
+      chip(exact.length, t("其他相符表头", "Other matches")),
+    );
+    const note = el(
+      "strong",
+      t("找到 " + exact.length + " 份相符候选", "Other matching headers · " + exact.length),
+    );
+    let explanation = t(
+      "匹配仅限表头，未核对任务和真实场景。",
+      "This checks header structure only. Tasks and scenes are unverified.",
+    );
+    if (possible.length)
+      explanation = t(
+        "另有 " + possible.length + " 份只有忽略相机键的对应关系后才相符，已另列。",
+        possible.length +
+          " more only coincide if camera key assignments are ignored. Listed separately.",
+      );
+    if (sameBytes.length)
+      explanation += t(
+        " 另列 " + sameBytes.length + " 份摘要相同的表头。",
+        " Another " + sameBytes.length + " with the same file digest are separate.",
+      );
+    $("fDecision").replaceChildren(note, el("p", explanation));
+    $("findStatus").textContent = t(
+      "已在本机查完，未加载视频。",
+      "Checked locally without loading video.",
+    );
+    page();
+  }
+  function paint(active = true) {
+    const rows = getRows();
+    pause();
+    if (!active || suppressed || (!enabled && rows.length !== 1)) return;
+    $("find").hidden = false;
+    if (rows.length) {
+      selection = Math.min(selection, rows.length - 1);
+      $("sourceCaption").textContent = t("按本地清单选一份", "Choose one local input");
+      menu.replaceChildren(
+        ...rows.map(
+          (x, i) =>
+            new Option(
+              t("本地 ", "Local ") + String.fromCharCode(65 + i) + " · " + fmt(x.data.version),
+              String(i),
+            ),
+        ),
+      );
+      menu.value = String(selection);
+      const item = rows[selection],
+        m = item.data;
+      if (!m.supported || m.issues.length) {
+        $("findStatus").textContent =
+          t("暂不查找。", "Lookup unavailable. ") + m.issues.map(issue).join(" · ");
+        return;
+      }
+      draw(item.probe, false);
+    } else {
+      $("sourceCaption").textContent = t(
+        "选一份公开样例，或添加本地文件",
+        "Pick a public example or add your file",
+      );
+      menu.replaceChildren(...db.map((v) => new Option(v.repo, v.id)));
+      menu.value = source;
+      draw(
+        db.find((v) => v.id === source),
+        true,
+      );
+    }
+  }
+  function launch() {
+    enabled = true;
+    suppressed = false;
+    openLocal();
+    $("findTitle").focus({ preventScroll: true });
+    $("find").scrollIntoView({ block: "start" });
+  }
+  function current() {
+    const r = getRows();
+    if (r.length) selection = Number(menu.value);
+    else source = menu.value;
+    paint();
+    menu.focus({ preventScroll: true });
+  }
+  function jump(n) {
+    cursor += n;
+    page();
+    $(ids[kind]).focus({ preventScroll: true });
+    $("fTabs").scrollIntoView({ block: "start" });
+  }
+  $("findLaunch").onclick = launch;
+  $("hideFind").onclick = () => {
+    pause();
+    enabled = false;
+    suppressed = true;
+    $("empty").hidden = !!getRows().length;
+    $("findLaunch").focus();
+  };
+  $("findFile").onclick = () => choose();
+  menu.onchange = current;
+  for (const [i, id] of ids.entries())
+    $(id).onclick = () => {
+      kind = i;
+      cursor = 0;
+      page();
+    };
+  $("fPrev").onclick = () => jump(-1);
+  $("fNext").onclick = () => jump(1);
+  $("fExport").onclick = () => {
+    const txt = F.shortlist(result);
+    if (!txt || kind !== 0) return;
+    const url = URL.createObjectURL(new Blob([txt], { type: "text/plain;charset=utf-8" }));
+    urls.add(url);
+    const a = el("a");
+    a.href = url;
+    a.download = "public-header-matches.txt";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+      urls.delete(url);
+    }, 12000);
+  };
+  function updated() {
+    selection = Math.max(getRows().length - 1, 0);
+    suppressed = false;
+  }
+  return { pause, paint, clear, launch, updated };
+}
+
+// SPDX-License-Identifier: Apache-2.0
 "use strict";
 // Invented, minimal examples for comparing headers. No datasets included.
 function examples() {
@@ -1824,6 +2475,18 @@ if (typeof module !== "undefined" && module.exports) module.exports = PublicInfo
   const modeBar = Array.from(document.querySelectorAll("[data-mode]"));
   const options = Array.from(document.querySelectorAll("[data-variant]"));
   const pair = () => state[mode];
+  const finder = createLookup({
+    $,
+    el,
+    zhText: t,
+    fmt: string,
+    issue,
+    number,
+    getRows: () => sets["local"],
+    openLocal: () => activate("local"),
+    choose: () => $("files").click(),
+    urls,
+  });
 
   function language() {
     document.documentElement.lang = zh ? "zh-Hans" : "en";
@@ -2318,16 +2981,19 @@ if (typeof module !== "undefined" && module.exports) module.exports = PublicInfo
       $(b.dataset.mode).hidden = !on;
     }
     const n = list().length;
-    $("results").hidden = !n;
+    finder.paint(mode === "local" && !active);
     refreshErase();
-    $("empty").hidden = !!n;
+    $("empty").hidden = !!n || !$("find").hidden;
     $("empty").textContent =
       mode === "web"
         ? t(
             "可先填入三份公开样例。点击读取才会联网。",
             "Try the three public IDs. Only the read button contacts the Hub.",
           )
-        : t("先加两份文件。不会读取整个文件夹。", "Add two files to begin. Folders are never scanned.");
+        : t(
+            "一份可查找公开候选。两份起逐项比较。",
+            "Use one header to find public candidates, two or more to compare.",
+          );
     $("results").hidden = !n;
     $("pending").hidden = !active;
     $("problem").hidden = !$("problem").textContent;
@@ -2376,6 +3042,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = PublicInfo
   }
   function initialize() {
     halt();
+    finder.pause();
     clearReport();
     problem();
     announce("");
@@ -2395,6 +3062,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = PublicInfo
       sets[mode] = fresh;
       lastRead = $("repos").value;
     } else sets[mode].push(...fresh);
+    if (mode === "local") finder.updated();
     isListOpen = list().length <= 4;
     state[mode] = [0, 1];
     render();
@@ -2411,6 +3079,13 @@ if (typeof module !== "undefined" && module.exports) module.exports = PublicInfo
           : ""),
     );
     render();
+    if (mode === "local") {
+      if (!list().length) {
+        finder.pause();
+        $("empty").hidden = false;
+      }
+      $("problem").scrollIntoView({ block: "nearest" });
+    }
   }
   async function local(files) {
     if (!files.length) return;
@@ -2435,7 +3110,9 @@ if (typeof module !== "undefined" && module.exports) module.exports = PublicInfo
         const doc = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(raw);
         if (raw.byteLength !== f.size) throw Error();
         const result = H.candidate(doc);
-        fresh.push({ data: result });
+        const probe = await HeaderFinder.identify(result, raw).catch(() => null);
+        if (token !== serial) return;
+        fresh.push({ data: result, probe });
       }
       if (token === serial) $("json").value = "";
       done(token, fresh);
@@ -2524,6 +3201,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = PublicInfo
   };
   function clearInputs() {
     halt();
+    finder.clear();
     clearReport();
     for (const k of inputs) sets[k] = [];
     for (const u of urls) URL.revokeObjectURL(u);
@@ -2586,6 +3264,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = PublicInfo
   if (location.hash === "#axes") updateLeft(0, 2);
   if (location.hash === "#encoder") updateLeft(0, 1);
   if (location.hash === "#local") activate("local");
+  if (location.hash === "#find") finder.launch();
   if (WEB && location.hash === "#public") {
     activate("web");
     $("repos").value = exampleRepo;

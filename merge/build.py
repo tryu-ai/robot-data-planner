@@ -52,6 +52,7 @@ def render(zh, online):
         HAS_NETWORK=online,
         FIXED_PUBLIC=sample,
         STUDY=data,
+        FROZEN_HEADERS=json.loads(read("study/find/catalog.json")),
     )
     prefix = '"use strict";\n' + "\n".join(
         "const " + k + "=" + compact(v) + ";" for k, v in constants.items()
@@ -67,6 +68,8 @@ def render(zh, online):
         [
             prefix,
             read("src/header.js"),
+            read("src/finder.js"),
+            read("src/panel.js"),
             read("src/sample.js"),
             read("src/hub.js") if online else "",
             app,
@@ -100,7 +103,7 @@ def render(zh, online):
         cover="cover-zh.png" if zh else "cover.png",
         connect="https://huggingface.co/datasets/" if online else "'none'",
         upstream=f"https://github.com/huggingface/lerobot/blob/{revision}/src/lerobot/datasets/aggregate.py#L123-L157",
-        css=read("src/screen.css"),
+        css=read("src/screen.css") + "\n" + read("src/find.css"),
         license=notice,
         main=main,
         hash=sha,

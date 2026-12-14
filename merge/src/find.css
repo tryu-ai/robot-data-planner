@@ -1,0 +1,247 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+#findLaunch {
+  color: var(--green);
+  background: transparent;
+  border: 1px solid #67785a;
+  margin-top: 16px;
+  padding: 10px 15px;
+  text-align: left;
+}
+#findLaunch:hover,
+#findLaunch:focus-visible {
+  background: var(--green);
+  color: var(--ink);
+  outline-color: white;
+}
+#find {
+  scroll-margin-top: 12px;
+  padding: 17px 0 26px;
+  border-bottom: 1px solid var(--line);
+}
+#find .sub {
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+#findTitle {
+  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+  line-height: 1.15;
+  margin: 10px 0;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+#findTitle:lang(zh-Hans) {
+  letter-spacing: 0;
+}
+#findTitle:focus {
+  outline: none;
+}
+.fLead {
+  color: var(--muted);
+  max-width: 78ch;
+}
+.fInputs {
+  margin-top: 20px;
+}
+.fPick,
+.fItem,
+.fBottom,
+#fTabs,
+#fPager {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fPick {
+  margin: 7px 0;
+}
+#pickSource {
+  flex: 1;
+  font-family: var(--mono);
+  text-overflow: ellipsis;
+  font-size: 0.93rem;
+  min-height: 46px;
+}
+#sourceCaption {
+  font-weight: 680;
+  font-size: 0.91rem;
+}
+#originInfo,
+#findStatus,
+.fNote,
+#fExplain,
+#findEvidence p,
+.fItem p,
+.fItem code,
+#fPage {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+#findStatus {
+  margin: 2px 0 10px;
+}
+#findStatus:empty,
+#originInfo:empty {
+  display: none;
+}
+#fCounts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--night);
+  color: white;
+  border-radius: 15px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+.fCount {
+  padding: 17px clamp(12px, 2.3vw, 24px);
+  display: grid;
+  gap: 4px;
+  border-right: 1px solid #414958;
+}
+.fCount strong {
+  font: 680 clamp(1.9rem, 4vw, 2.8rem) / 1.1 var(--mono);
+  letter-spacing: -0.045em;
+}
+.fCount span {
+  font-size: 0.86rem;
+}
+.fCount:last-child {
+  color: var(--ink);
+  background: var(--green);
+  border: none;
+}
+#fDecision {
+  margin: 14px 0 18px;
+}
+#fDecision strong {
+  font-size: 1.18rem;
+}
+#fDecision p {
+  margin-top: 3px;
+}
+#fTabs {
+  scroll-margin-top: 16px;
+  flex-wrap: wrap;
+}
+#fTabs button[aria-pressed="true"] {
+  color: white;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+#fExplain {
+  margin: 12px 0;
+  max-width: 80ch;
+}
+#fCamera[aria-pressed="true"] {
+  background: #754125;
+  color: #fff;
+  border-color: #754125;
+}
+#finderRows {
+  border-top: 1px solid var(--line);
+}
+.fItem {
+  padding: 14px 0;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.fItem a {
+  display: inline-block;
+  font-weight: 690;
+}
+.fItem p {
+  margin-top: 2px;
+}
+.fItem .fCam,
+.fItem code {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+.fItem code {
+  flex: none;
+  background: #eff2f1;
+  padding: 4px 7px;
+  border-radius: 6px;
+}
+.fEmpty {
+  background: #f5f6f1;
+  border-radius: 10px;
+  padding: 20px 16px;
+  margin: 12px 0;
+}
+.fBottom {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 16px 0;
+}
+#fPager {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#fPager button:disabled {
+  cursor: default;
+}
+#fExport {
+  white-space: normal;
+}
+#fPage {
+  font-variant-numeric: tabular-nums;
+}
+.fNote {
+  border-left: 3px solid var(--line);
+  padding-left: 12px;
+  max-width: 90ch;
+}
+#findEvidence {
+  margin: 20px 0 3px;
+}
+#findEvidence summary {
+  font-weight: 650;
+  color: var(--link);
+}
+#findEvidence p {
+  max-width: 90ch;
+  margin: 10px 0;
+}
+@media (max-width: 650px) {
+  #fCounts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fCount {
+    padding: 12px;
+    border-bottom: 1px solid #414958;
+  }
+  .fPick,
+  .fItem {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  #pickSource {
+    width: 100%;
+    max-width: 100%;
+    flex-basis: auto;
+  }
+  .fItem code {
+    align-self: flex-start;
+  }
+  #fTabs {
+    gap: 7px;
+  }
+  #fTabs button,
+  #fPager button,
+  #fExport {
+    font-size: 0.86rem;
+    padding: 10px 9px;
+  }
+  #fPager,
+  #fExport {
+    width: 100%;
+    justify-content: space-between;
+  }
+  #fPager {
+    gap: 5px;
+  }
+  #fPage {
+    font-size: 0.79rem;
+  }
+}
