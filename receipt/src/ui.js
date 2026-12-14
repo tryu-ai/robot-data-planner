@@ -41,6 +41,7 @@
       a.setAttribute("aria-label", WORDS[a.dataset.aria][zh ? 0 : 1]);
     $("locale").textContent = t("English", "中文");
     $("locale").lang = t("en", "zh-Hans");
+    $("nextStep").href = "https://tryu-ai.github.io/robot-data-planner/motion/" + t("zh/", "");
     $("compareHeaders").href = "https://tryu-ai.github.io/robot-data-planner/merge/" + t("zh/", "");
     $("savePage").hidden = location.protocol === "file:";
     const inChinese = location.pathname.endsWith("/zh/") || location.pathname.endsWith("/zh/index.html");
@@ -342,6 +343,254 @@
     );
     if (bands.length <= 240) tracks.append(how);
   }
+  let extra = null,
+    extraError = "",
+    extraPage = 0;
+  function clearExtra() {
+    extra = null;
+    extraError = "";
+    extraPage = 0;
+    $("dataFolder").value = "";
+    $("cross").hidden = $("crossWait").hidden = $("crossResult").hidden = $("crossError").hidden = true;
+    $("preview").disabled = false;
+    for (const n of [
+      "crossProgress",
+      "crossRows",
+      "crossDetail",
+      "crossStats",
+      "crossError",
+      "crossRange",
+    ])
+      $(n).replaceChildren();
+  }
+  function rowNames() {
+    return {
+      missingParts: t("未选到文件", "File missing"),
+      unreferencedParts: t("索引未引用", "Unreferenced"),
+      differentCounts: t("行数不同", "Different counts"),
+    };
+  }
+  function partNotes() {
+    const s = extra.counts;
+    const difference = s.reportedSurplusRows + s.reportedShortfallRows;
+    return [
+      t(
+        "索引引用 " +
+          fmt(s.referencedParts) +
+          " 份帧文件。所选 " +
+          fmt(s.suppliedParts) +
+          " 份帧文件共报告 " +
+          fmt(s.frameTableRows) +
+          " 行。",
+        "The index references " +
+          fmt(s.referencedParts) +
+          " files. The " +
+          fmt(s.suppliedParts) +
+          " supplied files report " +
+          fmt(s.frameTableRows) +
+          " rows.",
+      ),
+      t(
+        "找不到 " +
+          fmt(s.missingParts) +
+          " 份，未引用 " +
+          fmt(s.unreferencedParts) +
+          " 份，行数不同 " +
+          fmt(s.differentCounts) +
+          " 份。",
+        fmt(s.missingParts) +
+          " missing, " +
+          fmt(s.unreferencedParts) +
+          " unreferenced, " +
+          fmt(s.differentCounts) +
+          " with different counts.",
+      ),
+      difference
+        ? t(
+            "逐份对照索引，多报 " +
+              fmt(s.reportedSurplusRows) +
+              " 行，少报 " +
+              fmt(s.reportedShortfallRows) +
+              " 行。",
+            "Relative to the index, parts report " +
+              fmt(s.reportedSurplusRows) +
+              " surplus and " +
+              fmt(s.reportedShortfallRows) +
+              " missing rows in total.",
+          )
+        : "",
+    ]
+      .filter(Boolean)
+      .join(t("", " "));
+  }
+  function crossPage() {
+    const list = extra.review,
+      max = Math.ceil(list.length / 5);
+    extraPage = Math.max(0, Math.min(max - 1, extraPage));
+    const format = (n) => (n === null ? "—" : fmt(n));
+    $("crossRows").replaceChildren(
+      ...list.slice(extraPage * 5, (extraPage + 1) * 5).map((r) => {
+        const row = el("div");
+        row.className = "fileLine";
+        row.append(
+          el("code", "chunk-" + pad(r.c) + "/file-" + pad(r.f) + ".parquet"),
+          el("b", rowNames()[r.reason]),
+          el(
+            "span",
+            t("索引 ", "Index ") + format(r.need) + " → " + t("文件 ", "File ") + format(r.have),
+          ),
+        );
+        return row;
+      }),
+    );
+    $("crossPages").hidden = max <= 1;
+    $("crossPrev").disabled = extraPage === 0;
+    $("crossNext").disabled = extraPage + 1 >= max;
+    $("crossRange").textContent = extraPage + 1 + " / " + max;
+  }
+  function crossUI() {
+    $("cross").hidden = !(mode === "input" || mode === "files");
+    $("attach").hidden = mode !== "input" || Boolean(worker) || Boolean(extra);
+    $("crossHint").hidden = mode !== "input" || Boolean(extra);
+    $("remove").hidden = !extra || mode !== "input";
+    $("preview").disabled = Boolean(worker);
+    $("crossError").hidden = !extraError;
+    if (extraError)
+      $("crossError").textContent = t(
+        "未完成帧文件检查。请选完整的 data 目录，检查文件格式与读取上限。现在只显示索引结果。",
+        "File check unavailable. Select a complete data folder and check the format and limits. Showing the index only.",
+      );
+    $("crossResult").hidden = !extra;
+    $("cross").classList.toggle("mismatch", Boolean(extra?.review.length));
+    if (!extra) return;
+    const s = extra.counts;
+    $("crossStats").replaceChildren(
+      ...[
+        [t("表头帧数", "Header frames"), s.declaredFrames],
+        [t("索引逐行相加", "Sum of lengths"), s.indexLengthSum],
+        [t("帧文件报告行数", "Footer rows"), s.frameTableRows],
+        [t("待查帧文件", "File discrepancies"), extra.review.length],
+      ].map(([k, n]) => {
+        const box = el("div");
+        box.append(el("span", k), el("strong", fmt(n)));
+        return box;
+      }),
+    );
+    $("crossDetail").textContent =
+      partNotes() +
+      (mode === "input"
+        ? t(
+            " 从帧文件请求 " + fmt(extra.bytes) + " 字节。",
+            " Requested " + fmt(extra.bytes) + " bytes from frame files.",
+          )
+        : "");
+    crossPage();
+  }
+  function checkFolders(files) {
+    if (mode !== "input" || !result || worker || extra) return;
+    clearExtra();
+    const items = [];
+    let url;
+    try {
+      for (const file of files) {
+        const name = file.webkitRelativePath;
+        if (name.split("/").some((s) => s.startsWith(".")) && !name.toLowerCase().endsWith(".parquet"))
+          continue;
+        if (!/^data\/chunk-[0-9]{3,6}\/file-[0-9]{3,6}\.parquet$/.test(name) || items.length >= 8192)
+          throw Error();
+        items.push({ name, size: file.size, file });
+      }
+      if (!items.length) throw Error();
+      url = URL.createObjectURL(new Blob([READER], { type: "text/javascript" }));
+      const w = new Worker(url);
+      worker = { w, url };
+      const fail = () => {
+        if (worker?.w === w) {
+          stop();
+          clearExtra();
+          extraError = "read";
+          draw();
+        }
+      };
+      w.onerror = (e) => {
+        e.preventDefault();
+        fail();
+      };
+      w.onmessageerror = fail;
+      w.onmessage = async ({ data: d }) => {
+        if (worker?.w !== w) return;
+        if (d.type === "buffer") {
+          const { slot, start, length } = d;
+          const f = Number.isSafeInteger(slot) && items[slot]?.file;
+          if (
+            !f ||
+            !Number.isSafeInteger(start) ||
+            !Number.isSafeInteger(length) ||
+            start < 0 ||
+            length <= 0 ||
+            length > 8388608 ||
+            start + length > f.size
+          )
+            return fail();
+          try {
+            const bytes = await f.slice(start, start + length).arrayBuffer();
+            if (worker?.w !== w) return;
+            if (bytes.byteLength !== length) return fail();
+            w.postMessage({ slot, bytes }, [bytes]);
+          } catch {
+            fail();
+          }
+        } else if (d.type === "progress") {
+          $("crossProgress").textContent = fmt(d.done) + " / " + fmt(d.total);
+        } else if (d.type === "files") {
+          try {
+            extra = FrameFooters.compare(result, d.counts);
+          } catch {
+            fail();
+            return;
+          }
+          stop();
+          $("crossWait").hidden = true;
+          draw();
+          $("crossTitle").focus();
+        } else fail();
+      };
+      timer = setTimeout(fail, 180000);
+      $("crossProgress").textContent = "0 / " + fmt(items.length);
+      $("crossWait").hidden = false;
+      crossUI();
+      w.postMessage({
+        type: "footers",
+        parts: items.map(({ name, size }, slot) => ({ name, size, slot })),
+      });
+    } catch {
+      stop();
+      if (url) URL.revokeObjectURL(url);
+      clearExtra();
+      extraError = "read";
+      draw();
+    }
+  }
+  $("crossPrev").onclick = () => {
+    if (extra) {
+      extraPage--;
+      crossPage();
+    }
+  };
+  $("crossNext").onclick = () => {
+    if (extra) {
+      extraPage++;
+      crossPage();
+    }
+  };
+  $("crossStop").onclick = $("remove").onclick = () => {
+    stop();
+    clearExtra();
+    if (result) draw();
+  };
+  $("attach").onclick = () => $("dataFolder").click();
+  $("dataFolder").onchange = () => checkFolders(Array.from($("dataFolder").files));
+
   function draw() {
     const { s, status, reasons } = result;
     const flagged = status === "review",
@@ -400,6 +649,31 @@
       headline = t("索引需要复核", "Check the index");
       explanation = descriptions()[reasons[0]];
     }
+    if (extra) {
+      const s2 = extra.counts;
+      $("board").classList.toggle("clean", extra.status === "aligned");
+      if (extra.review.length && !flagged) {
+        headline =
+          s2.frameTableRows === s.declaredFrames
+            ? t("总数相同，逐份对不上", "Same total, different file counts")
+            : t("索引对得上，帧文件对不上", "The index agrees. The files differ.");
+        explanation = t(
+          "请核对下面列出的 " + fmt(extra.review.length) + " 份帧文件。相同位置可能包含不同内容。",
+          "Review the " +
+            fmt(extra.review.length) +
+            " file discrepancies below. Identical positions can contain different data.",
+        );
+      } else if (extra.review.length)
+        explanation += t(" 帧文件也有差异。", " The frame files also differ.");
+      else if (!flagged) {
+        headline = t("逐份行数相符", "File counts agree");
+        explanation = t(
+          "表头、索引和各帧文件的行数声明相符。仍需另查具体帧和视频。",
+          "Header, index and per-file footer counts agree. Check frame contents and videos separately.",
+        );
+      }
+    }
+    crossUI();
     $("verdict").textContent = headline;
     $("short").textContent = explanation;
     $("live").textContent = headline + " " + explanation;
@@ -497,6 +771,7 @@
   }
   function wipe() {
     stop();
+    clearExtra();
     result = null;
     groups = [];
     shown = [];
@@ -614,6 +889,13 @@
     const data = Receipt.example(kind);
     groups = data.groups.map((g) => g.part);
     result = Receipt.audit(data);
+    if (kind === "files")
+      extra = FrameFooters.compare(result, {
+        files: [
+          [0, 0, 160],
+          [0, 1, 240],
+        ],
+      });
     for (const el of cases) el.setAttribute("aria-pressed", String(el.dataset.case === mode));
     draw();
   }
@@ -738,10 +1020,18 @@
     const { s, reasons, boundary: b } = result;
     const review = Boolean(reasons.length);
     const out = [
-      "LeRobot v3.0 · " + t("轨迹索引复核", "Episode index review"),
+      "LeRobot v3.0 · " +
+        (extra
+          ? t("索引与帧文件复核", "Index and frame file review")
+          : t("轨迹索引复核", "Episode index review")),
       mode !== "input"
         ? t("虚构练习，请勿当作交付凭证。", "Invented example for practice.")
-        : t("仅按所选目录的表头和索引计算。", "Based only on the supplied header and index."),
+        : extra
+          ? t(
+              "只核对表头、索引和帧文件尾部元数据。",
+              "Based on the selected header, index and frame table footers only.",
+            )
+          : t("仅按所选目录的表头和索引计算。", "Based only on the supplied header and index."),
       "",
       t(
         "表头声明 " + fmt(s.declaredEpisodes) + " 条轨迹，" + fmt(s.declaredFrames) + " 帧。",
@@ -810,8 +1100,17 @@
             " frames.",
         ),
       );
+    if (extra)
+      out.push("", t("帧文件核对", "Frame file counts"), partNotes(), $("crossLimits").textContent);
     out.push("", t("待确认", "Question"));
-    if (b)
+    if (extra?.review.length)
+      out.push(
+        t(
+          "请确认这些帧文件和索引属于同一个版本，并核对每份文件应有的行数。请保留原件。",
+          "Do all the selected parts and indexes belong to one revision? Confirm expected row counts by file. Preserve all originals.",
+        ),
+      );
+    else if (b)
       out.push(
         t(
           "请确认本次交付的版本和完整文件清单。达到声明总数后出现的索引与前面的索引，是否应同时保留在这个版本中？请先保留原件。",
@@ -855,7 +1154,7 @@
     $("asData").setAttribute("aria-pressed", String(!plain));
     $("json").textContent = plain
       ? note()
-      : JSON.stringify(Receipt.summary(result, mode !== "input"), null, 2);
+      : JSON.stringify(FrameFooters.summary(Receipt.summary(result, mode !== "input"), extra), null, 2);
     $("json").scrollTop = 0;
   }
   $("asNote").onclick = () => format(true);
@@ -876,7 +1175,10 @@
     downloads.add(url);
     const a = el("a");
     a.href = url;
-    a.download = (mode === "input" ? "" : "example-") + "index-counts." + (plain ? "txt" : "json");
+    a.download =
+      (mode === "input" ? "" : "example-") +
+      (extra ? "delivery-counts." : "index-counts.") +
+      (plain ? "txt" : "json");
     a.click();
     setTimeout(() => {
       URL.revokeObjectURL(url);
@@ -893,7 +1195,7 @@
       cancel();
       $("empty").hidden = true;
       $("pick").focus({ preventScroll: true });
-    } else loadExample(["balanced", "clean"].includes(code) ? code : "mixed");
+    } else loadExample(["balanced", "clean", "files"].includes(code) ? code : "mixed");
   }
   window.addEventListener("pagehide", wipe);
   window.addEventListener("pageshow", (e) => {

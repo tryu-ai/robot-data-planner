@@ -47,6 +47,7 @@ def render(zh):
             "vendor/columns.js",
             "src/reader.js",
             "src/audit.js",
+            "src/footer.js",
             "src/worker.js",
         )
     )
@@ -57,6 +58,7 @@ def render(zh):
             "const INITIAL_ZH=" + compact(zh) + ";",
             "const READER=" + compact(worker) + ";",
             read("src/audit.js"),
+            read("src/footer.js"),
             read("src/ui.js"),
         ]
     )

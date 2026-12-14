@@ -1,0 +1,41 @@
+{
+  "case": {
+    "episodes": 1200,
+    "reported": 39,
+    "zeros": 44945,
+    "shortestOfLongestRunsInSamples": 729,
+    "minimumOfLargestTimestampSpans": 24.26667,
+    "maxTimestampDeviationSeconds": 2.85e-05
+  },
+  "extension": {
+    "parts": 1864,
+    "bytes": 271802008,
+    "requestedMarkerAndFooterBytes": 12904941,
+    "cases": [
+      {
+        "expected": 4413,
+        "rows": 5299,
+        "episodes": 6,
+        "distinctGlobalPositions": 5299,
+        "rowsBeyondExpectedEpisodeIDs": 886,
+        "crossFilePairs": 0,
+        "differentActions": 0,
+        "differentStates": 0,
+        "differentEpisodeIDs": 0,
+        "differentFrameIDs": 0
+      },
+      {
+        "expected": 83988,
+        "rows": 85694,
+        "episodes": 61,
+        "distinctGlobalPositions": 83988,
+        "rowsBeyondExpectedEpisodeIDs": 0,
+        "crossFilePairs": 1706,
+        "differentActions": 1706,
+        "differentStates": 1706,
+        "differentEpisodeIDs": 28,
+        "differentFrameIDs": 880
+      }
+    ]
+  }
+}

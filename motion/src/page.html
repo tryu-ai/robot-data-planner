@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="@lang@" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@sha@'; style-src 'unsafe-inline'; img-src data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>@title@ · Robot Data Planner</title>
+<meta name="description" content="@description@">
+<link rel="canonical" href="@url@">
+<link rel="alternate" hreflang="en" href="@base@">
+<link rel="alternate" hreflang="zh-Hans" href="@base@zh/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173732'/%3E%3Cpath d='M6 8h20v6H6z' fill='%23d4fa94'/%3E%3Cpath d='M14 18h12v6H14z' fill='%23ffaf70'/%3E%3C/svg%3E">
+<meta property="og:url" content="@url@">
+<meta property="og:title" content="@title@">
+<meta property="og:description" content="@description@">
+<meta property="og:type" content="website">
+<meta property="og:image" content="@base@@poster@">
+<meta property="og:image:alt" content="@alt@">
+<style>@css@</style>
+</head>
+<body spellcheck="false">
+<header><div class="wrap nav">
+<div id="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#143833"/><path d="M6 9h24v7H6z" fill="#dafe95"/><path d="M13 20h17v7H13z" fill="#ffae77"/></svg>Robot Data Planner</div>
+<nav><a id="savePage" href="index.html" download="zero-runs.html">[[离线版|Offline HTML]] ↓</a><button id="locale" class="link" type="button"></button><a href="@repo@" rel="noreferrer noopener" target="_blank">GitHub ↗</a></nav>
+</div></header>
+<main class="wrap">
+<noscript>Enable JavaScript for local checks. 需启用 JavaScript 才能在本机检查。</noscript>
+
+<div class="intro">
+<div>
+<div class="over">LEROBOT V3.0　/　[[训练前检查|PRE-TRAINING CHECK]]</div>
+<h1 id="title">[[只查整条全零，会漏掉多少？|What does an all-zero check miss?]]</h1>
+<p id="deck">[[公开数据里，左臂第 6 个关节有 39 条轨迹连续至少 300 帧读数为零。只查整条全零，能找到其中 21 条。|In public robot data, 39 episodes have at least 300 zeros in a row on left joint 6. Checking only for entirely zero episodes finds 21.]]</p>
+</div>
+<div class="act">
+<button id="open" class="primary" type="button">[[查自己的数据|Check my data]] ↗</button>
+<p>[[本机处理，不上传，不改原件|Runs locally. No uploads or edits.]]</p>
+</div></div>
+
+<aside id="localBanner" hidden>[[这是保存在本机的报告，含数字编号和帧位置。请妥善保管此文件。|This local report embeds numeric IDs and frame positions. Keep the file confidential.]]</aside>
+
+<section id="own" class="panel" hidden aria-labelledby="ownTitle">
+<div class="row">
+<h2 id="ownTitle" tabindex="-1">[[从同一个本机数据集选择|Choose from one local dataset]]</h2>
+<button class="link reset">[[清空，返回示例|Clear and see example]]</button>
+</div>
+<p>[[选择可信的 v3.0 数据副本。只读取表头与帧数据，不读取视频或轨迹索引。选择文件夹时，浏览器可能显示“上传”提示，本页禁止网络连接。|Use a trusted v3.0 copy. This reads a header and frame tables, no videos or episode index. The folder picker may say “Upload”. This page blocks network connections.]]</p>
+<div class="choose">
+<div><input type="file" id="head" accept=".json" hidden><button id="pickHead" type="button">1　meta/info.json</button><small id="heads"></small></div>
+<div><input type="file" id="parts" webkitdirectory multiple hidden><button id="pickData" type="button">2　[[选择 data 目录|Choose data folder]]</button><small id="partsCount"></small></div>
+<button class="primary" id="run" disabled>[[开始检查|Run check]] →</button>
+</div>
+<p>[[要求状态和动作有同名同序的数值通道。每份 Parquet 最多 32 MiB，合计最多 256 MiB。只选 data 目录。更大的文件可使用|Requires matching named action and state channels. Up to 32 MiB per Parquet part, 256 MiB total. Select only the data folder. For larger files see the]] <a href="@repo@#local-cli" target="_blank" rel="noopener noreferrer">[[本地命令行版|local CLI]] ↗</a></p>
+<div id="wait" hidden><div class="row"><progress id="progress"></progress><b id="distance"></b><button id="stop">[[停止并清空|Stop and clear]]</button></div></div>
+<p id="error" role="alert" hidden></p>
+</section>
+
+<section id="scope" hidden aria-label="[[检查结果|Results]]">
+<div class="top row"><div><strong id="source"></strong><small id="context"></small></div>
+<label class="selector">[[通道|Channel]] <select id="axis"></select></label></div>
+<div class="board">
+<div class="over">[[连续多少帧为零，才值得看一眼？|HOW MANY ZEROS IN A ROW?]]</div>
+<div id="levels" role="group" aria-label="[[连续零值门槛|Consecutive zero thresholds]]">
+<button data-level="frame"><span>[[至少 1 帧|Any zero]]</span><strong></strong></button>
+<button data-level="second"><span>[[1 秒起*|≥ 1 s*]]</span><strong></strong></button>
+<button data-level="ten"><span>[[10 秒起*|≥ 10 s*]]</span><strong></strong></button>
+<button data-level="whole"><span>[[整条全零|All zero]]</span><strong></strong></button>
+</div>
+<p id="unit"></p>
+<div id="split" aria-live="polite" aria-atomic="true">
+<div class="big"><strong id="match"></strong><span id="label"></span></div>
+<div class="fraction">
+<div class="row"><span><i></i> [[整条全零|Entire episode]] <b id="full"></b></span><span><i class="tangerine"></i> [[部分帧为零|Part of episode]] <b id="partial"></b></span></div>
+<div class="line" aria-hidden="true"><div id="track1"></div><div id="track2"></div></div>
+<small id="finding"></small>
+</div></div></div>
+<div class="lower">
+<div class="row">
+<h2 id="look" tabindex="-1">[[从哪一帧开始？|Where does it start?]]</h2>
+<div class="filters"><button id="left" aria-pressed="false">[[只看部分为零|Partial only]]</button><button id="long" aria-pressed="false">[[最长优先|Longest first]]</button></div>
+</div>
+<p class="hint" id="legend">[[每行代表一条轨迹中的一个通道。橙色仅标出最长的连续零值区间，其他帧也可能为零。位置从 0 开始，含首尾。|One row per episode and channel. Orange marks the longest zero run only. Other frames may also be zero. Inclusive positions start at 0.]]</p>
+<div class="key" aria-hidden="true"><span>[[轨迹 · 通道|Episode · Channel]]</span><span>[[轨迹中的位置|Position in episode]]</span><span>[[首帧 → 末帧|First → Last]]</span><span>[[连续 / 总帧数|Run / Length]]</span><span>[[区间内动作|Action in run]]</span></div>
+<ol id="list"></ol>
+<p id="empty" hidden></p>
+<div id="pages" class="row" hidden><button id="prev">← [[上一页|Previous]]</button><span id="range" aria-live="polite"></span><button id="next">[[下一页|Next]] →</button></div>
+<div id="interpret"></div>
+<div class="row export">
+<button id="preview">[[预览汇总或导出位置|Preview counts or export positions]] ↓</button>
+<button class="link reset" id="clear">[[清空，返回示例|Clear and see example]]</button>
+<a href="#order" id="jump">[[相同统计量，为什么会漏掉？|Why do summaries miss runs?]] ↓</a>
+</div>
+</div></section>
+<div id="study">
+<section id="order" class="panel">
+<div class="over">[[一个反例　/　虚构的 12 帧|COUNTEREXAMPLE　/　12 INVENTED FRAMES]]</div>
+<h2>[[只打乱顺序，统计量都没变|Same values, different order]]</h2>
+<p>[[两条序列都含 6 个零和 6 个一，最小值、最大值、均值和方差都相同。试着改变门槛。|Both sequences have six zeros and six ones. Their min, max, mean and variance match. Change the required length.]]</p>
+<div class="mini"><div class="array" id="arrA"></div><b id="resA"></b></div>
+<div class="mini"><div class="array" id="arrB"></div><b id="resB"></b></div>
+<label id="demo">[[连续零值至少|Require a run of]] <input type="range" id="amount" min="1" max="7" value="4"><span><output id="need" for="amount">4</output> [[帧|frames]]</span></label>
+</section>
+<section class="panel" id="shortcut">
+<div class="over">[[固定对照　/　所有通道 · 至少约 1 秒|FIXED COMPARISON　/　ALL CHANNELS · ≥ 1 s*]]</div>
+<h2>[[看起来很准的线索，换一批还管用吗？|Would a shortcut travel?]]</h2>
+<p>[[先按每条轨迹和通道筛选。状态的最小值或最大值恰好为零，且同名动作全部为正或全部为负。再逐帧数，是否至少连续出现了标称一秒的零值？|Flag a pair when the state minimum or maximum equals zero and all corresponding actions are positive or all negative. Then check for an uninterrupted second of zero samples in frame order.]]</p>
+<div id="compare"><div><b>[[最初案例|First case]]</b><strong>50 / 51</strong><p>[[51 个候选中有 50 个符合。另漏掉 20 个。|50 of 51 flags met the threshold. It missed 20 more.]]</p></div>
+<div><b>[[另一批小数据集|Separate small datasets]]</b><strong id="score"></strong><p id="lost"></p></div></div>
+<p>[[两组分开计算。这里的“符合”只代表连续的精确零值。静止、量化、补齐、动作定义和测量时延都可能影响解释。请核对原始记录，勿据此删数据。|Groups are separate. Matches mean exact zero runs only. Consider stationary joints, rounding, padding, action semantics and timing. Review the originals before making changes.]]</p>
+</section></div>
+<footer>
+<p>[[案例源自|Case prompted by]] <a href="https://www.reddit.com/r/ROS/comments/1yhnwlz/a_dropped_encoder_got_recorded_as_00_instead_of/" rel="noreferrer noopener" target="_blank">r/ROS ↗</a> · <a href="https://huggingface.co/datasets/lerobot/high_quality_folding/tree/c9eb858d4b84e520edecbda84a3534c3c1e78436" rel="noreferrer noopener" target="_blank">lerobot/high_quality_folding ↗</a> · <a href="@repo@/study" target="_blank" rel="noreferrer noopener">[[方法、样本与复现|Methods & replication]] ↗</a></p>
+<p><a id="home" href="https://tryu-ai.github.io/robot-data-planner/">Robot Data Planner ↗</a> · [[独立开源项目|Independent open source]] · <a href="@repo@" target="_blank" rel="noreferrer noopener">GitHub ↗</a> · Apache 2.0</p>
+<details><summary>[[来源与许可|Sources and licenses]]</summary><pre>@notice@</pre></details>
+</footer>
+</main>
+<dialog id="dialog" aria-labelledby="title2">
+<div class="row"><h2 id="title2">[[先核对再保存|Check before saving]]</h2><button id="close">[[关闭|Close]]</button></div>
+<div class="filters"><button id="asCounts">[[汇总 JSON|Counts JSON]]</button><button id="asRows">[[位置 CSV|Positions CSV]]</button></div>
+<p id="advice"></p>
+<pre id="data"></pre>
+<button class="primary" id="save">[[保存文件|Save file]] ↓</button>
+</dialog>
+<script>@script@</script>
+</body>
+</html>

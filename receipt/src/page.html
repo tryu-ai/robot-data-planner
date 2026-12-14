@@ -30,7 +30,7 @@
 <div class="intro">
 <div><div class="eyebrow">LEROBOT <b>V3.0</b>　/　[[交付复核|DELIVERY CHECK]]</div>
 <h1>[[这批轨迹有多少帧？|Do the frame counts add up?]]</h1>
-<p>[[选中|Select the]] <code>meta</code> [[目录，核对表头和每份轨迹索引。找出重复编号、重叠区间和缺口。|folder to check the declared totals against the episode index. Find repeated IDs, overlaps and gaps.]]</p>
+<p>[[选中|Select the]] <code>meta</code> [[目录查重复编号、重叠和缺口。再选 data 目录，核对每个帧文件的行数。|folder to find repeated IDs, overlaps and gaps. Then select data to compare row counts file by file.]]</p>
 </div>
 <div class="use">
 <input type="file" id="directory" webkitdirectory multiple hidden>
@@ -49,8 +49,11 @@
       chunk-000/
         file-000.parquet
         file-001.parquet
-      …</pre>
-<p>[[请直接选名为 meta 的目录。仅处理以上路径。不会打开任务表、模型、视频或帧数据。|Choose the folder named meta itself. Only the paths above are used. Task tables, models, videos and frame data stay closed.]]</p>
+      …
+  data/  (optional)
+    chunk-000/
+      file-000.parquet</pre>
+<p>[[先直接选名为 meta 的目录。此步仅读取表头和轨迹索引。后续可选同一份数据的 data 目录，读取 Parquet 文件头标记和文件末尾的元数据，不解码帧。|Start with the meta folder. Only the header and episode index are used at this step. Optionally choose the matching data folder to read Parquet markers and footers without decoding frames.]]</p>
 </div>
 <div><p>[[浏览器可能把目录授权称作“上传”。此页没有上传接口。若要断网检查，请保存离线版，在电脑上打开，再选有权核对的可信本机副本。浏览器或云盘可能自行同步文件。|The browser may call folder access an upload. This page has no upload endpoint. For disconnected use, save the page, open it on a computer and use a trusted local copy you are allowed to inspect. Browsers or cloud drives may sync files separately.]]</p>
 <p>[[支持 v3.0 的一个子集。表头最多 256 KiB，索引最多 2,048 份、每份 32 MiB、合计 256 MiB，最多 120,000 行。读取整数位置列。支持未压缩、Snappy 及部分 Zstandard。缺字段或不支持时整批停止。|A subset of v3.0. Header up to 256 KiB. At most 2,048 index parts, 32 MiB each and 256 MiB in total, up to 120,000 rows. Reads integer index columns. Uncompressed, Snappy and some Zstandard files are supported. Unsupported inputs stop the whole check.]]</p>
@@ -61,6 +64,7 @@
 <div id="examples" role="group" aria-label="[[虚构示例|Invented cases]]">
 <button type="button" data-case="mixed">[[同号不同长|Same ID, new length]]</button>
 <button type="button" data-case="balanced">[[总数刚好相同|Matching totals]]</button>
+<button type="button" data-case="files">[[分片对不上|Part mismatch]]</button>
 <button type="button" data-case="clean">[[对照组|Clean example]]</button>
 </div>
 <button type="button" id="clear" hidden class="link">[[清除输入与结果|Clear input and results]]</button>
@@ -72,6 +76,26 @@
 <div class="lead"><div class="row"><div id="origin"></div><button id="preview" type="button">[[预览汇总单|Review counts]] ↗</button></div>
 <h2 id="verdict"></h2><p id="short"></p>
 <div id="totalLine"></div></div>
+<div id="cross" hidden>
+  <div class="row">
+    <h3 id="crossTitle" tabindex="-1">[[再核对帧文件|Check the frame files]]</h3>
+    <input type="file" multiple webkitdirectory id="dataFolder" hidden>
+    <button type="button" id="attach">[[选择本机 data 目录|Choose local data folder]]</button>
+    <button type="button" id="remove" class="link">[[移除帧文件结果|Remove file check]]</button>
+  </div>
+  <p id="crossHint">[[可选。请从同一份数据选完整的 data 目录。只读文件标记和末尾元数据。最多 8,192 份，单份元数据至多 8 MiB，共读取至多 512 MiB。|Optional. Use the complete data folder from the same copy. Reads markers and trailing metadata only. Up to 8,192 files, 8 MiB per footer and 512 MiB read in total.]]</p>
+  <div id="crossWait" hidden><div class="row"><b id="crossProgress"></b><button type="button" id="crossStop" class="link">[[停止读取|Cancel]]</button></div></div>
+  <p id="crossError" role="alert" hidden></p>
+  <div id="crossResult" hidden>
+    <div id="crossStats"></div>
+    <p id="crossDetail"></p>
+    <div id="crossRows"></div>
+    <div id="crossPages" hidden><div class="row">
+      <button type="button" id="crossPrev">← [[上一页|Previous]]</button><span id="crossRange"></span><button type="button" id="crossNext">[[下一页|Next]] →</button>
+    </div></div>
+    <p id="crossLimits">[[索引按引用该文件的所有行累加。文件行数来自末尾元数据，不能证明帧内容或唯一性。请保留原件并核对版本。|Index counts sum every row referencing each file. Footer totals cannot confirm contents or uniqueness. Preserve the originals and confirm the version.]]</p>
+  </div>
+</div>
 <div id="edge" hidden><div><strong id="edgeTitle"></strong><p id="edgeDetail"></p></div><button type="button" id="jump">[[看交界两行|View adjacent rows]] ↓</button></div>
 <div class="split">
 <section id="compare"><h3>[[同一批，换一种数法|Count the same rows another way]]</h3>
@@ -98,17 +122,19 @@
 <section class="notes" aria-label="[[限制和依据|Scope and evidence]]">
 <div><h2>[[先对账，再决定怎么处理|Reconcile before removing anything]]</h2>
 <p>[[每行声称拥有一个左闭右开的帧编号区间。终点本身不计入。不同轨迹可能用到相同编号，相同编号也不代表相同内容。若有冲突，保留原件，请数据提供者确认版本和实际文件，再在副本上复核。|Each row claims a range of frame positions. The start counts. The end does not. Shared positions can refer to different recordings. Keep the originals and ask the supplier to confirm the intended version and files before testing a copy.]]</p>
-<p>[[核对只覆盖所选索引。它无法证明视频齐全、轨迹独立、数据可训练、权利关系或应付金额。|Only the selected index is checked. It cannot establish video completeness, unique trajectories, training suitability, rights or payment.]]</p>
+<p>[[核对只覆盖所选文件的元数据，不能证明视频齐全、轨迹独立、数据可训练、权利关系或应付金额。|This checks selected metadata only. It cannot establish video completeness, unique trajectories, training suitability, rights or payment.]]</p>
 </div>
 <div><h2>[[实际会遇到吗？|Can this happen in practice?]]</h2>
 <p>[[一份公开快照的表头写着 10 条、7,022 帧。两份索引有 15 行，直接相加得到 10,607 帧。同号取第一条得到 7,022 帧，取最后一条是 7,218 帧。另查底层的两份数据，发现编号重叠处的动作或状态并不相同。|One public snapshot reported 10 episodes and 7,022 frames. Its 15 index rows sum to 10,607. Keeping the first row per ID gives 7,022. Keeping the last gives 7,218. A separate data check found different action or state values at the shared positions.]]</p>
 <p>[[在 145 份目录完整的公开快照中，4 份有计数冲突。另取的 13 份没有复现。这些样本无法说明普遍程度或成因。上方练习用的是另编的数字。|Four of 145 snapshots with complete listings had count conflicts. None of 13 later snapshots did. These samples cannot establish prevalence or cause. The examples above use invented numbers.]]</p>
+<p>[[另一次检查中，一份表头与索引都写着 4,413 帧的快照，帧文件有 5,299 行。另一份多出未被索引引用的文件。另用逐帧复核确认，此文件的 1,706 个全局编号也出现在其他帧文件中，每对记录的状态向量都不同。|In a separate check, one snapshot declared 4,413 frames in both header and index, with 5,299 frame rows on disk. Another had an unreferenced file. A separate frame-level check found all 1,706 of its global indices in other files, with different state vectors for each pair.]]</p>
 <a href="@repo@/study" target="_blank" rel="noreferrer noopener">[[复核方法、样本与反例|Methods, sample and counterexamples]] ↗</a>
 </div>
 </section>
 </main>
 <footer class="wrap">
 <a id="compareHeaders" href="https://tryu-ai.github.io/robot-data-planner/merge/" rel="noreferrer noopener">[[还没下载？先比表头|Before downloading, compare headers]] →</a>
+<a id="nextStep" href="https://tryu-ai.github.io/robot-data-planner/motion/" rel="noreferrer noopener">[[检查连续零值|Check zero runs]] →</a>
 <details><summary>[[许可与依赖|Licenses and dependencies]]</summary><pre>@notice@</pre></details>
 <p>[[计算不联网。访问托管页、下载离线版和打开外链会产生普通网页请求。|Calculations run offline. Visiting the hosted page, saving the offline HTML or following a link makes a regular web request.]]</p>
 </footer>

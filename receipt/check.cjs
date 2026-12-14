@@ -36,15 +36,24 @@ function entries(meta) {
   }
   return list;
 }
-function load({ p, size }) {
+function load({ p, size }, start = 0, length = size) {
+  if (
+    !Number.isSafeInteger(length) ||
+    !Number.isSafeInteger(start) ||
+    length > 32 * 1048576 ||
+    length < 0 ||
+    start < 0 ||
+    start + length > size
+  )
+    fail();
   const fd = fs.openSync(p, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW || 0));
   try {
     const s = fs.fstatSync(fd);
     if (!s.isFile() || size !== s.size) fail();
-    const b = new Uint8Array(size);
+    const b = new Uint8Array(length);
     let n = 0;
-    while (n < size) {
-      const r = fs.readSync(fd, b, n, size - n, n);
+    while (n < length) {
+      const r = fs.readSync(fd, b, n, length - n, start + n);
       if (!r) fail();
       n += r;
     }
@@ -54,23 +63,47 @@ function load({ p, size }) {
     fs.closeSync(fd);
   }
 }
-async function check(meta) {
+function frameFiles(data) {
+  directory(data);
+  const list = [];
+  for (const c of fs.readdirSync(data)) {
+    if (c.startsWith(".") && !c.toLowerCase().endsWith(".parquet")) continue;
+    if (!/^chunk-[0-9]{3,6}$/.test(c)) fail();
+    const dir = path.join(data, c);
+    directory(dir);
+    for (const f of fs.readdirSync(dir)) {
+      const p = path.join(dir, f);
+      if (f.startsWith(".") && !f.toLowerCase().endsWith(".parquet")) continue;
+      const s = fs.lstatSync(p);
+      if (!s.isFile() || s.isSymbolicLink() || list.length >= 8192) fail();
+      list.push({ name: "data/" + c + "/" + f, p, size: s.size });
+    }
+  }
+  return list;
+}
+async function check(meta, data) {
   const R = require("./src/reader.js"),
     T = require("./src/audit.js");
   const index = await R.read(entries(meta), load);
   const tested = T.audit(index);
-  return T.summary(tested);
+  const original = T.summary(tested);
+  if (!data) return original;
+  if (path.basename(data) !== "data" || path.dirname(meta) !== path.dirname(data)) fail();
+  const Foot = require("./src/footer.js");
+  const files = await Foot.read(frameFiles(data), load);
+  const checked = Foot.compare(tested, files);
+  return Foot.summary(original, checked);
 }
 function main() {
   const args = process.argv.slice(2);
-  if (args.length !== 1 || args[0].startsWith("-")) {
-    process.stderr.write("node check.cjs path/to/meta\n");
+  if (![1, 2].includes(args.length) || args.some((p) => !p || p.startsWith("-"))) {
+    process.stderr.write("node check.cjs path/to/meta [path/to/data]\n");
     process.exitCode = 2;
     return;
   }
   let done = false;
   const w = new Worker(__filename, {
-    workerData: path.resolve(args[0]),
+    workerData: args.map((p) => path.resolve(p)),
     resourceLimits: { maxOldGenerationSizeMb: 384 },
   });
   const timer = setTimeout(() => {
@@ -83,7 +116,7 @@ function main() {
     clearTimeout(timer);
     if (!v) {
       process.stderr.write(
-        "Could not check every required file. Use one regular local v3.0 meta directory. See README for limits.\n",
+        "Could not check every required file. Use one regular local v3.0 meta directory and optional sibling data directory. See README for limits.\n",
       );
       process.exitCode = 2;
     } else {
@@ -105,7 +138,7 @@ if (isMainThread) {
     }
   }
 } else {
-  check(workerData)
+  check(...workerData)
     .then((v) => parentPort.postMessage(v))
     .catch(() => parentPort.postMessage(null));
 }

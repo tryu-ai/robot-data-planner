@@ -4,14 +4,14 @@
 // try to open File objects cloned across opaque offline origins.
 let started = false,
   waiting = null;
-const load = (part) =>
+const load = (part, start, length) =>
   new Promise((resolve, reject) => {
     if (waiting) {
       reject(new Error("read"));
       return;
     }
     waiting = { slot: part.slot, resolve, reject };
-    self.postMessage({ type: "buffer", slot: part.slot });
+    self.postMessage({ type: "buffer", slot: part.slot, start, length });
   });
 self.onmessage = async ({ data }) => {
   if (started) {
@@ -40,6 +40,15 @@ self.onmessage = async ({ data }) => {
     "external",
   ];
   try {
+    if (data?.type === "footers") {
+      const counts = await FrameFooters.read(data.parts, load, (done, total) => {
+        active = done;
+        if (done === 1 || done === total || done % 16 === 0)
+          self.postMessage({ type: "progress", done, total });
+      });
+      self.postMessage({ type: "files", counts });
+      return;
+    }
     if (!Array.isArray(data) || data.length > 2049) throw Error();
     const sample = await EpisodeReader.read(data, load, (done, total) => {
       active = done;

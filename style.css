@@ -1068,3 +1068,393 @@ code {
   overflow-wrap: anywhere;
   font-size: 13px;
 }
+
+/* Dataset checks and collection planning share the original deep links. */
+html.tools {
+  --ink: #143833;
+  --mint: #dafe95;
+  --grey: #4c665f;
+  --line: #d0dbd1;
+  color-scheme: light;
+  color: var(--ink);
+  background: #f6f6ef;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+}
+.tools header {
+  background: #fffef8;
+}
+.tools #brand i {
+  background: #185548;
+  box-shadow:
+    13px 0 #185548,
+    0 13px #185548;
+}
+.tools nav [aria-current],
+.tools header a:hover {
+  color: #006152;
+}
+.tools .licenses,
+.tools .licenses pre {
+  background: transparent;
+  color: var(--grey);
+}
+.tools #footer a,
+.tools #desk a:not(.go) {
+  color: #0c6455;
+  text-decoration: underline;
+  font-weight: 650;
+}
+.tools #desk a:hover {
+  text-decoration-thickness: 2px;
+}
+.deskhead {
+  padding: 46px 0 30px;
+}
+.eyebrow {
+  color: #246f60;
+  font-size: 0.82rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+}
+.deskhead h1 {
+  margin: 9px 0 13px;
+  line-height: 1.12;
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 760;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.deskhead h1:lang(zh) {
+  letter-spacing: -0.04em;
+}
+.deskhead p,
+.door p,
+.demoDoor p,
+.oldDoor p,
+#desk .quiet {
+  color: var(--grey);
+  text-wrap: pretty;
+  line-height: 1.56;
+}
+.deskhead p {
+  font-size: clamp(1rem, 1.6vw, 1.12rem);
+}
+.doorways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.door {
+  padding: 26px 24px 21px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  color: var(--ink);
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+}
+.door.primary {
+  color: white;
+  background: #153b34;
+  border-color: #153b34;
+}
+#desk .symbol {
+  margin-bottom: 18px;
+}
+.symbol svg {
+  width: 52px;
+  height: 44px;
+  fill: none;
+  stroke: #147562;
+  stroke-width: 2.75;
+}
+.primary .symbol svg {
+  stroke: var(--mint);
+}
+#desk h2 {
+  font-size: clamp(22px, 2.2vw, 27px);
+  font-weight: 725;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+#desk .door h2 {
+  margin: 0 0 11px;
+}
+.door code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-weight: 600;
+  padding: 4px 7px;
+  font-size: clamp(11px, 1.12vw, 13.5px);
+  line-height: 1.4;
+  border-radius: 5px;
+  color: #125b4f;
+  background: #eef4e8;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.primary code {
+  color: #defbb7;
+  background: #31574b;
+}
+.door p {
+  font-size: 0.99rem;
+  flex: 1 0 auto;
+  margin: 16px 0 23px;
+}
+.door.primary p {
+  color: #e0ede5;
+}
+.go {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 16px;
+  background: #185548;
+  color: #fff;
+  border-radius: 9px;
+  font-weight: 690;
+  text-decoration: none;
+  line-height: 1.36;
+  min-height: 49px;
+}
+.go:hover {
+  background: #12685a;
+}
+.door.primary .go {
+  color: #143833;
+  background: var(--mint);
+}
+.door.primary .go:hover {
+  background: #e6ffb8;
+}
+.door .go > span[aria-hidden] {
+  font-size: 1.25rem;
+  line-height: 1.1;
+}
+.door .secondary {
+  display: block;
+  margin-top: 13px;
+  font-size: 0.89rem;
+  line-height: 1.4;
+}
+.tools #desk .door.primary .secondary {
+  color: #e3f7dc;
+}
+#desk .quiet {
+  font-size: 0.88rem;
+  margin: 18px 4px 26px;
+}
+.demoDoor,
+.oldDoor {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 5%;
+  padding: 30px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 18px;
+}
+#desk .demoDoor h2 {
+  margin: 9px 0 7px;
+}
+.demoDoor p {
+  margin: 0 0 15px;
+}
+.sampleBar {
+  display: grid;
+  gap: 10px;
+}
+.sampleBar div {
+  display: grid;
+  grid-template-columns: auto 1fr 48px;
+  align-items: center;
+  gap: 12px;
+}
+.sampleBar span {
+  width: 100px;
+  font-weight: 620;
+  font-size: 0.94rem;
+}
+.sampleBar i {
+  height: 22px;
+  background: #126353;
+  border-radius: 4px;
+}
+.sampleBar div:nth-child(2) i {
+  width: 63.49206%;
+  background: #f49d62;
+}
+.sampleBar div:nth-child(3) i {
+  width: 68.25397%;
+  background: #599378;
+}
+.sampleBar b {
+  text-align: right;
+}
+.oldDoor {
+  background: none;
+  padding: 32px 2px 12px;
+  border-radius: 0;
+  border: 0;
+}
+#desk .oldDoor h2 {
+  font-size: 1.22rem;
+  margin: 0 0 6px;
+}
+.oldDoor p {
+  font-size: 0.94rem;
+}
+.oldDoor .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0;
+  justify-content: flex-end;
+  font-size: 0.94rem;
+}
+#footer > div + div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 13px;
+}
+@media (max-width: 990px) {
+  .door {
+    padding: 20px 15px;
+  }
+  .doorways {
+    gap: 10px;
+  }
+  .demoDoor {
+    padding: 25px;
+    gap: 24px;
+  }
+  .sampleBar span {
+    width: 91px;
+  }
+  .door p {
+    font-size: 0.95rem;
+  }
+  #desk .door h2 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 820px) {
+  header > .row {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 11px 0 7px;
+    gap: 7px;
+  }
+  #nav.row {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  #nav a {
+    font-size: 14px;
+  }
+  #brand {
+    font-size: 18px;
+  }
+  #brand i {
+    display: block;
+  }
+  #locale .repo {
+    display: inline-block;
+    padding-left: 11px;
+  }
+  #locale a {
+    font-size: 14px;
+  }
+  .deskhead {
+    padding: 28px 0 20px;
+  }
+  .doorways {
+    grid-template-columns: 1fr;
+  }
+  .door {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 21px;
+    gap: 8px 14px;
+  }
+  #desk .symbol {
+    grid-column: 1;
+    grid-row: 1/3;
+    margin: 0;
+    align-self: center;
+  }
+  #desk .door h2 {
+    grid-column: 2;
+    margin: 0;
+  }
+  .door code {
+    justify-self: start;
+    grid-column: 2;
+    font-size: 12px;
+  }
+  .door p,
+  .door a {
+    grid-column: 1/-1;
+  }
+  .door p {
+    margin: 6px 0;
+  }
+  .door .secondary {
+    margin-top: 4px;
+  }
+  .demoDoor,
+  .oldDoor {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+  .oldDoor .actions {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 450px) {
+  #brand {
+    font-size: 16px;
+  }
+  .symbol svg {
+    width: 40px;
+    height: 35px;
+  }
+  .door,
+  .demoDoor {
+    padding: 17px;
+  }
+  .deskhead h1 {
+    font-size: 32px;
+  }
+  .door {
+    gap: 7px 10px;
+  }
+  #locale .repo {
+    display: none;
+  }
+  #nav a {
+    font-size: 13px;
+  }
+  .sampleBar span {
+    font-size: 0.84rem;
+    width: 83px;
+  }
+  .sampleBar div {
+    gap: 7px;
+  }
+  .door code {
+    font-size: 11px;
+  }
+}
+
+@media (max-width:480px){
+ .deskhead h1:lang(zh){font-size:7.55vw}
+}
+@media (min-width:358px) and (max-width:450px){
+ #locale .repo{display:inline-block;font-size:13px;padding-left:9px}
+}

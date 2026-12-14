@@ -1,0 +1,3 @@
+# Reference environment used for the numerical replay. DuckDB is optional.
+numpy==2.5.5
+pyarrow==26.0.1

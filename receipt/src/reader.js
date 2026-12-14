@@ -195,6 +195,7 @@ const EpisodeReader = (() => {
     MAXFILES,
     MAXFILE,
     MAXSIZE,
+    compressors: Object.freeze(codecs),
   });
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = EpisodeReader;

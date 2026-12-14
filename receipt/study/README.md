@@ -2,6 +2,8 @@
 
 [Check an index locally](https://tryu-ai.github.io/robot-data-planner/receipt/) · [中文演示](https://tryu-ai.github.io/robot-data-planner/receipt/zh/) · [What runs in your browser](../README.md) · [Aggregate results](counts.json)
 
+**Follow-up.** We checked file footers for 147 small snapshots from the two groups below. Two passed the index checks but had additional data rows. [See the separate analysis, read sizes and independent replication](../../motion/study/README.md#when-the-index-agrees-but-the-files-differ). Try the [two-file example](https://tryu-ai.github.io/robot-data-planner/receipt/#files).
+
 **A correct total can hide conflicting recordings.** One public LeRobot snapshot declared 10 episodes and 7,022 frames. Its first index part accounted for all ten IDs and every position from 0 through 7,021. A second part contained five of the same IDs with other lengths.
 
 | Reading of that snapshot | Frames |

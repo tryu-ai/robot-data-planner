@@ -254,6 +254,8 @@ const Receipt = (() => {
     if (kind === "balanced") {
       a.rows[2][2] = 170;
       a.rows[2][3] = 270;
+    } else if (kind === "files") {
+      a.rows[2][5] = a.rows[3][5] = 1;
     } else if (kind !== "clean") throw Error("example");
     return { declared, groups: [a] };
   }

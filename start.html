@@ -1,0 +1,48 @@
+<main id="desk" class="shell">
+<div class="deskhead">
+<div class="eyebrow">LEROBOT V3.0 　 / 　 [[本机工具|LOCAL TOOLS]]</div>
+<h1>[[训练前，先核对机器人数据|Check a LeRobot dataset]]</h1>
+<p>[[下载前先比表头。交接时核对帧数。训练前定位需要回看的片段。|Compare headers before downloading. Reconcile counts at handoff. Find runs worth a closer look before training.]]</p>
+</div>
+<div class="doorways">
+<section class="door">
+<div class="symbol" aria-hidden="true"><svg viewBox="0 0 57 48"><rect x="1.5" y="1.5" width="33" height="34" rx="6"/><rect x="21.5" y="12.5" width="34" height="34" rx="6"/><path d="M9 11h7m-7 8h6m-6 8h6m14 2 6 6 11-13"/></svg></div>
+<h2>[[手边只有表头|I have a header]]</h2>
+<code>meta/info.json</code>
+<p>[[拿一份表头在 128 份公开参考中找候选，或对比最多 24 份表头的帧率、相机和动作字段。|Match one header against 128 public references, or compare fps, cameras and actions across up to 24 local headers.]]</p>
+<a id="firstDoor" class="go" href="https://tryu-ai.github.io/robot-data-planner/merge/#find" data-route="merge/" data-end="#find">[[找候选数据|Find candidates]] <span aria-hidden="true">→</span></a>
+<a class="secondary" href="https://tryu-ai.github.io/robot-data-planner/merge/" data-route="merge/">[[对比多份表头|Compare headers]]</a>
+</section>
+<section class="door primary">
+<div class="symbol" aria-hidden="true"><svg viewBox="0 0 57 48"><rect x="1.5" y="3" width="54" height="15" rx="4"/><path d="M19 4v13M36 4v13"/><rect x="12" y="29" width="32" height="15" rx="4"/><path d="M29 30v13"/></svg></div>
+<h2>[[收到一批数据|I have a delivery]]</h2>
+<code>meta/ · data/</code>
+<p>[[查重复编号、重叠和缺口。可选帧文件，逐份核对行数，导出不含原始记录的复核说明。|Check for repeated IDs and gaps, compare each file’s row count with the index, then save a note without raw records.]]</p>
+<a id="secondDoor" class="go" href="https://tryu-ai.github.io/robot-data-planner/receipt/#own" data-route="receipt/" data-end="#own">[[核对帧数|Check counts]] <span aria-hidden="true">→</span></a>
+<a class="secondary" href="https://tryu-ai.github.io/robot-data-planner/receipt/#files" data-route="receipt/" data-end="#files">[[总数相同，逐份对不上|How matching totals hide a mismatch]]</a>
+</section>
+<section class="door">
+<div class="symbol" aria-hidden="true"><svg viewBox="0 0 57 48"><path d="M1.5 11h8l6-8 8 18 6-10h26M1.5 38h8l6-9 8 15 6-6h8l6-10 6 10h6"/></svg></div>
+<h2>[[训练前想抽查|I’m about to train]]</h2>
+<code>action · observation.state</code>
+<p>[[定位关节连续读数为零的区间。看 1,200 条公开轨迹的逐帧复算，或检查自己的数据。|Locate exact zero runs and compare actions. Replay a public case with 1,200 episodes or inspect your own data.]]</p>
+<a id="thirdDoor" class="go" href="https://tryu-ai.github.io/robot-data-planner/motion/" data-route="motion/">[[看连续零值|Inspect zero runs]] <span aria-hidden="true">→</span></a>
+<a class="secondary" href="https://github.com/tryu-ai/robot-data-planner/tree/main/motion">[[复验和命令行|Reproduce and run the CLI]]</a>
+</section>
+</div>
+<p class="quiet">[[本机检查不上传数据，也不改文件。仅凭通过这些检查无法保证可训练性。页面访问、打开外链及主动读取公开仓库会产生普通网页请求。|Local checks do not upload or change your files. Passing them cannot establish training suitability. Visits, links and optional public lookups make normal web requests.]]</p>
+<section class="demoDoor">
+<div><div class="eyebrow">[[从这里试用　/　虚构示例|TRY AN EXAMPLE　/　INVENTED]]</div>
+<h2>[[同一批轨迹，三个总数？|One delivery. Three totals?]]</h2>
+<p>[[表头写着 400 帧，六行索引对应四个编号。选择一种数法，看看哪些记录被算进去了。|The header says 400 frames. Six index rows share four IDs. Pick a counting rule to see what it includes.]]</p>
+<a href="https://tryu-ai.github.io/robot-data-planner/receipt/" data-route="receipt/">[[打开交互示例|Open the interactive example]] →</a></div>
+<div class="sampleBar">
+<div><span>[[逐行相加|All rows]]</span><i></i><b>630</b></div>
+<div><span>[[同号取首|First per ID]]</span><i></i><b>400</b></div>
+<div><span>[[同号取末|Last per ID]]</span><i></i><b>430</b></div>
+</div>
+</section>
+<section class="oldDoor"><div><h2>[[准备接下一笔采集订单？|Planning a collection order?]]</h2>
+<p>[[按场地和采集员占比算可交付量，再核对采集成本和回款时间。|Check how site and collector limits affect capacity, then compare costs and payment timing.]]</p></div>
+<div class="actions"><a href="#en" data-anchor="">[[15 秒挑战|15 s puzzle]]</a><a href="#study-en" data-anchor="study">[[看真实库存|Real inventory]]</a><a href="#plan-en" data-anchor="plan">[[算补采|Plan an order]]</a><a href="https://tryu-ai.github.io/robot-data-planner/terms/index.html#en" data-route="terms/index.html" data-bill="1">[[试采账本|Trial ledger]]</a></div></section>
+</main>

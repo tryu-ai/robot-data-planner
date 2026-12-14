@@ -1,14 +1,41 @@
-# Can It Ship? 机器人数据配单与补采计算器
+# Robot Data Planner 机器人数据检查与配单
 
-**手里有多少能交？还差多少？拿到限量报价之后，怎么买最便宜？**
+**下载视频前比对表头，交接时核对帧数，训练前查找连续零值。** 支持部分 LeRobot v3.0 数据。本机检查不用登录，不上传文件。
 
-[先玩 15 秒](https://tryu-ai.github.io/robot-data-planner/#zh) · [直接配单](https://tryu-ai.github.io/robot-data-planner/#plan-zh) · [看公开库存](https://tryu-ai.github.io/robot-data-planner/#study-zh) · [试采账本](https://tryu-ai.github.io/robot-data-planner/terms/index.html#zh) · [English](README.md)
+[直接使用](https://tryu-ai.github.io/robot-data-planner/#tools-zh) · [English](README.md) · [配单与补采](#配单与补采)
 
-**拿到 LeRobot v3.0 目录了？** [在本机核对帧数和分片](https://tryu-ai.github.io/robot-data-planner/receipt/zh/)。一批数据可能有 3 个不同的总数。定位冲突行，保存不含原始记录的复核说明。[离线网页与命令行](receipt/README.zh.md) · [145 份完整快照和后续 13 份](receipt/study/README.md)
+[![本机工具。对比表头、核对帧数、定位连续零值](tools-zh.png)](https://tryu-ai.github.io/robot-data-planner/#tools-zh)
 
-**只有一份 SO-101 数据？** [用一份表头离线查找公开候选](https://tryu-ai.github.io/robot-data-planner/merge/zh/#find)。选默认样例就能看见 13 份表头相符的候选和 25 份还要核对相机的记录。[128 份公开参考与两批新样本](merge/study/find/README.md)。
+| 手里有什么 | 可以回答的问题 | 打开工具 |
+| --- | --- | --- |
+| 一份 `meta/info.json` | 128 份公开参考里，哪些表头的指定字段一致？其他的差在哪里？ | [找候选](https://tryu-ai.github.io/robot-data-planner/merge/zh/#find) · [对比最多 24 份](merge/README.zh.md) |
+| `meta/` 目录，可再选 `data/` | 编号、长度和位置能否对上？每份文件的行数与索引是否相符？ | [查自己的数据](https://tryu-ai.github.io/robot-data-planner/receipt/zh/#own) · [命令行](receipt/README.zh.md) |
+| 表头和帧文件 | 哪个通道连续读数为零？最长区间内同名动作的值变过吗？ | [公开复算](https://tryu-ai.github.io/robot-data-planner/motion/zh/) · [较大的文件](motion/README.zh.md) |
 
-**准备合并多批 LeRobot v3.0 数据？** [下载视频前先比一比](https://tryu-ai.github.io/robot-data-planner/merge/zh/)。最多比较 24 份本地文件，也能按需读取公开仓库。[离线版和命令行](merge/README.zh.md) · [复核 3,936 次元数据比较](merge/study/README.md)。
+## 两种容易漏过的问题
+
+**总数都对，文件却对不上。** [虚构练习](https://tryu-ai.github.io/robot-data-planner/receipt/zh/#files)里，表头、索引、文件行数之和都是 400。一份文件少了 40 行，另一份多了 40 行。逐份核对能定位到文件，还能保存不含原始记录的说明。[公开快照中的实际情况](receipt/study/README.md)
+
+**整条轨迹中有过非零读数。** 在一份公开叠衣物数据中，左臂第 6 关节有 39 条轨迹连续至少 300 帧读数为零。只查整条全零能找到 21 条。[看另外 18 条](https://tryu-ai.github.io/robot-data-planner/motion/zh/)和[一条看似很准的筛选规则如何在另一批数据中失效](motion/study/README.md)。轨迹范围由 [r/ROS 原帖](https://www.reddit.com/r/ROS/comments/1yhnwlz/a_dropped_encoder_got_recorded_as_00_instead_of/)指出。计数无法判断设备出了什么问题。
+
+## 怎么用
+
+点击上面的任一例子，或下载整个仓库、解压后打开 `index.html`。也可以从各工具页面单独保存自包含的离线网页。访问托管页、打开外链或主动查公开仓库会产生网络请求。本机检查不会上传、修改文件或跟踪使用行为。请选择可信且读取期间不变的副本。浏览器的文件夹授权提示可能使用“上传”一词。
+
+有 Node.js 20+ 时可在仓库根目录执行。
+
+```sh
+node receipt/check.cjs path/to/dataset/meta
+node receipt/check.cjs path/to/dataset/meta path/to/dataset/data
+```
+
+第二条命令额外读取帧文件的标记和末尾元数据。退出码 0 表示所查计数相符，1 需要复核，2 未完成。总数相同无法证明帧顺序或内容唯一。[范围与测试](receipt/README.zh.md)
+
+如果遇到计数不符，欢迎在 [Issues](https://github.com/tryu-ai/robot-data-planner/issues) 提供能复现的**微型虚构例子**、期望数字和实测数字。请勿贴原件、原始日志或敏感资料。
+
+## 配单与补采
+
+[15 秒练习](https://tryu-ai.github.io/robot-data-planner/#zh) · [直接配单](https://tryu-ai.github.io/robot-data-planner/#plan-zh) · [看 71,907 条公开轨迹](https://tryu-ai.github.io/robot-data-planner/#study-zh) · [试采账本](https://tryu-ai.github.io/robot-data-planner/terms/index.html#zh)
 
 假设有 80 条分别过检的轨迹，每个场地、每个采集员都不能超过交付量的 40%。两条限制分开算都能交 66 条。[这张库存表](tiny.csv)同时满足两条限制时，**一条都交不了**。因为所有记录都来自场地 S3 或采集员 C1，两者的总额度最多只有 80%。挑对组合补采 10 条，就能交满 50 条。
 
@@ -74,6 +101,8 @@ node plan.cjs example.csv 20 1 65000 --buy quotes.csv
 `--stock` 导出现货最大量，`--plan` 导出最低补采量方案，`--quotes` 显示能否买齐和最低总价，`--buy` 导出最低总价方案。退出码 0 表示原库存能满足确切订单，1 表示原库存不足，即使成功生成补采单也返回 1。2 表示输入、计算或导出失败。用报价时请另查 `fulfilled`。
 
 仅考虑两项上限。没有模拟最低起订量、固定开销、产能共享、合格率、排期、重复、授权、学习效果或真实验收。该工具不会下单。真实业务需要另行核对以上条件。
+
+论文或课程可引用[软件](CITATION.cff)、使用的提交版本和原始数据。复算记录覆盖 [3,936 次表头比较](merge/study/README.md)、[128 份候选参考](merge/study/find/README.md)、[索引计数](receipt/study/README.md)和[逐帧核对](motion/study/README.md)。
 
 [复现和方法](STUDY.md) · [原始分析计划](plan.md) · [后续分析](followup.md) · [代码许可](LICENSE) · [来源](NOTICE) · [数据转换版许可](LICENSE.OpenMDW-1.1)
 

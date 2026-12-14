@@ -7,7 +7,7 @@ const $ = (s) => document.querySelector(s),
 const inv = O.fromGrid(O.gridRows(db.grid)),
   tiny = O.read(db.small);
 const source = "https://github.com/tryu-ai/robot-data-planner";
-const pages = ["", "study", "plan"],
+const pages = ["tools","", "study", "plan"],
   main = $("#main");
 let zh = true,
   section = "",
@@ -52,29 +52,42 @@ function reset(v) {
   seq++;
   input = v === tiny ? { v, p: "40", q: "40", k: "50" } : { v, p: "20", q: "1", k: "65000" };
 }
+function desk(){
+  const home=$("#desk");
+  home.querySelectorAll("[data-cn]").forEach(e=>{e.textContent=zh?e.dataset.cn:e.dataset.en;});
+  home.querySelectorAll("[data-anchor]").forEach(a=>{a.href=slug(a.dataset.anchor);});
+  const root=location.protocol==="file:"?"./":"https://tryu-ai.github.io/robot-data-planner/";
+  home.querySelectorAll("[data-route]").forEach(a=>{
+     const path=a.dataset.route;
+     a.href=root+path+(a.dataset.bill?slug(""):(zh?"zh/":"")+(location.protocol==="file:"?"index.html":"")+(a.dataset.end||""));
+  });
+}
 function render() {
   seq++;
-  const m = /^#(?:(study|plan)-)?(zh|en)$/.exec(location.hash);
+  const m = /^#(?:(tools|study|plan)-)?(zh|en)$/.exec(location.hash);
   zh = m ? m[2] === "zh" : navigator.language.startsWith("zh");
-  section = m?.[1] || "";
+  section=m?m[1]||"":"tools";
+  main.hidden=section==="tools";$("#desk").hidden=!main.hidden;
+  document.documentElement.classList.toggle("tools",main.hidden);
   document.documentElement.lang = zh ? "zh-Hans" : "en";
   document.title =
     lang(
-      ["80 条能交 50 条吗", "71,907 条实测", "补采计算器"][pages.indexOf(section)],
-      ["Can 80 fill 50?", "71,907 episodes", "Order planner"][pages.indexOf(section)],
-    ) + " · Can It Ship?";
-  $("#brand").href = slug("");
+      ["机器人数据检查","80 条能交 50 条吗", "71,907 条实测", "补采计算器"][pages.indexOf(section)],
+      ["Check a LeRobot dataset","Can 80 fill 50?", "71,907 episodes", "Order planner"][pages.indexOf(section)],
+    ) + " · Robot Data Planner";
+  $("#brand").href = slug("tools");
   $("#nav").innerHTML = pages
     .map(
       (id, i) =>
-        `<a href="${slug(id)}" ${section === id ? 'aria-current="page"' : ""}>${lang(["玩一局", "真实库存", "算补采"][i], ["Puzzle", "Study", "Planner"][i])}</a>`,
+        `<a href="${slug(id)}" ${section === id ? 'aria-current="page"' : ""}>${lang(["数据检查","玩一局", "真实库存", "算补采"][i], ["Tools","Puzzle", "Study", "Planner"][i])}</a>`,
     )
     .join("");
   $("#locale").innerHTML =
     `<a lang="${lang("en", "zh")}" href="#${section ? section + "-" : ""}${lang("en", "zh")}">${lang("EN", "中文")}</a><a class="repo" href="${source}" rel="noreferrer">GitHub ↗</a>`;
   $("#footer").innerHTML =
-    `<div><b>Can It Ship?</b> &nbsp; · &nbsp; ${lang("机器人数据交付实验", "An experiment in robot data delivery")}</div><div><a href="https://tryu-ai.github.io/robot-data-planner/receipt/${lang("zh/", "")}" rel="noreferrer">${lang("核对帧数", "Frame counts")} ↗</a> &nbsp; <a href="https://tryu-ai.github.io/robot-data-planner/merge/${lang("zh/", "")}">${lang("合并前检查","Merge check")} ↗</a> &nbsp; <a href="https://tryu-ai.github.io/robot-data-planner/terms/index.html${slug("")}">${lang("试采账本", "Trial Ledger")} ↗</a> &nbsp; <a href="${source}/blob/main/STUDY.md">${lang("方法与边界", "Methods")}</a> &nbsp; <a href="${source}">GitHub ↗</a></div>`;
-  if (section === "study") study();
+    `<div><b>Robot Data Planner</b> &nbsp; · &nbsp; ${lang("独立开源项目", "Independent open source")}</div><div><a href="https://tryu-ai.github.io/robot-data-planner/receipt/${lang("zh/", "")}" rel="noreferrer">${lang("核对帧数", "Frame counts")} ↗</a> &nbsp; <a href="https://tryu-ai.github.io/robot-data-planner/merge/${lang("zh/", "")}">${lang("合并前检查","Merge check")} ↗</a> &nbsp; <a href="https://tryu-ai.github.io/robot-data-planner/terms/index.html${slug("")}">${lang("试采账本", "Trial Ledger")} ↗</a> &nbsp; <a href="${source}/blob/main/STUDY.md">${lang("方法与边界", "Methods")}</a> &nbsp; <a href="${source}">GitHub ↗</a></div>`;
+  if(section==="tools"){main.replaceChildren();desk();}
+  else if (section === "study") study();
   else if (section === "plan") planner();
   else puzzle();
   window.scrollTo(0, 0);

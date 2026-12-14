@@ -5,6 +5,7 @@ import base64
 import hashlib
 import html
 import json
+import re
 from pathlib import Path
 
 D = Path(__file__).resolve().parent
@@ -12,6 +13,17 @@ D = Path(__file__).resolve().parent
 
 def read(s):
     return (D / s).read_text(encoding="utf-8")
+
+
+def portal():
+    def both(m):
+        cn, en = (html.escape(v, quote=True) for v in m.groups())
+        return f'<span data-cn="{cn}" data-en="{en}">{en}</span>'
+
+    rendered = re.sub(r"\[\[(.*?)\|(.*?)\]\]", both, read("start.html"))
+    if "[[" in rendered:
+        raise ValueError("Translation missing")
+    return rendered
 
 
 def page():
@@ -48,6 +60,7 @@ def page():
             ),
         )
         .replace("::STYLE::", read("style.css"))
+        .replace("::START::", portal())
         .replace("::CODE::", code)
     )
 

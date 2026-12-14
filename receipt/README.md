@@ -14,7 +14,7 @@ A handoff check for LeRobot v3.0. Open [one HTML file](index.html), select a loc
 
 ## Use your own trusted copy
 
-Select **only the folder named `meta`**, with its original structure. A browser can call this an upload. The hosted page and any links you open make normal web requests. The check itself uses no external service. For disconnected use, download **Offline HTML**, disconnect, open it on a desktop and select a local folder. Do not use untrusted files. Browser extensions, cloud drives and system indexing are outside the page's control.
+First select **the folder named `meta`**, with its original structure. A browser can call this an upload. The hosted page and any links you open make normal web requests. The check itself uses no external service. For disconnected use, download **Offline HTML**, disconnect, open it on a desktop and select a local folder. Do not use untrusted files. Browser extensions, cloud drives and system indexing are outside the page's control.
 
 ```text
 dataset/
@@ -26,13 +26,23 @@ dataset/
         file-001.parquet
 ```
 
-The page filters the folder's file list and reads only the header and episode index files. A complete selected index file is read into memory at a time. Only numeric position and reference columns are decoded for the audit. No `data/`, `videos/`, `stats.json` or `tasks.parquet` content is read. **Clear input and results** removes the in-page view and stops the worker. It cannot erase files you saved or guarantee physical memory erasure. Changing the language keeps the current result. Opening another example replaces it.
+The page filters the folder's file list and reads only the header and episode index files. A complete selected index file is read into memory at a time. Only numeric position and reference columns are decoded for the audit. This step reads no `data/`, `videos/`, `stats.json` or `tasks.parquet` content. **Clear input and results** removes the in-page view and stops the worker. It cannot erase files you saved or guarantee physical memory erasure. Changing the language keeps the current result. Opening another example replaces it.
 
 - **Aligned** means the supported index checks agree. A missing optional reference is disclosed separately. The supplied folder itself could be incomplete.
 - **Review** flags differences. Start with the file numbers and one-based row positions. P1 is the first index part in numeric chunk and file order. Episode numbers and frame positions are zero-based. Parts are never removed, ranked or rewritten.
 - **Incomplete** gives no partial verdict. Check the version and format. Do not drop files to get a pass.
 
 Both export formats contain counts and check outcomes. They exclude paths, episode IDs, raw examples, task labels, header strings and action values. Counts can still reveal scale. Always inspect before sharing. The program sends nothing to anyone.
+
+### Do the files themselves agree?
+
+Try [Part mismatch](https://tryu-ai.github.io/robot-data-planner/receipt/#files). The header, sum of index lengths and sum of file counts are all 400. The two index references call for 200 rows each. One file reports 160 and the other 240.
+
+After checking `meta`, select the matching `data` directory. Use the same snapshot. The browser cannot establish the two folders have the same parent. For every `data/chunk-NNN/file-NNN.parquet`, this step reads the four-byte marker, last eight bytes and the declared footer. It compares the reported row count with the sum of **every** index length referencing that file. Unreferenced, missing and mismatched parts are shown separately. Neither duplicated index rows nor overlapping spans are removed. Surplus and shortfall are added separately so they cannot cancel out.
+
+- A missing file contributes all expected rows to the shortfall. An unreferenced file contributes all reported rows to the surplus. Each discrepancy is shown locally with the part number. The combined JSON `lerobot-delivery-counts/1` contains counts, including the original `index` result, and excludes per-part paths. Use the top-level `result` for the combined check.
+- Up to 8,192 standard parts of up to 4 TiB each, 8 MiB of footer metadata each, 512 MiB requested in total. Regular nonempty row groups must have scalar integral ID column metadata. No external column files. Three minutes for this stage in the browser. The complete CLI check has a two-minute limit. On error the browser can still show a clearly separate index result. The CLI produces no partial report.
+- Read bytes count the requested slices only. File providers may read more. Markers and footers cannot validate column values or prove the files belong together. A test with repeated frame indices passes this count check by design. For supported action and state vectors, [check stored order and exact zero runs](../motion/README.md). See the [separate frame study](../motion/study/README.md) for two real discrepancies.
 
 ### What four numbers mean
 
@@ -59,6 +69,7 @@ From this directory, with Node.js 20+ installed, use the whole repository so `..
 
 ```sh
 node check.cjs path/to/meta
+node check.cjs path/to/meta path/to/data
 node --test tests/check.cjs
 python3 build.py --check
 ```
@@ -71,6 +82,8 @@ node check.cjs practice/meta
 # The invented conflict above deliberately exits 1.
 python3 tests/fixtures.py suite --suite
 python3 tests/browser.py suite
+python3 tests/parts.py files-suite --generate
+python3 tests/parts.py files-suite
 ```
 
 Browser tests use two languages and 20 folder cases. Pass `--chrome` for installed Chrome in place of Chromium. To verify the checked-in reader from reviewed npm archives, place the exact files named by [dependencies.json](vendor/dependencies.json) in a separate folder. The verifier does no network or package installation.

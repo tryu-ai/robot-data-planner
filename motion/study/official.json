@@ -1,0 +1,37 @@
+{
+  "id": "lerobot/high_quality_folding",
+  "revision": "c9eb858d4b84e520edecbda84a3534c3c1e78436",
+  "license": "apache-2.0",
+  "files": [
+    [
+      "meta/info.json",
+      4645,
+      "3c25448c61e7660fcb0367081007dd7f02e02f5c2600db1da57739758385f85b"
+    ],
+    [
+      "meta/episodes/chunk-000/file-000.parquet",
+      3779154,
+      "6833436fe67a352e47fbc1dd5e3482cf950155f8f47c2cb33751f6e053071ad5"
+    ],
+    [
+      "data/chunk-000/file-000.parquet",
+      71232018,
+      "b1d44f671cf3444fb9ca69eb730ce7033d80c536a0b0c7c2dcfb6e6f9df4e9cc"
+    ],
+    [
+      "data/chunk-000/file-001.parquet",
+      42892554,
+      "9a9dc2b428f9a57a119cee621d6d3dab9a7ba5d877767fef91b6a10b11689a4f"
+    ],
+    [
+      "data/chunk-000/file-002.parquet",
+      75505461,
+      "582d7bf75b30638d1860c327fcee82b1bd57062cca75fae9fb2e34966141efd2"
+    ],
+    [
+      "data/chunk-000/file-003.parquet",
+      11253356,
+      "e7b2be3611343f818407086a6df3e0989ae76f77484e2aadd186b42340fded93"
+    ]
+  ]
+}

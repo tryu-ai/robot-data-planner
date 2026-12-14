@@ -1,0 +1,20 @@
+Zero runs · Robot Data Planner
+Original software, invented controls and analysis by tryu-ai, 2026.
+Licensed under the Apache License, Version 2.0. Developed with AI assistance.
+
+The public case and reported episode ranges were raised on r/ROS.
+https://www.reddit.com/r/ROS/comments/1yhnwlz/a_dropped_encoder_got_recorded_as_00_instead_of/
+Our independent replay does not infer the cause of any recorded value.
+
+Derived episode summaries in study/rows.json and the interactive example:
+lerobot/high_quality_folding, Apache-2.0, by the original dataset authors
+https://huggingface.co/datasets/lerobot/high_quality_folding/tree/c9eb858d4b84e520edecbda84a3534c3c1e78436
+Changes: computed counts, first longest spans, binary comparisons and totals
+from selected numeric columns. No original data files or recordings included.
+The separate study reports aggregates only. See study/README.md for provenance,
+scope and additional credit. Source datasets retain their respective terms.
+
+Independent of the dataset authors, LeRobot and Hugging Face. Reuses the
+header and column readers in this project. See ../merge/NOTICE and
+../receipt/NOTICE. The standalone pages include code from hyparquet 1.35.1
+and fzstd 0.1.1. The original MIT notices and license texts follow there.

@@ -1,14 +1,41 @@
-# Can It Ship?
+# Robot Data Planner
 
-**How many robot demonstrations can you actually deliver, and what is the cheapest way to fill the remaining order?**
+**Check a LeRobot v3.0 dataset before downloading videos, accepting a delivery or starting a training run.** The examples open in a browser. Local checks need no account or upload.
 
-[Play for 15 seconds](https://tryu-ai.github.io/robot-data-planner/#en) · [Plan an order](https://tryu-ai.github.io/robot-data-planner/#plan-en) · [See the study](https://tryu-ai.github.io/robot-data-planner/#study-en) · [Trial Ledger](https://tryu-ai.github.io/robot-data-planner/terms/index.html#en) · [中文](README.zh.md)
+[Open the tools](https://tryu-ai.github.io/robot-data-planner/#tools-en) · [中文](README.zh.md) · [Collection planner](#planning-a-collection)
 
-**Received a LeRobot v3.0 folder?** [Check frame counts and file boundaries locally](https://tryu-ai.github.io/robot-data-planner/receipt/). See why a delivery can have three totals. Locate the rows and save a review note without raw records. [Offline page and CLI](receipt/README.md) · [145 complete snapshots and 13 more](receipt/study/README.md)
+[![Match headers, check counts and inspect zero runs on your computer](tools.png)](https://tryu-ai.github.io/robot-data-planner/#tools-en)
 
-**Have just one SO-101 dataset?** [Find public candidates from one header, offline](https://tryu-ai.github.io/robot-data-planner/merge/#find). Try a real example with 13 other header matches and 25 separate camera leads. See the [128 public references and two new samples](merge/study/find/README.md).
+| What do you have? | What can you learn? | Go straight to it |
+| --- | --- | --- |
+| One `meta/info.json` | Which of 128 public references match the fields checked? Why do the rest differ? | [Find candidates](https://tryu-ai.github.io/robot-data-planner/merge/#find) · [Compare up to 24](merge/README.md) |
+| A `meta/` directory, optionally `data/` | Do IDs, lengths and positions agree? Do frame files report the rows the index says they contain? | [Check my files](https://tryu-ai.github.io/robot-data-planner/receipt/#own) · [CLI](receipt/README.md) |
+| A header and frame tables | Where do readings stay at exactly zero? Did the same-named action change in the longest run? | [Replay the public case](https://tryu-ai.github.io/robot-data-planner/motion/) · [CLI for larger files](motion/README.md#local-cli) |
 
-**Working with LeRobot v3.0?** [Compare headers before pulling videos](https://tryu-ai.github.io/robot-data-planner/merge/). Group up to 24 local files or check public repos on request. See the [offline tool and CLI](merge/README.md) and a [replay of 3,936 metadata comparisons](merge/study/README.md).
+## Two ways a quick check can miss something
+
+**The total matches.** In [this invented example](https://tryu-ai.github.io/robot-data-planner/receipt/#files), the header says 400 frames. The index agrees. Even the sum of the file counts agrees. One file is 40 rows short, the other 40 over. The delivery check compares each file and can save a review note without the raw records. [What happened in public snapshots](receipt/study/README.md)
+
+**A reading was nonzero at least once.** In a public folding dataset, 39 episodes have at least 300 consecutive zeros on left joint 6. Checking only for entirely zero episodes finds 21. [See the other 18](https://tryu-ai.github.io/robot-data-planner/motion/) and [why an apparently good shortcut failed on a separate sample](motion/study/README.md). Credit to [the original r/ROS post](https://www.reddit.com/r/ROS/comments/1yhnwlz/a_dropped_encoder_got_recorded_as_00_instead_of/) for pointing out the episode ranges. No physical cause is inferred.
+
+### Quick start
+
+Open any example above, or download the repository, extract it and open `index.html`. The main page links to the bundled offline tools. For an individual checker, save its standalone HTML from the tool’s page. Serving pages, following links or choosing public lookups makes network requests. The local checkers do not transmit recordings, alter files or track usage. Use a stable trusted copy. The browser may describe folder permission as an upload.
+
+With Node.js 20+ available, check a local copy from the repository root.
+
+```sh
+node receipt/check.cjs path/to/dataset/meta
+node receipt/check.cjs path/to/dataset/meta path/to/dataset/data
+```
+
+The second command reads the episode indexes plus frame-file markers and footers. Exit codes are 0 for counts aligned within scope, 1 for review and 2 for incomplete. Equal counts cannot establish frame order or unique contents. [More limits and tests](receipt/README.md)
+
+If you find a discrepancy, please share only a **small invented example** in [Issues](https://github.com/tryu-ai/robot-data-planner/issues) with expected and observed counts. Keep originals, logs and sensitive details off public threads.
+
+## Planning a collection
+
+[15-second puzzle](https://tryu-ai.github.io/robot-data-planner/#en) · [Plan an order](https://tryu-ai.github.io/robot-data-planner/#plan-en) · [Explore 71,907 episodes](https://tryu-ai.github.io/robot-data-planner/#study-en) · [Trial Ledger](https://tryu-ai.github.io/robot-data-planner/terms/index.html#en)
 
 **Paid by the accepted hour?** Compare two rules on the same recordings. Check costs and the cash gap before the first receipt in the [offline ledger](terms/README.md). Explore how the choice of rule changes eligibility across [50,592 public judgments](terms/STUDY.md).
 
@@ -79,5 +106,7 @@ node plan.cjs example.csv 20 1 65000 --proof
 Two caps only. The output does not test quality, rights, yield, learning value, identity, lead time or buyer acceptance. No minimum order, shared budgets, tiered discounts, setup cost, supply uncertainty, overlapping categories or whole-clip hours. Always recheck inputs and feasibility against actual terms. The app never places orders.
 
 If real delivery rules break these assumptions, a tiny **invented** counterexample, expected result and the decision it changes would be useful in [Issues](https://github.com/tryu-ai/robot-data-planner/issues). Please keep business data, prices, personal identifiers and contracts out of public reports.
+
+For papers and courses, cite [the software](CITATION.cff), the exact revision used and the original datasets. Reproduction notes cover [3,936 header comparisons](merge/study/README.md), [the 128-reference finder](merge/study/find/README.md), [index counts](receipt/study/README.md) and [ordered frames](motion/study/README.md).
 
 Original code and docs under [Apache 2.0](LICENSE). Source credit, modifications and separate terms in [NOTICE](NOTICE) and [OpenMDW 1.1](LICENSE.OpenMDW-1.1). Developed with AI assistance.

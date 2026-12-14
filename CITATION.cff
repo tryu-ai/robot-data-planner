@@ -1,0 +1,16 @@
+cff-version: "1.2.0"
+message: "If these checks inform your work, please cite this software and the original data sources. Include the exact revision you used."
+type: software
+title: "Robot Data Planner"
+authors:
+  - name: "tryu-ai"
+repository-code: "https://github.com/tryu-ai/robot-data-planner"
+url: "https://tryu-ai.github.io/robot-data-planner/"
+abstract: "Open-source tools for comparing LeRobot dataset headers, reconciling episode indexes with frame-file counts, inspecting consecutive zero readings, and planning robotics data collection."
+keywords:
+  - robotics
+  - LeRobot
+  - data quality
+  - robot learning
+  - dataset validation
+license: Apache-2.0
