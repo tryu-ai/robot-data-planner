@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="@language@" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src @connect@; script-src 'sha256-@hash@'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<title>@title@</title>
+<meta name="description" content="@description@">
+<link rel="canonical" href="@url@">
+<link rel="alternate" hreflang="en" href="@home@">
+<link rel="alternate" hreflang="zh-Hans" href="@home@zh/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2435'/%3E%3Cpath d='M7 8h6v6H7zM7 19h6v6H7zM19 13h6v6h-6z' fill='%23d9fa80'/%3E%3C/svg%3E">
+<meta property="og:title" content="@title@">
+<meta property="og:type" content="website">
+<meta property="og:description" content="@description@">
+<meta property="og:url" content="@url@">
+<meta property="og:image" content="@home@@cover@">
+<meta property="og:image:alt" content="@title@">
+<meta name="twitter:card" content="summary_large_image">
+<style>@css@</style>
+</head>
+<body spellcheck="false">
+<header><div class="wrap top"><div class="brand">
+<svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><path d="M7 9V25M7 17H24" stroke="currentColor" stroke-width="2.5"/><path d="M2 3h11v11H2zM2 20h11v11H2zM20 11h12v12H20z" fill="#d9fa80" stroke="#1d2331" stroke-width="2"/></svg>
+<span>Robot Data Planner</span></div>
+<nav><a id="download" href="@local@" download="@file@">[[离线版|Offline HTML]] ↓</a><button class="link" type="button" id="locale"></button><a id="code" href="@repo@" target="_blank" rel="noreferrer noopener">GitHub ↗</a></nav></div></header>
+<main class="wrap">
+<noscript>JavaScript is required. 本机检查需要启用 JavaScript。</noscript>
+<div id="intro"><div>
+<div class="kicker">LEROBOT <span>V3.0</span></div>
+<h1>[[这些数据能合并吗？|Can these datasets merge?]]</h1>
+<p>[[下载视频前，先比对几份|Before downloading videos, compare]] <code>meta/info.json</code>[[。找出能归到一组的文件，逐项看差异。| files. Group matching headers and see exactly what differs.]]</p>
+</div><div id="tiny"><b>[[只查元数据|Metadata only]]</b><span>[[不下载视频，不改原文件|No video downloads or edits]]</span></div></div>
+<div class="board">
+<div class="switch" role="group" aria-label="[[数据来源|Inputs]]">
+<button id="demoMode" data-mode="demo" type="button">[[试一组样例|Try a sample]]</button>
+<button id="localMode" data-mode="local" type="button">[[本地文件|Local files]]</button>
+<button id="webMode" data-mode="web" type="button">[[公开仓库|Public repos]]</button>
+</div>
+<div class="inputArea" id="demo">
+<div class="row"><div id="presets" role="group" aria-label="[[比较方式|Examples]]">
+<button data-variant="3" type="button">[[相机改名|Renamed camera]]</button>
+<button data-variant="1" type="button">[[改变压缩参数|Encoder setting]]</button>
+<button data-variant="2" type="button">[[互换动作标签|Swapped labels]]</button>
+</div><span class="muted">[[四份虚构样例|Four invented headers]]</span></div>
+</div>
+<div class="inputArea" id="local" hidden>
+<div id="drop"><div><h2>[[拖入或逐份添加 info.json|Drop or add info.json files]]</h2>
+<p>[[按添加顺序分配字母，移除后重新编号。同名文件可分次添加并取代号。每份最多 256 KiB，共 24 份。仅在本机读取，不发送文件名或内容。|Letters follow input order and change after removal. Add same-name files one by one and assign aliases. Up to 24 files of 256 KiB each. Names and contents stay in this page.]]</p></div>
+<div><input id="files" type="file" accept=".json,application/json" multiple hidden><button id="choose" type="button" class="primary">[[添加文件|Add files]]</button></div></div>
+<details id="pastebox"><summary>[[也可粘贴一份 JSON|Or paste one JSON object]]</summary>
+<textarea id="json" aria-label="[[元数据文字|Metadata text]]" rows="4" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="262145"></textarea><button class="minor" type="button" id="add">[[加入比较|Add to comparison]]</button></details>
+</div>
+<div class="inputArea" id="web" hidden>
+<div class="row"><label for="repos">[[每行一个公开数据集 ID 或仓库首页链接|One public dataset ID or repository URL per line]]</label><button class="link" type="button" id="fill">[[填入三份公开示例|Fill three public IDs]]</button></div>
+<textarea id="repos" rows="3" maxlength="4097" placeholder="lerobot/aloha_sim_transfer_cube_human&#10;lerobot/aloha_sim_insertion_human" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+<div class="row load"><p>[[仅限公开仓库，最多 12 份。默认 main，可在 ID 后加 @ 和 40 位提交号。点击后浏览器直接向 Hugging Face 请求这些 ID 的元数据，站点能看到 IP 和请求。不发登录信息或本地文件。|Public only, up to 12. Defaults to main. Append @ and a 40-character commit to pin an ID. Clicking sends those IDs directly to Hugging Face, which sees your IP and request. No credentials or local files are sent.]]</p><button id="go" class="primary" type="button">[[读取公开元数据|Read public headers]]</button></div>
+</div>
+<div id="erase" class="row" hidden><span class="muted">[[清空会移除本地和公开仓库两栏的输入与结果。|Clearing removes both local and public inputs and results.]]</span><button class="link" type="button" id="clear">[[全部清空|Clear all]]</button></div>
+<div id="pending" hidden class="row"><b id="progress" role="status"></b><button id="stop" class="minor" type="button">[[取消|Cancel]]</button></div>
+<p id="outdated" hidden>[[输入已有更改。以下是上次成功读取的结果。|Input changed. Results below are from the last successful read.]]</p>
+<div id="problem" role="alert" hidden></div>
+<div id="notice" role="status" class="sr"></div>
+<div id="empty" hidden></div>
+<div id="results" hidden>
+<div class="row" id="overview"><strong id="summary"></strong><div class="row"><button class="link" id="showList" type="button" aria-expanded="false" aria-controls="roster"></button></div></div>
+<div id="roster" hidden></div>
+<div id="groups" role="group" aria-label="[[点按分组检查一对文件|Select a group to inspect a pair]]"></div>
+<div id="pair">
+<div class="pairhead">
+<div class="row"><h2>[[逐对检查|Compare a pair]]</h2><button id="swap" class="link" type="button">[[左右互换|Swap]] ⇄</button></div>
+<div class="selectors"><label>[[左侧|Left]]<select id="left"></select></label><span>×</span><label>[[右侧|Right]]<select id="right"></select></label></div>
+</div>
+<div id="marks"></div>
+<div id="verdict" tabindex="-1"><div class="badge" id="sign"></div><div><h3 id="headline"></h3><p id="action"></p></div></div>
+<div id="compare"></div>
+<div id="notes"></div>
+</div>
+<div class="row footline">
+<p>[[这里只检查合并前的三项元数据条件。仍需核实文件、相机视角、标定、单位、动作含义和使用许可。|Checks three metadata conditions only. Still verify actual files, camera views, calibration, units, action semantics and rights.]]</p>
+<button id="report" class="minor" type="button">[[查看检查单|Review report]]</button></div>
+</div>
+</div>
+<section class="paper" id="evidence">
+<div><div class="sub">[[公开样本  /  2026 年 12 月|PUBLIC SAMPLE  /  DEC 2026]]</div>
+<h2>[[动作名一样，元数据就相符吗？|Same action names. How many pairs match?]]</h2>
+<p>[[从公开搜索结果取不同账号的 SO101 相关数据，58 份符合条件。同一份数据会参与多次配对。大量样本使用相同的机器人标签，结果只代表这批文件。|58 eligible datasets from distinct accounts in one SO101 search. Each file enters multiple pairs. One robot label dominates. These counts describe this sample only.]]</p></div>
+<div class="funnel" id="bars"></div>
+<div class="narrative"><p id="lesson"></p><a href="@repo@/study" target="_blank" rel="noreferrer noopener">[[查看样本、源码版本和限制|Sources, version and limits]] ↗</a></div>
+</section>
+<section id="help">
+<details><summary>[[元数据相符以后，还要做什么？|What should I verify after a match?]]</summary><p>[[先确认数据的授权和去重情况。在独立副本中按计划使用的训练版本，逐份抽查一条轨迹的相机顺序、标定、动作单位、方向、时间对齐和任务含义。确认解码器能读视频，并在小样本验证之后再批量处理。|Check permissions and duplicates. On independent copies, review camera order and calibration, axis units and signs, time alignment and task meaning in at least one episode per set. Verify video decoding and a small trial with the intended training version before a bulk operation.]]</p></details>
+<details><summary>[[怎样看待版本和编码差异？|Which version and encoder settings count?]]</summary><p>[[只模拟固定版本 LeRobot 在原始字典上的 fps、robot_type 和 features 检查。忽略指定的六个编码设置，统一三种深度标记。图像和视频、编码格式、像素格式和深度单位仍可能影响比较。遇到旧版请保留原件，在副本上查看迁移条件。|This models fps, robot_type and features on raw metadata for one LeRobot revision. It skips six encoder settings and reconciles three depth flags. Image vs video, codec, pixel format and depth units can still matter. Keep originals intact when reviewing migration.]] <a href="https://huggingface.co/docs/lerobot/en/porting_datasets_v3" target="_blank" rel="noreferrer noopener">[[官方迁移说明|Porting guide]] ↗</a> · <a href="@upstream@" target="_blank" rel="noreferrer noopener">aa0428e ↗</a></p></details>
+<details><summary>[[哪些内容会联网？|What uses the network?]]</summary><p>[[访问网站、下载网页和点击外部链接会联网。在线版的公开仓库功能仅按你输入的 ID 匿名读取 meta/info.json。本地检查和示例不需要联网。离线版禁用仓库读取。没有遥测或持久存储。涉及隐私时请断网使用可信浏览器，留意扩展、输入法、录屏和下载目录。|Visiting the site, downloading a page and following external links use the network. The online public-repo tab anonymously requests meta/info.json only for requested IDs. Samples and local checks work offline. The downloadable offline page disables public reads. No analytics or persistent app storage. Use a trusted offline browser for sensitive material. Check extensions, input methods, screen sharing and downloads.]]</p></details>
+</section>
+</main>
+<footer class="wrap row"><span>[[独立开源工具，与 Hugging Face 和 LeRobot 无隶属关系。|Independent project. No affiliation with Hugging Face or LeRobot.]]</span><a id="next" href="https://tryu-ai.github.io/robot-data-planner/" target="_blank" rel="noreferrer noopener">[[下一步，试算数据交付量|Plan an order next]] ↗</a></footer>
+<dialog id="preview" aria-labelledby="previewTitle"><div class="row"><h2 id="previewTitle">[[分组检查单|Group report]]</h2><button class="link" type="button" id="close">[[关闭|Close]]</button></div>
+<p>[[0 对应 A，1 对应 B，以此类推。只含计数、组别、差异类别和版本。不会附带仓库名、文件名、字段名或原始值。统计也可能敏感，保存前请检查。|0 means A, 1 means B and so on. Counts, groups, categories and revision only. Excludes repository IDs, filenames, field names and raw values. Counts may still be sensitive. Check before saving.]]</p>
+<pre id="dump" tabindex="0" role="region" aria-label="[[检查单 JSON|JSON report]]"></pre><button class="primary" id="save" type="button">[[保存 JSON|Save JSON]]</button></dialog>
+<script type="text/plain" id="credits">@license@</script>
+<script>@main@</script>
+</body>
+</html>

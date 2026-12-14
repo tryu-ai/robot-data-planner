@@ -1,0 +1,2464 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-iG2529b0KaWbBN1me/qMG2TteRkgy32+UOiKK5pBgc8='; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<title>Can these LeRobot datasets merge? · Robot Data Planner</title>
+<meta name="description" content="Compare LeRobot v3.0 metadata before downloading videos. Group matching headers and check action order, camera keys and encoder settings. Works offline.">
+<link rel="canonical" href="https://tryu-ai.github.io/robot-data-planner/merge/">
+<link rel="alternate" hreflang="en" href="https://tryu-ai.github.io/robot-data-planner/merge/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tryu-ai.github.io/robot-data-planner/merge/zh/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2435'/%3E%3Cpath d='M7 8h6v6H7zM7 19h6v6H7zM19 13h6v6h-6z' fill='%23d9fa80'/%3E%3C/svg%3E">
+<meta property="og:title" content="Can these LeRobot datasets merge? · Robot Data Planner">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Compare LeRobot v3.0 metadata before downloading videos. Group matching headers and check action order, camera keys and encoder settings. Works offline.">
+<meta property="og:url" content="https://tryu-ai.github.io/robot-data-planner/merge/">
+<meta property="og:image" content="https://tryu-ai.github.io/robot-data-planner/merge/cover.png">
+<meta property="og:image:alt" content="Can these LeRobot datasets merge? · Robot Data Planner">
+<meta name="twitter:card" content="summary_large_image">
+<style>/* SPDX-License-Identifier: Apache-2.0 */
+:root {
+  color-scheme: light;
+  --ink: #1d2331;
+  --night: #192334;
+  --paper: #fafaf5;
+  --white: #fff;
+  --muted: #525d6d;
+  --line: #dae0dd;
+  --green: #dbfa83;
+  --pale: #effbce;
+  --ember: #ffab70;
+  --link: #214f85;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font:
+    16px/1.5 system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+body {
+  background: linear-gradient(to bottom, var(--night) 0 484px, var(--paper) 484px);
+}
+body,
+button,
+input,
+textarea,
+select {
+  letter-spacing: -0.01em;
+}
+:lang(zh-Hans) {
+  letter-spacing: 0;
+}
+body {
+  overflow-wrap: anywhere;
+}
+a {
+  color: var(--link);
+  text-underline-offset: 0.22em;
+  font-weight: 600;
+}
+a:hover,
+button.link:hover {
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 3px solid #236ee0;
+  outline-offset: 3px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  min-width: 0;
+  color: var(--ink);
+}
+button,
+select,
+input,
+textarea {
+  border: 1px solid #b8c2c6;
+  border-radius: 9px;
+  background: white;
+  padding: 9px 13px;
+}
+button,
+summary,
+select {
+  cursor: pointer;
+}
+button {
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+button:hover {
+  background: #f3f6f5;
+  border-color: var(--ink);
+}
+button:active {
+  transform: translateY(1px);
+}
+button:disabled,
+textarea:disabled {
+  opacity: 0.62;
+  cursor: wait;
+}
+button.link {
+  color: var(--link);
+  border: 0;
+  padding: 6px 0;
+  background: none;
+}
+button.primary {
+  background: var(--ink);
+  color: white;
+  white-space: nowrap;
+  padding: 11px 20px;
+  border: 1px solid var(--ink);
+}
+button.primary:hover {
+  background: #2e445f;
+  border-color: #2e445f;
+}
+button.minor {
+  white-space: nowrap;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #626c79;
+}
+textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  min-height: 6em;
+  padding: 12px;
+  margin: 10px 0;
+  font: 0.9rem/1.5 var(--mono);
+  word-break: break-all;
+}
+code {
+  font: 0.93em var(--mono);
+}
+h2 {
+  font-size: 1.16rem;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+}
+h3 {
+  font-size: 1.23rem;
+  line-height: 1.26;
+}
+p {
+  line-height: 1.58;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.wrap {
+  width: min(1096px, 92%);
+  margin-inline: auto;
+}
+.row,
+.top,
+.brand,
+nav,
+#intro,
+#presets,
+#groups,
+.pack,
+#drop,
+.member,
+#verdict,
+#marks {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.row,
+.top,
+#intro,
+#drop,
+.member {
+  justify-content: space-between;
+}
+.row {
+  flex-wrap: wrap;
+}
+.top,
+.brand,
+nav {
+  color: white;
+}
+.top {
+  min-height: 70px;
+  border-bottom: 1px solid #405065;
+}
+.brand {
+  font-weight: 690;
+  font-size: 1rem;
+  gap: 10px;
+}
+nav {
+  gap: 24px;
+}
+nav a,
+nav button.link {
+  color: white;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+nav a:hover,
+nav button.link:hover {
+  color: var(--green);
+}
+nav :focus-visible {
+  outline-color: var(--green);
+}
+#intro {
+  padding: 38px 4px 34px;
+  color: white;
+  gap: 36px;
+}
+#intro > div:first-child {
+  max-width: 790px;
+}
+.kicker,
+.sub {
+  font: 650 0.79rem/1.4 var(--mono);
+  letter-spacing: 0.12em;
+}
+.kicker {
+  color: var(--green);
+}
+.kicker span {
+  color: var(--ink);
+  background: var(--green);
+  padding: 2px 7px;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+  margin-left: 4px;
+}
+h1 {
+  font-size: clamp(2.2rem, 4vw, 3.48rem);
+  line-height: 1.09;
+  letter-spacing: -0.053em;
+  margin: 14px 0 12px;
+  font-weight: 740;
+  text-wrap: balance;
+}
+h1 span:lang(zh-Hans) {
+  letter-spacing: -0.024em;
+}
+#intro p {
+  color: #d2dcea;
+  font-size: 1.05rem;
+  text-wrap: pretty;
+}
+#intro code {
+  color: white;
+}
+#tiny {
+  flex-shrink: 0;
+  padding-left: 18px;
+  border-left: 2px solid var(--green);
+  color: var(--green);
+}
+#tiny b,
+#tiny span {
+  display: block;
+}
+#tiny > span {
+  color: #d2dcea;
+  font-size: 0.84rem;
+  margin-top: 3px;
+}
+.board {
+  border-radius: 20px;
+  background: white;
+  box-shadow:
+    0 12px 34px #0e162810,
+    0 0 0 1px #1d23311a;
+  overflow: clip;
+  --pad: clamp(18px, 3.5vw, 38px);
+  padding: 0 var(--pad);
+}
+.switch {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+  margin: 0 calc(-1 * var(--pad));
+  padding: 3px var(--pad) 0;
+}
+.switch button {
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 20px 4px 15px;
+  color: var(--muted);
+  font-size: 1.03rem;
+  position: relative;
+}
+.switch button[aria-pressed="true"] {
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+  font-weight: 730;
+}
+.switch button:hover {
+  border-bottom-color: #8797a9;
+}
+.switch button:focus-visible {
+  outline-offset: -4px;
+}
+.inputArea {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.muted,
+#drop p,
+.load p,
+#notes,
+.footline p,
+dialog > p {
+  color: var(--muted);
+  font-size: 0.89rem;
+}
+#presets,
+#groups,
+#marks {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#presets button {
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-size: 0.9rem;
+}
+#presets button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+#drop {
+  border: 1.5px dashed #a2afbb;
+  border-radius: 13px;
+  padding: 20px;
+  background: #f7f9f9;
+}
+#drop h2 {
+  margin-bottom: 6px;
+}
+#drop.over {
+  background: var(--pale);
+  border-color: var(--ink);
+}
+#pastebox {
+  margin-top: 12px;
+}
+summary {
+  padding-block: 5px;
+  font-weight: 600;
+}
+#pastebox summary {
+  font-size: 0.94rem;
+  color: var(--link);
+}
+#web label,
+#preview h2 {
+  font-weight: 660;
+}
+.load p,
+.footline p {
+  flex: 1 1 380px;
+}
+#pending,
+#empty {
+  padding: 24px 0;
+  color: var(--muted);
+}
+#problem {
+  padding: 12px;
+  margin: 16px 0;
+  background: #ffede6;
+  border-left: 4px solid #ae4c1b;
+  color: #763916;
+}
+#overview {
+  padding: 15px 0 12px;
+}
+#overview strong {
+  font-size: 0.96rem;
+  font-variant-numeric: tabular-nums;
+}
+#overview .row {
+  gap: 22px;
+}
+#roster {
+  border-block: 1px solid var(--line);
+  margin-bottom: 15px;
+}
+.member {
+  padding: 10px 2px;
+  gap: 14px;
+  font-size: 0.89rem;
+  flex-wrap: wrap;
+}
+.member + .member {
+  border-top: 1px dashed var(--line);
+}
+.member div {
+  flex: 1 1 250px;
+  min-width: 0;
+}
+.member p {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.member p.attention {
+  color: #8b4207;
+}
+.member input {
+  width: min(165px, 65%);
+}
+.member b,
+.member p,
+#marks,
+td,
+tbody th,
+select {
+  unicode-bidi: plaintext;
+}
+#groups {
+  margin: 0 0 19px;
+}
+.pack {
+  border-radius: 7px;
+  background: #eff2f3;
+  padding: 7px 13px;
+  font-size: 0.87rem;
+  gap: 12px;
+}
+.pack b {
+  font: 660 1rem var(--mono);
+}
+.pack span {
+  color: #465261;
+  font-weight: 560;
+}
+.pack.joint {
+  background: var(--green);
+}
+.pack.joint span {
+  color: #36421b;
+}
+.pairhead {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+.selectors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  margin-top: 9px;
+}
+.selectors label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.selectors label span {
+  white-space: nowrap;
+}
+.selectors select {
+  flex: 1;
+  width: 100%;
+  font-weight: 600;
+  font-size: 0.98rem;
+  text-overflow: ellipsis;
+  padding: 8px 28px 8px 12px;
+}
+.selectors > span {
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+#marks {
+  margin-block: 15px;
+  gap: 8px 20px;
+  font-size: 0.83rem;
+}
+#marks span {
+  color: #475465;
+}
+#marks b {
+  margin-right: 2px;
+  color: var(--ink);
+  font-weight: 650;
+}
+#marks .different {
+  color: #893e0e;
+  text-decoration: underline dashed;
+  text-underline-offset: 4px;
+}
+#verdict {
+  border-radius: 11px;
+  padding: 19px 21px;
+  gap: 17px;
+  background: #f0f3f7;
+}
+#verdict[data-state="gap"] {
+  background: #ffeddc;
+  --badge: var(--ember);
+}
+#verdict[data-state="ok"] {
+  background: var(--pale);
+  --badge: var(--green);
+}
+.badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--badge, #d3dce6);
+  width: 44px;
+  height: 44px;
+  font-size: 1.48rem;
+  font-weight: 720;
+}
+#verdict p {
+  font-size: 0.94rem;
+  margin-top: 4px;
+}
+.deltas {
+  margin: 16px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
+  font-size: 0.9rem;
+}
+th,
+td {
+  padding: 11px 15px;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+thead {
+  background: #f3f5f6;
+}
+thead th:first-child {
+  width: 44%;
+}
+th {
+  font-weight: 630;
+}
+td,
+tbody th {
+  font-family: var(--mono);
+  font-size: 0.87rem;
+  border-top: 1px solid var(--line);
+  line-height: 1.48;
+}
+td.absent {
+  color: #8e3e0c;
+  background: #fff8f2;
+}
+.note td.absent {
+  background: var(--paper);
+  color: var(--muted);
+}
+.deltas p {
+  padding: 12px;
+}
+#notes {
+  padding: 2px 0 8px;
+}
+#notes p + p {
+  margin-top: 5px;
+}
+.footline {
+  padding: 6px 0 24px;
+  gap: 22px;
+}
+#results:has(#pair[hidden]) .footline {
+  display: none;
+}
+#results:has(#pair[hidden]) {
+  padding-bottom: 11px;
+}
+.paper {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 24px 6%;
+  padding: 58px 10px 37px;
+}
+.sub {
+  color: #526368;
+  font-weight: 650;
+}
+.paper h2 {
+  font-size: clamp(1.6rem, 3.15vw, 2.5rem);
+  line-height: 1.18;
+  margin: 11px 0 14px;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.paper h2:lang(zh-Hans) {
+  letter-spacing: 0;
+}
+.paper p {
+  color: #424d57;
+}
+.funnel {
+  display: grid;
+  gap: 14px;
+  align-content: center;
+}
+.measure .row {
+  font-size: 0.91rem;
+  flex-wrap: nowrap;
+  gap: 6px;
+  align-items: baseline;
+}
+.measure b {
+  font: 650 1.12rem var(--mono);
+}
+.bar {
+  height: 11px;
+  border-radius: 2px;
+  background: #e2e7e1;
+  margin-top: 6px;
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  background: #687c93;
+  height: 100%;
+}
+.measure:nth-child(2) i {
+  background: #3c526d;
+}
+.measure:nth-child(3) i {
+  background: #b05824;
+}
+.measure:last-child i {
+  background: #34764d;
+}
+.narrative {
+  grid-column: 1/-1;
+  padding: 17px 20px;
+  background: #ecefe6;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px 30px;
+  align-items: center;
+  font-size: 0.92rem;
+}
+.narrative a {
+  flex-shrink: 0;
+}
+#help {
+  padding: 0 10px;
+}
+#help details {
+  border-top: 1px solid #cfd4d3;
+  padding: 13px 0;
+}
+#help details:last-child {
+  border-bottom: 1px solid #cfd4d3;
+}
+#help details p {
+  margin-top: 9px;
+  color: var(--muted);
+  max-width: 85ch;
+  padding-bottom: 4px;
+}
+footer {
+  font-size: 0.86rem;
+  padding: 22px 10px 50px;
+  color: var(--muted);
+}
+dialog {
+  color: var(--ink);
+  width: min(620px, 94vw);
+  max-height: 90dvh;
+  overflow: auto;
+  border-radius: 17px;
+  padding: 24px;
+  border: 1px solid var(--line);
+}
+dialog::backdrop {
+  background: #14213196;
+}
+dialog > p {
+  margin-top: 7px;
+}
+pre {
+  font: 0.83rem/1.52 var(--mono);
+  background: #f5f7f8;
+  padding: 16px;
+  max-height: 45dvh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+@media (max-width: 920px) {
+  #tiny {
+    display: none;
+  }
+  .paper {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .narrative {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 690px) {
+  .top {
+    flex-wrap: wrap;
+    gap: 1px 9px;
+    padding-block: 11px;
+  }
+  nav {
+    gap: 17px;
+  }
+  .brand {
+    font-size: 0.92rem;
+    gap: 5px;
+  }
+  .brand svg {
+    width: 28px;
+    height: 28px;
+  }
+  #intro {
+    padding: 22px 0 21px;
+  }
+  h1 {
+    font-size: clamp(1.75rem, 7.4vw, 2.45rem);
+    margin: 11px 0 9px;
+  }
+  #intro p {
+    font-size: 0.96rem;
+  }
+  .board {
+    --pad: 16px;
+    border-radius: 14px;
+  }
+  .switch {
+    gap: 0;
+    justify-content: space-between;
+    padding-inline: 12px;
+  }
+  .switch button {
+    padding: 14px 4px 12px;
+    font-size: 0.9rem;
+  }
+  #presets {
+    gap: 6px;
+  }
+  #presets button {
+    font-size: 0.84rem;
+    padding: 7px 11px;
+  }
+  .inputArea {
+    padding: 13px 0;
+  }
+  #demo .row,
+  .load {
+    gap: 9px;
+  }
+  #overview {
+    gap: 4px;
+    padding: 12px 0 9px;
+  }
+  #overview .row {
+    gap: 16px;
+  }
+  .pack {
+    font-size: 0.8rem;
+    gap: 8px;
+    padding: 6px 10px;
+  }
+  #groups {
+    margin-bottom: 11px;
+  }
+  .pairhead {
+    padding-top: 8px;
+  }
+  .selectors {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .selectors > span {
+    display: none;
+  }
+  .selectors select {
+    font-size: 1rem;
+  }
+  .selectors label span {
+    min-width: 3em;
+  }
+  #marks {
+    gap: 4px 15px;
+    margin: 11px 0;
+  }
+  #verdict {
+    padding: 14px 12px;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .badge {
+    width: 28px;
+    height: 28px;
+    font-size: 1rem;
+  }
+  h3 {
+    font-size: 1.04rem;
+    margin-top: 2px;
+  }
+  #verdict p,
+  .footline p,
+  .muted {
+    font-size: 0.85rem;
+  }
+  .deltas {
+    margin: 12px 0;
+  }
+  th,
+  td {
+    padding: 9px 7px;
+    font-size: 0.8rem;
+  }
+  tbody th,
+  td {
+    font-size: 0.77rem;
+  }
+  #drop {
+    padding: 14px;
+    flex-wrap: wrap;
+  }
+  .footline {
+    gap: 11px;
+    padding-bottom: 16px;
+  }
+  input,
+  textarea,
+  .member input {
+    font-size: 1rem;
+  }
+  .paper {
+    padding: 34px 0 25px;
+  }
+  .paper h2 {
+    font-size: 1.62rem;
+  }
+  .narrative {
+    padding: 14px;
+  }
+  .measure .row {
+    font-size: 0.85rem;
+  }
+  #help,
+  footer {
+    padding-inline: 0;
+  }
+  dialog {
+    padding: 16px;
+  }
+}
+@media (max-width: 450px) {
+  .top {
+    gap: 4px;
+    padding-block: 10px;
+  }
+  nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  nav a,
+  nav button.link {
+    font-size: 0.84rem;
+  }
+  .wrap {
+    width: 94%;
+  }
+  .board {
+    --pad: 12px;
+  }
+  .switch {
+    padding-inline: 9px;
+  }
+  .switch button {
+    font-size: 0.86rem;
+  }
+  #presets button {
+    font-size: 0.78rem;
+    padding: 8px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button {
+    transition: background-color 0.12s ease;
+  }
+}
+@media print {
+  body {
+    background: white;
+  }
+  header,
+  #intro p,
+  #tiny,
+  .inputArea,
+  .switch,
+  button,
+  .paper,
+  #help,
+  footer.wrap,
+  .selectors {
+    display: none;
+  }
+  #intro,
+  .kicker {
+    color: var(--ink);
+  }
+  .board {
+    box-shadow: none;
+    padding: 0;
+  }
+  .wrap {
+    width: 100%;
+  }
+  tr {
+    break-inside: avoid;
+  }
+}
+
+#erase {
+  padding: 7px 0;
+  gap: 6px 16px;
+}
+#erase .muted {
+  flex: 1 1 190px;
+  font-size: 0.83rem;
+}
+#outdated {
+  padding: 8px 0;
+  font-weight: 580;
+  color: #8e3e0c;
+}
+.pack {
+  border: 1px solid transparent;
+  text-align: left;
+  max-width: 100%;
+  font-weight: 480;
+}
+.pack:hover {
+  border-color: var(--ink);
+  background: #e3e9ee;
+}
+.pack.joint:hover {
+  background: #d0f86b;
+}
+#verdict:focus-visible {
+  outline-color: var(--link);
+}
+#pair {
+  scroll-margin: 13px;
+}
+#groups b {
+  min-width: 0;
+}
+#groups span {
+  white-space: nowrap;
+}
+#groups button:after {
+  content: "↘";
+  font-family: system-ui;
+  font-weight: 550;
+}
+#roster b,
+#groups button {
+  overflow-wrap: anywhere;
+}
+@media print {
+  #erase,
+  #outdated,
+  #groups button:after {
+    display: none;
+  }
+  #groups .pack {
+    display: flex;
+  }
+}
+</style>
+</head>
+<body spellcheck="false">
+<header><div class="wrap top"><div class="brand">
+<svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><path d="M7 9V25M7 17H24" stroke="currentColor" stroke-width="2.5"/><path d="M2 3h11v11H2zM2 20h11v11H2zM20 11h12v12H20z" fill="#d9fa80" stroke="#1d2331" stroke-width="2"/></svg>
+<span>Robot Data Planner</span></div>
+<nav><a id="download" href="offline.html" download="lerobot-merge-en.html"><span data-t="5">Offline HTML</span> ↓</a><button class="link" type="button" id="locale"></button><a id="code" href="https://github.com/tryu-ai/robot-data-planner/tree/main/merge" target="_blank" rel="noreferrer noopener">GitHub ↗</a></nav></div></header>
+<main class="wrap">
+<noscript>JavaScript is required. 本机检查需要启用 JavaScript。</noscript>
+<div id="intro"><div>
+<div class="kicker">LEROBOT <span>V3.0</span></div>
+<h1><span data-t="6">Can these datasets merge?</span></h1>
+<p><span data-t="7">Before downloading videos, compare</span> <code>meta/info.json</code><span data-t="8"> files. Group matching headers and see exactly what differs.</span></p>
+</div><div id="tiny"><b><span data-t="9">Metadata only</span></b><span><span data-t="10">No video downloads or edits</span></span></div></div>
+<div class="board">
+<div class="switch" role="group" data-aria="0" aria-label="Inputs">
+<button id="demoMode" data-mode="demo" type="button"><span data-t="11">Try a sample</span></button>
+<button id="localMode" data-mode="local" type="button"><span data-t="12">Local files</span></button>
+<button id="webMode" data-mode="web" type="button"><span data-t="13">Public repos</span></button>
+</div>
+<div class="inputArea" id="demo">
+<div class="row"><div id="presets" role="group" data-aria="1" aria-label="Examples">
+<button data-variant="3" type="button"><span data-t="14">Renamed camera</span></button>
+<button data-variant="1" type="button"><span data-t="15">Encoder setting</span></button>
+<button data-variant="2" type="button"><span data-t="16">Swapped labels</span></button>
+</div><span class="muted"><span data-t="17">Four invented headers</span></span></div>
+</div>
+<div class="inputArea" id="local" hidden>
+<div id="drop"><div><h2><span data-t="18">Drop or add info.json files</span></h2>
+<p><span data-t="19">Letters follow input order and change after removal. Add same-name files one by one and assign aliases. Up to 24 files of 256 KiB each. Names and contents stay in this page.</span></p></div>
+<div><input id="files" type="file" accept=".json,application/json" multiple hidden><button id="choose" type="button" class="primary"><span data-t="20">Add files</span></button></div></div>
+<details id="pastebox"><summary><span data-t="21">Or paste one JSON object</span></summary>
+<textarea id="json" data-aria="2" aria-label="Metadata text" rows="4" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="262145"></textarea><button class="minor" type="button" id="add"><span data-t="22">Add to comparison</span></button></details>
+</div>
+<div class="inputArea" id="web" hidden>
+<div class="row"><label for="repos"><span data-t="23">One public dataset ID or repository URL per line</span></label><button class="link" type="button" id="fill"><span data-t="24">Fill three public IDs</span></button></div>
+<textarea id="repos" rows="3" maxlength="4097" placeholder="lerobot/aloha_sim_transfer_cube_human&#10;lerobot/aloha_sim_insertion_human" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+<div class="row load"><p><span data-t="25">Public only, up to 12. Defaults to main. Append @ and a 40-character commit to pin an ID. Clicking sends those IDs directly to Hugging Face, which sees your IP and request. No credentials or local files are sent.</span></p><button id="go" class="primary" type="button"><span data-t="26">Read public headers</span></button></div>
+</div>
+<div id="erase" class="row" hidden><span class="muted"><span data-t="27">Clearing removes both local and public inputs and results.</span></span><button class="link" type="button" id="clear"><span data-t="28">Clear all</span></button></div>
+<div id="pending" hidden class="row"><b id="progress" role="status"></b><button id="stop" class="minor" type="button"><span data-t="29">Cancel</span></button></div>
+<p id="outdated" hidden><span data-t="30">Input changed. Results below are from the last successful read.</span></p>
+<div id="problem" role="alert" hidden></div>
+<div id="notice" role="status" class="sr"></div>
+<div id="empty" hidden></div>
+<div id="results" hidden>
+<div class="row" id="overview"><strong id="summary"></strong><div class="row"><button class="link" id="showList" type="button" aria-expanded="false" aria-controls="roster"></button></div></div>
+<div id="roster" hidden></div>
+<div id="groups" role="group" data-aria="3" aria-label="Select a group to inspect a pair"></div>
+<div id="pair">
+<div class="pairhead">
+<div class="row"><h2><span data-t="31">Compare a pair</span></h2><button id="swap" class="link" type="button"><span data-t="32">Swap</span> ⇄</button></div>
+<div class="selectors"><label><span data-t="33">Left</span><select id="left"></select></label><span>×</span><label><span data-t="34">Right</span><select id="right"></select></label></div>
+</div>
+<div id="marks"></div>
+<div id="verdict" tabindex="-1"><div class="badge" id="sign"></div><div><h3 id="headline"></h3><p id="action"></p></div></div>
+<div id="compare"></div>
+<div id="notes"></div>
+</div>
+<div class="row footline">
+<p><span data-t="35">Checks three metadata conditions only. Still verify actual files, camera views, calibration, units, action semantics and rights.</span></p>
+<button id="report" class="minor" type="button"><span data-t="36">Review report</span></button></div>
+</div>
+</div>
+<section class="paper" id="evidence">
+<div><div class="sub"><span data-t="37">PUBLIC SAMPLE  /  DEC 2026</span></div>
+<h2><span data-t="38">Same action names. How many pairs match?</span></h2>
+<p><span data-t="39">58 eligible datasets from distinct accounts in one SO101 search. Each file enters multiple pairs. One robot label dominates. These counts describe this sample only.</span></p></div>
+<div class="funnel" id="bars"></div>
+<div class="narrative"><p id="lesson"></p><a href="https://github.com/tryu-ai/robot-data-planner/tree/main/merge/study" target="_blank" rel="noreferrer noopener"><span data-t="40">Sources, version and limits</span> ↗</a></div>
+</section>
+<section id="help">
+<details><summary><span data-t="41">What should I verify after a match?</span></summary><p><span data-t="42">Check permissions and duplicates. On independent copies, review camera order and calibration, axis units and signs, time alignment and task meaning in at least one episode per set. Verify video decoding and a small trial with the intended training version before a bulk operation.</span></p></details>
+<details><summary><span data-t="43">Which version and encoder settings count?</span></summary><p><span data-t="44">This models fps, robot_type and features on raw metadata for one LeRobot revision. It skips six encoder settings and reconciles three depth flags. Image vs video, codec, pixel format and depth units can still matter. Keep originals intact when reviewing migration.</span> <a href="https://huggingface.co/docs/lerobot/en/porting_datasets_v3" target="_blank" rel="noreferrer noopener"><span data-t="45">Porting guide</span> ↗</a> · <a href="https://github.com/huggingface/lerobot/blob/aa0428e97b1cb2e31e4a5215d93f6972fab59cee/src/lerobot/datasets/aggregate.py#L123-L157" target="_blank" rel="noreferrer noopener">aa0428e ↗</a></p></details>
+<details><summary><span data-t="46">What uses the network?</span></summary><p><span data-t="47">Visiting the site, downloading a page and following external links use the network. The online public-repo tab anonymously requests meta/info.json only for requested IDs. Samples and local checks work offline. The downloadable offline page disables public reads. No analytics or persistent app storage. Use a trusted offline browser for sensitive material. Check extensions, input methods, screen sharing and downloads.</span></p></details>
+</section>
+</main>
+<footer class="wrap row"><span><span data-t="48">Independent project. No affiliation with Hugging Face or LeRobot.</span></span><a id="next" href="https://tryu-ai.github.io/robot-data-planner/" target="_blank" rel="noreferrer noopener"><span data-t="49">Plan an order next</span> ↗</a></footer>
+<dialog id="preview" aria-labelledby="previewTitle"><div class="row"><h2 id="previewTitle"><span data-t="50">Group report</span></h2><button class="link" type="button" id="close"><span data-t="51">Close</span></button></div>
+<p><span data-t="52">0 means A, 1 means B and so on. Counts, groups, categories and revision only. Excludes repository IDs, filenames, field names and raw values. Counts may still be sensitive. Check before saving.</span></p>
+<pre id="dump" tabindex="0" role="region" data-aria="4" aria-label="JSON report"></pre><button class="primary" id="save" type="button"><span data-t="53">Save JSON</span></button></dialog>
+<script type="text/plain" id="credits">Can these LeRobot datasets merge? · Robot Data Planner
+Original software, examples and analysis by tryu-ai, 2026.
+Licensed under the Apache License, Version 2.0. Developed with AI assistance.
+
+Independent of Hugging Face, LeRobot and dataset authors. Names identify
+the tools and public sources being checked. The comparator models selected
+behavior at LeRobot aa0428e97b1cb2e31e4a5215d93f6972fab59cee.
+https://github.com/huggingface/lerobot/tree/aa0428e97b1cb2e31e4a5215d93f6972fab59cee
+
+See study/README.md and study/sources.json for public source identifiers,
+versions, checksums, scope and limitations. The study distributes analysis
+and references only. Original datasets, metadata files, upstream code and
+third-party marks are not included and remain subject to their own terms.
+
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</script>
+<script>"use strict";
+const WORDS=[["数据来源","Inputs"],["比较方式","Examples"],["元数据文字","Metadata text"],["点按分组检查一对文件","Select a group to inspect a pair"],["检查单 JSON","JSON report"],["离线版","Offline HTML"],["这些数据能合并吗？","Can these datasets merge?"],["下载视频前，先比对几份","Before downloading videos, compare"],["。找出能归到一组的文件，逐项看差异。"," files. Group matching headers and see exactly what differs."],["只查元数据","Metadata only"],["不下载视频，不改原文件","No video downloads or edits"],["试一组样例","Try a sample"],["本地文件","Local files"],["公开仓库","Public repos"],["相机改名","Renamed camera"],["改变压缩参数","Encoder setting"],["互换动作标签","Swapped labels"],["四份虚构样例","Four invented headers"],["拖入或逐份添加 info.json","Drop or add info.json files"],["按添加顺序分配字母，移除后重新编号。同名文件可分次添加并取代号。每份最多 256 KiB，共 24 份。仅在本机读取，不发送文件名或内容。","Letters follow input order and change after removal. Add same-name files one by one and assign aliases. Up to 24 files of 256 KiB each. Names and contents stay in this page."],["添加文件","Add files"],["也可粘贴一份 JSON","Or paste one JSON object"],["加入比较","Add to comparison"],["每行一个公开数据集 ID 或仓库首页链接","One public dataset ID or repository URL per line"],["填入三份公开示例","Fill three public IDs"],["仅限公开仓库，最多 12 份。默认 main，可在 ID 后加 @ 和 40 位提交号。点击后浏览器直接向 Hugging Face 请求这些 ID 的元数据，站点能看到 IP 和请求。不发登录信息或本地文件。","Public only, up to 12. Defaults to main. Append @ and a 40-character commit to pin an ID. Clicking sends those IDs directly to Hugging Face, which sees your IP and request. No credentials or local files are sent."],["读取公开元数据","Read public headers"],["清空会移除本地和公开仓库两栏的输入与结果。","Clearing removes both local and public inputs and results."],["全部清空","Clear all"],["取消","Cancel"],["输入已有更改。以下是上次成功读取的结果。","Input changed. Results below are from the last successful read."],["逐对检查","Compare a pair"],["左右互换","Swap"],["左侧","Left"],["右侧","Right"],["这里只检查合并前的三项元数据条件。仍需核实文件、相机视角、标定、单位、动作含义和使用许可。","Checks three metadata conditions only. Still verify actual files, camera views, calibration, units, action semantics and rights."],["查看检查单","Review report"],["公开样本  /  2026 年 12 月","PUBLIC SAMPLE  /  DEC 2026"],["动作名一样，元数据就相符吗？","Same action names. How many pairs match?"],["从公开搜索结果取不同账号的 SO101 相关数据，58 份符合条件。同一份数据会参与多次配对。大量样本使用相同的机器人标签，结果只代表这批文件。","58 eligible datasets from distinct accounts in one SO101 search. Each file enters multiple pairs. One robot label dominates. These counts describe this sample only."],["查看样本、源码版本和限制","Sources, version and limits"],["元数据相符以后，还要做什么？","What should I verify after a match?"],["先确认数据的授权和去重情况。在独立副本中按计划使用的训练版本，逐份抽查一条轨迹的相机顺序、标定、动作单位、方向、时间对齐和任务含义。确认解码器能读视频，并在小样本验证之后再批量处理。","Check permissions and duplicates. On independent copies, review camera order and calibration, axis units and signs, time alignment and task meaning in at least one episode per set. Verify video decoding and a small trial with the intended training version before a bulk operation."],["怎样看待版本和编码差异？","Which version and encoder settings count?"],["只模拟固定版本 LeRobot 在原始字典上的 fps、robot_type 和 features 检查。忽略指定的六个编码设置，统一三种深度标记。图像和视频、编码格式、像素格式和深度单位仍可能影响比较。遇到旧版请保留原件，在副本上查看迁移条件。","This models fps, robot_type and features on raw metadata for one LeRobot revision. It skips six encoder settings and reconciles three depth flags. Image vs video, codec, pixel format and depth units can still matter. Keep originals intact when reviewing migration."],["官方迁移说明","Porting guide"],["哪些内容会联网？","What uses the network?"],["访问网站、下载网页和点击外部链接会联网。在线版的公开仓库功能仅按你输入的 ID 匿名读取 meta/info.json。本地检查和示例不需要联网。离线版禁用仓库读取。没有遥测或持久存储。涉及隐私时请断网使用可信浏览器，留意扩展、输入法、录屏和下载目录。","Visiting the site, downloading a page and following external links use the network. The online public-repo tab anonymously requests meta/info.json only for requested IDs. Samples and local checks work offline. The downloadable offline page disables public reads. No analytics or persistent app storage. Use a trusted offline browser for sensitive material. Check extensions, input methods, screen sharing and downloads."],["独立开源工具，与 Hugging Face 和 LeRobot 无隶属关系。","Independent project. No affiliation with Hugging Face or LeRobot."],["下一步，试算数据交付量","Plan an order next"],["分组检查单","Group report"],["关闭","Close"],["0 对应 A，1 对应 B，以此类推。只含计数、组别、差异类别和版本。不会附带仓库名、文件名、字段名或原始值。统计也可能敏感，保存前请检查。","0 means A, 1 means B and so on. Counts, groups, categories and revision only. Excludes repository IDs, filenames, field names and raw values. Counts may still be sensitive. Check before saving."],["保存 JSON","Save JSON"]];
+const INITIAL_ZH=false;
+const HAS_NETWORK=false;
+const FIXED_PUBLIC=[];
+const STUDY={"files":58,"all":1653,"robot":1235,"fps":1042,"shape":1042,"labels":1042,"keys":150,"match":135,"labelsMatch":135,"rawWouldReject":38,"cameraKeys":892};
+// SPDX-License-Identifier: Apache-2.0
+// Independent comparison of the three public LeRobot aggregation metadata checks.
+// See study/README.md for the pinned source and the many checks this cannot do.
+"use strict";
+const HeaderCheck = (() => {
+  const REV = "aa0428e97b1cb2e31e4a5215d93f6972fab59cee";
+  const MAX = 262144,
+    LIMIT = 24,
+    FIELDS = 192;
+  const kind = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
+  const owns = (x, k) => Object.prototype.hasOwnProperty.call(x, k);
+  const cfg = new Set(
+    ["g", "crf", "preset", "fast_decode", "extra_options", "video_backend"].map((n) => "video." + n),
+  );
+  const required = ["index", "episode_index", "frame_index", "task_index", "timestamp"];
+  function stop(key) {
+    const e = new Error(key);
+    e.code = key;
+    throw e;
+  }
+  // JSON Lines, duplicate keys, deep objects and numbers that could collide after
+  // parsing are out of scope. Check the original text after syntax validation.
+  function checkText(s) {
+    let work = 0;
+    const stack = [];
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i];
+      if (c === "{" || c === "[") {
+        stack.push(c === "{" ? new Set() : null);
+        if (++work > 16384 || stack.length > 32) stop("complex");
+      } else if (c === "}" || c === "]") stack.pop();
+      else if (c === '"') {
+        const a = i;
+        while (++i < s.length && s[i] !== '"') if (s[i] === "\\") i++;
+        let j = i + 1;
+        while (j < s.length && " \t\r\n".includes(s[j])) j++;
+        if (s[j] === ":") {
+          const k = JSON.parse(s.slice(a, i + 1)),
+            list = stack[stack.length - 1];
+          if (!list || list.has(k)) stop("duplicate");
+          if (k.length > 200 || /[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(k))
+            stop("invalid");
+          list.add(k);
+        }
+      }
+    }
+  }
+  function bounded(v) {
+    if (v === null) return;
+    if (typeof v === "number" && (!Number.isFinite(v) || Math.abs(v) > Number.MAX_SAFE_INTEGER))
+      stop("number");
+    if (typeof v === "string" && typeof v.isWellFormed === "function" && !v.isWellFormed())
+      stop("invalid");
+    if (typeof v === "object") for (const x of Object.values(v)) bounded(x);
+  }
+  function parse(s) {
+    if (typeof s !== "string") stop("invalid");
+    if (s.length > MAX || new TextEncoder().encode(s).length > MAX) stop("size");
+    if (s.startsWith("\uFEFF")) s = s.slice(1);
+    let obj;
+    try {
+      obj = JSON.parse(s);
+    } catch {
+      stop("json");
+    }
+    if (!kind(obj)) stop("schema");
+    checkText(s);
+    bounded(obj);
+    return obj;
+  }
+  function ordered(v, numeric = true) {
+    if (Array.isArray(v)) return v.map((x) => ordered(x, numeric));
+    if (kind(v)) {
+      const o = Object.create(null);
+      for (const k of Object.keys(v).sort()) o[k] = ordered(v[k], numeric);
+      return o;
+    }
+    // Python dict equality compares True and 1 equal. This does not relax the
+    // explicit integer/shape checks on inputs.
+    return numeric && typeof v === "boolean" ? Number(v) : v;
+  }
+  function key(v, fold = true) {
+    return JSON.stringify(ordered(v, fold));
+  }
+  function bucket(v) {
+    return typeof v === "string" && v.trim() !== "" && v.length <= 150;
+  }
+  function clean(f) {
+    const copy = { ...f },
+      info = { ...f.info },
+      old = { ...f.video_info };
+    for (const flag of [info.is_depth_map, info["video.is_depth_map"], old["video.is_depth_map"]]) {
+      if (flag !== undefined && flag !== null && typeof flag !== "boolean" && flag !== 0 && flag !== 1)
+        stop("depth");
+    }
+    info.is_depth_map = Boolean(
+      info.is_depth_map || info["video.is_depth_map"] || old["video.is_depth_map"],
+    );
+    delete info["video.is_depth_map"];
+    delete old["video.is_depth_map"];
+    for (const k of cfg) delete info[k];
+    copy.info = info;
+    if (Object.keys(old).length) copy.video_info = old;
+    else delete copy.video_info;
+    return copy;
+  }
+  function candidate(text) {
+    const m = parse(text);
+    if (
+      typeof m.codebase_version !== "string" ||
+      !m.codebase_version.trim() ||
+      m.codebase_version.length > 32
+    )
+      stop("version");
+    const version = m.codebase_version;
+    if (version !== "v3.0") return { version, issues: ["version"], supported: false };
+    if (!kind(m.features) || !Object.keys(m.features).length) stop("schema");
+    if (Object.keys(m.features).length > FIELDS) stop("complex");
+    if (typeof m.fps !== "number" || !Number.isFinite(m.fps) || m.fps <= 0) stop("fps");
+    if (!owns(m, "robot_type") || (m.robot_type !== null && !bucket(m.robot_type))) stop("robot");
+    const issues = [];
+    if (m.robot_type === null || /^(unknown|none|null|unspecified|n\/a)$/i.test(m.robot_type.trim()))
+      issues.push("robot");
+    if (m.storage_format != null) issues.push("backend");
+    if (!owns(m.features, "action")) issues.push("action");
+    if (required.some((k) => !owns(m.features, k))) issues.push("system");
+    const normalized = Object.create(null),
+      raw = m.features;
+    for (const [k, f] of Object.entries(raw)) {
+      if (
+        !bucket(k) ||
+        !kind(f) ||
+        !bucket(f.dtype) ||
+        !Array.isArray(f.shape) ||
+        !f.shape.length ||
+        f.shape.length > 16 ||
+        !f.shape.every((v) => Number.isSafeInteger(v) && v > 0)
+      )
+        stop("feature");
+      if ((f.info != null && !kind(f.info)) || (f.video_info != null && !kind(f.video_info)))
+        stop("feature");
+      if (f.names != null && !Array.isArray(f.names) && !kind(f.names)) stop("feature");
+      normalized[k] = clean(f);
+    }
+    if (raw.action && (!raw.action.names || !Object.keys(raw.action.names).length))
+      issues.push("labels");
+    const episodes =
+      Number.isSafeInteger(m.total_episodes) && m.total_episodes >= 0 ? m.total_episodes : null;
+    const frames = Number.isSafeInteger(m.total_frames) && m.total_frames >= 0 ? m.total_frames : null;
+    if (episodes === null || frames === null || episodes === 0 || frames === 0) issues.push("count");
+    return {
+      version,
+      supported: true,
+      issues,
+      episodes,
+      frames,
+      robot: m.robot_type,
+      fps: m.fps,
+      raw,
+      features: normalized,
+      signature: key([m.fps, m.robot_type, normalized]),
+    };
+  }
+  function why(path) {
+    if (path[0] === "robot_type") return "robot";
+    if (path[0] === "fps") return "fps";
+    const [, field, name] = path;
+    if (path.length === 2) return field.startsWith("observation.image") ? "camera" : "key";
+    if (name === "dtype") return "dtype";
+    if (name === "shape") return "shape";
+    if (name === "names") return field === "action" || field === "observation.state" ? "axes" : "names";
+    if (path.some((p) => typeof p === "string" && p.includes("depth"))) return "depth";
+    if (name === "fps" || path.includes("video.fps")) return "rate";
+    return "detail";
+  }
+  function changes(a, b) {
+    const differences = [],
+      exceptions = [];
+    let total = 0,
+      ignored = 0;
+    const add = (path, x, y, ok = false, note = "") => {
+      const list = ok ? exceptions : differences;
+      if (ok) ignored++;
+      else total++;
+      if (list.length >= 128) return;
+      list.push({ kind: note || why(path), path, left: x, right: y });
+    };
+    function walk(x, y, p) {
+      if (x === y) return;
+      if (kind(x) && kind(y)) {
+        for (const k of Array.from(new Set([...Object.keys(x), ...Object.keys(y)])).sort()) {
+          walk(owns(x, k) ? x[k] : undefined, owns(y, k) ? y[k] : undefined, p.concat(k));
+        }
+      } else if (Array.isArray(x) && Array.isArray(y)) {
+        for (let i = 0; i < Math.max(x.length, y.length); i++) walk(x[i], y[i], p.concat(i));
+      } else if (key(x) !== key(y)) add(p, x, y);
+    }
+    if (!a.supported || !b.supported) {
+      return { match: null, reason: "version", total: 0, ignored: 0, differences, exceptions };
+    }
+    if (a.fps !== b.fps) add(["fps"], a.fps, b.fps);
+    if (a.robot !== b.robot) add(["robot_type"], a.robot, b.robot);
+    const both = new Set([...Object.keys(a.features), ...Object.keys(b.features)]);
+    // Prioritize the action layout, which can change even for identical shapes.
+    const order = (k) => (k === "action" ? 0 : k === "observation.state" ? 1 : 2);
+    for (const k of [...both].sort((x, y) => order(x) - order(y) || (x < y ? -1 : x > y ? 1 : 0))) {
+      const p = ["features", k],
+        x = a.features[k],
+        y = b.features[k];
+      if (!x || !y) {
+        add(p, x ? "present" : undefined, y ? "present" : undefined);
+        continue;
+      }
+      walk(x, y, p);
+      const f = a.raw[k],
+        g = b.raw[k];
+      for (const prop of cfg) {
+        const v = f.info?.[prop],
+          w = g.info?.[prop];
+        if (key(v) !== key(w)) add([...p, "info", prop], v, w, true, "encoder");
+      }
+      if (key(x) === key(y) && key(f, false) !== key(g, false)) {
+        const strip = (z) => {
+          const o = { ...z },
+            info = { ...z.info };
+          for (const k of cfg) delete info[k];
+          if (z.info != null) o.info = info;
+          return key(o, false);
+        };
+        if (strip(f) !== strip(g)) add(p, "normalized", "normalized", true, "normal");
+      }
+    }
+    if ((a.signature === b.signature) !== (total === 0)) stop("comparison");
+    return { match: !total, differences, exceptions, total, ignored };
+  }
+  function groups(list) {
+    if (!Array.isArray(list) || list.length > LIMIT) stop("limit");
+    const sets = new Map(),
+      unsupported = [];
+    let pairs = 0,
+      supported = 0;
+    list.forEach((x, i) => {
+      if (!x.supported) {
+        unsupported.push(i);
+        return;
+      }
+      supported++;
+      if (!sets.has(x.signature)) sets.set(x.signature, []);
+      const row = sets.get(x.signature);
+      pairs += row.length;
+      row.push(i);
+    });
+    const clusters = Array.from(sets.values()).sort((a, b) => b.length - a.length || a[0] - b[0]);
+    const total = (supported * (supported - 1)) / 2;
+    return { clusters, unsupported, pairs, total, blocked: total - pairs, supported };
+  }
+  function publicSummary(list, verbose = false) {
+    const g = groups(list);
+    const state =
+      g.unsupported.length || list.length < 2
+        ? "unchecked"
+        : g.blocked
+          ? "different"
+          : list.some((x) => x.issues.length)
+            ? "review"
+            : "match";
+    const result = {
+      format: "lerobot-metadata-check/1",
+      source: REV,
+      state,
+      scope: "Metadata only. Verify views, calibration, units, data and rights separately.",
+      ...g,
+      issues: list.map((x) => x.issues),
+      compared: [],
+    };
+    for (let i = 0; i < list.length; i++)
+      for (let j = i + 1; j < list.length; j++) {
+        const d = changes(list[i], list[j]);
+        result.compared.push(
+          verbose
+            ? { pair: [i, j], ...d }
+            : {
+                pair: [i, j],
+                match: d.match,
+                total: d.total,
+                ignored: d.ignored,
+                reasons: [...new Set(d.differences.map((r) => r.kind))],
+                truncated: d.differences.length !== d.total,
+              },
+        );
+      }
+    return result;
+  }
+  return { MAX, LIMIT, REV, candidate, changes, groups, publicSummary };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = HeaderCheck;
+
+// SPDX-License-Identifier: Apache-2.0
+"use strict";
+// Invented, minimal examples for comparing headers. No datasets included.
+function examples() {
+  const vector = (names) => ({ dtype: "float32", shape: [6], names });
+  const names = ["base", "shoulder", "elbow", "pitch", "roll", "gripper"];
+  const video = () => ({
+    dtype: "video",
+    shape: [480, 640, 3],
+    names: ["height", "width", "channels"],
+    info: {
+      "video.height": 480,
+      "video.width": 640,
+      "video.fps": 30,
+      "video.channels": 3,
+      "video.codec": "av1",
+      "video.pix_fmt": "yuv420p",
+      "video.crf": 24,
+      "video.g": 2,
+      is_depth_map: false,
+    },
+  });
+  function make(n) {
+    const features = {
+      action: vector([...names]),
+      "observation.state": vector([...names]),
+      "observation.images.front": video(),
+      "observation.images.wrist": video(),
+    };
+    for (const key of ["timestamp", "frame_index", "episode_index", "index", "task_index"])
+      features[key] = { dtype: key === "timestamp" ? "float32" : "int64", shape: [1], names: null };
+    return {
+      codebase_version: "v3.0",
+      robot_type: "demo_arm",
+      fps: 30,
+      total_episodes: n,
+      total_frames: n * 300,
+      features,
+    };
+  }
+  const a = make(80),
+    b = make(60),
+    c = make(40),
+    d = make(25);
+  b.features["observation.images.wrist"].info["video.crf"] = 29;
+  c.features.action.names.splice(2, 2, "pitch", "elbow");
+  d.features["observation.images.hand"] = d.features["observation.images.wrist"];
+  delete d.features["observation.images.wrist"];
+  return [a, b, c, d];
+}
+if (typeof module !== "undefined" && module.exports) module.exports = examples;
+
+
+// SPDX-License-Identifier: Apache-2.0
+"use strict";
+(() => {
+  const $ = (id) => document.getElementById(id),
+    H = HeaderCheck;
+  let zh = INITIAL_ZH;
+  const t = (a, b) => (zh ? a : b);
+  const label = (i) => String.fromCharCode(65 + i);
+  const number = (n) => n.toLocaleString("en-US");
+  const el = (tag, s, cls) => {
+    const x = document.createElement(tag);
+    if (s !== undefined) x.textContent = s;
+    if (cls) x.className = cls;
+    return x;
+  };
+  function button(txt, fn, cls) {
+    const b = el("button", txt, cls);
+    b.type = "button";
+    b.onclick = fn;
+    return b;
+  }
+  const sets = {
+    demo: examples().map((x) => ({ data: H.candidate(JSON.stringify(x)) })),
+    web: [],
+    local: [],
+  };
+  const inputs = ["local", "web"];
+  const state = { demo: [0, 3], web: [0, 1], local: [0, 1] };
+  let lastRead = "",
+    mode = "demo",
+    active = null,
+    serial = 0,
+    isListOpen = false,
+    urls = new Set();
+  const list = () => sets[mode];
+  const data = () => list().map((r) => r.data);
+  const WEB = HAS_NETWORK;
+  const SAMPLE = FIXED_PUBLIC;
+  const exampleRepo = SAMPLE.map((x) => x[0] + "@" + x[1]).join("\n");
+  const modeBar = Array.from(document.querySelectorAll("[data-mode]"));
+  const options = Array.from(document.querySelectorAll("[data-variant]"));
+  const pair = () => state[mode];
+
+  function language() {
+    document.documentElement.lang = zh ? "zh-Hans" : "en";
+    for (const node of document.querySelectorAll("[data-t]"))
+      node.textContent = WORDS[node.dataset.t][zh ? 0 : 1];
+    for (const node of document.querySelectorAll("[data-aria]"))
+      node.setAttribute("aria-label", WORDS[node.dataset.aria][zh ? 0 : 1]);
+    $("locale").textContent = t("English", "中文");
+    $("locale").lang = t("en", "zh-Hans");
+    document.title =
+      t("这些 LeRobot 数据能合并吗？", "Can these LeRobot datasets merge?") + " · Robot Data Planner";
+    $("next").href = "https://tryu-ai.github.io/robot-data-planner/#" + t("zh", "en");
+    $("webMode").hidden = !WEB;
+    $("download").hidden = !WEB;
+    if (WEB) {
+      const start = location.pathname.endsWith("/zh/") || location.pathname.endsWith("/zh/index.html");
+      $("download").href = (start ? "../" : "") + (zh ? "zh/" : "") + "offline.html";
+    }
+    $("download").download = "lerobot-merge-" + t("zh", "en") + ".html";
+    const { files, all, shape, labels, keys, match, labelsMatch, rawWouldReject, cameraKeys } = STUDY;
+    $("bars").replaceChildren();
+    for (const [s, n] of [
+      [t("全部配对", "All pairs"), all],
+      [
+        t("同机器人标签、帧率、动作形状和动作名", "Same robot label, fps, action shape and labels"),
+        labels,
+      ],
+      [t("再要求全部特征键名相同", "Also share every feature key"), keys],
+      [t("通过该版元数据比较", "Pass this metadata check"), match],
+    ]) {
+      const x = el("div", undefined, "measure"),
+        y = el("div", undefined, "row");
+      y.append(el("span", s), el("b", number(n)));
+      const bar = el("div", undefined, "bar");
+      const fill = el("i");
+      fill.style.width = (100 * n) / all + "%";
+      bar.append(fill);
+      x.append(y, bar);
+      $("bars").append(x);
+    }
+    $("lesson").textContent = t(
+      "第二行的 " +
+        number(labels) +
+        " 对中，" +
+        number(cameraKeys) +
+        " 对的相机字段名集合不同。通过检查的 " +
+        number(match) +
+        " 对中，若要求原始 features 完全相等，又会排除 " +
+        number(rawWouldReject) +
+        " 对。",
+      "Among the " +
+        number(labels) +
+        " pairs in row two, " +
+        number(cameraKeys) +
+        " have different camera key sets. Strict equality of raw features would also reject " +
+        number(rawWouldReject) +
+        " of the " +
+        number(match) +
+        " pairs that pass.",
+    );
+    render();
+  }
+  function issue(k) {
+    return (
+      {
+        version: t("格式不在 v3.0 范围内", "Outside v3.0"),
+        robot: t("机器人类型缺失或未说明", "Robot type missing or unspecified"),
+        backend: t("另有存储后端，请检查读取支持", "Check non-default storage support"),
+        action: t("未声明 action，需另查动作含义", "No action feature. Check the task representation"),
+        labels: t("动作名缺失，无法核对顺序", "No action labels. Verify order independently"),
+        system: t("缺少常用的时间或索引字段", "Common time or index keys are missing"),
+        count: t("总帧数或轨迹数未确认", "Frame or episode totals are unconfirmed"),
+      }[k] || k
+    );
+  }
+  function errorText(k) {
+    return (
+      {
+        version: t(
+          "没有可识别的版本字段。请使用 meta/info.json。",
+          "Missing version field. Choose meta/info.json.",
+        ),
+        size: t("单份文件不能超过 256 KiB。", "Each header must be at most 256 KiB."),
+        json: t("请检查 UTF-8 编码和 JSON 语法。", "Check UTF-8 encoding and JSON syntax."),
+        number: t("数值超出安全比较范围。", "A number is outside the supported range."),
+        schema: t("需要包含 features 的元数据对象。", "Expected metadata with a features object."),
+        feature: t(
+          "特征格式异常。请核对 dtype、shape、names 和 info。",
+          "Check feature dtype, shape, names and info.",
+        ),
+        complex: t("文件过于复杂，无法可靠核对。", "The input exceeds the supported complexity."),
+        duplicate: t(
+          "发现重复的 JSON 键。请先核对原始文件。",
+          "Duplicate JSON key. Verify the source first.",
+        ),
+        fps: t("缺少有效的正数 fps。", "Missing a positive numeric fps."),
+        robot: t("robot_type 格式异常或缺失。", "Missing or invalid robot_type."),
+        depth: t("深度标记的格式无法确认。", "Unrecognized depth flag format."),
+        id: t(
+          "请使用 owner/dataset 或该公开仓库的首页地址。不要粘贴访问令牌或带参数的网址。",
+          "Use owner/dataset or its public dataset homepage. Do not paste tokens or URLs with query parameters.",
+        ),
+        many: t("一次最多读取 12 个公开仓库。", "At most 12 public repositories per request."),
+        limit: t("一次最多比较 24 份文件。", "At most 24 files at a time."),
+        repeat: t(
+          "有重复的仓库和版本，请去重。",
+          "Duplicate repository and revision. Remove duplicates.",
+        ),
+        commit: t("返回的版本与指定版本不符。", "The returned revision differs from the requested one."),
+        rate: t(
+          "服务器暂时限制访问。可稍后再试或使用本地文件。",
+          "Rate limited. Retry later or use local files.",
+        ),
+        missing: t(
+          "无法公开读取。可能没有 meta/info.json，或需要权限。",
+          "No public header found. It may be missing or require permission.",
+        ),
+        load: t(
+          "未读到公开文件，请检查网络、仓库和版本。也可以用本地文件。",
+          "Could not read the public file. Check the network, ID and revision or use local files.",
+        ),
+      }[k] || t("无法比较，请检查文件并重试。", "Cannot compare. Verify the file and try again.")
+    );
+  }
+  function problem(text = "") {
+    $("problem").hidden = !text;
+    $("problem").textContent = text;
+  }
+  function announce(s) {
+    $("notice").textContent = s;
+  }
+  function clearReport() {
+    $("preview").close();
+    $("dump").replaceChildren();
+  }
+  function idName(i) {
+    const obj = list()[i];
+    if (mode === "demo")
+      return (
+        label(i) +
+        " · " +
+        [t("基准", "Base"), t("编码", "Encoding"), t("动作", "Action"), t("机位名", "Camera key")][i]
+      );
+    if (mode === "web") {
+      const same = list().some((o, k) => k !== i && o.label === obj.label);
+      return label(i) + " · " + obj.label + (same ? "@" + obj.commit.slice(0, 8) : "");
+    }
+    return label(i) + " · " + (obj.alias || t("文件 ", "File ") + (i + 1));
+  }
+  function updateLeft(i, j) {
+    if (i === j || !list()[i] || !list()[j]) return;
+    state[mode] = [i, j];
+    renderPair();
+    renderGroup();
+  }
+  function renderPair() {
+    if (list().length < 2) {
+      $("pair").hidden = true;
+      return;
+    }
+    $("pair").hidden = false;
+    const [i, j] = pair(),
+      a = list()[i].data,
+      b = list()[j].data;
+    for (const [idx, id] of [i, j].map((n, k) => [n, k ? "right" : "left"])) {
+      const select = $(id);
+      select.replaceChildren(...list().map((_, x) => new Option(idName(x), String(x))));
+      select.value = String(idx);
+    }
+    for (const x of options) x.setAttribute("aria-pressed", String(i === 0 && j === +x.dataset.variant));
+    const diff = H.changes(a, b);
+    const status = diff.match === null ? "old" : diff.match ? "ok" : "gap";
+    $("sign").textContent = status === "old" ? "?" : status === "ok" ? "✓" : "≠";
+    $("verdict").dataset.state = status;
+    const hints = [];
+    if (!a.supported || !b.supported) {
+      $("headline").textContent = t("版本不在检查范围内", "Version outside this check");
+      $("action").textContent = t(
+        "先核对版本。保留原件，在副本上检查迁移条件。没有判定这对能否合并。",
+        "Check the format first. Preserve originals and review migration on copies. This pair has no verdict.",
+      );
+      const l = el("a", t("官方迁移说明 ↗", "Porting guide ↗"));
+      l.href = "https://huggingface.co/docs/lerobot/en/porting_datasets_v3";
+      l.target = "_blank";
+      l.rel = "noreferrer noopener";
+      hints.push(l);
+    } else if (diff.match) {
+      const alert = a.issues.length + b.issues.length > 0;
+      if (alert) {
+        $("sign").textContent = "!";
+        $("verdict").dataset.state = "old";
+      }
+      $("headline").textContent = alert
+        ? t("可比字段一致，另有待核项", "Checked fields match. Review warnings.")
+        : t("通过这版的元数据检查", "Headers match this check");
+      $("action").textContent = diff.ignored
+        ? t(
+            "下方列出的差异已按规则忽略。仍要抽取实际轨迹，确认它们代表相同的操作。",
+            "The differences below are ignored by this check. Sample actual episodes and verify what the actions mean.",
+          )
+        : t(
+            "先各取一条轨迹验证内容和解码。相同标签可能指向不同机位、单位或动作。",
+            "Test decoding and one episode from each. The same label can refer to different views, units or actions.",
+          );
+    } else {
+      const kinds = Array.from(new Set(diff.differences.map((r) => r.kind)));
+      const focus = [
+        "robot",
+        "fps",
+        "axes",
+        "depth",
+        "camera",
+        "dtype",
+        "shape",
+        "names",
+        "key",
+        "rate",
+        "detail",
+      ].find((k) => kinds.includes(k));
+      $("headline").textContent = conclusion(focus);
+      $("action").textContent = nextStep(focus);
+      for (const k of kinds.filter((k) => k !== focus)) hints.push(el("p", nextStep(k)));
+    }
+    $("marks").replaceChildren();
+    const compare = (x, y) =>
+      x === undefined || y === undefined ? null : JSON.stringify(x) === JSON.stringify(y);
+    const mark = (title, x, y, match = compare(x, y)) => {
+      const chip = el("span", undefined, match === false ? "different" : "");
+      chip.append(
+        el("b", title),
+        document.createTextNode(
+          [x, y].some((v) => v === undefined)
+            ? " —"
+            : match
+              ? " " + string(x)
+              : " " + string(x) + " / " + string(y),
+        ),
+      );
+      $("marks").append(chip);
+    };
+    mark(t("格式", "Format"), a.version, b.version);
+    if (diff.match !== null) {
+      mark(t("机器人", "Robot"), a.robot ?? undefined, b.robot ?? undefined);
+      mark("FPS", a.fps, b.fps);
+      mark(t("动作形状", "Action"), a.raw.action?.shape, b.raw.action?.shape);
+    }
+    $("compare").replaceChildren();
+    if (diff.total) draw(deltaLabel(diff.total), diff.differences, diff.total, false);
+    if (diff.ignored)
+      draw(t("规则允许的差异", "Ignored by this check"), diff.exceptions, diff.ignored, true);
+    for (const index of [i, j]) {
+      for (const info of list()[index].data.issues)
+        hints.push(el("p", label(index) + " · " + issue(info)));
+    }
+    $("notes").replaceChildren(...hints);
+    $("notes").hidden = !hints.length;
+    announce(label(i) + " × " + label(j) + " · " + $("headline").textContent);
+  }
+  function conclusion(k) {
+    return (
+      {
+        robot: t("机器人类型不同", "Different robot types"),
+        fps: t("采样频率不同", "Different sampling rates"),
+        axes: t("动作或状态的轴标签不同", "Action or state labels differ"),
+        depth: t("深度信息不同", "Depth metadata differs"),
+        camera: t("相机字段名没有对齐", "Camera keys don’t line up"),
+        dtype: t("特征的数据类型不同", "Feature types differ"),
+        shape: t("特征的形状不同", "Feature shapes differ"),
+        names: t("特征轴标签不同", "Feature labels differ"),
+        key: t("特征集合不同", "Feature keys differ"),
+        rate: t("特征内部的帧率信息不同", "A feature’s frame rate differs"),
+      }[k] || t("元数据还有差异", "Metadata differs")
+    );
+  }
+  function nextStep(k) {
+    return (
+      {
+        robot: t(
+          "先核实硬件型号、控制方式和动作定义。不要只把类型名改成一样。",
+          "Check the hardware, control mode and action meanings. Renaming the robot is insufficient.",
+        ),
+        fps: t(
+          "先核对时间轴和动作采样方式。直接改 fps 会改变对时间的解释。",
+          "Review the time base and action sampling. Editing fps changes the interpretation of time.",
+        ),
+        axes: t(
+          "核对每个位置的关节含义、正方向和单位。只改名称不能重排实际数值。",
+          "Verify which joint, direction and unit each column represents. Renaming labels will not reorder values.",
+        ),
+        depth: t(
+          "先区分彩色图和深度图，再核实尺度、单位和缺失值约定。",
+          "Check color vs depth, scale, units and missing-value conventions.",
+        ),
+        camera: t(
+          "先对照同一动作的相机画面和标定。名字不同可能是不同视角，不能靠自动改名消除。",
+          "Compare the actual view and calibration for the same action first. A different name may mean a different viewpoint.",
+        ),
+        dtype: t(
+          "确认保存格式和解码方式。图片序列和视频即使长宽相同，也需要先统一表示。",
+          "Check representation and decoding. Stills and video can share dimensions yet require conversion.",
+        ),
+        shape: t(
+          "对照维度含义和预处理方式，核实裁剪、通道数和排列方向。",
+          "Inspect dimension semantics, cropping, channel counts and ordering.",
+        ),
+        names: t("逐项核实字段顺序和含义。", "Check field order and meaning."),
+        key: t(
+          "确认缺失字段是否为必需观测。不要凭空补零来通过检查。",
+          "Check whether a missing field is required. Avoid inventing placeholder observations.",
+        ),
+        rate: t(
+          "顶层 fps 不足以描述每个视频或特征的采样。",
+          "A top-level fps alone does not establish every feature’s sampling rate.",
+        ),
+      }[k] ||
+      t(
+        "逐项查看下方原始差异，再用计划采用的版本在副本上验证。",
+        "Check the differences below and test copies with the intended release.",
+      )
+    );
+  }
+  function string(x) {
+    if (x === undefined) return t("无", "Missing");
+    const v = typeof x === "string" ? x : JSON.stringify(x);
+    return (
+      v
+        .slice(0, 160)
+        .replace(
+          /[\x00-\x1f\x7f\u061c\u202a-\u202e\u2066-\u2069]/gu,
+          (c) => "[U+" + c.charCodeAt(0).toString(16) + "]",
+        ) + (v.length > 160 ? "…" : "")
+    );
+  }
+  const deltaLabel = (n) => t("未通过的字段 · " + n, "Differences · " + n);
+  function draw(title, records, total, light) {
+    const box = el("div", undefined, "deltas" + (light ? " note" : ""));
+    const table = el("table"),
+      head = el("thead"),
+      line = el("tr");
+    for (const s of [title, ...pair().map(idName)]) {
+      const h = el("th", s);
+      h.scope = "col";
+      line.append(h);
+    }
+    head.append(line);
+    table.append(head);
+    const body = el("tbody");
+    for (const d of records) {
+      const r = el("tr");
+      const title = d.path
+        .filter((_, i) => i !== 0 || d.path[0] !== "features")
+        .map((x) => (typeof x === "number" ? "[" + x + "]" : x))
+        .join(" / ");
+      const h = el("th", title);
+      h.scope = "row";
+      r.append(h);
+      for (const v of [d.left, d.right]) {
+        let shown = string(v);
+        if (d.path.length === 2 && (d.kind === "camera" || d.kind === "key") && v === "present")
+          shown = t("有", "Present");
+        if (d.kind === "normal") shown = t("规则已统一", "Normalized");
+        const cell = el("td", shown);
+        if (v === undefined) cell.className = "absent";
+        r.append(cell);
+      }
+      body.append(r);
+    }
+    table.append(body);
+    box.append(table);
+    if (total > records.length)
+      box.append(el("p", t("此处只显示前 128 项。", "Showing the first 128 differences.")));
+    $("compare").append(box);
+  }
+
+  function renderGroup() {
+    const arr = list(),
+      g = H.groups(data());
+    $("summary").textContent = t(
+      "共 " + arr.length + " 份 · " + g.pairs + " / " + g.total + " 对元数据相符",
+      arr.length + " inputs · " + g.pairs + " / " + g.total + " checked pairs match",
+    );
+    if (g.unsupported.length)
+      $("summary").textContent += t(
+        " · " + g.unsupported.length + " 份版本待核",
+        " · " + g.unsupported.length + " outside version",
+      );
+    const root = $("groups");
+    root.replaceChildren();
+    root.hidden = arr.length < 2;
+    for (const cluster of g.clusters) {
+      const n = cluster.length;
+      const flagged = cluster.some((i) => arr[i].data.issues.length);
+      const mark = pack(cluster, "pack" + (n > 1 && !flagged ? " joint" : ""));
+      const names = cluster.map((i) => label(i)).join(" + ");
+      const cap = el(
+        "span",
+        flagged ? t("待核", "Review") : n === 1 ? t("单列", "Alone") : t("同组", "Group"),
+      );
+      mark.append(el("b", names), " ", cap, el("span", " " + mark.title, "sr"));
+      root.append(mark);
+    }
+    for (const id of g.unsupported) {
+      const mark = pack([id], "pack");
+      mark.append(label(id) + " · " + string(arr[id].data.version), el("span", " " + mark.title, "sr"));
+      root.append(mark);
+    }
+    function pack(members, style) {
+      const [a, b] =
+        members.length > 1 ? members : [members[0] === pair()[0] ? pair()[1] : pair()[0], members[0]];
+      const choice = label(a) + " × " + label(b);
+      const node = button(
+        "",
+        () => {
+          updateLeft(a, b);
+          $("verdict").focus({ preventScroll: true });
+          $("pair").scrollIntoView({ block: "nearest" });
+        },
+        style,
+      );
+      node.title = t("查看 ", "Inspect ") + choice;
+
+      return node;
+    }
+    $("report").disabled = arr.length < 2;
+  }
+  function listing() {
+    const roster = $("roster");
+    roster.replaceChildren();
+    roster.hidden = !isListOpen;
+    $("showList").textContent = isListOpen
+      ? t("收起清单", "Collapse list")
+      : t("文件清单", "List inputs");
+    $("showList").setAttribute("aria-expanded", String(isListOpen));
+    for (const [i, obj] of list().entries()) {
+      const card = el("div", undefined, "member");
+      const desc = el("div");
+      const meta = obj.data;
+      desc.append(el("b", idName(i)));
+      const values = [string(meta.version)];
+      if (meta.supported)
+        values.push(
+          string(meta.robot || "?"),
+          meta.fps + " fps",
+          meta.episodes === null ? "" : number(meta.episodes) + t(" 条轨迹", " episodes"),
+        );
+      if (obj.commit) values.push(obj.commit);
+      desc.append(el("p", values.filter(Boolean).join(" · ")));
+      if (meta.issues.length) desc.append(el("p", meta.issues.map(issue).join(" · "), "attention"));
+      card.append(desc);
+      if (mode === "local") {
+        const input = el("input");
+        input.type = "text";
+        input.placeholder = t("本机代号", "Local alias");
+        input.autocomplete = "off";
+        input.autocapitalize = "off";
+        input.spellcheck = false;
+        input.maxLength = 32;
+        input.setAttribute("aria-label", label(i) + t(" 的本机代号", " local alias"));
+        input.value = obj.alias || "";
+        input.oninput = () => {
+          obj.alias = input.value.trim();
+          desc.firstChild.textContent = idName(i);
+          renderPair();
+        };
+        card.append(input);
+      }
+      if (mode !== "demo") {
+        const remove = button(
+          t("移除 ", "Remove ") + label(i),
+          () => {
+            list().splice(i, 1);
+            state[mode] = [0, 1];
+            clearReport();
+            render();
+          },
+          "link",
+        );
+        card.append(remove);
+      }
+      roster.append(card);
+    }
+  }
+  function refreshErase() {
+    $("erase").hidden =
+      active || !(inputs.some((k) => sets[k].length) || $("json").value || $("repos").value);
+    $("outdated").hidden = mode !== "web" || active || !sets.web.length || lastRead === $("repos").value;
+  }
+  function render() {
+    for (const b of modeBar) {
+      const on = b.dataset.mode === mode;
+      b.setAttribute("aria-pressed", String(on));
+      $(b.dataset.mode).hidden = !on;
+    }
+    const n = list().length;
+    $("results").hidden = !n;
+    refreshErase();
+    $("empty").hidden = !!n;
+    $("empty").textContent =
+      mode === "web"
+        ? t(
+            "可先填入三份公开样例。点击读取才会联网。",
+            "Try the three public IDs. Only the read button contacts the Hub.",
+          )
+        : t("先加两份文件。不会读取整个文件夹。", "Add two files to begin. Folders are never scanned.");
+    $("results").hidden = !n;
+    $("pending").hidden = !active;
+    $("problem").hidden = !$("problem").textContent;
+    $("pair").hidden = n < 2;
+    $("report").disabled = n < 2;
+    for (const id of [
+      "marks",
+      "compare",
+      "notes",
+      "roster",
+      "groups",
+      "summary",
+      "action",
+      "headline",
+      "left",
+      "right",
+    ])
+      $(id).replaceChildren();
+    if (n) {
+      listing();
+      renderGroup();
+      renderPair();
+      if (n === 1) {
+        $("summary").textContent = t(
+          "已读 1 份。再添加一份就能比较。",
+          "One file ready. Add another to compare.",
+        );
+      }
+    }
+  }
+  function halt() {
+    serial++;
+    if (active) active.abort();
+    active = null;
+    $("pending").hidden = true;
+    for (const id of ["go", "add", "choose", "fill", "repos", "json"]) $(id).disabled = false;
+  }
+  function activate(name) {
+    halt();
+    clearReport();
+    problem();
+    announce("");
+    mode = name;
+    isListOpen = name !== "demo";
+    render();
+  }
+  function initialize() {
+    halt();
+    clearReport();
+    problem();
+    announce("");
+    const token = serial;
+    active = new AbortController();
+    for (const id of ["go", "add", "choose", "fill", "repos", "json"]) $(id).disabled = true;
+    refreshErase();
+    $("pending").hidden = false;
+    $("results").hidden = true;
+    $("empty").hidden = true;
+    return token;
+  }
+  function done(token, fresh, replace = false) {
+    if (token !== serial) return;
+    halt();
+    if (replace) {
+      sets[mode] = fresh;
+      lastRead = $("repos").value;
+    } else sets[mode].push(...fresh);
+    isListOpen = list().length <= 4;
+    state[mode] = [0, 1];
+    render();
+    if (list().length < 2) announce($("summary").textContent);
+  }
+  function failed(token, key, index) {
+    if (token !== serial) return;
+    halt();
+    problem(
+      t("本批第 " + (index + 1) + " 份读取失败。", "Could not load input " + (index + 1) + ". ") +
+        errorText(key) +
+        (list().length
+          ? t(" 保留先前结果，未添加本批。", " Previous results retained. This batch was not added.")
+          : ""),
+    );
+    render();
+  }
+  async function local(files) {
+    if (!files.length) return;
+    if (mode !== "local") activate("local");
+    if (list().length + files.length > H.LIMIT) {
+      problem(errorText("limit"));
+      return;
+    }
+    const token = initialize(),
+      fresh = [];
+    try {
+      for (const f of files) {
+        if (token !== serial) return;
+        $("progress").textContent =
+          t("本机读取中 ", "Reading locally ") + (fresh.length + 1) + " / " + files.length;
+        if (f.size > H.MAX) {
+          failed(token, "size", fresh.length);
+          return;
+        }
+        const raw = await f.arrayBuffer();
+        if (token !== serial) return;
+        const doc = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(raw);
+        if (raw.byteLength !== f.size) throw Error();
+        const result = H.candidate(doc);
+        fresh.push({ data: result });
+      }
+      if (token === serial) $("json").value = "";
+      done(token, fresh);
+    } catch (e) {
+      failed(token, e?.code, fresh.length);
+    }
+  }
+  function fromHub(){}
+// End online loader.
+  for (const b of modeBar) b.onclick = () => activate(b.dataset.mode);
+  for (const b of options) b.onclick = () => updateLeft(0, Number(b.dataset.variant));
+  for (const [index, id] of ["left", "right"].entries())
+    $(id).onchange = () => {
+      const pair0 = pair().slice(),
+        v = Number($(id).value);
+      if (pair0[1 - index] === v) pair0.reverse();
+      else pair0[index] = v;
+      updateLeft(...pair0);
+    };
+  $("swap").onclick = () => updateLeft(pair()[1], pair()[0]);
+  $("locale").onclick = () => {
+    zh = !zh;
+    halt();
+    problem();
+    clearReport();
+    language();
+  };
+  $("showList").onclick = () => {
+    isListOpen = !isListOpen;
+    listing();
+  };
+  $("choose").onclick = () => $("files").click();
+  $("files").onchange = () => {
+    const files = [...$("files").files];
+    $("files").value = "";
+    local(files);
+  };
+  $("add").onclick = () => local([new Blob([$("json").value])]);
+  $("go").onclick = fromHub;
+  $("fill").onclick = () => {
+    $("repos").value = exampleRepo;
+    refreshErase();
+    problem();
+    $("repos").focus();
+  };
+  for (const field of ["json", "repos"]) $(field).oninput = refreshErase;
+  $("stop").onclick = () => {
+    halt();
+    render();
+    announce(t("已停止。", "Stopped."));
+  };
+  function clearInputs() {
+    halt();
+    clearReport();
+    for (const k of inputs) sets[k] = [];
+    for (const u of urls) URL.revokeObjectURL(u);
+    urls.clear();
+    lastRead = "";
+    $("json").value = $("files").value = $("repos").value = "";
+    problem();
+    announce("");
+  }
+  $("clear").onclick = () => {
+    clearInputs();
+    render();
+  };
+  for (const type of ["dragover", "dragenter", "drop"]) {
+    document.addEventListener(type, (e) => {
+      e.preventDefault();
+      if (active || $("preview").open) return;
+      if (type === "drop") {
+        $("drop").classList.remove("over");
+        const files = [...(e.dataTransfer?.files || [])];
+        if (files.length) local(files);
+      } else if (mode === "local") $("drop").classList.add("over");
+    });
+  }
+  document.addEventListener("dragleave", (e) => {
+    if (!e.relatedTarget) $("drop").classList.remove("over");
+  });
+  $("report").onclick = () => {
+    const doc = H.publicSummary(data());
+    doc.inputOrder = list().map((_, i) => label(i));
+    doc.synthetic = mode === "demo";
+    $("dump").textContent = JSON.stringify(doc, null, 2) + "\n";
+    $("preview").showModal();
+  };
+  $("close").onclick = clearReport;
+  $("preview").addEventListener("close", () => {
+    $("dump").textContent = "";
+  });
+  $("save").onclick = () => {
+    if (!$("preview").open || !$("dump").textContent) return;
+    const a = el("a"),
+      u = URL.createObjectURL(new Blob([$("dump").textContent], { type: "application/json" }));
+    urls.add(u);
+    a.href = u;
+    a.download = mode === "demo" ? "example-metadata.json" : "metadata-check.json";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => {
+      URL.revokeObjectURL(u);
+      urls.delete(u);
+    }, 12000);
+  };
+  window.addEventListener("pagehide", () => {
+    clearInputs();
+    activate("demo");
+  });
+  language();
+  // Only named sample views are recognized. A fragment can never trigger a request.
+  if (location.hash === "#axes") updateLeft(0, 2);
+  if (location.hash === "#encoder") updateLeft(0, 1);
+  if (location.hash === "#local") activate("local");
+  if (WEB && location.hash === "#public") {
+    activate("web");
+    $("repos").value = exampleRepo;
+    refreshErase();
+  }
+})();
+</script>
+</body>
+</html>

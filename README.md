@@ -4,6 +4,8 @@
 
 [Play for 15 seconds](https://tryu-ai.github.io/robot-data-planner/#en) · [Plan an order](https://tryu-ai.github.io/robot-data-planner/#plan-en) · [See the study](https://tryu-ai.github.io/robot-data-planner/#study-en) · [Trial Ledger](https://tryu-ai.github.io/robot-data-planner/terms/index.html#en) · [中文](README.zh.md)
 
+**Working with LeRobot v3.0?** [Compare headers before pulling videos](https://tryu-ai.github.io/robot-data-planner/merge/). Group up to 24 local files or check public repos on request. See the [offline tool and CLI](merge/README.md) and a [replay of 3,936 metadata comparisons](merge/study/README.md).
+
 **Paid by the accepted hour?** Compare two rules on the same recordings. Check costs and the cash gap before the first receipt in the [offline ledger](terms/README.md). Explore how the choice of rule changes eligibility across [50,592 public judgments](terms/STUDY.md).
 
 ![Eighty individually eligible clips and two share caps](preview.png)

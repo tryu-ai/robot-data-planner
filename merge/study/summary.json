@@ -1,0 +1,291 @@
+{
+  "version": "aa0428e97b1cb2e31e4a5215d93f6972fab59cee",
+  "unique": 224,
+  "retrieved": 221,
+  "bytes": 810762,
+  "versions": {
+    "v3.0": 152,
+    "v2.1": 60,
+    "v2.0": 9
+  },
+  "groups": {
+    "official": {
+      "selected": 60,
+      "read": 59,
+      "publishers": 1,
+      "v3": 59,
+      "main": {
+        "files": 58,
+        "all": 1653,
+        "robot": 470,
+        "fps": 311,
+        "shape": 285,
+        "labels": 283,
+        "keys": 90,
+        "match": 59,
+        "labelsMatch": 59,
+        "rawWouldReject": 0,
+        "cameraKeys": 168
+      },
+      "known": {
+        "files": 37,
+        "all": 666,
+        "robot": 260,
+        "fps": 260,
+        "shape": 260,
+        "labels": 258,
+        "keys": 70,
+        "match": 50,
+        "labelsMatch": 50,
+        "rawWouldReject": 0,
+        "cameraKeys": 166
+      },
+      "byType": {
+        "aloha": {
+          "files": 23,
+          "all": 253,
+          "robot": 253,
+          "fps": 253,
+          "shape": 253,
+          "labels": 253,
+          "keys": 65,
+          "match": 46,
+          "labelsMatch": 46,
+          "rawWouldReject": 0,
+          "cameraKeys": 164
+        },
+        "panda": {
+          "files": 3,
+          "all": 3,
+          "robot": 3,
+          "fps": 3,
+          "shape": 3,
+          "labels": 1,
+          "keys": 1,
+          "match": 0,
+          "labelsMatch": 0,
+          "rawWouldReject": 0,
+          "cameraKeys": 2
+        },
+        "so100": {
+          "files": 3,
+          "all": 3,
+          "robot": 3,
+          "fps": 3,
+          "shape": 3,
+          "labels": 3,
+          "keys": 3,
+          "match": 3,
+          "labelsMatch": 3,
+          "rawWouldReject": 0,
+          "cameraKeys": 0
+        },
+        "unknown": {
+          "files": 21,
+          "all": 210,
+          "robot": 210,
+          "fps": 51,
+          "shape": 25,
+          "labels": 25,
+          "keys": 20,
+          "match": 9,
+          "labelsMatch": 9,
+          "rawWouldReject": 0,
+          "cameraKeys": 2
+        },
+        "yam_bimanual": {
+          "files": 2,
+          "all": 1,
+          "robot": 1,
+          "fps": 1,
+          "shape": 1,
+          "labels": 1,
+          "keys": 1,
+          "match": 1,
+          "labelsMatch": 1,
+          "rawWouldReject": 0,
+          "cameraKeys": 0
+        }
+      }
+    },
+    "community": {
+      "selected": 46,
+      "read": 46,
+      "publishers": 33,
+      "v3": 36,
+      "main": {
+        "files": 36,
+        "all": 630,
+        "robot": 210,
+        "fps": 139,
+        "shape": 137,
+        "labels": 137,
+        "keys": 25,
+        "match": 18,
+        "labelsMatch": 18,
+        "rawWouldReject": 3,
+        "cameraKeys": 107
+      },
+      "known": {
+        "files": 36,
+        "all": 630,
+        "robot": 210,
+        "fps": 139,
+        "shape": 137,
+        "labels": 137,
+        "keys": 25,
+        "match": 18,
+        "labelsMatch": 18,
+        "rawWouldReject": 3,
+        "cameraKeys": 107
+      },
+      "byType": {
+        "so-101": {
+          "files": 5,
+          "all": 10,
+          "robot": 10,
+          "fps": 4,
+          "shape": 2,
+          "labels": 2,
+          "keys": 1,
+          "match": 1,
+          "labelsMatch": 1,
+          "rawWouldReject": 0,
+          "cameraKeys": 1
+        },
+        "so100_follower": {
+          "files": 2,
+          "all": 1,
+          "robot": 1,
+          "fps": 1,
+          "shape": 1,
+          "labels": 1,
+          "keys": 1,
+          "match": 1,
+          "labelsMatch": 1,
+          "rawWouldReject": 0,
+          "cameraKeys": 0
+        },
+        "so101_follower": {
+          "files": 8,
+          "all": 28,
+          "robot": 28,
+          "fps": 28,
+          "shape": 28,
+          "labels": 28,
+          "keys": 10,
+          "match": 10,
+          "labelsMatch": 10,
+          "rawWouldReject": 0,
+          "cameraKeys": 13
+        },
+        "so_follower": {
+          "files": 19,
+          "all": 171,
+          "robot": 171,
+          "fps": 106,
+          "shape": 106,
+          "labels": 106,
+          "keys": 13,
+          "match": 6,
+          "labelsMatch": 6,
+          "rawWouldReject": 3,
+          "cameraKeys": 93
+        }
+      }
+    },
+    "holdout": {
+      "selected": 60,
+      "read": 59,
+      "publishers": 60,
+      "v3": 1,
+      "main": {
+        "files": 1,
+        "all": 0,
+        "robot": 0,
+        "fps": 0,
+        "shape": 0,
+        "labels": 0,
+        "keys": 0,
+        "match": 0,
+        "labelsMatch": 0,
+        "rawWouldReject": 0,
+        "cameraKeys": 0
+      },
+      "known": {
+        "files": 1,
+        "all": 0,
+        "robot": 0,
+        "fps": 0,
+        "shape": 0,
+        "labels": 0,
+        "keys": 0,
+        "match": 0,
+        "labelsMatch": 0,
+        "rawWouldReject": 0,
+        "cameraKeys": 0
+      },
+      "byType": {}
+    },
+    "latest": {
+      "selected": 60,
+      "read": 59,
+      "publishers": 60,
+      "v3": 58,
+      "main": {
+        "files": 58,
+        "all": 1653,
+        "robot": 1235,
+        "fps": 1042,
+        "shape": 1042,
+        "labels": 1042,
+        "keys": 150,
+        "match": 135,
+        "labelsMatch": 135,
+        "rawWouldReject": 38,
+        "cameraKeys": 892
+      },
+      "known": {
+        "files": 58,
+        "all": 1653,
+        "robot": 1235,
+        "fps": 1042,
+        "shape": 1042,
+        "labels": 1042,
+        "keys": 150,
+        "match": 135,
+        "labelsMatch": 135,
+        "rawWouldReject": 38,
+        "cameraKeys": 892
+      },
+      "byType": {
+        "so101_follower": {
+          "files": 5,
+          "all": 10,
+          "robot": 10,
+          "fps": 6,
+          "shape": 6,
+          "labels": 6,
+          "keys": 1,
+          "match": 0,
+          "labelsMatch": 0,
+          "rawWouldReject": 0,
+          "cameraKeys": 5
+        },
+        "so_follower": {
+          "files": 50,
+          "all": 1225,
+          "robot": 1225,
+          "fps": 1036,
+          "shape": 1036,
+          "labels": 1036,
+          "keys": 149,
+          "match": 135,
+          "labelsMatch": 135,
+          "rawWouldReject": 38,
+          "cameraKeys": 887
+        }
+      }
+    }
+  }
+}

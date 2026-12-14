@@ -1,0 +1,13 @@
+Can these LeRobot datasets merge? · Robot Data Planner
+Original software, examples and analysis by tryu-ai, 2026.
+Licensed under the Apache License, Version 2.0. Developed with AI assistance.
+
+Independent of Hugging Face, LeRobot and dataset authors. Names identify
+the tools and public sources being checked. The comparator models selected
+behavior at LeRobot aa0428e97b1cb2e31e4a5215d93f6972fab59cee.
+https://github.com/huggingface/lerobot/tree/aa0428e97b1cb2e31e4a5215d93f6972fab59cee
+
+See study/README.md and study/sources.json for public source identifiers,
+versions, checksums, scope and limitations. The study distributes analysis
+and references only. Original datasets, metadata files, upstream code and
+third-party marks are not included and remain subject to their own terms.

@@ -4,6 +4,8 @@
 
 [先玩 15 秒](https://tryu-ai.github.io/robot-data-planner/#zh) · [直接配单](https://tryu-ai.github.io/robot-data-planner/#plan-zh) · [看公开库存](https://tryu-ai.github.io/robot-data-planner/#study-zh) · [试采账本](https://tryu-ai.github.io/robot-data-planner/terms/index.html#zh) · [English](README.md)
 
+**准备合并多批 LeRobot v3.0 数据？** [下载视频前先比一比](https://tryu-ai.github.io/robot-data-planner/merge/zh/)。最多比较 24 份本地文件，也能按需读取公开仓库。[离线版和命令行](merge/README.zh.md) · [复核 3,936 次元数据比较](merge/study/README.md)。
+
 假设有 80 条分别过检的轨迹，每个场地、每个采集员都不能超过交付量的 40%。两条限制分开算都能交 66 条。[这张库存表](tiny.csv)同时满足两条限制时，**一条都交不了**。因为所有记录都来自场地 S3 或采集员 C1，两者的总额度最多只有 80%。挑对组合补采 10 条，就能交满 50 条。
 
 在发报价前，可以分三步算。
