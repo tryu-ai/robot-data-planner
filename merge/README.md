@@ -2,6 +2,8 @@
 
 [Try a camera mismatch](https://tryu-ai.github.io/robot-data-planner/merge/) · [Try three public IDs](https://tryu-ai.github.io/robot-data-planner/merge/#public) · [Save offline HTML](https://tryu-ai.github.io/robot-data-planner/merge/offline.html) · [中文](README.zh.md)
 
+**Received a LeRobot v3.0 folder?** [Check frame counts and file boundaries locally](https://tryu-ai.github.io/robot-data-planner/receipt/). See why a delivery can have three totals. Locate the rows and save a review note without raw records. [Offline page and CLI](../receipt/README.md) · [145 complete snapshots and 13 more](../receipt/study/README.md)
+
 Two recordings can describe the same robot, frame rate and six-dimensional action while disagreeing about which joint is in column three. Before pulling videos, compare only their `meta/info.json` files. Find groups that match one LeRobot metadata check, then inspect the differences.
 
 **Only one file?** [Search 128 public headers offline](https://tryu-ai.github.io/robot-data-planner/merge/#find). A limited SO-101 experiment. Try a real dataset in one click or use your own header. No account or upload.

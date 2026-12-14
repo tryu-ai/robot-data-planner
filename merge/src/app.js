@@ -63,6 +63,7 @@
     $("locale").lang = t("en", "zh-Hans");
     document.title =
       t("这些 LeRobot 数据能合并吗？", "Can these LeRobot datasets merge?") + " · Robot Data Planner";
+    $("receipt").href = "https://tryu-ai.github.io/robot-data-planner/receipt/" + t("zh/", "");
     $("next").href = "https://tryu-ai.github.io/robot-data-planner/#" + t("zh", "en");
     $("webMode").hidden = !WEB;
     $("download").hidden = !WEB;

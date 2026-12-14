@@ -1,0 +1,223 @@
+{
+  "index": {
+    "byFile": {
+      "frameData": {
+        "complete": 145,
+        "fileReferences": 2046,
+        "reference": {
+          "pairs": 1,
+          "sameMultiset": 1,
+          "matchingFiles": 1,
+          "matchingBytes": 369943,
+          "equalHeaders": 1
+        },
+        "cross": {
+          "pairs": 1,
+          "sameMultiset": 1,
+          "matchingFiles": 100,
+          "matchingBytes": 2346190,
+          "equalHeaders": 1
+        },
+        "query": {
+          "pairs": 0,
+          "sameMultiset": 0,
+          "matchingFiles": 0,
+          "matchingBytes": 0,
+          "equalHeaders": 0
+        }
+      },
+      "videos": {
+        "complete": 144,
+        "fileReferences": 5027,
+        "reference": {
+          "pairs": 1,
+          "sameMultiset": 1,
+          "matchingFiles": 2,
+          "matchingBytes": 85666122,
+          "equalHeaders": 1
+        },
+        "cross": {
+          "pairs": 1,
+          "sameMultiset": 1,
+          "matchingFiles": 200,
+          "matchingBytes": 334532493,
+          "equalHeaders": 1
+        },
+        "query": {
+          "pairs": 0,
+          "sameMultiset": 0,
+          "matchingFiles": 0,
+          "matchingBytes": 0,
+          "equalHeaders": 0
+        }
+      }
+    },
+    "reference": {
+      "complete": 82,
+      "aligned": 78,
+      "countConflict": 2,
+      "pointerOnly": 2,
+      "otherReview": 0,
+      "boundary": 2,
+      "parts": 732,
+      "rows": 10002,
+      "declaredEpisodes": 9928,
+      "declaredFrames": 4565397,
+      "lengthSum": 4600553,
+      "repeatedIDs": 27,
+      "conflictingIDs": 27,
+      "reusedPositions": 21166,
+      "missingPositions": 0,
+      "outsidePositions": 13990,
+      "wrongPartPointers": 21,
+      "absentPartPointers": 0
+    },
+    "query": {
+      "complete": 63,
+      "aligned": 59,
+      "countConflict": 2,
+      "pointerOnly": 2,
+      "otherReview": 0,
+      "boundary": 2,
+      "parts": 859,
+      "rows": 9406,
+      "declaredEpisodes": 8955,
+      "declaredFrames": 4757774,
+      "lengthSum": 5090031,
+      "repeatedIDs": 444,
+      "conflictingIDs": 407,
+      "reusedPositions": 317560,
+      "missingPositions": 0,
+      "outsidePositions": 14697,
+      "wrongPartPointers": 193,
+      "absentPartPointers": 0
+    },
+    "later": {
+      "complete": 13,
+      "aligned": 13,
+      "countConflict": 0,
+      "pointerOnly": 0,
+      "otherReview": 0,
+      "boundary": 0,
+      "parts": 28,
+      "rows": 789,
+      "declaredEpisodes": 789,
+      "declaredFrames": 314395,
+      "lengthSum": 314395,
+      "repeatedIDs": 0,
+      "conflictingIDs": 0,
+      "reusedPositions": 0,
+      "missingPositions": 0,
+      "outsidePositions": 0,
+      "wrongPartPointers": 0,
+      "absentPartPointers": 0
+    }
+  },
+  "sequences": {
+    "controls": {
+      "orderCollision": true,
+      "partialTreatedAsComplete": false,
+      "multisetIntersection": 2
+    },
+    "separateExample": {
+      "header": 7022,
+      "indexRows": 15,
+      "ids": 10,
+      "literal": 10607,
+      "first": 7022,
+      "last": 7218,
+      "positions": 7022,
+      "overlap": 3585,
+      "different": 3585
+    },
+    "eligible": 141,
+    "episodes": 18303,
+    "countExclusions": 4,
+    "length": {
+      "sources": 141,
+      "reference": {
+        "pairs": 1311,
+        "episodes": 16258
+      },
+      "cross": {
+        "pairs": 1895,
+        "episodes": 25075
+      },
+      "query": {
+        "pairs": 675,
+        "episodes": 7694
+      }
+    },
+    "mean": {
+      "sources": 141,
+      "reference": {
+        "pairs": 1,
+        "episodes": 50
+      },
+      "cross": {
+        "pairs": 1,
+        "episodes": 100
+      },
+      "query": {
+        "pairs": 0,
+        "episodes": 0
+      }
+    },
+    "extrema": {
+      "sources": 141,
+      "reference": {
+        "pairs": 1,
+        "episodes": 50
+      },
+      "cross": {
+        "pairs": 1,
+        "episodes": 100
+      },
+      "query": {
+        "pairs": 0,
+        "episodes": 0
+      }
+    },
+    "alsoState": {
+      "sources": 140,
+      "reference": {
+        "pairs": 1,
+        "episodes": 50
+      },
+      "cross": {
+        "pairs": 1,
+        "episodes": 100
+      },
+      "query": {
+        "pairs": 0,
+        "episodes": 0
+      }
+    },
+    "ordered": {
+      "reference": {
+        "pairs": 1,
+        "matched": 50,
+        "actions": 50,
+        "actionsAndState": 50,
+        "frames": 11939,
+        "sameAxesAndRate": 1
+      },
+      "cross": {
+        "pairs": 1,
+        "matched": 100,
+        "actions": 100,
+        "actionsAndState": 100,
+        "frames": 38687,
+        "sameAxesAndRate": 1
+      },
+      "query": {
+        "pairs": 0,
+        "matched": 0,
+        "actions": 0,
+        "actionsAndState": 0,
+        "frames": 0,
+        "sameAxesAndRate": 0
+      }
+    }
+  }
+}

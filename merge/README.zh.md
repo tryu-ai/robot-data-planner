@@ -2,6 +2,8 @@
 
 [试试相机改名](https://tryu-ai.github.io/robot-data-planner/merge/zh/) · [比较三份公开数据](https://tryu-ai.github.io/robot-data-planner/merge/zh/#public) · [保存离线网页](https://tryu-ai.github.io/robot-data-planner/merge/zh/offline.html) · [English](README.md)
 
+**拿到 LeRobot v3.0 目录了？** [在本机核对帧数和分片](https://tryu-ai.github.io/robot-data-planner/receipt/zh/)。一批数据可能有 3 个不同的总数。定位冲突行，保存不含原始记录的复核说明。[离线网页与命令行](../receipt/README.zh.md) · [145 份完整快照和后续 13 份](../receipt/study/README.md)
+
 两批数据都写着同一型号、30 帧、6 维动作，第三列却可能指向不同的关节。下载视频前，先比较各自的 `meta/info.json`，按元数据检查结果分组，再看每一对差在哪里。
 
 **手上只有一份？** [用一个表头离线找公开候选](https://tryu-ai.github.io/robot-data-planner/merge/zh/#find)。内置 128 份公开记录，偏向 SO-101。无需登录或上传。

@@ -73,7 +73,7 @@ function render() {
   $("#locale").innerHTML =
     `<a lang="${lang("en", "zh")}" href="#${section ? section + "-" : ""}${lang("en", "zh")}">${lang("EN", "中文")}</a><a class="repo" href="${source}" rel="noreferrer">GitHub ↗</a>`;
   $("#footer").innerHTML =
-    `<div><b>Can It Ship?</b> &nbsp; · &nbsp; ${lang("机器人数据交付实验", "An experiment in robot data delivery")}</div><div><a href="https://tryu-ai.github.io/robot-data-planner/merge/${lang("zh/", "")}">${lang("合并前检查","Merge check")} ↗</a> &nbsp; <a href="https://tryu-ai.github.io/robot-data-planner/terms/index.html${slug("")}">${lang("试采账本", "Trial Ledger")} ↗</a> &nbsp; <a href="${source}/blob/main/STUDY.md">${lang("方法与边界", "Methods")}</a> &nbsp; <a href="${source}">GitHub ↗</a></div>`;
+    `<div><b>Can It Ship?</b> &nbsp; · &nbsp; ${lang("机器人数据交付实验", "An experiment in robot data delivery")}</div><div><a href="https://tryu-ai.github.io/robot-data-planner/receipt/${lang("zh/", "")}" rel="noreferrer">${lang("核对帧数", "Frame counts")} ↗</a> &nbsp; <a href="https://tryu-ai.github.io/robot-data-planner/merge/${lang("zh/", "")}">${lang("合并前检查","Merge check")} ↗</a> &nbsp; <a href="https://tryu-ai.github.io/robot-data-planner/terms/index.html${slug("")}">${lang("试采账本", "Trial Ledger")} ↗</a> &nbsp; <a href="${source}/blob/main/STUDY.md">${lang("方法与边界", "Methods")}</a> &nbsp; <a href="${source}">GitHub ↗</a></div>`;
   if (section === "study") study();
   else if (section === "plan") planner();
   else puzzle();
@@ -95,7 +95,8 @@ function puzzle() {
  <div class="pane"><div class="axis">${lang("采集员", "COLLECTOR")} &nbsp; →</div>
  <div id="tiles"></div><div id="guide"></div></div>
  <div id="boardbot"></div></div></div>
- <aside class="under"><div><b>${lang("换成真实库存呢？", "Now try real inventory.")}</b><p>${lang("用 71,907 条公开机器人轨迹，算一笔假设订单。", "Test an illustrative order on 71,907 public robot episodes.")}</p></div><div class="actions">${link("study", lang("看结果", "Study"), "light")}${link("plan", lang("算自己的", "Bring CSV"))}</div></aside>`;
+ <aside class="under" aria-labelledby="inventoryStart"><div><b id="inventoryStart">${lang("换成真实库存呢？", "Now try real inventory.")}</b><p>${lang("用 71,907 条公开机器人轨迹，算一笔假设订单。", "Test an illustrative order on 71,907 public robot episodes.")}</p></div><div class="actions">${link("study", lang("看结果", "Study"), "light")}${link("plan", lang("算自己的", "Bring CSV"))}</div></aside>
+ <aside class="under" aria-labelledby="receiptStart"><div><b id="receiptStart">${lang("收到一批 LeRobot 数据？", "Working with LeRobot v3.0?")}</b><p>${lang("下载前先比表头。交接时，看看同一批索引为什么会有三种总数。", "Compare headers before downloading. Reconcile conflicting counts at handoff.")}</p></div><div class="actions"><a class="btn light" href="https://tryu-ai.github.io/robot-data-planner/merge/${lang("zh/", "")}#find" rel="noreferrer">${lang("找可比数据", "Find candidates")} ↗</a><a class="btn" href="https://tryu-ai.github.io/robot-data-planner/receipt/${lang("zh/", "")}" rel="noreferrer">${lang("核对帧数", "Check counts")} ↗</a></div></aside>`;
   const set = (value) => {
     guess = value;
     pick = null;

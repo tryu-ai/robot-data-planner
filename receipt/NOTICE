@@ -1,0 +1,17 @@
+Do the frame counts add up? · Robot Data Planner
+Original software, invented cases and analysis by tryu-ai, 2026.
+Licensed under the Apache License, Version 2.0. Developed with AI assistance.
+
+Independent of the LeRobot project, Hugging Face and dataset authors.
+The checker reuses this repository's header reader (see ../merge/NOTICE).
+Methods, sources, versions and limitations are in study/README.md. No
+source datasets, videos, task text or original episode indexes are bundled.
+Source material remains subject to its own terms.
+
+The reader in vendor/columns.js and both HTML files includes code from
+hyparquet 1.35.1 (https://github.com/hyparam/hyparquet), MIT, including
+the Snappy decompressor derived from https://github.com/zhipeng-jia/snappyjs
+Copyright (c) 2016 Zhipeng Jia, MIT. See vendor/HYPARQUET-MIT.txt.
+It also includes fzstd 0.1.1 (https://github.com/101arrowz/fzstd),
+Copyright (c) 2020 Arjun Barrett, MIT. See vendor/FZSTD-MIT.txt.
+The notices and license texts are included in the standalone pages.

@@ -4,6 +4,8 @@
 
 [Play for 15 seconds](https://tryu-ai.github.io/robot-data-planner/#en) · [Plan an order](https://tryu-ai.github.io/robot-data-planner/#plan-en) · [See the study](https://tryu-ai.github.io/robot-data-planner/#study-en) · [Trial Ledger](https://tryu-ai.github.io/robot-data-planner/terms/index.html#en) · [中文](README.zh.md)
 
+**Received a LeRobot v3.0 folder?** [Check frame counts and file boundaries locally](https://tryu-ai.github.io/robot-data-planner/receipt/). See why a delivery can have three totals. Locate the rows and save a review note without raw records. [Offline page and CLI](receipt/README.md) · [145 complete snapshots and 13 more](receipt/study/README.md)
+
 **Have just one SO-101 dataset?** [Find public candidates from one header, offline](https://tryu-ai.github.io/robot-data-planner/merge/#find). Try a real example with 13 other header matches and 25 separate camera leads. See the [128 public references and two new samples](merge/study/find/README.md).
 
 **Working with LeRobot v3.0?** [Compare headers before pulling videos](https://tryu-ai.github.io/robot-data-planner/merge/). Group up to 24 local files or check public repos on request. See the [offline tool and CLI](merge/README.md) and a [replay of 3,936 metadata comparisons](merge/study/README.md).

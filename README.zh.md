@@ -4,6 +4,8 @@
 
 [先玩 15 秒](https://tryu-ai.github.io/robot-data-planner/#zh) · [直接配单](https://tryu-ai.github.io/robot-data-planner/#plan-zh) · [看公开库存](https://tryu-ai.github.io/robot-data-planner/#study-zh) · [试采账本](https://tryu-ai.github.io/robot-data-planner/terms/index.html#zh) · [English](README.md)
 
+**拿到 LeRobot v3.0 目录了？** [在本机核对帧数和分片](https://tryu-ai.github.io/robot-data-planner/receipt/zh/)。一批数据可能有 3 个不同的总数。定位冲突行，保存不含原始记录的复核说明。[离线网页与命令行](receipt/README.zh.md) · [145 份完整快照和后续 13 份](receipt/study/README.md)
+
 **只有一份 SO-101 数据？** [用一份表头离线查找公开候选](https://tryu-ai.github.io/robot-data-planner/merge/zh/#find)。选默认样例就能看见 13 份表头相符的候选和 25 份还要核对相机的记录。[128 份公开参考与两批新样本](merge/study/find/README.md)。
 
 **准备合并多批 LeRobot v3.0 数据？** [下载视频前先比一比](https://tryu-ai.github.io/robot-data-planner/merge/zh/)。最多比较 24 份本地文件，也能按需读取公开仓库。[离线版和命令行](merge/README.zh.md) · [复核 3,936 次元数据比较](merge/study/README.md)。
