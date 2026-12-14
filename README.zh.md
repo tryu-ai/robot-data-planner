@@ -4,6 +4,8 @@
 
 [直接使用](https://tryu-ai.github.io/robot-data-planner/#tools-zh) · [English](README.md) · [配单与补采](#配单与补采)
 
+[**三分钟练习**](https://tryu-ai.github.io/robot-data-planner/receipt/locate/lab/zh/) · 两份文件各八行，为什么还能取错轨迹？附可打印的练习、答案和两组小样本。[复验公开报告中的 807 号](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#id-807)。
+
 **[轨迹编号 3 在哪个文件？](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#before-3)** 377 份帧表没变。[上游更正一份索引](https://huggingface.co/datasets/lerobot/libero/commit/a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4)后，按指定路径逐条能查到的轨迹从 3 条变成 1,693 条。[切换版本](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#after-3) · [复算过程](receipt/locate/study/README.md)
 
 [![同一批帧表，两种索引。按编号查文件和行号。](receipt/locate/cover-zh.png)](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#before-3)

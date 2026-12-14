@@ -106,6 +106,14 @@
     $("home").href = "https://tryu-ai.github.io/robot-data-planner/" + (zh ? "#tools-zh" : "#tools");
     $("counts").href =
       "https://tryu-ai.github.io/robot-data-planner/receipt/" + (zh ? "zh/" : "") + "#files";
+    const folder = /\/receipt\/locate\/(zh\/)?index\.html$/.exec(location.pathname);
+    for (const a of document.querySelectorAll("a.lessonLink")) {
+      const languageFolder = zh ? "zh/" : "";
+      a.href =
+        location.protocol === "file:" && folder
+          ? (folder[1] ? "../" : "") + "lab/" + languageFolder + "index.html"
+          : "https://tryu-ai.github.io/robot-data-planner/receipt/locate/lab/" + languageFolder;
+    }
     show("savePage", /^https?:$/.test(location.protocol));
   }
   const allPins = ["inline", "before", "after"];

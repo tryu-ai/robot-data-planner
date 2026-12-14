@@ -6,6 +6,8 @@
 
 [![帧表没变。更正索引前，按索引逐条查指定文件能找到 3 条，更正后能找到 1,693 条。](cover-zh.png)](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#before-3)
 
+**[两份文件，各八行](https://tryu-ai.github.io/robot-data-planner/receipt/locate/lab/zh/)** · [课堂材料](lab/README.zh.md)。怎么判断轨迹指向对不对？下载两组模拟数据，复验 [807 号](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#id-807)。[mintyfresh27 和 Rick0525](https://huggingface.co/datasets/HuggingFaceVLA/libero/discussions/10) 已给出 807 号的复现和 1,690 条指向不符的统计。
+
 ## 先查编号 3
 
 [打开 lerobot/libero 的 3 月版](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#before-3)。按索引读 `file-000.parquet`，只能看到 0、1、2 号。3 号的 285 行在 `file-001.parquet` 的第 0 到 284 行。

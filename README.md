@@ -4,6 +4,8 @@
 
 [Open the tools](https://tryu-ai.github.io/robot-data-planner/#tools-en) · [中文](README.zh.md) · [Collection planner](#planning-a-collection)
 
+[**Try the three-minute exercise**](https://tryu-ai.github.io/robot-data-planner/receipt/locate/lab/) · Two files can each have the right row count while pointing to the wrong episodes. Includes a printable lesson and two tiny Parquet samples. [See the public case](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#id-807).
+
 **[Which file holds episode 3?](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#before-3)** The same 377 frame files. After [one upstream index change](https://huggingface.co/datasets/lerobot/libero/commit/a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4), the number of episodes found in their listed files went from 3 to 1,693. [Switch revisions](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#after-3) · [Reproduce it](receipt/locate/study/README.md)
 
 [![Same 377 frame files. One index changed. Look up any ID.](receipt/locate/cover.png)](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#before-3)

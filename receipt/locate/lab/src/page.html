@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="@lang@" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@sha@'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>[[两张表，各八行。文件指向对了吗？|Eight rows each. Are the file pointers right?]] · Robot Data Planner</title>
+<meta name="description" content="[[拆分机器人数据之前，用十六行模拟数据练习核对每条轨迹。再找一次公开报告中的 807 号。可下载两份小样本、打印练习和答案。|Check episode pointers before splitting robot data. Try a 16-row example, then find episode 807 from a public LIBERO report. Printable worksheet and tiny Parquet files included.]]">
+<meta property="og:title" content="[[两张表，各八行。文件指向对了吗？|Eight rows each. Are the file pointers right?]]">
+<meta property="og:type" content="website">
+<meta property="og:url" content="@self@">
+<meta property="og:image" content="@self@cover.png">
+<link rel="canonical" href="@self@">
+<link rel="alternate" hreflang="en" href="@url@">
+<link rel="alternate" hreflang="zh-Hans" href="@url@zh/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' rx='11' fill='%23123932'/%3E%3Cpath fill='%23e3fc9b' d='M9 12h30v9H9zM9 26h13v9H9z'/%3E%3Cpath fill='%23ffa770' d='M25 26h14v9H25z'/%3E%3C/svg%3E">
+<style>@style@</style>
+</head>
+<body>
+<div id="screen">
+<header class="wrap">
+<a class="brand" href="@parent@"><i aria-hidden="true"></i>Robot Data Planner</a>
+<nav aria-label="[[工具|Resources]]">
+<a href="#tools">[[讲义|Files]]</a>
+<a class="language" href="@alt@">[[English|中文]]</a>
+</nav>
+</header>
+<main class="wrap">
+<div class="rail"><span class="eyebrow">[[拆分之前|Before you split]]　/　LEROBOT V3.0</span>
+<div id="progress"><span id="counter">01 / 04</span><span id="ticks" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i></span></div></div>
+<h1 tabindex="-1" id="headline">[[两张表，各八行。|Two files. Eight rows each.]]</h1>
+<p id="deck">[[按索引把每条轨迹的长度加起来，两个文件都应该有 8 行。实际也是 8 行。你准备单独取出 1 号。|Add up the episode lengths by file. The index predicts eight rows in each, and both counts match. You need episode 1.]]</p>
+<noscript>[[交互需要 JavaScript。也可用下方样本和讲义。|Enable JavaScript for the activity, or use the files and worksheet below.]]</noscript>
+<div class="desk" id="desk">
+<section class="board" id="board" aria-label="[[证据|Evidence]]"></section>
+<section class="test" id="test" aria-labelledby="ask">
+<div class="cap" id="cap">[[判断|Call]]</div>
+<h2 id="ask"></h2>
+<div id="actions"></div>
+<div id="message" role="status" aria-live="polite" aria-atomic="true"></div>
+<button id="next" hidden type="button"></button>
+</section>
+</div>
+<div id="controls" class="between">
+<button class="text" id="back" type="button" hidden>← [[上一步|Back]]</button>
+<button class="text" id="reset" type="button" hidden>[[从头再试|Start over]] ↺</button>
+<span id="intro">[[合成练习 → 公开记录　约 3 分钟|Synthetic case → public example　~3 min]]</span>
+<span class="onDevice">[[在此页完成，无需上传|Runs here, no uploads]]</span>
+</div>
+<section id="handoff" hidden>
+<h2>[[你可以这样请交付方复核|A note for the handoff]]</h2>
+<p>[[示例只描述上面的公开版本。换成自己的文件时，只保留已亲自核实的内容。|This example covers the pinned public copy only. For a different handoff, use only details you verified.]]</p>
+<blockquote id="note">[[我核对了 HuggingFaceVLA/libero 的 8695891 版。807 号的索引指向 file-037，但它的 143 行出现在 file-211 的第 626 至 768 行（从 0 开始，两端都算）。请确认拆分时使用哪个版本的索引。|I checked HuggingFaceVLA/libero at 8695891. Episode 807 points to file-037. Its 143 rows are in file-211 at offsets 626 through 768 inclusive, counting from zero. Which version of the index should we use for the split?]]</blockquote>
+<a class="primary" id="save" download="episode-807.txt">[[下载示例文字|Save example as text]] ↓</a>
+</section>
+<div class="lower" id="tools">
+<section>
+<div class="cap">01　/　PARQUET</div>
+<h2>[[两份样本，只有索引不同|Same rows, different indexes]]</h2>
+<p>[[解压后，先选 A 目录，再选 B。两组用的是同一对帧表。它们只用于练习核对编号，不含真实画面。|Unzip the samples. Open A, then B, separately. They share the same two frame tables. These tiny synthetic copies test ID checks only.]]</p>
+<div class="links">
+<a class="primary" id="pair" href="data:application/zip;base64,@paired@" download="episode-pair.zip">[[下载 A 和 B|Download A + B]] · @weight@ kB ↓</a>
+<a id="checker" href="@parent@#own" target="_blank" rel="noopener noreferrer">[[本机查文件|Check files locally]] ↗</a>
+</div>
+<details><summary>[[如何离线用|Offline instructions]]</summary>
+<p>[[可在有网络时获取|While online, download the]] <a href="https://github.com/tryu-ai/robot-data-planner/archive/refs/heads/main.zip" rel="noopener noreferrer" target="_blank">[[项目源码包|project ZIP]] ↗</a>[[。解压后打开下方路径。点击“本机查文件”时，每次只选含 meta 和 data 的那一层。|. Unzip and open the path below. In the local checker select one folder containing meta and data at a time.]]</p><p><code>[[receipt/locate/lab/zh/index.html|receipt/locate/lab/index.html]]</code></p>
+<p>[[样本包|Samples]] SHA-256</p><code>@hash@</code>
+</details>
+</section>
+<section>
+<div class="cap">02　/　[[课堂|TEACHING]]</div>
+<h2>[[先发练习，再对答案|One sheet for each side]]</h2>
+<p>[[每份一页，黑白也能读。先让大家单独画出实际位置。讨论时再看答案，最后请同桌写一句给交付方的复核请求。|Each sheet fits one page in black and white. Mark the actual locations first. Compare answers, then write a one-sentence request for a second check.]]</p>
+<div class="links">
+<button type="button" data-paper="student">[[练习单|Worksheet]] ↗</button>
+<button type="button" data-paper="teacher">[[讲解与答案|Answer key]] ↗</button>
+</div>
+</section>
+</div>
+<section id="evidence">
+<h2>[[报告与复算|Reports and independent checks]]</h2>
+<p>[[公开问题来自|Reported by]] <a href="https://huggingface.co/datasets/HuggingFaceVLA/libero/discussions/5" target="_blank" rel="noopener noreferrer">arieli13</a>[[，|, ]] <a href="https://huggingface.co/datasets/HuggingFaceVLA/libero/discussions/10" target="_blank" rel="noopener noreferrer">mintyfresh27 &amp; Rick0525</a>[[。后两位已报告 807 号和 1,690 条指向不符的统计。|. The latter thread documents ID 807 and the 1,690 mismatches.]]</p>
+<p>[[另一个转换版本 |For a separate conversion, ]]<a href="https://huggingface.co/datasets/lerobot/libero/commit/a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4" target="_blank" rel="noopener noreferrer">CarolinePascal · lerobot/libero</a>[[ 已更正索引。我们在三个指定版本逐行核对了三个整数编号。这里不评判整体基准、视频、训练或模型表现。| corrected the index. We checked three integer IDs on every row in three pinned revisions. This exercise makes no claim about all releases, videos, training or model behavior.]]</p>
+<div class="links">
+<a href="@parent@#id-807" id="direct" target="_blank" rel="noopener noreferrer">[[复验 807 号|Inspect ID 807]] ↗</a>
+<a href="@repo@/study" target="_blank" rel="noopener noreferrer">[[复算说明|Reproduce]] ↗</a>
+<a href="@repo@/lab" target="_blank" rel="noopener noreferrer">[[源代码|Source]] ↗</a>
+</div>
+</section>
+</main>
+<footer class="wrap between"><span>tryu-ai　/　Apache-2.0</span><span>[[独立教学材料 · AI 辅助制作|Independent lesson · AI-assisted]]</span></footer>
+</div>
+<div id="sheet" hidden>
+<nav class="paperbar wrap">
+<button class="text" id="close" type="button">← [[返回练习|Back to activity]]</button>
+<button id="print" type="button">[[打印这一页|Print this sheet]] ↓</button>
+</nav>
+@papers@
+</div>
+<script>@code@</script>
+</body>
+</html>

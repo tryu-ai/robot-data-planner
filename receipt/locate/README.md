@@ -6,6 +6,8 @@ Enter a LIBERO episode ID to find its actual Parquet file, zero-based rows and e
 
 [![Same 377 frame files. In lerobot/libero, 3 of 1,693 IDs resolved individually in the March revision. After the index correction, all 1,693 did.](cover.png)](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#before-3)
 
+**[Two files, eight rows each](https://tryu-ai.github.io/robot-data-planner/receipt/locate/lab/)** · [Classroom kit](lab/README.md). Can you tell whether the file pointers are right? Try a pair of tiny Parquet folders and [check ID 807](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#id-807) from [mintyfresh27 and Rick0525’s report](https://huggingface.co/datasets/HuggingFaceVLA/libero/discussions/10). Their thread already quantified the 1,690 mismatches.
+
 ## Try ID 3
 
 1. In [lerobot/libero before the fix](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#before-3), the listed file ends after IDs 0, 1 and 2. ID 3 starts at row 0 in `file-001.parquet` and occupies 285 rows.

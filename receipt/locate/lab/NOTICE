@@ -1,0 +1,19 @@
+Episode Lab · Robot Data Planner
+Original teaching materials, software and synthetic inputs by tryu-ai, 2026.
+Licensed under the Apache License, Version 2.0. Developed with AI assistance.
+The project root includes LICENSE. The sample download includes a copy.
+
+No affiliation with LeRobot, Hugging Face, LIBERO or the cited authors.
+The two A/B exercise folders contain only original synthetic data, generated
+with ../tests/fixtures.py (swap and clean). No published frame rows or
+media are distributed in the exercise folders.
+
+For the public examples and attribution see ../NOTICE, ../study/README.md
+and https://huggingface.co/datasets/HuggingFaceVLA/libero/discussions/10
+The public lookup examples are independently derived from pinned revisions
+of HuggingFaceVLA/libero and lerobot/libero. The classroom exercise uses
+only aggregate counts, ID locations and their citations.
+
+The embedded print QR symbols encode only the two public lesson URLs.
+They were generated locally with Segno (QR version 5, error correction M,
+mask 2, scale 7, border 4). No third-party code or tracking is embedded.

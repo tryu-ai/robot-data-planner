@@ -1,0 +1,27 @@
+A + B  /  16 rows  /  Robot Data Planner
+
+English
+Unzip before using. Select folder A, then folder B, separately in Episode Finder.
+Do not select their common parent. Look at IDs 1 and 2. Compare file pointers,
+actual rows and row counts. Each folder contains two eight-row frame tables,
+a header and an episode index. Only the index differs. All rows are invented.
+These are tiny diagnostic inputs, not complete training datasets.
+
+中文
+解压后用轨迹定位工具的“数据集根目录”先选 A，再单独选 B。
+不要选共同的上层目录。找 1 号和 2 号。对照索引、实际行和每个文件的行数。
+每组包含两份各八行的帧表、头文件和轨迹索引。两组只有索引不同。
+所有内容均为合成演示，仅供定位练习，不能直接作为训练数据集。
+
+Offline / 断网
+Enter the lesson or open its saved copy before disconnecting.
+Save the finder separately for checking files offline.
+练习页本身可以离线使用。要检查真实文件，请另存定位工具单页或使用离线包。
+
+https://tryu-ai.github.io/robot-data-planner/receipt/locate/lab/
+https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#own
+https://tryu-ai.github.io/robot-data-planner/receipt/locate/#own
+https://github.com/tryu-ai/robot-data-planner/tree/main/receipt/locate/lab
+
+Original synthetic inputs by tryu-ai, 2026. Apache License 2.0 (see LICENSE).
+Developed with AI assistance. Independent of LeRobot and LIBERO.
