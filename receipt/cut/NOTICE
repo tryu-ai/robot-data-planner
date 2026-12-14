@@ -1,0 +1,21 @@
+Cut Check · Robot Data Planner
+Original software, numeric video signals, illustrations and analysis by tryu-ai, 2026.
+Apache License, Version 2.0. Developed with AI assistance.
+
+The two H.264 pairs are generated from the original frame counter in src/card.js.
+No external video, training trajectories or customer data are included.
+FFmpeg and ffprobe are external tools and are not bundled.
+
+The public-data study reports new measurements derived from four simulated
+camera files and one episode table in lerobot/libero at
+a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4. The dataset card declares Apache 2.0.
+https://huggingface.co/datasets/lerobot/libero/tree/a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4
+Credit to the LIBERO authors and the LeRobot contributors for the public data.
+The index correction in this revision is credited to CarolinePascal.
+Measurements concern cuts we made. They are not labels supplied by the authors.
+
+Credit to tron-ann for reporting the conversion risk in NVIDIA/Isaac-GR00T #828.
+https://github.com/NVIDIA/Isaac-GR00T/issues/828
+Our study uses the published stream-copy settings at 83485ee.
+No full converter, model or robot was run. No affiliation or endorsement implied.
+https://github.com/tryu-ai/robot-data-planner/tree/main/receipt/cut

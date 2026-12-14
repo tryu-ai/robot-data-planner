@@ -17,6 +17,8 @@ Enter a LIBERO episode ID to find its actual Parquet file, zero-based rows and e
 
 To recheck the location for less bandwidth, [read only the ID ranges in the inline conversion](study/README.md). A complete frame file can contain other episodes. This is a file plan, not a complete training subset. No images, videos or actions are verified.
 
+**Follow those 285 rows into the video.** [Time the export of episode 3](https://tryu-ai.github.io/robot-data-planner/receipt/cut/#study). We requested source frames 843–1127. Our stream copy started at 842. This separate cut check concerns a new export from the corrected revision. [Verify a local MP4](../cut/).
+
 ## Check your own copy
 
 [Open My files](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#own) or save [index.html](index.html) and open it offline. Select a trusted local snapshot. For an example with no file selection, [try the two swapped pointers](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#swap). Both files have exactly eight rows. The two three-row episodes are listed in the opposite files. The parent [count checker](../README.md) intentionally counts both files as aligned. Reading stored IDs reveals the difference.

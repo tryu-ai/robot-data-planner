@@ -49,6 +49,9 @@ def verify(pw, name):
             ("thirdDoor", "motion"),
             ("locateMine", "receipt/locate"),
             ("locateExample", "receipt/locate"),
+            ("cutDemo", "receipt/cut"),
+            ("cutCheck", "receipt/cut"),
+            ("cutStudy", "receipt/cut"),
         ]:
             p.goto(URL + "#tools-" + lang)
             expected = (
@@ -57,6 +60,14 @@ def verify(pw, name):
             p.locator("#" + key).click()
             p.wait_for_load_state("load")
             assert p.url.split("#")[0] == expected, (key, lang)
+            if key == "cutDemo":
+                expect(p.locator("#rangeA")).to_have_text("#028–#057")
+            if key == "cutCheck":
+                assert p.url.endswith("#check")
+                expect(p.locator("#own")).to_be_visible()
+            if key == "cutStudy":
+                assert p.url.endswith("#study")
+                expect(p.locator("#fact")).to_contain_text("#842")
             if key == "secondDoor":
                 expect(p.locator("#pick")).to_be_visible()
             if key == "thirdDoor":

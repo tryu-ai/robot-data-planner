@@ -7,10 +7,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'sha256-/6ckeD5ZPD5gURTc8z9yQlypGscODv9n8I5dgFx+MxE='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <meta name="theme-color" content="#f6f6ef">
-<meta name="description" content="Open-source LeRobot v3.0 tools. Compare dataset headers, reconcile episode and file counts, and inspect consecutive zeros in state channels locally. Includes a DROID collection planner.">
+<meta name="description" content="Compare LeRobot v3.0 headers, verify episode rows, find zero runs and match MP4 clips to source frames locally. Includes an open-source DROID collection planner.">
 <link rel="canonical" href="https://tryu-ai.github.io/robot-data-planner/">
 <meta property="og:title" content="Robot Data Planner · Check a LeRobot dataset">
-<meta property="og:description" content="Can the totals agree while individual frame files disagree? Three local checks with real examples, before downloading, at handoff and before training.">
+<meta property="og:description" content="Does a video start on the right frame? Can the totals agree while individual files differ? Try these local tools with public examples.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tryu-ai.github.io/robot-data-planner/">
 <meta property="og:image" content="https://tryu-ai.github.io/robot-data-planner/tools.png">
@@ -1527,6 +1527,12 @@ html.tools {
 <div><span><span data-cn="更正后逐查" data-en="After fix">After fix</span></span><i></i><b>1,693</b></div>
 </div>
 </section>
+<section class="oldDoor"><div><h2><span data-cn="切出来的视频从哪帧开始？" data-en="Where does your MP4 clip start?">Where does your MP4 clip start?</span></h2>
+<p><span data-cn="两段都多了两帧，一段多在开头，一段多在末尾。对照原片和切片，查每一帧的位置。" data-en="Two cuts, both two frames too long. One starts early, the other ends late. Compare your own files locally.">Two cuts, both two frames too long. One starts early, the other ends late. Compare your own files locally.</span></p></div>
+<div class="actions">
+<a id="cutCheck" href="https://tryu-ai.github.io/robot-data-planner/receipt/cut/#check" data-route="receipt/cut/" data-end="#check"><span data-cn="查我的视频" data-en="Check my files">Check my files</span> →</a>
+<a id="cutDemo" href="https://tryu-ai.github.io/robot-data-planner/receipt/cut/" data-route="receipt/cut/"><span data-cn="试两段样片" data-en="Try both cuts">Try both cuts</span></a>
+<a id="cutStudy" href="https://tryu-ai.github.io/robot-data-planner/receipt/cut/#study" data-route="receipt/cut/" data-end="#study"><span data-cn="复查 51 条轨迹" data-en="51 episodes">51 episodes</span></a></div></section>
 <section class="oldDoor"><div><h2><span data-cn="准备接下一笔采集订单？" data-en="Planning a collection order?">Planning a collection order?</span></h2>
 <p><span data-cn="按场地和采集员占比算可交付量，再核对采集成本和回款时间。" data-en="Check how site and collector limits affect capacity, then compare costs and payment timing.">Check how site and collector limits affect capacity, then compare costs and payment timing.</span></p></div>
 <div class="actions"><a href="#en" data-anchor=""><span data-cn="15 秒挑战" data-en="15 s puzzle">15 s puzzle</span></a><a href="#study-en" data-anchor="study"><span data-cn="看真实库存" data-en="Real inventory">Real inventory</span></a><a href="#plan-en" data-anchor="plan"><span data-cn="算补采" data-en="Plan an order">Plan an order</span></a><a href="https://tryu-ai.github.io/robot-data-planner/terms/index.html#en" data-route="terms/index.html" data-bill="1"><span data-cn="试采账本" data-en="Trial ledger">Trial ledger</span></a></div></section>

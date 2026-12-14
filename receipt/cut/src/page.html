@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="[[zh-CN|en]]">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@digest@'; worker-src blob:; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>[[视频切片多了两帧，在开头还是末尾？|Two extra frames. Which end?]] · Cut Check</title>
+<meta name="description" content="[[选原片和切片，在本机查找 MP4 复制片段对应的原帧号。两段可下载的样片，102 次机器人视频切片复核，零上传。|Find where a copied MP4 clip starts. Compare encoded samples on your device. Two tiny examples, a batch checker and 102 robot video cuts.]]">
+<meta property="og:title" content="[[两段视频都多两帧，该保留哪 30 帧？|Two extra frames. Which 30 would you keep?]]">
+<meta property="og:type" content="website">
+<meta property="og:url" content="@self@">
+<meta property="og:image" content="@self@cover.png">
+<meta property="og:description" content="[[同样的切片参数，不同的结果。比较自己的两份 MP4，文件留在浏览器。|One command, two cuts. Check your own MP4 files locally.]]">
+<link rel="canonical" href="@self@">
+<link rel="alternate" hreflang="en" href="@site@">
+<link rel="alternate" hreflang="zh-Hans" href="@site@zh/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect fill='%2310262b' width='40' height='40' rx='10'/%3E%3Cpath d='M11 10v20m9-20v20m9-20v20' fill='none' stroke='%2391efbe' stroke-width='5'/%3E%3C/svg%3E">
+<style>@css@</style>
+</head>
+<body>
+<a class="skip" href="#tool">[[跳到检查器|Skip to checker]]</a>
+<header>
+<div class="wrap bar">
+<a class="brand" href="@parent@"><i aria-hidden="true"></i>Robot Data Planner</a>
+<nav aria-label="[[页面导航|Main navigation]]">
+<a href="#study">[[实测|Study]]</a>
+<a href="#files">[[下载|Files]]</a>
+<a href="@repo@" class="source">GitHub</a>
+<a id="lang" hreflang="[[en|zh-Hans]]" href="@other@">[[English|中文]]</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<section class="intro" aria-labelledby="title">
+<div>
+<div class="eyebrow"><span class="cutmark" aria-hidden="true"></span> CUT CHECK <span> / </span> MP4</div>
+<h1 id="title">[[视频切片从哪一帧开始？|Where does your clip start?]]</h1>
+<p>[[选原片和切片，核对复制前后的位置、长度和时间。文件留在本机。|Compare a stream copy against its source. Check position, length and timing without uploading files.]]</p>
+</div>
+<a id="shortcut" class="primary" href="#check">[[检查我的 MP4|Check my MP4s]] <span aria-hidden="true">↗</span></a>
+</section>
+<noscript>[[交互需要 JavaScript，下方有公开样本与命令行复核方法。|Enable JavaScript for the checker. See the study and command line option below.]]</noscript>
+<section id="tool" aria-label="[[视频切片复核|Clip verification]]">
+<div class="tabs">
+<a href="#example" id="demoTab" aria-current="page">[[双片实验|Try the example]]</a>
+<a href="#check" id="ownTab">[[本机文件|My files]]</a>
+<span class="privacy"><svg width="15" height="17" viewBox="0 0 15 17" fill="none" aria-hidden="true"><path d="M3.5 7V5.5a4 4 0 0 1 8 0V7m-10 0h12v8.5h-12z" stroke="currentColor" stroke-width="1.7"/></svg>[[离线可用|Works offline]]</span>
+</div>
+<section id="demo" class="panel" aria-labelledby="demotitle">
+<div class="subhead">
+<div><h2 id="demotitle">[[同样多出两帧，删哪两帧？|Both clips have two extra frames. Which two?]]</h2>
+<p>[[要第 30 到 59 帧，共 30 帧。两次切片都给了 32 帧。试着为每段选对连续的 30 帧。|We want frames 30–59. Each cut returned 32 frames. Pick the right run of 30 in each clip.]]</p></div>
+<button class="text" id="reset">[[重置|Reset]] <span aria-hidden="true">↺</span></button>
+</div>
+<div id="load" role="status">[[正在本机核对 4 份小样…|Checking four tiny sample files locally…]]</div>
+<div id="loaded" hidden>
+<div class="pair">@cards@</div>
+<div class="scrub">
+<div class="target">[[目标帧|Target]] <output id="wanted" for="pointer">#030</output></div>
+<div class="buttons">
+<button class="arrow" id="prev" aria-label="[[上一帧|Previous frame]]">←</button>
+<input type="range" min="0" max="29" step="1" value="0" id="pointer" aria-label="[[在选中的 30 帧里逐帧看|Scrub the selected 30 frames]]">
+<button class="arrow" id="next" aria-label="[[下一帧|Next frame]]">→</button>
+</div>
+<button class="outline" id="solve">[[找出目标区间|Find both runs]]</button>
+</div>
+<div class="answer" id="lesson" role="status"></div>
+<details id="explain">
+<summary>[[为什么两段会不同？|Why do the two cuts differ?]]</summary>
+<div class="bodytext">
+<p>[[同一段带编号的信号，30 帧/秒。分别做成两份 H.264 原片。两次都用 FFmpeg 8.1 从第 1 秒开始直接复制 1 秒视频。橙色是前一段，绿色是目标，黄色是下一段。上面显示的是按实测编号重绘的画面。|The same 30 fps signal was encoded twice in H.264. FFmpeg 8.1 copied one second from the 1-second mark in both. Orange is before, green is wanted, yellow is after. The cards redraw the measured IDs.]]</p>
+<p>[[A 的关键帧间隔设为 28，禁用 B 帧。复制从 28 开始。B 的间隔设为 30，最多 2 个 B 帧。解码显示的顺序与编码存储顺序可能不同。B 的末尾两帧是 60 和 63，起始显示时间约为 66 毫秒。|A uses a maximum keyframe interval of 28 and no B-frames. Its copy starts at 28. B uses 30 and up to two B-frames. Decode and presentation order can differ. B ends with 60 and 63 and its first presentation time is about 66 ms.]]</p>
+<p>[[这里选的是画面区间。不会改动视频。直接删除编码帧可能导致无法解码。要精确截取，可以按显示帧号解码后重做片段，再核对画面、时间轴及传感器对应关系。|The exercise selects displayed frames. It does not edit a video. Dropping compressed packets can break decoding. For an exact interval, decode by presentation index, regenerate the clip, then check pixels, timing and sensor alignment.]]</p>
+<p><a href="https://ffmpeg.org/ffmpeg.html#Main-options">[[FFmpeg 定位说明|FFmpeg seeking]]</a> · <a href="#files">[[拿走完整样片|Get both pairs]]</a></p>
+</div>
+</details>
+</div>
+</section>
+<section class="panel" id="own" hidden aria-labelledby="ownheading">
+<div class="subhead">
+<div><h2 id="ownheading">[[对照原片和直接复制的切片|Compare a source and a stream copy]]</h2>
+<p>[[适合没有重新编码的 MP4。选两份文件即可找位置。知道预期起点和长度时，再填下方数字。|For MP4 cuts made without re-encoding. Choose two files to locate the clip. Add the intended start and length to check the cut.]]</p></div>
+<button class="text" id="clear">[[清空|Clear]] <span aria-hidden="true">↺</span></button></div>
+<div class="ownFiles">@files@</div>
+<div class="rowControls">
+<label class="field" for="start"><span>[[预期起点，可留空|Intended start, optional]]</span>
+<span class="position"><input id="start" type="text" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="[[从 0 数|From 0]]">
+<select id="units" aria-label="[[起点单位|Start units]]"><option value="frames">[[帧|frames]]</option><option value="time">[[秒|sec]]</option></select></span></label>
+<label class="field" for="amount"><span>[[需要几帧，可留空|Frames wanted, optional]]</span><input id="amount" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="[[总数|Length]]"></label>
+<button class="primary" id="run">[[对照文件|Compare files]] <span aria-hidden="true">→</span></button>
+</div>
+<div class="quick"><span>[[或者试试|Or load]]</span> <a href="#a">[[样例 A|Pair A]]</a><a href="#b">[[样例 B|Pair B]]</a><label class="filename"><input type="checkbox" id="names">[[在本页显示文件名|Show names here]]</label></div>
+<div class="live" id="status" role="status" aria-live="polite"></div>
+<section class="result" hidden id="report" aria-labelledby="resulttitle">
+<div class="subhead"><div><h3 id="resulttitle"></h3><p id="interpret"></p></div>
+<button id="saveReport" class="outline">[[下载报告|Save report]]</button></div>
+<div id="metrics"></div>
+<div id="inspection" hidden>
+<div class="inspectTop"><label for="cursor">[[查切片中的一帧|Inspect a clip frame]]</label><output id="point" for="cursor"></output></div>
+<div class="buttons"><button id="back" aria-label="[[上一个|Previous]]" class="arrow">←</button><input type="range" min="0" max="1" id="cursor" value="0" step="1"><button class="arrow" id="forward" aria-label="[[下一个|Next]]">→</button></div>
+<div class="actions"><button id="jump" class="text">[[看第一处差异|First difference]]</button><button id="mapping" class="text">[[导出逐帧位置 CSV|Frame map CSV]]</button></div>
+</div>
+<div class="bodytext" id="basis"></div></section>
+<details id="limits">
+<summary>[[可查的文件、隐私和边界|Supported files, privacy and limits]]</summary>
+<div class="bodytext">
+<p>[[支持单视频轨、未分片 MP4 中的部分 H.264、HEVC 和 AV1 文件。需要相同的视频编码配置和逐字节相同的连续编码样本。按显示时间排序，帧号从 0 算起。时间戳另查首个时间、间距和两边的帧率。|Supports a subset of single-video-track, non-fragmented MP4 with H.264, HEVC or AV1. Requires matching codec configuration and a contiguous byte-for-byte copy of encoded samples. Ordinals are zero-based in presentation order. Timing compares origin, spacing and rates separately.]]</p>
+<p>[[上限为每份 64 GiB、40 万个视频样本、24 MiB 的 moov 表、切片视频样本合计 512 MiB。过多候选、过大读量、变帧率、加密、隐藏部分样本的编辑列表等会停止检查。|Limits per file are 64 GiB, 400,000 samples and a 24 MiB moov box. Clip payloads are capped at 512 MiB. Excessive reads or candidates, variable decode rates, encryption and edits hiding samples are unsupported.]]</p>
+<p>[[文件只在本机读取，检查器不会上传或保存原文件。导出的数值报告不含名称或画面，但可能体现时长和位置。切换页签或清空会释放所选文件。未核对音轨、实际像素、动作、相机曝光或训练效果。重编码后可用下方脚本做严格的解码比对。|Local inputs only. No network analysis or saved files. Exported numbers omit names and images but can reveal durations and positions. Switching tabs or clearing releases selected files. No audio, decoded pixels, actions, exposure or training check. For re-encodes, see the script below.]]</p>
+</div>
+</details>
+</section>
+</section>
+
+<section class="record" id="study" aria-labelledby="studyhead">
+<div class="eyebrow">02 <span>/</span> LIBERO <span>·</span> A1AAACB</div>
+<h2 id="studyhead">[[同一条轨迹，切片从前一条开始|A clip that starts in the previous episode]]</h2>
+<p class="standfirst">[[我们对 51 条公开模拟轨迹分别切出两路相机视频。逐帧比较后，23 条的两路切片都提前了 1 帧，即 0.1 秒。其余 28 条都吻合。|We cut both camera views for 51 public simulated episodes. For 23 episodes both clips began one frame early, or 0.1 s. Both views matched for the other 28.]]</p>
+<div class="proof">
+<div class="facts">
+<label for="episode">[[试一个编号|Check an ID]]</label>
+<div class="evselect"><select id="episode" aria-describedby="range"></select>
+<button class="outline" id="otherResult">[[看相反结果|See a contrast]]</button></div>
+<p id="range">[[仅两个相机文件序号 000 和 036 覆盖的轨迹。帧号相对于各自的文件。|Only episodes in files 000 and 036 of each camera. Frame numbers are relative to each file.]]</p>
+</div>
+<section id="fact" aria-live="polite"></section>
+</div>
+<details><summary>[[实测设计和全部结果|What we tested, with every result]]</summary>
+<div class="bodytext">
+<p>[[线索来自|Prompted by]] <a href="https://github.com/NVIDIA/Isaac-GR00T/issues/828">tron-ann · Isaac-GR00T #828</a>[[。按|. We matched]] <a href="https://github.com/NVIDIA/Isaac-GR00T/blob/83485ee431d67abd90f3d7032e917df368bef05f/scripts/lerobot_conversion/convert_v3_to_v2.py#L285-L350">[[固定版本的切片参数|the pinned stream-copy settings]]</a>[[使用 FFmpeg 8.1。固定选| with FFmpeg 8.1. We selected the first and last MP4 per camera in]] <a href="https://huggingface.co/datasets/lerobot/libero/tree/a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4">lerobot/libero · a1aaacb</a>[[每路相机的首尾文件，按该版轨迹元数据逐条导出。没有运行完整的转换工具、训练或策略。|, cutting each episode according to that revision’s metadata. We did not run the full converter, training or a policy.]]</p>
+<p>[[102 个切片里，46 个多出原片前一帧。全部时间轴都从零开始且间隔均匀。这个结果只描述这次导出，不能推断源数据损坏或其他版本的发生率。|Of 102 clips, 46 included the previous frame. All output clocks started at zero with regular spacing. These results describe this export only. They do not establish damaged source data or error rates elsewhere.]]</p>
+<p>[[另做了 720 个合成切片，覆盖 12 种编码设置和每种 60 个起点。104 个整段吻合。316 个只在开头多帧，15 个只在末尾多帧，285 个两头都有。另有 60 个按帧号解码后无损编码的对照，全部吻合。|A separate stress test used 12 encoding settings and 60 starts each. Of 720 copies, 104 matched, 316 had only leading extras, 15 only trailing extras and 285 had both. All 60 separate frame-trimmed, losslessly encoded controls matched.]]</p>
+<p>[[网站的编码样本对照与独立的逐帧解码，在 822 个直接复制样本上找到了相同的目标区间。只说明在这些文件中相符。|Across 822 stream copies, coded-sample matching and a separate decoded-frame comparison found the same target intervals. This is a check on these files only.]]</p>
+<p><a href="@repo@/tree/main/receipt/cut/study">[[方法和逐条数据|Methods and per-cut results]] ↗</a> · <a href="@locate@">[[另查轨迹索引的前后版本|Separate episode-index check]] ↗</a></p>
+</div>
+</details>
+</section>
+<section class="resources" id="files" aria-labelledby="fileshead">
+<div>
+<div class="eyebrow">03 <span>/</span> [[离线复核|OFFLINE CHECKS]]</div>
+<h2 id="fileshead">[[把两组样片带走|Keep the test pairs]]</h2>
+<p>[[四个带编号的 MP4、批量脚本和 LeRobot 清单生成器。可另存单文件网页。|Four numbered MP4s, a batch checker and a LeRobot manifest builder. Save the web app separately as a single file.]]</p>
+<div class="actions"><button id="kit" class="primary">[[样片和脚本|Download kit]] · @kb@ KB ↓</button><button id="offline" class="outline">[[保存离线页|Save offline page]] ↓</button></div>
+</div>
+<div class="cmd">
+<h3>[[逐帧解码，多段一次查|Decode and compare a batch]]</h3>
+<p>[[解压后进入文件夹。需 Python 3.10+、FFmpeg 和 ffprobe，建议使用新版。|Inside the extracted folder, use Python 3.10+ with recent FFmpeg and ffprobe.]]</p>
+<pre><code>python3 -I check_cut.py --manifest pairs.csv</code></pre>
+<p>[[样例预期返回 1，提示两处需要复核。脚本逐帧比对像素哈希，有损重编码也会引起差异。仅处理可信的本机文件。|The examples deliberately return 1 for review. This checks hashes of decoded pixel data. Lossy encoding can change them. Use only trusted local media.]]</p>
+<details><summary>[[多了几帧，怎么保留目标段？|How can I keep just the requested frames?]]</summary>
+<p>[[先预览。脚本只考虑画面序列在原片和切片里都唯一的情况。|Preview first. The requested sequence must appear exactly once in each file.]]</p>
+<pre><code>python3 -BI rebuild_cut.py --manifest pairs.csv</code></pre>
+<p>[[按 START.txt 指定新目录，才能用 libx264 生成复核副本。限单视频轨、无音频、8 位 yuv420p 等条件。原片保留。|Choose a new folder as shown in START.txt to write verified references with libx264. Video only, 8-bit yuv420p and other limits apply. Originals stay in place.]]</p>
+<p>[[实测 46 段仿真视频，参考副本约为原切片体积的 4.29 倍。编码和部分元数据会变。|For 46 simulated camera clips, the references took 4.29× as much space in total. Codec and some metadata change.]]</p>
+<a href="@repo@/tree/main/receipt/cut#references">[[查看限制|Limits and verification]] ↗</a></details>
+<details><summary>[[从 LeRobot 索引自动配对|Build pairs from a LeRobot index]]</summary>
+<p>[[本地 v3.0 源目录和 v2.1 导出在同一文件夹下，轨迹编号不变。安装 PyArrow 后，按 START.txt 生成清单。|For standard v3.0 and v2.1 folders sharing a parent with unchanged episode IDs. Use PyArrow and the example in START.txt.]]</p>
+<a href="@repo@/tree/main/receipt/cut#lerobot">[[看示例|See example]] ↗</a></details>
+</div>
+</section>
+</main>
+<footer class="wrap">
+<p>[[独立工具，由|Independent tool by]] <a href="@repo@">tryu-ai</a> · Apache 2.0</p>
+<a href="@repo@/tree/main/receipt/cut">[[源码与说明|Source and guide]] ↗</a>
+<details><summary>[[署名与许可|Credits &amp; license]]</summary><pre>@notice@</pre></details>
+</footer>
+<script>@script@</script>
+</body></html>

@@ -4,6 +4,8 @@
 
 [Open the tools](https://tryu-ai.github.io/robot-data-planner/#tools-en) · [中文](README.zh.md) · [Collection planner](#planning-a-collection)
 
+[**Where does your MP4 cut start?**](https://tryu-ai.github.io/robot-data-planner/receipt/cut/) · Two clips are both two frames too long. A starts early. B ends late. [Check your files](https://tryu-ai.github.io/robot-data-planner/receipt/cut/#check) or [run a local batch](receipt/cut/README.md#lerobot).
+
 [**Try the three-minute exercise**](https://tryu-ai.github.io/robot-data-planner/receipt/locate/lab/) · Two files can each have the right row count while pointing to the wrong episodes. Includes a printable lesson and two tiny Parquet samples. [See the public case](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#id-807).
 
 **[Which file holds episode 3?](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#before-3)** The same 377 frame files. After [one upstream index change](https://huggingface.co/datasets/lerobot/libero/commit/a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4), the number of episodes found in their listed files went from 3 to 1,693. [Switch revisions](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#after-3) · [Reproduce it](receipt/locate/study/README.md)
@@ -12,12 +14,15 @@
 
 | What do you have? | What can you learn? | Go straight to it |
 | --- | --- | --- |
+| A source MP4 and an episode clip | Which source frames made the cut? Does timing agree? | [Compare](https://tryu-ai.github.io/robot-data-planner/receipt/cut/#check) · [Verify decoded frames](receipt/cut/) |
 | An episode ID or frame files | Which file and rows hold that ID? Does the listed path agree? | [Look up LIBERO](https://tryu-ai.github.io/robot-data-planner/receipt/locate/) · [Check my copy](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#own) · [CLI](receipt/locate/README.md) |
 | One `meta/info.json` | Which of 128 public references match the fields checked? Why do the rest differ? | [Find candidates](https://tryu-ai.github.io/robot-data-planner/merge/#find) · [Compare up to 24](merge/README.md) |
 | A `meta/` directory, optionally `data/` | Do IDs, lengths and positions agree? Do frame files report the rows the index says they contain? | [Check my files](https://tryu-ai.github.io/robot-data-planner/receipt/#own) · [CLI](receipt/README.md) |
 | A header and frame tables | Where do readings stay at exactly zero? Did the same-named action change in the longest run? | [Replay the public case](https://tryu-ai.github.io/robot-data-planner/motion/) · [CLI for larger files](motion/README.md#local-cli) |
 
-## Two ways a quick check can miss something
+## Three ways a quick check can miss something
+
+**Both video clocks look right.** In [our export of 51 simulated episodes](receipt/cut/study/), all 102 camera clips started at time zero with regular spacing. Both views started one picture early for 23 episodes. This measures one export on a fixed sample.
 
 **The total matches.** In [this invented example](https://tryu-ai.github.io/robot-data-planner/receipt/#files), the header says 400 frames. The index agrees. Even the sum of the file counts agrees. One file is 40 rows short, the other 40 over. The delivery check compares each file and can save a review note without the raw records. [What happened in public snapshots](receipt/study/README.md)
 

@@ -26,6 +26,8 @@
 
 **批量取数。** 填 `3,4,5`，三条只需要一份帧表。也可填 `0-9`，两端都算。可预览并保存 CSV。一次不超过 6 份文件和 64 个编号时，可查看 Python 代码。只有你自己运行代码才会从 Hugging Face 下载并缓存整个帧表，核对 SHA-256，然后读取编号列。需要 `huggingface_hub` 和 `pyarrow`。这份清单不含完整的训练环境、元数据和单独存放的视频。
 
+**这 285 行对应的视频从哪一帧开始？** [检查 3 号轨迹的两路视频](https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/#study)。用更正版本重新导出，目标是 843–1127 帧，这次直接复制从 842 开始。这是单独的切片问题。[复核自己的 MP4](../cut/README.zh.md)。
+
 ## 拿自己的副本查
 
 在线选择[查自己的文件](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#own)，或保存[单文件页面](zh/index.html)后断网打开。只选择可信的副本。也可以[试两条轨迹互换指向的模拟数据](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#swap)。两份文件分别都是 8 行，即便[逐份核对行数](../README.zh.md)也会通过，读取编号才能找出两处差异。

@@ -1,0 +1,30 @@
+Cut Check | Robot Data Planner
+1. Extract this directory. Use the two source and clip pairs with the local checker, or open the web tool at https://tryu-ai.github.io/robot-data-planner/receipt/cut/
+2. Both cuts request source frames 30 through 59 at 30 fps, starting from frame 0. They have the same frame count. Which 30 frames belong to SEC 01 in each cut?
+3. With Python 3.10+, FFmpeg and ffprobe, run from this directory
+   python3 -I check_cut.py --manifest pairs.csv
+   python3 -I check_cut.py A-source.mp4 A-clip.mp4 --start 30 --frames 30 --json
+The examples deliberately return status 1. A starts two frames early. B has trailing samples and a different clock. Look at the displayed frame codes before trimming anything. No media are modified. The CLI only reads trusted files. Lossy re-encoding can change decoded hashes even when alignment is correct. Timing and image agreement cannot prove action or sensor synchronization. Batch paths are relative to the CSV folder. Keep sources and clips below it, with no symlinks or parent path segments. The script prints row numbers and measurements, not file names.
+
+中文
+解压后可将 A、B 各自的 source 原片与 clip 切片交给本机检查器。网页 https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/
+两段都要从第 30 帧到 59 帧，编号从 0 起算。画面上的 SEC 01 表示绿色目标段，两份原片都有这一段。
+在解压目录内按上方命令运行脚本，需要 Python 3.10 及以上、FFmpeg 和 ffprobe。两份样片都会返回 1，表示需要复核。A 开头多两帧。B 末尾多两帧且时间轴有变化。程序只读本机文件。使用自己信任的素材。画面和时间吻合也不能证明相机、动作或传感器同步。有损重编码可能影响像素哈希。批量处理时，CSV 只写相对于清单目录的下级路径，不能有符号链接和上级目录。输出只有行号和复核记录。
+
+Optional / 可选 · LeRobot v3.0 → v2.1
+For standard trusted local folders under one parent, episode numbers preserved. PyArrow is needed only to build a CSV. In this example, datasets/demo_v30 and datasets/demo both contain meta/info.json. Run from this kit's directory.
+用于同一父目录下的本机标准目录，轨迹编号须保持不变。仅制作清单需要 PyArrow。下面假设 datasets/demo_v30 和 datasets/demo 各有 meta/info.json。从解压目录运行。
+
+   python3 -I make_manifest.py --root datasets --source demo_v30 --converted demo --episodes 0-3,7
+   python3 -I check_cut.py --manifest datasets/pairs.csv
+
+Change --root and the two folder names to match yours. Use --camera with an exact key to check just one view. Omit --episodes for all episodes if at most 1000 pairs. Use --output second.csv for a new filename. Never share a manifest containing private paths. Wrong or stale metadata can produce wrong targets. Results are relative to the declared frame grid. Verify the metadata independently.
+换成你的路径。可用 --camera 指定单路相机的完整键名。总数不超过 1000 对时可省略 --episodes。用 --output second.csv 更换清单名。清单含相对路径，请勿外传。检查以声明的帧网格为准。元数据错误会给出错误的目标区间，需独立核实。
+
+Optional / 可选 · Rebuild reference clips in a NEW directory
+   python3 -BI rebuild_cut.py --manifest pairs.csv
+   python3 -BI rebuild_cut.py --manifest pairs.csv --write-to review
+
+The first command previews. The second creates review/row-0001.mp4 and review/row-0002.mp4 for these examples. Needs FFmpeg with libx264 and a local filesystem with hard links. Video-only, even dimensions, 8-bit yuv420p. A verified copy matches the target decoded frames and source timing grid. The H.264 encode can be much larger. The format, codec metadata and display behavior may change. Do not replace your originals or use this as an anonymizer. A manifest may yield a partial set. See every row of the report. A copy contains the original scene. Treat it as private.
+第一条命令仅预览。第二条对这两组样片会在新目录 review 下生成 row-0001.mp4 和 row-0002.mp4。需要带 libx264 的 FFmpeg，本机文件系统须支持硬链接。仅处理单视频轨、无音频、宽高为偶数的 8 位 yuv420p 等有限情况。复核副本已检查解码画面和时间网格，采用 H.264，文件可能明显增大。编码、显示元数据和播放效果可能改变。请保留原片，逐条看报告，未通过的行不会生成副本。副本保留原始画面，不能用于脱敏，须保密。
+https://github.com/tryu-ai/robot-data-planner/tree/main/receipt/cut#references

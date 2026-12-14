@@ -4,6 +4,8 @@
 
 [直接使用](https://tryu-ai.github.io/robot-data-planner/#tools-zh) · [English](README.md) · [配单与补采](#配单与补采)
 
+[**切出来的视频从哪帧开始？**](https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/) · 同样多了两帧，一段多在开头，一段多在末尾。[查我的 MP4](https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/#check) · [批量复核](receipt/cut/README.zh.md)
+
 [**三分钟练习**](https://tryu-ai.github.io/robot-data-planner/receipt/locate/lab/zh/) · 两份文件各八行，为什么还能取错轨迹？附可打印的练习、答案和两组小样本。[复验公开报告中的 807 号](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#id-807)。
 
 **[轨迹编号 3 在哪个文件？](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#before-3)** 377 份帧表没变。[上游更正一份索引](https://huggingface.co/datasets/lerobot/libero/commit/a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4)后，按指定路径逐条能查到的轨迹从 3 条变成 1,693 条。[切换版本](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#after-3) · [复算过程](receipt/locate/study/README.md)
@@ -12,12 +14,15 @@
 
 | 手里有什么 | 可以回答的问题 | 打开工具 |
 | --- | --- | --- |
+| 一份原片和一份 MP4 切片 | 从哪一帧开始，长度和显示时间对得上吗？ | [网页对照](https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/#check) · [逐帧解码](receipt/cut/README.zh.md) |
 | 轨迹编号、一个或多个帧表 | 在哪个文件，哪几行？索引指向能否对上？ | [查 LIBERO](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/) · [查本地文件](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#own) · [命令行](receipt/locate/README.zh.md) |
 | 一份 `meta/info.json` | 128 份公开参考里，哪些表头的指定字段一致？其他的差在哪里？ | [找候选](https://tryu-ai.github.io/robot-data-planner/merge/zh/#find) · [对比最多 24 份](merge/README.zh.md) |
 | `meta/` 目录，可再选 `data/` | 编号、长度和位置能否对上？每份文件的行数与索引是否相符？ | [查自己的数据](https://tryu-ai.github.io/robot-data-planner/receipt/zh/#own) · [命令行](receipt/README.zh.md) |
 | 表头和帧文件 | 哪个通道连续读数为零？最长区间内同名动作的值变过吗？ | [公开复算](https://tryu-ai.github.io/robot-data-planner/motion/zh/) · [较大的文件](motion/README.zh.md) |
 
-## 两种容易漏过的问题
+## 三种容易漏过的问题
+
+**两路的时间看起来都对。** 在[自行导出的 51 条公开仿真轨迹](https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/#study)中，102 段切片全部从零开始，时间步长相同。其中 23 条轨迹的两路画面都提前了一帧。结果只描述这次导出。
 
 **总数都对，文件却对不上。** [虚构练习](https://tryu-ai.github.io/robot-data-planner/receipt/zh/#files)里，表头、索引、文件行数之和都是 400。一份文件少了 40 行，另一份多了 40 行。逐份核对能定位到文件，还能保存不含原始记录的说明。[公开快照中的实际情况](receipt/study/README.md)
 
