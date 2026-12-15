@@ -88,7 +88,7 @@ def check(browser, locale):
         assert mark.encode() not in html
         kit = download(page, "kit")
         with zipfile.ZipFile(io.BytesIO(kit)) as z:
-            assert len(z.namelist()) == 12 and z.testzip() is None
+            assert len(z.namelist()) == 16 and z.testzip() is None
             for f in z.namelist():
                 expected = (
                     ROOT.parents[1] / f
@@ -104,7 +104,42 @@ def check(browser, locale):
         node("loaded").wait_for()
         assert not node("names").is_checked() and not node("start").input_value()
         assert download(page, "kit") == kit and not failures
-        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        node("testTab").click()
+        page.locator('#testStatus[data-kind="warn"]').wait_for()
+        if node("cliAdvice").is_visible():
+            print(
+                "Browser does not decode the avc1 example. Testing CLI fallback link."
+            )
+            assert node("cliAdvice").locator("a").get_attribute("href") == "#files"
+        else:
+            assert node("wantID").text_content() == "#033"
+            assert node("gotID").text_content() == "#032"
+            assert page.locator("#idMap .unexpected").count() == 5
+            node("useFirst").click()
+            page.locator('#testStatus[data-kind="ok"]').wait_for()
+            node("testFile").set_input_files(
+                dict(
+                    name=mark + ".mp4",
+                    mimeType="video/mp4",
+                    buffer=(FILES / "export-2.mp4").read_bytes(),
+                )
+            )
+            page.locator('#testStatus[data-kind="warn"]').wait_for()
+            raw = download(page, "cardReport")
+            assert mark.encode() not in raw and json.loads(raw)["missing"] == [
+                33,
+                39,
+                45,
+                51,
+                57,
+            ]
+            node("forget").click()
+            assert (
+                not node("readout").is_visible() and not node("testFile").input_value()
+            )
+        assert not failures and page.evaluate(
+            "document.documentElement.scrollWidth<=innerWidth"
+        )
         ctx.close()
 
 

@@ -14,6 +14,7 @@
 
 | 手里有什么 | 可以回答的问题 | 打开工具 |
 | --- | --- | --- |
+| 导出脚本或剪辑软件 | 帧数和首尾都对，中间有没有掉帧？ | [测两条 30 帧/秒路线](https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/#test) · [命令行](receipt/cut/README.zh.md#测一次自己的导出流程) |
 | 一份原片和一份 MP4 切片 | 从哪一帧开始，长度和显示时间对得上吗？ | [网页对照](https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/#check) · [逐帧解码](receipt/cut/README.zh.md) |
 | 轨迹编号、一个或多个帧表 | 在哪个文件，哪几行？索引指向能否对上？ | [查 LIBERO](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/) · [查本地文件](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#own) · [命令行](receipt/locate/README.zh.md) |
 | 一份 `meta/info.json` | 128 份公开参考里，哪些表头的指定字段一致？其他的差在哪里？ | [找候选](https://tryu-ai.github.io/robot-data-planner/merge/zh/#find) · [对比最多 24 份](merge/README.zh.md) |

@@ -2,7 +2,7 @@
 
 把长录像切成小段后，第一帧真的对上了吗？在本机选原片和切片，查看每帧来自哪里。也可以批量查解码后的画面，给有多余帧的切片生成参考副本。
 
-[试两段视频](https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/) · [查我的 MP4](https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/#check) · [离线页和脚本](https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/#files) · [English](README.md)
+[试两段视频](https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/) · [测转码](https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/#test) · [查我的 MP4](https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/#check) · [离线页和脚本](https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/#files) · [English](README.md)
 
 [![两段都多了两帧。A 的第一个画面是 28，B 的最后两个画面是 60 和 63。](zh/cover.png)](https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/)
 
@@ -37,6 +37,24 @@ python3 -BI check_cut.py --manifest pairs.csv
 | 2 | 参数有误，或至少一行无法检查。请看行号和原因。 |
 
 `expected_at` 指完整目标在切片里的唯一起点。空值表示找不到唯一的完整区间。看 `offset_frames` 时请同时查 `first_source_basis`。只有 `first_frame_only` 时，仅首张画面提供了定位依据。`clock_equal` 单独核对时间轴，只有一帧无法推断间隔。有损转码可能改变像素，仅凭不相等无法认定错位。
+
+## 测一次自己的导出流程
+
+**导出仍是 30 帧，里面还是原来的 30 帧吗？** [在浏览器里切换两条路线](https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/#test)。用 FFmpeg 的 fps 滤镜先降到 25，再转回 30，切片首尾、帧数和显示时间全对，这一秒却少了 5 个编号，前一帧各重复了一次。
+
+1. 下载 [A-source.mp4](examples/A-source.mp4) 放进自己的导出流程，无需提供业务素材。
+2. 保留完整 16∶9 画面，截取第 1 秒到第 2 秒，导出为每秒 30 帧的 H.264 MP4。
+3. 在「测转码」里选结果，或解压工具包，在同一目录运行以下命令。测完整 4 秒时用 `--start 0 --frames 120`。
+
+```sh
+python3 -BI check_card.py export-1.mp4
+python3 -BI check_card.py export-2.mp4 --json
+python3 -BI check_card.py my-test-export.mp4 --start 30 --frames 30 --json
+```
+
+直接导出的一份返回 0，经过 25 帧/秒的一份返回 1。返回 1 包括帧数、编号、顺序、从零起算的时间网格有差异，或只有一帧无法确认间隔。返回 2 包括不支持的输入或编号读不出。只要有一帧读不出，`missing` 和 `first_difference` 都留空。报告分别给出 `frame_ids` 和 `clock_30fps`。
+
+只核这张编号片，宽 256 至 1920，最多 240 帧、32 MiB。网页需要支持 H.264 的 WebCodecs，限单视频轨、无分片的 avc1。命令行也接受部分 HEVC、AV1、VP9 和 MPEG-4 编码。编号通过不能证明像素不变或其他素材同步。[复现命令和测试记录](tests/#cards)
 
 ## 从 LeRobot 目录生成批量清单
 
@@ -80,7 +98,7 @@ python3 -BI check_cut.py A-source.mp4 review/row-0001.mp4 --start 30 --frames 30
 
 - [公开仿真样本](study/cameras.csv)在每路相机各取首尾两个文件，共 51 条配对轨迹。102 个切片时间都从零开始且步长均匀。23 条轨迹的两路都提前一帧。10 个切片的首帧在原片中重复出现，整段比对后才可唯一定位。结果限这次导出，不能外推发生率或认定源数据损坏。
 - [合成样本](study/synthetic.csv)有 720 次复制，其中 104 次恰好，316 次只在开头多帧，285 次两端都多，15 次只在末尾多。另有 60 次按帧解码裁切的对照。网页 A、B 独立于这些统计。
-- 网页仅支持部分非分片、自包含、单视频轨 MP4，含 H.264、HEVC 和 AV1。每文件上限 64 GiB、40 万个样本，索引上限 24 MiB，单样本上限 32 MiB，切片编码样本总计上限 512 MiB。解码步长变化、过多候选、隐藏样本的编辑列表、重编码或不同封装都可能无法判断。
+- 网页的原片和切片比对仅支持部分非分片、自包含、单视频轨 MP4，含 H.264、HEVC 和 AV1。每文件上限 64 GiB、40 万个样本，索引上限 24 MiB，单样本上限 32 MiB，切片编码样本总计上限 512 MiB。解码步长变化、过多候选、隐藏样本的编辑列表、重编码或不同封装都可能无法判断。
 - 无分析脚本、历史记录或文件上传。访问在线页面时，托管方仍会收到页面请求。可先保存离线页再选择文件。数字报告不含原文件名或图像，但可能暴露位置、时长等指标。没有检查音频、传感器曝光、标注或训练结果。
 
 [源码自测](README.md#verify-locally) · [许可](../../LICENSE) · [署名](NOTICE) · [返回 Robot Data Planner](../../README.zh.md)

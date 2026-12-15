@@ -51,6 +51,7 @@ def verify(pw, name):
             ("locateExample", "receipt/locate"),
             ("cutDemo", "receipt/cut"),
             ("cutCheck", "receipt/cut"),
+            ("cutTest", "receipt/cut"),
             ("cutStudy", "receipt/cut"),
         ]:
             p.goto(URL + "#tools-" + lang)
@@ -65,6 +66,10 @@ def verify(pw, name):
             if key == "cutCheck":
                 assert p.url.endswith("#check")
                 expect(p.locator("#own")).to_be_visible()
+            if key == "cutTest":
+                assert p.url.endswith("#test")
+                expect(p.locator("#test")).to_be_visible()
+                expect(p.locator("#getCard")).to_be_visible()
             if key == "cutStudy":
                 assert p.url.endswith("#study")
                 expect(p.locator("#fact")).to_contain_text("#842")

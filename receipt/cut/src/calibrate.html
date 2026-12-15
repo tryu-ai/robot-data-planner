@@ -1,0 +1,82 @@
+<section class="panel" id="test" hidden aria-labelledby="testhead">
+<div class="subhead">
+<div><h2 id="testhead">[[首尾相同，帧数也一样。中间呢？|Same ends. Same count. What’s missing?]]</h2>
+<p>[[同一秒视频，一份直接导出，另一份先转到 25 帧/秒再转回。两份都是 30 帧，从 #030 到 #059。|Export the same second directly or go through 25 fps first. Both MP4s have 30 frames and run from #030 to #059.]]</p></div>
+<button class="text" id="forget">[[清空|Clear]] <span aria-hidden="true">↺</span></button>
+</div>
+<div class="testrow">
+<div class="testmain">
+<div class="pickrow">
+<div class="testswitch" role="group" aria-label="[[测试文件|Test file]]">
+<button id="useFirst" aria-pressed="false">[[直接导出|Direct]]</button>
+<button id="useSecond" aria-pressed="false">[[经 25 fps|Via 25 fps]]</button>
+</div>
+<button class="text" id="takeSample" hidden>[[下载样片|Save sample]] ↓</button>
+</div>
+<div id="testStatus" role="status" tabindex="-1"></div>
+<div id="cliAdvice" hidden>
+<p>[[可下载样片和脚本，在装有 FFmpeg 的电脑上检查。|The offline kit includes a command line reader for computers with FFmpeg.]]</p>
+<pre><code>python3 -BI check_card.py export-2.mp4</code></pre>
+<a href="#files">[[取离线包|Get the kit]] ↓</a>
+</div>
+<div id="readout" hidden>
+<div id="testClock"></div>
+<div id="testDetail"></div>
+<div class="testduo" id="testduo">
+<figure>
+<figcaption>[[应有|Expected]] <strong id="wantID"></strong></figcaption>
+<canvas id="wantCard" width="512" height="288" aria-hidden="true"></canvas>
+</figure>
+<figure>
+<figcaption>[[读到|Read]] <strong id="gotID"></strong></figcaption>
+<canvas id="gotCard" width="512" height="288" aria-hidden="true"></canvas>
+</figure>
+</div>
+<div class="maphead">
+<div id="atPosition" role="status"></div>
+<button class="text" id="nextIssue">[[下一处差异|Next mismatch]] →</button>
+</div>
+<div class="idMap" id="idMap" role="group" aria-label="[[逐帧编号，左右键查看|Output IDs. Use left and right arrows.]]"></div>
+<div class="testfoot">
+<span>[[点编号逐帧查看。上图按读数重绘，位置从 0 起。|Select an ID. Cards redraw the readings. Positions start at zero.]]</span>
+<button id="cardReport" class="text">JSON ↓</button>
+</div>
+</div>
+</div>
+<div class="testside">
+<h3>[[测你的导出流程|Test your own pipeline]]</h3>
+<p>[[1　用这张测试片代替业务视频。|1　Use this test signal in place of real footage.]]</p>
+<button class="primary" id="getCard">[[下载编号片|Save the test card]] ↓</button>
+<div class="smallnote">A-source.mp4 · 4 s · 30 fps</div>
+<p>[[2　保持 16∶9，截取 1 到 2 秒，导出为 30 帧/秒的 H.264 MP4。|2　Cut from 1 to 2 seconds. Export a 16∶9 H.264 MP4 at 30 fps.]]</p>
+<div class="testrange">
+<label>[[起始编号|Start ID]]<input id="fromID" value="30" inputmode="numeric" autocomplete="off" maxlength="4"></label>
+<label>[[目标帧数|Frame count]]<input id="howMany" value="30" inputmode="numeric" autocomplete="off" maxlength="4"></label>
+</div>
+<div class="preset">
+<button class="text" id="fullCard">[[测整片|Full 4 s]]</button>
+<button class="text" id="oneSecond">[[还原 1–2 秒|Reset to 1–2 s]]</button>
+</div>
+<div id="cardTarget"></div>
+<p>[[3　只选编号片的导出结果。|3　Choose the exported card only.]]</p>
+<div id="dropCard">
+<input type="file" id="testFile" accept=".mp4,video/mp4" aria-label="[[读取编号测试片的导出结果|Read the exported test card]]">
+<label for="testFile">[[点选或拖入一份 MP4|Choose or drop one MP4]]</label>
+</div>
+<div class="smallnote">[[本机读取，不上传。|Local check. No uploads.]]</div>
+</div>
+</div>
+<details id="cardGuide">
+<summary>[[能检查什么？用什么命令试？|What does this check? Can I try it with FFmpeg?]]</summary>
+<div class="bodytext">
+<p>[[导出没有改动速度时，每个编号应出现一次，顺序正确，显示时间从零起且间隔严格为 1/30 秒。第二份样片用 FFmpeg 的 fps 滤镜降采样，然后补回帧数。需要保留原始时间或转成其他帧率时，请单独解读时间提示。|At the original speed, expect each ID once in order, with presentation times starting at zero and spaced exactly 1/30 s apart. In the second sample FFmpeg’s fps filter drops frames at 25 fps and duplicates others to return to 30 fps. Interpret the clock separately if you intentionally keep an offset or change frame rate.]]</p>
+<p>[[网页读取这张测试片左上角的 8 格编码和中间三位数字的 105 个格点。两处不一致或被遮挡时可能读不出。编号可读不代表每个像素没变。不能验证普通视频、传感器同步或整套训练数据。|The reader compares eight header cells with 105 cells in the three large digits. Obstructions and compression can make a card unreadable. Recovering an ID does not verify every pixel, ordinary footage, sensor sync or a training set.]]</p>
+<p>[[只测可信的测试文件。网页需支持 H.264 的 WebCodecs，限单视频轨 avc1、无分片、宽 256–1920、16∶9、最多 240 帧和 32 MiB。单帧无法验证帧间隔。用以下命令在新目录从下载的原片导出一段。|Use trusted test files. The browser needs WebCodecs with H.264. Use an unfragmented MP4 with one avc1 video track at 16∶9, width 256–1920, up to 240 frames and 32 MiB. One frame cannot establish cadence. In a fresh folder with the downloaded source, try this export.]]</p>
+<pre><code>ffmpeg -n -ss 1 -i A-source.mp4 -t 1 -vf fps=25,fps=30 -an -c:v libx264 -threads:v 1 -pix_fmt yuv420p trial.mp4</code></pre>
+<p>[[在 FFmpeg 8.1 上，前后都按 30 帧/秒播放，#033、039、045、051、057 被前一帧取代。将命令里的|With FFmpeg 8.1 the previous picture replaces each of #033, 039, 045, 051 and 057. For the direct route replace]] <code>fps=25,fps=30</code> [[改为|with]] <code>fps=30</code>[[，换一个输出文件名，就能得到直接导出的对照组。不同工具的补帧和舍入规则可能不同。| and choose a fresh output name. Other resampling and rounding rules may yield different IDs.]]</p>
+<p>[[将 trial.mp4 拖入上面的框，或下载离线包运行以下命令。|Drop trial.mp4 above or run the offline kit.]]</p>
+<pre><code>python3 -BI check_card.py trial.mp4 --start 30 --frames 30 --json</code></pre>
+<a href="@repo@/tree/main/receipt/cut/tests#cards">[[查看两批各 144 份样本的结果与限制|Review two sets of 144 tests and limits]] ↗</a>
+</div>
+</details>
+</section>

@@ -2,7 +2,8 @@ Cut Check · Robot Data Planner
 Original software, numeric video signals, illustrations and analysis by tryu-ai, 2026.
 Apache License, Version 2.0. Developed with AI assistance.
 
-The two H.264 pairs are generated from the original frame counter in src/card.js.
+The two H.264 pairs and both test exports use the original counter in src/card.js.
+tests/exports.py applies FFmpeg frame rate filters to A-source.mp4.
 No external video, training trajectories or customer data are included.
 FFmpeg and ffprobe are external tools and are not bundled.
 

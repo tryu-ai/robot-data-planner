@@ -28,3 +28,24 @@ Optional / 可选 · Rebuild reference clips in a NEW directory
 The first command previews. The second creates review/row-0001.mp4 and review/row-0002.mp4 for these examples. Needs FFmpeg with libx264 and a local filesystem with hard links. Video-only, even dimensions, 8-bit yuv420p. A verified copy matches the target decoded frames and source timing grid. The H.264 encode can be much larger. The format, codec metadata and display behavior may change. Do not replace your originals or use this as an anonymizer. A manifest may yield a partial set. See every row of the report. A copy contains the original scene. Treat it as private.
 第一条命令仅预览。第二条对这两组样片会在新目录 review 下生成 row-0001.mp4 和 row-0002.mp4。需要带 libx264 的 FFmpeg，本机文件系统须支持硬链接。仅处理单视频轨、无音频、宽高为偶数的 8 位 yuv420p 等有限情况。复核副本已检查解码画面和时间网格，采用 H.264，文件可能明显增大。编码、显示元数据和播放效果可能改变。请保留原片，逐条看报告，未通过的行不会生成副本。副本保留原始画面，不能用于脱敏，须保密。
 https://github.com/tryu-ai/robot-data-planner/tree/main/receipt/cut#references
+
+Export test / 帧率转换测试
+https://tryu-ai.github.io/robot-data-planner/receipt/cut/#test
+https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/#test
+
+   python3 -BI check_card.py export-1.mp4
+   python3 -BI check_card.py export-2.mp4 --json
+
+Both files hold 30 pictures at 30 fps, with ID 030 first and 059 last. The direct route (export-1) returns 0. A trip through 25 fps (export-2) returns 1. Five IDs are missing. These exports are reproducible with FFmpeg 8.1. Run in the unpacked folder with fresh output names.
+两份都以 #030 开头、#059 结束，30 帧，30 帧/秒。直接导出返回 0。经过 25 帧/秒再转回的一份返回 1，有五个编号缺失。在解压目录用 FFmpeg 8.1 和新文件名复现。
+
+   ffmpeg -n -ss 1 -i A-source.mp4 -t 1 -vf fps=30 -an -c:v libx264 -threads:v 1 -pix_fmt yuv420p direct.mp4
+   ffmpeg -n -ss 1 -i A-source.mp4 -t 1 -vf fps=25,fps=30 -an -c:v libx264 -threads:v 1 -pix_fmt yuv420p via25.mp4
+
+For your own workflow, process A-source.mp4 with your usual settings. Compare the one-second interval [1, 2) with the example above or verify a full-length 4-second export with this command.
+在你的流程里改用 A-source.mp4 原片，测从第 1 秒开始的 1 秒，或者用下面的命令测完整的 4 秒导出。
+
+   python3 -BI check_card.py full.mp4 --start 0 --frames 120 --json
+
+Only for our numbered signal. Keep the full picture, 16:9, width 256–1920, up to 240 frames and 32 MiB. IDs and times count from zero. Differences include intentional edits. Exit 2 means an input or ID was unreadable. Missing numbers cannot be certified when any ID is unreadable. Matching IDs do not guarantee identical pixels, correct actions or sensor alignment. This tests a specific path. Other content, devices and settings can behave differently.
+仅用于本编号片。保留完整画面，宽高比 16∶9，宽 256 至 1920，最多 240 帧、32 MiB。编号和时间从零起算，主动改动也会报告差异。返回 2 表示输入或编号无法读取，读不到时不能确定缺了哪些帧。编号吻合不能证明像素一致、动作正确或传感器同步。更换内容、设备、参数可能得到不同结果。

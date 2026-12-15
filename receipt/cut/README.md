@@ -2,7 +2,7 @@
 
 **Where does a copied MP4 clip actually start?** Compare a source and an export on your device. Get a frame map in your browser, then use the optional batch tools to verify decoded frames and build checked references.
 
-[Try A and B](https://tryu-ai.github.io/robot-data-planner/receipt/cut/) · [Check my files](https://tryu-ai.github.io/robot-data-planner/receipt/cut/#check) · [Download examples and scripts](https://tryu-ai.github.io/robot-data-planner/receipt/cut/#files) · [中文](README.zh.md) · [Results](study/)
+[Try A and B](https://tryu-ai.github.io/robot-data-planner/receipt/cut/) · [Test an export](https://tryu-ai.github.io/robot-data-planner/receipt/cut/#test) · [Check my files](https://tryu-ai.github.io/robot-data-planner/receipt/cut/#check) · [Download examples and scripts](https://tryu-ai.github.io/robot-data-planner/receipt/cut/#files) · [中文](README.zh.md) · [Results](study/)
 
 [![Two 32-frame exports. A starts at frame 28. B ends with frames 60 and 63. The target is 30 through 59.](cover.png)](https://tryu-ai.github.io/robot-data-planner/receipt/cut/)
 
@@ -37,6 +37,22 @@ The examples intentionally exit **1**. A reports `extra_head` and B reports `ext
 | 2 | Invalid arguments or at least one input could not be checked. Inspect the row number and reason. |
 
 `expected_at` is the unique start of the **entire intended interval** inside the clip. A null result means no unique complete match. `offset_frames` can be based on just one frame if a whole clip does not occur contiguously. Read `first_source_basis` with it. For example B has a gap after its target. `clock_equal` requires regular presentation steps, equal rates and zero origins. One frame alone cannot establish a rate. A lossy transcode can change pixels without shifting the sequence. A mismatch alone cannot identify the cause.
+
+## Test a transcode
+
+**Is a 30 fps file still the same 30 frames?** [Try both exports](https://tryu-ai.github.io/robot-data-planner/receipt/cut/#test). Going through 25 fps with FFmpeg’s fps filter and back to 30 fps left the count, endpoints and clock intact. In this example, five pictures were replaced by repeats.
+
+Use [A-source.mp4](examples/A-source.mp4) instead of production data. Keep the whole 16∶9 picture and export seconds 1–2 at 30 fps. Drop the result on the test tab, or use the last command below to check it in a pipeline. For the full four seconds use `--start 0 --frames 120`.
+
+```sh
+python3 -BI check_card.py examples/export-1.mp4
+python3 -BI check_card.py examples/export-2.mp4 --json
+python3 -BI check_card.py my-test-export.mp4 --start 30 --frames 30 --json
+```
+
+The first command returns 0 and the second returns 1. With `--json`, read `frame_ids` and `clock_30fps` separately. Exit 1 includes any different ID, missing or extra frame, or a clock that does not show regular steps from zero. One frame cannot establish cadence. Exit 2 includes unreadable IDs and unsupported inputs. If a card is unreadable, its ID is null and both `missing` and `first_difference` are null.
+
+Only for this counter. Use trusted MP4s, width 256–1920, up to 240 pictures and 32 MiB. The web version needs WebCodecs and an unfragmented avc1 H.264 file with one video track. The CLI also accepts some HEVC, AV1, VP9 and MPEG-4 encodes. It checks the number and presentation clock. Matching IDs do not certify pixel identity or alignment on other content. [Reproduce the case and read the test results](tests/#cards).
 
 ## LeRobot
 
@@ -82,9 +98,9 @@ In [a fixed sample of 51 simulated episodes](study/), all 102 video clocks looke
 | [Browser](src/track.js) | Matches every coded video byte of a unique contiguous run, then uses sample timing to reconstruct display positions. | Inconclusive for changed configurations, ambiguous runs, unsupported edits or repackaged streams with different bytes. No pixel decoding. |
 | [Python](check_cut.py) | Decodes the sole video stream to unscaled raw planes and compares ordered frame hashes. Reports timing and selected color tags separately. | Repeated sequences can be ambiguous. Lossy encodes, changed size, pixel format or decoder differences can break exact matching. |
 
-The browser handles a subset of non-fragmented, self-contained MP4s with one video track, constant decode intervals and AVC, HEVC or AV1 sample entries. Reordered presentations are checked separately. Maximum 64 GiB per file, 400,000 samples, 24 MiB movie index, 32 MiB per sample and 512 MiB of coded video in the clip. A candidate limit and byte budget can stop the search. The CLI also accepts some VP9 and MPEG-4 files, 400,000 decoded frames, supported native pixel formats and bounded decode time.
+The stream-copy browser checker handles a subset of non-fragmented, self-contained MP4s with one video track, constant decode intervals and AVC, HEVC or AV1 sample entries. Reordered presentations are checked separately. Maximum 64 GiB per file, 400,000 samples, 24 MiB movie index, 32 MiB per sample and 512 MiB of coded video in the clip. A candidate limit and byte budget can stop the search. The CLI also accepts some VP9 and MPEG-4 files, 400,000 decoded frames, supported native pixel formats and bounded decode time.
 
-No uploads, persistent history, analytics or third-party scripts. A hosted page request still reaches the site host. Save the offline page before choosing sensitive files if needed. Exported reports omit filenames and frames but reveal measurements. Neither method inspects audio, sensor exposure, action labels, physical synchronization or training quality.
+No uploads, persistent history, analytics or third-party scripts. A hosted page request still reaches the site host. Save the offline page before choosing sensitive files if needed. Exported reports omit filenames and frames but reveal measurements. None of these tools inspect audio, sensor exposure, action labels, physical synchronization or training quality.
 
 ## Verify locally
 

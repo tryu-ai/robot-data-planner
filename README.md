@@ -14,6 +14,7 @@
 
 | What do you have? | What can you learn? | Go straight to it |
 | --- | --- | --- |
+| An export pipeline or editor | Can it lose pictures even with the right count, start and end? | [Test two 30 fps routes](https://tryu-ai.github.io/robot-data-planner/receipt/cut/#test) · [CLI](receipt/cut/#test-a-transcode) |
 | A source MP4 and an episode clip | Which source frames made the cut? Does timing agree? | [Compare](https://tryu-ai.github.io/robot-data-planner/receipt/cut/#check) · [Verify decoded frames](receipt/cut/) |
 | An episode ID or frame files | Which file and rows hold that ID? Does the listed path agree? | [Look up LIBERO](https://tryu-ai.github.io/robot-data-planner/receipt/locate/) · [Check my copy](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#own) · [CLI](receipt/locate/README.md) |
 | One `meta/info.json` | Which of 128 public references match the fields checked? Why do the rest differ? | [Find candidates](https://tryu-ai.github.io/robot-data-planner/merge/#find) · [Compare up to 24](merge/README.md) |

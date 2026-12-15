@@ -168,3 +168,54 @@ test("generated cards have an exact machine-readable ID", () => {
   }
   for (let v of [120, -1, 1.2, Infinity]) assert.throws(() => card.frame(v));
 });
+
+const cards = require("../src/pattern.js");
+test("recover digits only when the header and number agree", () => {
+  for (let n = 0; n < 120; n++) {
+    const signal = card.frame(n);
+    assert.equal(cards.read(signal), n);
+    signal.set(card.frame((n + 1) % 120).subarray(0, 48 * 512 * 4));
+    assert.equal(cards.read(signal), null);
+  }
+  assert.equal(cards.read(new Uint8Array(512 * 288 * 4)), null);
+  assert.equal(cards.read(new Uint8Array(0)), null);
+});
+test("identical endpoints, count and clock can hide five missing frames", async () => {
+  const exports = JSON.parse(load("exports.json"));
+  for (const [i, name] of ["export-1.mp4", "export-2.mp4"].entries()) {
+    const data = await parse(load(name));
+    assert.ok(data.uniform && data.t0 === 0 && data.step * 30 === data.timebase);
+    const { ids } = exports[name];
+    assert.deepEqual([data.n, ids.length, ids[0], ids.at(-1)], [30, 30, 30, 59]);
+    const out = cards.assess(ids, 30, 30, true);
+    assert.equal(out.status, i ? "different" : "match");
+    assert.equal(out.first_difference, i ? 3 : null);
+    assert.deepEqual(out.missing, i ? [33, 39, 45, 51, 57] : []);
+    assert.deepEqual(out.repeated, i ? [32, 38, 44, 50, 56] : []);
+  }
+});
+test("separate unreadable, timing, order, truncation and range errors", () => {
+  const unknown = cards.assess([28, null, 30], 28, 3, true);
+  assert.equal(unknown.status, "unreadable");
+  assert.deepEqual(unknown.unreadable, [1]);
+  assert.equal(unknown.missing, null);
+  assert.equal(unknown.first_difference, null);
+  assert.equal(cards.assess([28, 29], 28, 2, false).status, "timing");
+  const swap = cards.assess([28, 30, 29], 28, 3, true);
+  assert.equal(swap.first_difference, 1);
+  assert.deepEqual(swap.missing, []);
+  assert.deepEqual(cards.assess([28, 29], 28, 3, true).missing, [30]);
+  assert.deepEqual(cards.assess([27, 28, 29], 28, 2, true).outside, [27]);
+  for (const [a, b] of [
+    [120, 1],
+    [119, 2],
+    [0, 0],
+    [0, -1],
+    [1.5, 3],
+    [0, "1"],
+  ]) {
+    assert.throws(() => cards.assess([0], a, b, true), /range/);
+  }
+  for (const ids of [[], [NaN], [-1], [120], ["0"], Array(241).fill(0)])
+    assert.throws(() => cards.assess(ids, 0, 1, true));
+});

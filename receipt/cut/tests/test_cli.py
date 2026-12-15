@@ -17,6 +17,7 @@ import unittest
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 import check_cut as c  # noqa: E402
+import check_card as card  # noqa: E402
 import make_manifest as m  # noqa: E402
 import rebuild_cut as rb  # noqa: E402
 
@@ -378,6 +379,62 @@ class Metadata(Folder):
             m.plan(self.root, "unpacked", "export", {2})
         with self.assertRaises(m.Stop):
             m.plan(self.root, "../unpacked", "export", {2})
+
+
+class TestCard(unittest.TestCase):
+    def test_unknown_is_not_missing(self):
+        out = card.assess([0, None, 2], 0, 3, True)
+        self.assertEqual(out["status"], "unreadable")
+        self.assertIsNone(out["first_difference"])
+        self.assertIsNone(out["missing"])
+        self.assertEqual(out["unreadable"], [1])
+        self.assertIsNone(card.read_card(bytes(288 * 512)))
+
+    def test_timing_and_bounds(self):
+        self.assertEqual(card.assess([0, 1], 0, 2, False)["status"], "timing")
+        self.assertEqual(card.assess([29, 31, 30], 29, 3, True)["first_difference"], 1)
+        self.assertEqual(card.assess([29], 29, 2, True)["missing"], [30])
+        for start, n in ((0, 0), (120, 1), (119, 2), (-1, 1), (True, 1)):
+            with self.assertRaises(card.Invalid):
+                card.assess([0], start, n, True)
+        for ids in ([], [120], [False], [-1], [0] * 241):
+            with self.assertRaises(card.Invalid):
+                card.assess(ids, 0, 1, True)
+
+    def test_invalid_path_is_not_reported(self):
+        sink = io.StringIO()
+        with contextlib.redirect_stdout(sink):
+            self.assertEqual(card.main(["secret-folder/never.txt", "--json"]), 2)
+        self.assertNotIn("secret", sink.getvalue())
+        self.assertEqual(json.loads(sink.getvalue())["status"], "unavailable")
+
+    @unittest.skipUnless(
+        shutil.which("ffmpeg") and shutil.which("ffprobe"), "Needs FFmpeg"
+    )
+    def test_six_mp4s(self):
+        root = HERE / "examples"
+        for k in "AB":
+            ids, clock = card.read_export(root / f"{k}-source.mp4")
+            self.assertEqual(ids, list(range(120)))
+            self.assertTrue(clock)
+            ids, clock = card.read_export(root / f"{k}-clip.mp4")
+            self.assertEqual(ids, json.loads((root / "ids.json").read_text())[k]["ids"])
+            self.assertEqual(clock, k == "A")
+        for i in (1, 2):
+            name = f"export-{i}.mp4"
+            sink = io.StringIO()
+            with contextlib.redirect_stdout(sink):
+                self.assertEqual(card.main([str(root / name), "--json"]), i - 1)
+            value = json.loads(sink.getvalue())
+            self.assertEqual(
+                value["frame_ids"],
+                json.loads((root / "exports.json").read_text())[name]["ids"],
+            )
+            self.assertEqual(value["actual_frames"], 30)
+            self.assertTrue(value["clock_30fps"])
+            self.assertNotIn(name, sink.getvalue())
+            self.assertEqual(value["first_difference"], 3 if i == 2 else None)
+            self.assertEqual(value["missing"], [33, 39, 45, 51, 57] if i == 2 else [])
 
 
 if __name__ == "__main__":

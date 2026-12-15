@@ -36,6 +36,7 @@
   clean.querySelector(".brand").setAttribute("href", release.parent);
   clean.querySelector("#lang").setAttribute("href", release.language);
   const original = "<!doctype html>\n" + clean.outerHTML;
+  const otherPage = $("lang").getAttribute("href").split("#")[0];
   $("offline").onclick = () =>
     save(original, "text/html;charset=utf-8", "cut-check-" + (zh ? "zh" : "en") + ".html");
   let zipped = null;
@@ -735,23 +736,38 @@
     $("start").inputMode = $("units").value === "time" ? "decimal" : "numeric";
     if (result) showResult();
   };
+  const card = makeCalibration({ $, L, text, el, pad, sample, save });
   let mode = null;
   function go(initial = false) {
     const hash = location.hash;
-    const which = ["#a", "#b", "#check"].includes(hash) ? "own" : hash === "#example" ? "demo" : null;
+    const which = ["#a", "#b", "#check"].includes(hash)
+      ? "own"
+      : hash === "#example"
+        ? "demo"
+        : hash === "#test"
+          ? "test"
+          : null;
+    $("lang").setAttribute(
+      "href",
+      otherPage + (which || ["#study", "#files"].includes(hash) ? hash : ""),
+    );
     if (!which && mode) return;
     const own = which === "own";
     if (!own && mode === "own") clear();
-    $("own").hidden = !own;
-    $("demo").hidden = own;
+    const next = which || "demo";
+    if (next !== "test" && mode === "test") card.clear();
+    for (const id of ["own", "demo", "test"]) {
+      $(id).hidden = id !== next;
+      if (id === next) $(id + "Tab").setAttribute("aria-current", "page");
+      else $(id + "Tab").removeAttribute("aria-current");
+    }
+    if (next === "test" && (initial || mode !== "test")) card.open();
     $("shortcut").setAttribute("href", own ? "#example" : "#check");
     text(
       "shortcut",
       own ? L("试试样例 ↗", "Try the example ↗") : L("检查我的 MP4 ↗", "Check my MP4s ↗"),
     );
-    $(own ? "demoTab" : "ownTab").removeAttribute("aria-current");
-    $(own ? "ownTab" : "demoTab").setAttribute("aria-current", "page");
-    mode = own ? "own" : "demo";
+    mode = next;
     if (hash === "#a" || hash === "#b") {
       clear();
       const letter = hash.slice(1).toUpperCase();
@@ -761,10 +777,14 @@
       displayFiles();
       compare();
     }
-    if (!initial || own) requestAnimationFrame(() => $("tool").scrollIntoView({ block: "start" }));
+    if (!initial || mode !== "demo")
+      requestAnimationFrame(() => $("tool").scrollIntoView({ block: "start" }));
   }
   window.addEventListener("hashchange", () => go());
-  window.addEventListener("pagehide", () => clear());
+  window.addEventListener("pagehide", () => {
+    clear();
+    card.clear();
+  });
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) go(true);
   });
@@ -772,7 +792,7 @@
     link.addEventListener("click", (event) => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       const tag = link.getAttribute("href");
-      if (tag === location.hash && ["#a", "#b", "#check", "#example"].includes(tag)) {
+      if (tag === location.hash && ["#a", "#b", "#check", "#example", "#test"].includes(tag)) {
         event.preventDefault();
         go();
       }

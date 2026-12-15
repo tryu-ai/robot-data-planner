@@ -35,9 +35,9 @@ def b64(blob):
 
 def kit():
     answers = json.loads(load("examples/ids.json"))
-    items = {f: (HERE / f).read_bytes() for f in ("check_cut.py", "make_manifest.py", "rebuild_cut.py", "NOTICE")}
+    items = {f: (HERE / f).read_bytes() for f in ("check_cut.py", "make_manifest.py", "rebuild_cut.py", "check_card.py", "NOTICE")}
     items["LICENSE"] = (HERE.parents[1] / "LICENSE").read_bytes()
-    for name in ["pairs.csv", "ids.json", "START.txt"]:
+    for name in ["pairs.csv", "ids.json", "START.txt", "exports.json"]:
         items[name] = (HERE / "examples" / name).read_bytes()
     for key in ("A", "B"):
         row = answers[key]
@@ -49,6 +49,17 @@ def kit():
             blob = (HERE / "examples" / name).read_bytes()
             check(sha256(blob).hexdigest() == row["sha256"][name])
             items[name] = blob
+    reference = json.loads(items["exports.json"])
+    for i in (1, 2):
+        key = f"export-{i}.mp4"
+        data = (HERE / "examples" / key).read_bytes()
+        ids = list(range(30, 60))
+        if i == 2:
+            for k in range(3, 30, 6):
+                ids[k] -= 1
+        check(reference[key]["ids"] == ids)
+        check(sha256(data).hexdigest() == reference[key]["sha256"])
+        items[key] = data
     buf = io.BytesIO()
     spans = {}
     with ZipFile(buf, "w") as z:
@@ -130,7 +141,7 @@ def render(zh, cameras, kitdata):
     self = SITE + ("zh/" if zh else "")
     lang = SITE + ("" if zh else "zh/")
     future = SITE.split("receipt/")[0] + ("#tools-zh" if zh else "#tools-en")
-    page = load("src/page.html")
+    page = load("src/page.html").replace("@calibrate@", load("src/calibrate.html"))
 
     def localize(s):
         return re.sub(
@@ -162,6 +173,8 @@ def render(zh, cameras, kitdata):
             load("src/card.js").strip(),
             "const release=" + js(model) + ";",
             "const workerBody=" + js(blob) + ";",
+            load("src/pattern.js").strip(),
+            load("src/calibrate.js").strip(),
             load("src/ui.js").strip(),
         ]
     )
