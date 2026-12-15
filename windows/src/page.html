@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="@lang@" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5ee">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@sha@'; style-src 'unsafe-inline'; img-src data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>@title@</title>
+<meta name="description" content="@description@">
+<link rel="canonical" href="@url@">
+<link rel="alternate" hreflang="en" href="@base@">
+<link rel="alternate" hreflang="zh-Hans" href="@base@zh/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23163337'/%3E%3Cpath d='M20 12h-8v24h8M28 12h8v24h-8' fill='none' stroke='%23cbff72' stroke-width='4'/%3E%3Cpath d='M25 16v16' stroke='%23ff8f63' stroke-width='4'/%3E%3C/svg%3E">
+<meta property="og:title" content="@title@">
+<meta property="og:url" content="@url@">
+<meta property="og:description" content="@description@">
+<meta property="og:type" content="website">
+<meta property="og:image" content="@base@@poster@">
+<meta property="og:image:alt" content="@alt@">
+<style>@css@</style>
+</head>
+<body spellcheck="false">
+<a class="skip" href="#planner">[[跳至排片工具|Skip to the planner]]</a>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#start" aria-label="[[回到开头|Back to start]]"><svg width="37" height="37" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#163337"/><path d="M20 12h-8v24h8M28 12h8v24h-8" fill="none" stroke="#cbff72" stroke-width="4"/><path d="M25 16v16" stroke="#ff8f63" stroke-width="4"/></svg>Clip Yield</a>
+  <nav><button id="save" class="text"><span class="long">[[下载离线版|Download offline]]</span><span class="short">[[离线|Save]]</span> ↓</button><a href="@repo@" class="code" target="_blank" rel="noreferrer noopener">GitHub ↗</a><button id="lang" class="lang">[[EN|中文]]</button></nav>
+ </div>
+</header>
+<main>
+<noscript><div class="wrap">[[互动需要 JavaScript。可从 GitHub 直接取用代码和算例。|Enable JavaScript to interact or open GitHub for code and worked examples.]]</div></noscript>
+<section id="start" class="wrap hero">
+ <div class="hero-copy">
+  <div class="kicker"><i></i>[[真实帧表 · 具身数据|FIELD NOTES · ROBOT DATA]]</div>
+  <h1>[[只挪一帧，|One frame over.]]<br><em>[[多出两秒。|Two seconds back.]]</em></h1>
+  <p>[[要切 30 帧，帧帧都得有手部三维记录。第 26 步有 53 帧，偏偏第 0 帧不合格。换个起点试试。|You need 30 frames in a row with a 3D hand flag. Step 26 has 53 frames. Only frame 0 fails. Try a different start.]]</p>
+  <div class="hero-actions">
+    <a href="#mine" class="fill">[[用自己的表|Check my data]]<span>↗</span></a>
+    <a href="#planner" class="jump">[[看整批怎么切|Plan the batch]] ↓</a>
+  </div>
+ </div>
+ <div class="editor" id="demo">
+  <div class="editor-head">
+   <span class="number">[[步骤|STEP]] <b>026</b></span><span>[[53 帧 · 15 帧/秒|53 FRAMES · 15 FPS]]</span>
+  </div>
+  <div class="readout"><strong id="rangeDemo"></strong><div class="pill" id="resultDemo" role="status"></div></div>
+  <div class="film">
+   <div id="tape"><div id="overlay" aria-hidden="true"></div></div>
+   <div class="ticks" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>52</span></div>
+  </div>
+  <div class="controlDemo"><label for="demoN">[[起点|Start]] <output id="demoValue">0</output></label>
+    <input id="demoN" type="range" min="0" max="23" step="1" value="0">
+    <button id="moveDemo" class="lime">[[挪一帧|Move 1 frame]] →</button>
+  </div>
+  <div class="demoHint" id="demoHint"></div>
+ </div>
+</section>
+<div class="wrap legend"><span>[[示例来自 Arete Robotics 的 106 个步骤，按帧标志计算，不显示影像。|Based on frame flags from 106 steps by Arete Robotics. No footage.]]</span> <a href="#evidence">[[数据与局限|Source & limits]] ↘</a></div>
+<section id="planner" tabindex="-1" class="base">
+<div class="wrap">
+  <div class="lead"><div><div class="kicker">01　/　[[整批复核|BATCH PLANNER]]</div>
+   <h2>[[旧片保留多少，新片能多几段？|How much can you keep?]]</h2></div>
+   <div class="mode-box"><span id="sourceLabel"></span> <button class="text" id="switch" type="button"></button></div>
+  </div>
+  <p class="intro">[[每一步都从第 0 帧按固定长度切。先留下完整合格的片段，再利用空余时间。每个片段必须连续，不能跨步骤、补帧或重叠。|Start a fixed grid at frame 0 of every step. Keep complete passing clips, then use the gaps. Each new clip stays within one step. No padding or overlap.]]</p>
+  <div class="setup">
+    <div id="channelWrap"><label for="channel">[[逐帧条件|Passing frames]]</label>
+     <select id="channel"><option value="any">[[至少一只手，可换手|Either hand, can switch]]</option><option value="both">[[两只手同时|Both hands]]</option><option value="left">[[始终有左手|Left hand required]]</option><option value="right">[[始终有右手|Right hand required]]</option></select>
+    </div>
+    <div id="proofWrap"><label for="strength">[[可否包括补点|Joint requirement]]</label>
+     <select id="strength"><option value="mask">[[按原标志，可含补点|Hand flag, fills allowed]]</option><option value="direct">[[21 点均为当帧三角测量|All 21 triangulated now]]</option></select></div>
+    <div id="inputInfo" hidden></div>
+    <div><label for="width">[[每段帧数|Frames per clip]]</label>
+      <div class="width-line"><input type="number" id="width" min="1" max="1000000" step="1" value="30" inputmode="numeric"><span id="duration"></span></div>
+    </div>
+    <div class="presets" id="sizes"><button data-w="15">15</button><button data-w="30">30</button><button data-w="45">45</button><button data-w="60">60</button></div>
+  </div>
+  <div id="widthError" role="alert" hidden></div>
+  <div id="output">
+   <div class="measures">
+    <div><span>[[合格帧|Passing frames]]</span><strong id="rate"></strong><small id="frameD"></small></div>
+    <div><span>[[整段合格的起点|Passing starts]]</span><strong id="rateStart"></strong><small id="startD"></small></div>
+    <div><span>[[固定切法合格片段|Passing grid clips]]</span><strong id="aligned"></strong><small id="slotD"></small></div>
+    <div><span>[[可保留原片的增量|Extra without recuts]]</span><strong id="noMove"></strong><small id="shortD"></small></div>
+   </div>
+   <p class="tip" id="rateNote"></p>
+   <details class="why"><summary>[[为什么不能用合格帧占比估算？|Why doesn’t frame coverage tell me this?]]</summary>
+    <div class="twoCase">
+     <div><h3>[[同样 58 帧可用|58 good frames either way]]</h3>
+      <p>[[假设有 60 帧，缺两帧，每段要完整的 30 帧。缺口放在边上能切出一段，放在正中间却连一段都切不出来。|You have 60 frames with two missing. A clip needs 30 in a row. Move the two missing flags from the edge to the middle and you lose the only clip.]]</p></div>
+     <div><div class="mini" id="edge"></div><small>[[缺第 0、1 帧 · 29 个起点 · 最多 1 段|Missing 0 and 1 · 29 starts · 1 clip at most]]</small>
+     <div class="mini" id="middle"></div><small>[[缺第 29、30 帧 · 0 个起点 · 0 段|Missing 29 and 30 · 0 starts · 0 clips]]</small></div>
+    </div>
+   </details>
+   <div class="decision">
+    <div class="allow">
+      <label for="budget">[[最多允许替换几段旧片？|How many old clips can change?]]</label>
+      <div class="budgetControl">
+       <button id="minus" class="edge" aria-label="[[少换一段|Allow one fewer]]">−</button>
+       <input type="range" id="budget" min="0" max="23" step="1" value="0">
+       <button id="plus" class="edge" aria-label="[[多换一段|Allow one more]]">+</button>
+       <output for="budget" id="amount"></output>
+      </div>
+      <div id="budButtons"><button data-cost="0">[[全保留|Keep all]]</button><button data-cost="next">[[下一档|Next gain]]</button><button data-cost="max">[[取最多|Maximize]]</button></div>
+      <p id="nextHint"></p>
+    </div>
+    <div class="newCount" role="status">
+      <div class="cap">[[方案内互不重叠的片段|NON-OVERLAPPING CLIPS]]</div>
+      <div class="totalLine"><output id="total"></output><b id="gain"></b></div>
+      <p id="debit"></p>
+    </div>
+   </div>
+   <div class="resultNote" id="resultNote"></div>
+   <div class="export">
+    <button id="getList" class="fill">[[下载新清单|Clip list]] ↓</button>
+    <button id="getChanges" class="hollow">[[下载变更表|Review changes]] ↓</button>
+    <button id="getSummary" class="plain">[[只取数字摘要|Counts only]] ↓</button>
+    <button id="getCosts" class="plain">[[对比重审量|Compare review loads]] ↓</button>
+    <button id="getSource" class="plain">[[取缺口表|Gap table]] ↓</button>
+   </div>
+   <p class="footnote">[[清单只留最终选择。变更表含需撤换的旧片，不能当清单使用。新片须复核动作和授权。所有帧号从 0 开始，含起点，不含终点。|The clip list contains only final selections. Changes include retired clips. Review actions and rights before use. Frame numbers start at zero. The end is excluded.]]</p>
+   <p class="footnote" id="exportError" role="alert"></p>
+   <div class="inspection" id="inspect">
+    <div class="sublead">
+      <div><h3>[[哪几段值得挪？|Where are the gains?]]</h3><p id="stepNote"></p></div>
+      <div class="filter">
+       <label>[[看哪些步骤|Show]]<select id="view"><option value="gain">[[可多切的|Gains]]</option><option value="none">[[没有整段的|No clip]]</option><option value="pin">[[已保护的|Pinned]]</option><option value="all">[[全部|All]]</option></select></label>
+       <label for="goto">[[跳至编号|Go to ID]]<input type="text" inputmode="numeric" id="goto" maxlength="10" autocomplete="off" placeholder="26"></label>
+       <button id="go" class="hollow">[[定位|Go]]</button>
+      </div>
+    </div>
+    <div class="pager"><button class="edge" id="prevRow" aria-label="[[上一个步骤|Previous step]]">←</button><div id="ids"></div><button class="edge" id="nextRow" aria-label="[[下一个步骤|Next step]]">→</button><span id="pos"></span></div>
+    <div id="navError" role="status"></div>
+    <div id="detail">
+     <div class="detail-head">
+      <strong id="stepTitle"></strong>
+      <div><button id="pin" class="text"></button><button id="unpin" class="text">[[全部解锁|Unpin all]]</button></div>
+     </div>
+     <div class="key"><span class="k-yes">[[原片保留|Kept]]</span><span class="k-add">[[需要审核新片|New]]</span><span class="k-bad">[[缺口|Gap]]</span></div>
+     <div class="track"><div><b>[[固定|Grid]]</b><output id="oldCount"></output></div><canvas id="before" aria-hidden="true"></canvas></div>
+     <div class="track"><div><b>[[方案|Plan]]</b><output id="newCountStep"></output></div><canvas id="after" aria-hidden="true"></canvas></div>
+     <div class="axis"><span>0</span><span id="lastFrame"></span></div>
+     <p id="explain"></p>
+     <details id="spans"><summary>[[逐段看帧号|Show frame intervals]]</summary><div id="ranges"></div></details>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="mine" class="wrap">
+ <div class="lead"><div><div class="kicker">02　/　[[本机计算|LOCAL INPUT]]</div>
+  <h2>[[拿你的一批试试。|Plan your own clips.]]</h2></div>
+  <button id="reset" class="hollow">[[清除输入，恢复示例|Clear & restore sample]]</button>
+ </div>
+ <p class="intro">[[只选你信任的本地表。可断网运行，不上传，不改文件。每次只算所选数据，无需录像、账号或云端密钥。|Use a trusted local table. Works offline. No upload, edits, video, account or cloud key. Only the selected rows are counted.]]</p>
+ <div class="inputGroup">
+ <div class="loadData">
+  <label for="ownWidth">[[每段帧数|Frames per clip]]</label>
+  <input type="number" id="ownWidth" value="30" min="1" max="1000000" inputmode="numeric">
+  <label for="tableFormat">[[输入种类|Input type]]</label>
+  <select id="tableFormat"><option value="csv">[[缺口或逐帧 CSV|Gap or frame CSV]]</option><option value="hands">[[Parquet · 手部标志|Parquet · hand flags]]</option><option value="column">[[Parquet · 自选标志列|Parquet · custom flag]]</option></select>
+  <div id="extraOptions" hidden>
+    <div id="otherField" hidden><label for="field">[[标志列名|Flag column]]</label>
+      <input type="text" id="field" value="usable" maxlength="127" autocomplete="off" autocapitalize="none">
+     <label for="scalar">[[有效值|Passing value]]</label>
+     <select id="scalar"><option value="one">1</option><option value="zero">0</option></select>
+    </div>
+    <div id="otherHand"><label for="hand">[[逐帧条件|Passing frames]]</label>
+     <select id="hand"><option value="any">[[至少一只手，可换手|Either hand, can switch]]</option><option value="both">[[两只手同时|Both hands]]</option><option value="left">[[始终有左手|Left required]]</option><option value="right">[[始终有右手|Right required]]</option></select>
+    <label for="localStrength">[[可否包括补点|Joint requirement]]</label>
+     <select id="localStrength"><option value="mask">[[按原标志，可含补点|Hand flag, fills allowed]]</option><option value="direct">[[21 点均为当帧三角测量|All 21 triangulated now]]</option></select>
+    </div>
+    <p id="columnNote"></p><p id="localJoints" hidden>[[要求 Arete 格式的 observation.hands.kp3d_status 共 42 个值，左手在前。确认列顺序和 1 的含义后再用。最多 50,000 帧。|Requires Arete’s 42 observation.hands.kp3d_status values, left first. Check order and meaning of 1 before use. Limit 50,000 frames.]]</p>
+  </div>
+  <label for="file">[[选择单个文件，选好即计算|Pick one file to calculate]]</label>
+  <input type="file" id="file" accept=".csv,text/csv" autocomplete="off">
+  <div id="orPaste"><label for="paste">[[或粘贴 CSV|Or paste CSV]]</label>
+    <textarea id="paste" rows="5" autocomplete="off" autocapitalize="none" placeholder="episode,frames,bad_from,bad_until&#10;10,53,0,1&#10;11,207,10,25&#10;12,60,29,31&#10;13,60,,"></textarea>
+    <div class="export"><button id="run" class="fill">[[计算这份表|Plan these rows]] ↑</button><button id="fillExample" class="text">[[填入例子|Fill example]]</button></div>
+  </div>
+  <button id="cancel" hidden class="hollow">[[取消读取|Cancel read]]</button>
+  <div id="message" role="status"></div>
+ </div>
+ <div class="directions">
+  <h3>[[怎么准备？|What goes in?]]</h3>
+  <p>[[缺口表每行一个失效区间，重叠只算一次。编号和帧数填非负整数，总帧数须大于 0。|Each gap row marks a failed interval. Overlaps count once. Use a non-negative integer ID and a positive frame count.]]</p>
+  <pre>episode,frames,bad_from,bad_until
+10,53,0,1
+11,207,10,25
+12,60,29,31
+13,60,,</pre>
+  <p>[[10 号只有第 0 帧不合格。13 号无缺口，末两格留空。不要把漏检填成合格。|Only frame 0 fails in step 10. Step 13 has no gaps. Leave both end fields blank for it. Unknown frames should not pass.]]</p>
+  <details><summary>[[逐帧 CSV 与 Parquet|Frame CSV and Parquet]]</summary>
+   <p>[[逐帧 CSV 表头如下，每个编号从第 0 帧开始，按顺序连续填写，1 表示该帧可用，0 表示不可用。|For a frame CSV start at frame 0 within each ID. The sequence must be contiguous. Use 1 for a passing flag and 0 otherwise.]]</p>
+   <pre>episode_index,frame_index,usable
+3,0,0
+3,1,1
+3,2,1</pre>
+   <p>[[Parquet 必须有 episode_index、frame_index 和指定的标志列。手部模式读 observation.hands.valid 左右两位。自选标志列为 0/1 或布尔值。|A Parquet table needs episode_index, frame_index and the chosen flag. Hand mode uses two values in observation.hands.valid, left then right. Custom flags must be binary or boolean.]]</p>
+   <p>[[只读所选文件内的顺序行。没有用元数据核对末尾是否完整。多文件和跨片段数据需先复核。|This counts the selected rows. It cannot detect a missing tail without a reference. Check split datasets first.]]</p>
+  </details>
+  <details><summary>[[限制与导出|Limits and exports]]</summary>
+  <p>[[最多 1 万个步骤、20 万行。CSV 使用 UTF-8，文件不超过 8 MiB，逗号或制表符分隔，不加引号。单表导出最多 20 万段。|Up to 10,000 steps and 200,000 rows. UTF-8 CSV up to 8 MiB. Use commas or tabs with no quotes. Each export supports up to 200,000 clip rows.]]</p>
+  <p>[[清单和变更表含步骤编号与区间，可能敏感。数字摘要只含总数、规则和帧长。切换数据会清除当前方案。|Clip and change lists include IDs and intervals. Keep them private if sensitive. Counts omit identifiers. Switching data clears the current plan.]]</p>
+  </details>
+  <a href="@repo@" target="_blank" rel="noreferrer noopener">[[命令行批处理和测试文件|Command line and test files]] ↗</a>
+ </div>
+ </div>
+</section>
+<section id="evidence" class="base">
+<div class="wrap evidence">
+ <div class="lead"><div><div class="kicker">03　/　[[如何复算|EVIDENCE]]</div>
+ <h2>[[合格的是帧、起点，还是片段？|Which number answers your question?]]</h2></div></div>
+ <div class="proof">
+  <div><h3>[[公开小样本|A small public sample]]</h3>
+   <p>[[例子采用 6 段来源的 106 个步骤，按每秒 15 帧计。逐帧看至少有一只手的三维标志，合格 10,443 / 10,827 帧。允许左右手交替，标志可含短缺口填补。|Six source clips, 106 steps at 15 fps. At least one 3D hand flag passes on 10,443 of 10,827 frames. The hand can switch. Some joints may be filled across short gaps.]]</p>
+   <p>[[每步内滑动 30 帧，6,655 / 7,753 个起点合格。若同一只手必须贯穿整段，则仅 6,308 个。窗口有重叠，不能直接拿起点数计时或结款。|6,655 of 7,753 possible 30-frame starts pass. Requiring one consistent hand lowers that to 6,308. Starts overlap and cannot be billed as time.]]</p>
+  </div>
+  <div><h3>[[怎样少动旧片|Fewest replacements]]</h3>
+   <p>[[一个连续合格区间最多比固定网格多放一段。要多放这一段，必须移开该区间所有原片。按需移开的旧片数从少到多重切，代价相同按步骤号再按起点排序。|Each clean run can fit at most one more clip than the grid. That gain requires moving every passing grid clip in the run. Process the cheapest gains first. Ties use step ID, then start.]]</p>
+   <p>[[原本 265 段。保留全部能补到 269 段。若允许替换 23 段，保留 242 段，重审 37 段，总计 279 段。只计标志与连续性，不保证可训练、动作完整或能结款。|265 grid clips pass. Keeping all of them yields 269. At the maximum, keep 242 and review 37 new clips to reach 279. Training quality, action completeness and payment need separate checks.]]</p>
+  </div>
+ </div>
+ <div class="credits">
+  <p>[[数据鸣谢|Data credits]]　<a href="https://huggingface.co/datasets/arete-robotics/stereo-hands-sample/tree/33ab9703587b8575290472b21429f6e4f54284bf" target="_blank" rel="noreferrer noopener">Stereo Hands Sample · Arete Robotics</a>　⁄　<a href="https://huggingface.co/datasets/humanola-inc/egocentric-sample" target="_blank" rel="noreferrer noopener">Humanola Egocentric Hand-Pose Dataset, Sample Delivery · Humanola Inc.</a>　⁄　<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer noopener">CC BY 4.0</a></p>
+  <p>[[提取左右手标志、匿名分组和统计量。无影像或坐标。独立分析，未获数据方背书。|Derived flags, group codes and counts. No imagery or coordinates. Independent analysis without endorsement.]]</p>
+  <div class="links"><a href="@repo@/study" target="_blank" rel="noreferrer noopener">[[查看原始方法与复算代码|Methods & independent check]] ↗</a><a href="@home@" id="home" target="_blank" rel="noreferrer noopener">Robot Data Planner ↗</a><a href="@notice@" target="_blank" rel="noreferrer noopener">[[许可|Licenses]] ↗</a></div>
+ </div>
+</div>
+</section>
+</main>
+<footer class="wrap">Clip Yield　/　tryu-ai　　 <a href="#start">[[返回示例|Back to demo]] ↑</a></footer>
+<script>@app@</script>
+<!-- @licenses@ -->
+</body>
+</html>

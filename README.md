@@ -4,6 +4,8 @@
 
 [Open the tools](https://tryu-ai.github.io/robot-data-planner/#tools-en) · [中文](README.zh.md) · [Collection planner](#planning-a-collection)
 
+**[One frame over, two seconds back.](https://tryu-ai.github.io/robot-data-planner/windows/)** In a public 106-step sample, a 30-frame grid gives 265 passing clips. Keep them all to reach 269 or [replace 23 to reach 279](https://tryu-ai.github.io/robot-data-planner/windows/#step-72). [Review loads](windows/examples/review.csv) · [Source and sensitivity](windows/study/).
+
 [**Where does your MP4 cut start?**](https://tryu-ai.github.io/robot-data-planner/receipt/cut/) · Two clips are both two frames too long. A starts early. B ends late. [Check your files](https://tryu-ai.github.io/robot-data-planner/receipt/cut/#check) or [run a local batch](receipt/cut/README.md#lerobot).
 
 [**Try the three-minute exercise**](https://tryu-ai.github.io/robot-data-planner/receipt/locate/lab/) · Two files can each have the right row count while pointing to the wrong episodes. Includes a printable lesson and two tiny Parquet samples. [See the public case](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#id-807).
@@ -14,6 +16,7 @@
 
 | What do you have? | What can you learn? | Go straight to it |
 | --- | --- | --- |
+| Frame flags, gaps or a supported Parquet file | How many continuous clips fit without redoing reviewed work? | [Move one frame](https://tryu-ai.github.io/robot-data-planner/windows/) · [Use your table](https://tryu-ai.github.io/robot-data-planner/windows/#mine) · [CLI](windows/) |
 | An export pipeline or editor | Can it lose pictures even with the right count, start and end? | [Test two 30 fps routes](https://tryu-ai.github.io/robot-data-planner/receipt/cut/#test) · [CLI](receipt/cut/#test-a-transcode) |
 | A source MP4 and an episode clip | Which source frames made the cut? Does timing agree? | [Compare](https://tryu-ai.github.io/robot-data-planner/receipt/cut/#check) · [Verify decoded frames](receipt/cut/) |
 | An episode ID or frame files | Which file and rows hold that ID? Does the listed path agree? | [Look up LIBERO](https://tryu-ai.github.io/robot-data-planner/receipt/locate/) · [Check my copy](https://tryu-ai.github.io/robot-data-planner/receipt/locate/#own) · [CLI](receipt/locate/README.md) |

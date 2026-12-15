@@ -1,0 +1,26 @@
+Clip Yield · Robot Data Planner
+Original software and analysis by tryu-ai, 2026. Apache License 2.0.
+Developed with AI assistance. Independent of the data publishers.
+
+Credit for the bundled sample
+Stereo Hands Sample by Arete Robotics, 16 November 2026, CC BY 4.0
+https://huggingface.co/datasets/arete-robotics/stereo-hands-sample/tree/33ab9703587b8575290472b21429f6e4f54284bf
+Video source credited by the authors
+Humanola Egocentric Hand-Pose Dataset, Sample Delivery by Humanola Inc., CC BY 4.0
+https://huggingface.co/datasets/humanola-inc/egocentric-sample
+License https://creativecommons.org/licenses/by/4.0/
+
+Changes by tryu-ai: extracted two hand validity flags per frame,
+computed flags additionally requiring direct 3D status for all joints,
+assigned source group letters and recomputed all clip counts.
+The derived masks, sample gap table and measurement tables in study/,
+examples/hands.csv and the embedded masks in each HTML file are
+provided under CC BY 4.0. Retain the attribution when sharing them,
+or data derived from the sample using this tool.
+The examples in examples/flags.csv and examples/spans.csv are invented.
+No video, coordinates, task labels or camera identifiers are included.
+
+Each HTML file embeds the repository's Parquet reader, including
+hyparquet 1.35.1 and its included Snappy codec (MIT) and fzstd 0.1.1 (MIT).
+See ../receipt/vendor/HYPARQUET-MIT.txt and ../receipt/vendor/FZSTD-MIT.txt.
+The HTML files include these license texts and ../LICENSE.

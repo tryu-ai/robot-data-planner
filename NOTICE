@@ -25,3 +25,8 @@ We distribute the resulting counts and analyses. No videos, actions, raw
 episode identifiers or original metadata shards are included. The small
 puzzle, caps, order, quotes and hypothetical additions are invented.
 This project is independent of the source teams and has no endorsement.
+
+Clip Yield
+See windows/NOTICE for separate credit and CC BY 4.0 terms for the
+sample based on Arete Robotics and Humanola Inc. status flags.
+The clip planner reads precomputed flags and generates interval lists.

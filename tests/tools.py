@@ -53,6 +53,9 @@ def verify(pw, name):
             ("cutCheck", "receipt/cut"),
             ("cutTest", "receipt/cut"),
             ("cutStudy", "receipt/cut"),
+            ("windowMine", "windows"),
+            ("windowDemo", "windows"),
+            ("windowStrict", "windows"),
         ]:
             p.goto(URL + "#tools-" + lang)
             expected = (
@@ -61,6 +64,15 @@ def verify(pw, name):
             p.locator("#" + key).click()
             p.wait_for_load_state("load")
             assert p.url.split("#")[0] == expected, (key, lang)
+            if key == "windowDemo":
+                expect(p.locator("#total")).to_have_text("269")
+                p.locator("#moveDemo").click()
+                expect(p.locator("#demoValue")).to_have_text("1")
+            if key == "windowMine":
+                assert p.url.endswith("#mine")
+                expect(p.locator("#file")).to_be_visible()
+            if key == "windowStrict":
+                expect(p.locator("#total")).to_have_text("65")
             if key == "cutDemo":
                 expect(p.locator("#rangeA")).to_have_text("#028–#057")
             if key == "cutCheck":

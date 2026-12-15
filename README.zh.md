@@ -4,6 +4,8 @@
 
 [直接使用](https://tryu-ai.github.io/robot-data-planner/#tools-zh) · [English](README.md) · [配单与补采](#配单与补采)
 
+[**只挪一帧，多出两秒。**](https://tryu-ai.github.io/robot-data-planner/windows/zh/) 106 步公开数据，按固定网格切出 265 段。原片全保留能取到 269 段，[替换 23 段可以取到 279 段](https://tryu-ai.github.io/robot-data-planner/windows/zh/#step-72)。[重审量对照](windows/examples/review.csv) · [条件与证据](windows/README.zh.md)。
+
 [**切出来的视频从哪帧开始？**](https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/) · 同样多了两帧，一段多在开头，一段多在末尾。[查我的 MP4](https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/#check) · [批量复核](receipt/cut/README.zh.md)
 
 [**三分钟练习**](https://tryu-ai.github.io/robot-data-planner/receipt/locate/lab/zh/) · 两份文件各八行，为什么还能取错轨迹？附可打印的练习、答案和两组小样本。[复验公开报告中的 807 号](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#id-807)。
@@ -14,6 +16,7 @@
 
 | 手里有什么 | 可以回答的问题 | 打开工具 |
 | --- | --- | --- |
+| 逐帧标志、缺口表或兼容的 Parquet | 保留原有合格片段，最多还能多切几段？ | [换个起点](https://tryu-ai.github.io/robot-data-planner/windows/zh/) · [用自己的表](https://tryu-ai.github.io/robot-data-planner/windows/zh/#mine) · [命令行](windows/README.zh.md) |
 | 导出脚本或剪辑软件 | 帧数和首尾都对，中间有没有掉帧？ | [测两条 30 帧/秒路线](https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/#test) · [命令行](receipt/cut/README.zh.md#测一次自己的导出流程) |
 | 一份原片和一份 MP4 切片 | 从哪一帧开始，长度和显示时间对得上吗？ | [网页对照](https://tryu-ai.github.io/robot-data-planner/receipt/cut/zh/#check) · [逐帧解码](receipt/cut/README.zh.md) |
 | 轨迹编号、一个或多个帧表 | 在哪个文件，哪几行？索引指向能否对上？ | [查 LIBERO](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/) · [查本地文件](https://tryu-ai.github.io/robot-data-planner/receipt/locate/zh/#own) · [命令行](receipt/locate/README.zh.md) |
