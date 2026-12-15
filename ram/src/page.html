@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="%lang%">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-%digest%'; style-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>%title%</title>
+<meta name="description" content="%desc%">
+<link rel="canonical" href="%url%">
+<link rel="alternate" hreflang="zh-Hans" href="%site%zh/">
+<link rel="alternate" hreflang="en" href="%site%">
+<meta property="og:type" content="website">
+<meta property="og:title" content="%title%">
+<meta property="og:url" content="%url%">
+<meta property="og:description" content="%desc%">
+<meta property="og:image" content="%site%%poster%">
+<meta property="og:image:alt" content="[[95 帧分散在 5 个解码批次中，最早一批只剩 1 帧。|95 queued frames span five decoded batches. One frame keeps the oldest batch in reach.]]">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23142c36'/%3E%3Cpath d='M6 8H26M6 16H26M6 24H26' stroke='%2357dbc2' stroke-width='4' stroke-dasharray='4 2'/%3E%3Cpath d='M6 8h4' stroke='%23ffae61' stroke-width='4'/%3E%3C/svg%3E">
+<style>%css%</style>
+</head>
+<body>
+<a class="skip" href="#explore">[[跳至回放|Skip to replay]]</a>
+<header class="wrap">
+<a href="%home%" class="mark"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#142c36"/><path d="M6 8H26M6 16H26M6 24H26" stroke="#57dbc2" stroke-width="4" stroke-dasharray="4 2"/><path d="M6 8h4" stroke="#ffae61" stroke-width="4"/></svg>FrameHold</a>
+<nav aria-label="[[工具|Tools]]">
+<button id="offline">[[保存离线版|Save offline]]</button>
+<a href="%repo%">GitHub ↗</a>
+<a id="lang" href="%other%" lang="[[en|zh-Hans]]">[[English|中文]]</a>
+</nav>
+</header>
+<main class="wrap">
+<div class="lead">
+ <p class="eyebrow">[[视频训练 · CPU 内存|Video training · CPU memory]]</p>
+ <h1 id="minehead" hidden></h1>
+ <h1 id="headline">[[95 帧，怎么占了 |How can 95 frames hold ]]<em>[[960 帧|960]]</em>[[的内存？|?]]</h1>
+ <p id="subheader">[[拖动进度条，看最后一帧怎样留住整批内存。再用自己的 NumPy 或 PyTorch 队列，算一次复制值不值。|Follow the last frame that keeps a whole batch alive. Then check whether copying your NumPy or PyTorch queue could help.]]</p>
+ <div class="actions">
+  <a class="button primary" href="#local">[[测自己的队列|Check my queue]] <span aria-hidden="true">↓</span></a>
+  <button class="button" id="loadTop">[[打开本地 CSV|Open local CSV]]</button>
+ </div>
+</div>
+<noscript>[[请启用 JavaScript 运行本地工具。|Enable JavaScript to use this local tool.]]</noscript>
+<p id="error" role="alert" hidden></p>
+<section id="explore" aria-labelledby="panelname" tabindex="-1">
+<div class="panel">
+ <div class="row intro">
+  <div><p class="sub" id="intro">[[单路合成视频 · 192 × 128 RGB|Synthetic camera · 192 × 128 RGB]]</p>
+   <h2 id="panelname">[[谁留住了这些帧？|What keeps the frames alive?]]</h2></div>
+  <div class="switch" id="mode" role="group" aria-label="[[解码后如何存帧|How to store decoded frames]]">
+   <button id="views" aria-pressed="true">[[保留切片|Keep views]]</button>
+   <button id="copied" aria-pressed="false">[[逐帧复制|Copy on load]]</button>
+  </div>
+  <button hidden class="button" id="reset">[[清空日志，回到示例|Clear log &amp; reset]]</button>
+ </div>
+ <div class="figures">
+  <div><span id="countLabel">[[队列 A 的帧数|Frames in A]]</span><strong id="n"></strong></div>
+  <div><span id="logicalLabel">[[A 的像素量|A logical size]]</span><strong id="logical"></strong></div>
+  <div><span>[[A 引用的存储|Storage held by A]]</span><strong id="held"></strong></div>
+  <div><span>[[A 和 B 合计去重|A and B combined]]</span><strong id="total"></strong></div>
+ </div>
+ <div class="map" id="map">
+  <div class="row key"><span>[[每行一批 · 192 帧|One batch per row · 192 frames]]</span>
+   <div class="legend"><span><i class="a"></i>[[A 队列|A · queue]]</span><span><i class="out"></i>[[刚取出|Just served]]</span><span><i class="mem"></i>[[仍占用|Held]]</span><span><i class="gone"></i>[[已放开|Released]]</span></div>
+  </div>
+  <div id="bands"></div>
+  <p id="caption"></p>
+ </div>
+ <div id="plot" hidden>
+  <p class="sub">[[每列表示一次采样，按日志顺序排列。|Each position represents a sample in file order.]]</p>
+  <div class="legend"><span><i class="a"></i>[[A 引用|Held by A]]</span><span><i class="out"></i>[[A 独占|A only]]</span><span><i class="dotted"></i>[[A 逻辑量|A logical]]</span></div>
+  <div class="chart"><canvas id="chart" width="1700" height="330" aria-hidden="true"></canvas><span id="scale"></span></div>
+  <p id="plotcap"></p>
+ </div>
+ <div class="controls">
+  <div class="row slider">
+   <label for="position">[[第 |Step ]]<b id="step"></b>[[ 步|]]</label>
+   <button id="left" aria-label="[[上一次采样|Previous sample]]">←</button>
+   <input type="range" min="1" max="1152" value="679" id="position">
+   <button id="right" aria-label="[[下一次采样|Next sample]]">→</button>
+  </div>
+  <div id="jumps">
+   <button data-at="1">[[第 1 步 · 刚开始|1 · Start]]</button>
+   <button data-at="679">[[679 · 只剩一帧|679 · One left]]</button>
+   <button data-at="693">[[693 · 取走它|693 · Take it out]]</button>
+   <button data-at="694">[[694 · 再走一步|694 · Next step]]</button>
+  </div>
+  <div id="mine" hidden>
+   <button id="peak">[[A 引用最多|Peak held by A]]</button>
+   <button id="most">[[复制最有利|Lowest copy cost]]</button>
+   <button id="end">[[最后一步|Last step]]</button>
+  </div>
+ </div>
+ <p id="summary" role="status" class="visually"></p>
+</div>
+<div class="decision">
+ <div><h3>[[如果现在只复制 A|If you copy only A now]]</h3>
+ <strong id="delta"></strong><p id="why"></p></div>
+ <div class="equation">
+  <dl>
+   <div><dt>[[B 引用的存储|Held by B]]</dt><dd id="other"></dd></div>
+   <div><dt>[[A 和 B 共用|Shared by A and B]]</dt><dd id="common"></dd></div>
+   <div><dt>[[A 独占|Held only by A]]</dt><dd id="only"></dd></div>
+  </dl>
+ </div>
+</div>
+<p id="context"></p>
+<p class="foot">[[仅计算列出的 CPU 存储区间。假定 A 每项都复制一份，B 保持原样，旧引用全部释放。实际峰值可能更高，进程常驻内存还受分配器等因素影响。|Counts visible CPU storage ranges. One new dense copy per A entry, B unchanged, all old A references dropped. Temporary peaks can rise. Allocators and other owners also affect process memory.]]</p>
+<details><summary>[[查看精确字节数和整段统计|Exact bytes and full trace]]</summary>
+ <p id="whole"></p><pre id="detail"></pre>
+ <div class="actions"><button class="button" id="note">[[导出这一步的摘要|Save this reading]]</button>
+ <button class="button" id="csv">[[下载示例 CSV|Download demo CSV]]</button></div>
+</details>
+</section>
+<section class="example" id="little">
+ <div>
+ <p class="eyebrow">[[换个条件试试|Change one condition]]</p>
+ <h2>[[我只留一帧，值得复制吗？|Should I copy one last frame?]]</h2>
+ <p>[[一批 192 帧，合计 13.5 MiB。A 里只剩一帧。试着让 B 多留一帧，观察结论怎样改变。|A has just one frame from a 13.5 MiB batch of 192. Leave another frame with B and see what changes.]]</p>
+ <label class="control"><input type="checkbox" id="sibling">[[B 还留着同一批里的另一帧|B keeps a sibling from the same batch]]</label>
+ </div>
+ <div class="bars" role="status">
+  <div>[[原来合计|Before]] <b>13.5 MiB</b></div>
+  <div class="track"><i></i></div>
+  <div>[[复制后合计|After]] <b id="after"></b></div>
+  <div class="track"><i id="newbar"></i></div>
+  <p id="consequence"></p>
+ </div>
+</section>
+
+<section id="local" class="guide">
+ <p class="eyebrow">[[本地检查 · 无需安装新包|Local check · No extra packages]]</p>
+ <h2>[[试试自己的队列|Bring your own queue]]</h2>
+ <div class="flow">
+  <div>
+   <h3>[[1. 下载 Python 探针|1. Get the Python probe]]</h3>
+   <p>[[将文件放在脚本旁。用你现有的 NumPy 或 PyTorch 环境运行，Python 3.10 及以上。也可以先用 NumPy 跑内置例子。|Put it beside your script. Use Python 3.10+ with your existing NumPy or PyTorch. Run the file with NumPy for a tiny example.]]</p>
+   <div class="actions"><button class="button primary" id="py">↓ framehold.py</button><a href="%source%">[[查看源码|Read source]] ↗</a></div>
+  </div>
+  <div>
+   <h3>[[2. 记录两组引用|2. Measure two groups]]</h3>
+   <p>[[A 放想查的帧，B 放其他还在使用的帧。填入同一进程内现成的数组或张量列表。日志只含步数、计数和字节数。|A holds frames to investigate. B holds other live frames. Supply lists of existing arrays or tensors from one process. Logs contain only steps, counts and byte totals.]]</p>
+  </div>
+  <div>
+   <h3>[[3. 打开本地日志|3. Open a local trace]]</h3>
+   <p>[[选取探针生成的 CSV，最多 4 MiB、25,000 条，步数严格递增。日志留在本页内存中，清空或刷新即可移除。|Choose a CSV written by the probe. Up to 4 MiB and 25,000 rows with increasing steps. Clear the log or reload to remove it from this page.]]</p>
+   <input type="file" hidden id="log" accept=".csv,text/csv">
+   <div class="actions"><button class="button primary" id="load">[[打开本地 CSV|Open local CSV]]</button><button class="link" id="sample">[[试读示例|Try sample]]</button></div>
+  </div>
+ </div>
+ <div class="code">
+  <div class="row"><h3>[[最小例子|Minimal example]]</h3><button class="button" id="copy">[[复制代码|Copy code]]</button></div>
+  <pre tabindex="0"><code id="snippet">%example%</code></pre>
+  <p id="copymsg" role="status"></p>
+ </div>
+ <details><summary>[[训练时怎样低频采样？|How do I sample a training run?]]</summary>
+ <p>[[在工作进程内、队列暂停变动时采样。每个进程单独写一个新文件。用真实步数替换 step，把 frames_a 和 frames_b 换成现有帧的可迭代对象。|Sample in the worker while the queues are stable. Use a fresh file per process. Replace step with your counter and frames_a and frames_b with iterables over existing frames.]]</p>
+ <pre tabindex="0"><code>from framehold import measure
+
+if step % 100 == 0:
+    with open("worker-0.csv", "a", newline="") as log:
+        measure(frames_a, frames_b).write(log, step=int(step))</code></pre>
+ <p>[[把待处理项、仍保留结果的 future、最后取出的项都纳入 B。避免为测量而解码新数据、等待未完成的任务或创建大副本。探针会在一次调用中保留传入的引用，默认上限共 100,000 项。|Include pending items, retained results of completed futures and the last output in B. Avoid decoding new samples, waiting on tasks or making large copies for measurement. One call keeps the supplied references alive until it returns, up to 100,000 entries by default.]]</p>
+ </details>
+ <details><summary>[[哪些值可能低估或高估实际内存？|When can these numbers mislead?]]</summary>
+ <p>[[探针按地址区间去重，只记录数字。逻辑量会重复计算重复项和广播元素。多个进程、GPU、其他持有者、解码器内部状态、缓存和 Python 对象开销都在这次观测范围之外。|The probe unions address ranges and returns numbers. Logical bytes count repeats and broadcast values. Other processes, GPU data, unlisted owners, decoder internals, allocator caches and object overhead sit outside this reading.]]</p>
+ <p>[[PyTorch 的存储可能只显示外部内存的一部分，例如 torch.from_numpy(big[1])。应尽量在转换前测原数组。遇到不支持的项会显示跳过数，并暂停该步的复制估计。|A PyTorch storage can expose only part of an external allocation, as with torch.from_numpy(big[1]). Inspect the original arrays before conversion when possible. Skipped items suppress the copy estimate for that row.]]</p>
+ <p>[[若想改训练流程，先在小样本上对照输出顺序、像素、吞吐、常驻内存和峰值。有意共享可变数据时，复制还会改变程序行为。|Before changing a pipeline, compare output order, pixels, throughput, resident and peak memory on a small run. Copying deliberately shared mutable data can change behavior.]]</p>
+ </details>
+ <details><summary>[[如何复现这 1,152 步？|Reproduce the 1,152 steps]]</summary>
+ <p>[[每批 192 帧，初始装入 24 帧，容量 96，随机种子 7。B 包含最新一批和刚取出的那一帧。逐帧复制模式在装入时拆开整批。逐步数据来自 CPU 回放，使用自制测试视频，不涉及训练或真实用户的日志。|192 frames per batch, initial fill 24, capacity 96, seed 7. B holds the latest batch plus the most recent output. Copy on load splits every batch into separate frames. This CPU replay uses generated video, with no training or user traces.]]</p>
+ <p>[[两个环境、12 组配置、两种存法，每组 1,152 步。两种存法的输出像素按顺序散列，逐组相同。|Two environments, 12 configurations and both storage modes, 1,152 steps each. Ordered pixel hashes matched between modes for each configuration.]]</p>
+ <p><a href="%repo%/study">[[实验代码与数据|Study and data]] ↗</a> · <a href="https://numpy.org/doc/stable/user/basics.indexing.html">NumPy ↗</a> · <a href="https://docs.pytorch.org/docs/stable/storage.html">PyTorch ↗</a></p>
+ </details>
+</section>
+</main>
+<footer class="wrap">
+ <p>FrameHold · <a href="%home%">Robot Data Planner</a> · <a href="%repo%">tryu-ai ↗</a></p>
+ <p>[[本地计算。访问外部链接会联网。|Local calculations. External links go online.]]</p>
+ <details><summary>[[开源许可|License]] · Apache-2.0</summary><pre>%notice%</pre></details>
+</footer>
+<script>%script%</script>
+</body>
+</html>

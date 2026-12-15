@@ -1527,6 +1527,12 @@ html.tools {
 <div><span><span data-cn="更正后逐查" data-en="After fix">After fix</span></span><i></i><b>1,693</b></div>
 </div>
 </section>
+<section class="oldDoor"><div><h2><span data-cn="95 帧，怎么占了 960 帧的内存？" data-en="How can 95 frames hold 960?">How can 95 frames hold 960?</span></h2>
+<p><span data-cn="检查 NumPy 和 PyTorch 队列共享了哪些 CPU 存储。先看哪批帧仍被引用，再决定要不要复制。" data-en="Count CPU storage shared by NumPy and PyTorch queues. See which batches stay alive before copying frames.">Count CPU storage shared by NumPy and PyTorch queues. See which batches stay alive before copying frames.</span></p></div>
+<div class="actions">
+<a id="ramMine" href="https://tryu-ai.github.io/robot-data-planner/ram/#local" data-route="ram/" data-end="#local"><span data-cn="测自己的队列" data-en="Check my queue">Check my queue</span> →</a>
+<a id="ramDemo" href="https://tryu-ai.github.io/robot-data-planner/ram/" data-route="ram/"><span data-cn="回放最后一帧" data-en="Follow the last frame">Follow the last frame</span></a>
+</div></section>
 <section class="oldDoor"><div><h2><span data-cn="合格帧够多，连续两秒能切几段？" data-en="How many two-second clips fit?">How many two-second clips fit?</span></h2>
 <p><span data-cn="从逐帧标志或缺口表生成互不重叠的候选清单。可以保护原有片段，控制重新审核的工作量。" data-en="Plan disjoint clips from frame flags or gaps. Pin passing clips and compare how many new clips need review.">Plan disjoint clips from frame flags or gaps. Pin passing clips and compare how many new clips need review.</span></p></div>
 <div class="actions">
@@ -1581,6 +1587,10 @@ Clip Yield
 See windows/NOTICE for separate credit and CC BY 4.0 terms for the
 sample based on Arete Robotics and Humanola Inc. status flags.
 The clip planner reads precomputed flags and generates interval lists.
+
+FrameHold
+The CPU queue probe and its generated examples are in ram/. See
+ram/study/README.md for the sample design and background references.
 
 OpenMDW License Agreement, version 1.1 (OpenMDW-1.1)
 

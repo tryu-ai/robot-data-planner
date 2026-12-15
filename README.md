@@ -4,6 +4,8 @@
 
 [Open the tools](https://tryu-ai.github.io/robot-data-planner/#tools-en) · [中文](README.zh.md) · [Collection planner](#planning-a-collection)
 
+**[How can 95 frames hold 960?](https://tryu-ai.github.io/robot-data-planner/ram/)** A NumPy or PyTorch queue can hold whole video batches through a few views. [Check two groups of frames](https://tryu-ai.github.io/robot-data-planner/ram/#local) with [one Python file](ram/framehold.py). [Reproduce the run](ram/study/).
+
 **[One frame over, two seconds back.](https://tryu-ai.github.io/robot-data-planner/windows/)** In a public 106-step sample, a 30-frame grid gives 265 passing clips. Keep them all to reach 269 or [replace 23 to reach 279](https://tryu-ai.github.io/robot-data-planner/windows/#step-72). [Review loads](windows/examples/review.csv) · [Source and sensitivity](windows/study/).
 
 [**Where does your MP4 cut start?**](https://tryu-ai.github.io/robot-data-planner/receipt/cut/) · Two clips are both two frames too long. A starts early. B ends late. [Check your files](https://tryu-ai.github.io/robot-data-planner/receipt/cut/#check) or [run a local batch](receipt/cut/README.md#lerobot).

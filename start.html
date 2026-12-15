@@ -42,6 +42,12 @@
 <div><span>[[更正后逐查|After fix]]</span><i></i><b>1,693</b></div>
 </div>
 </section>
+<section class="oldDoor"><div><h2>[[95 帧，怎么占了 960 帧的内存？|How can 95 frames hold 960?]]</h2>
+<p>[[检查 NumPy 和 PyTorch 队列共享了哪些 CPU 存储。先看哪批帧仍被引用，再决定要不要复制。|Count CPU storage shared by NumPy and PyTorch queues. See which batches stay alive before copying frames.]]</p></div>
+<div class="actions">
+<a id="ramMine" href="https://tryu-ai.github.io/robot-data-planner/ram/#local" data-route="ram/" data-end="#local">[[测自己的队列|Check my queue]] →</a>
+<a id="ramDemo" href="https://tryu-ai.github.io/robot-data-planner/ram/" data-route="ram/">[[回放最后一帧|Follow the last frame]]</a>
+</div></section>
 <section class="oldDoor"><div><h2>[[合格帧够多，连续两秒能切几段？|How many two-second clips fit?]]</h2>
 <p>[[从逐帧标志或缺口表生成互不重叠的候选清单。可以保护原有片段，控制重新审核的工作量。|Plan disjoint clips from frame flags or gaps. Pin passing clips and compare how many new clips need review.]]</p></div>
 <div class="actions">

@@ -53,6 +53,8 @@ def verify(pw, name):
             ("cutCheck", "receipt/cut"),
             ("cutTest", "receipt/cut"),
             ("cutStudy", "receipt/cut"),
+            ("ramMine", "ram"),
+            ("ramDemo", "ram"),
             ("windowMine", "windows"),
             ("windowDemo", "windows"),
             ("windowStrict", "windows"),
@@ -64,6 +66,13 @@ def verify(pw, name):
             p.locator("#" + key).click()
             p.wait_for_load_state("load")
             assert p.url.split("#")[0] == expected, (key, lang)
+            if key == "ramMine":
+                assert p.url.endswith("#local")
+                expect(p.locator("#py")).to_be_visible()
+            if key == "ramDemo":
+                expect(p.locator("#held")).to_contain_text("67.5 MiB")
+                p.locator("[data-at='694']").click()
+                expect(p.locator("#total")).to_contain_text("54 MiB")
             if key == "windowDemo":
                 expect(p.locator("#total")).to_have_text("269")
                 p.locator("#moveDemo").click()

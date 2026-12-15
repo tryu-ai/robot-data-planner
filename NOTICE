@@ -30,3 +30,7 @@ Clip Yield
 See windows/NOTICE for separate credit and CC BY 4.0 terms for the
 sample based on Arete Robotics and Humanola Inc. status flags.
 The clip planner reads precomputed flags and generates interval lists.
+
+FrameHold
+The CPU queue probe and its generated examples are in ram/. See
+ram/study/README.md for the sample design and background references.

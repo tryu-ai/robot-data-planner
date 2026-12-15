@@ -1,0 +1,6 @@
+FrameHold · Robot Data Planner
+Software and synthetic examples by tryu-ai, 2026. Apache License 2.0.
+
+The replay models one video shuffle schedule. Its reference points are
+listed in study/README.md. All tables were generated locally. No video,
+model weights, third-party code or user logs are bundled.

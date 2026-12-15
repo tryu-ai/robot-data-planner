@@ -1,0 +1,110 @@
+[
+  {
+    "group": 192,
+    "cap": 96,
+    "seed": 7,
+    "steps": 1152,
+    "maximum_bytes": 70778880,
+    "detached_maximum_bytes": 7004160,
+    "served_sha256": null
+  },
+  {
+    "group": 192,
+    "cap": 96,
+    "seed": 71,
+    "steps": 1152,
+    "maximum_bytes": 56623104,
+    "detached_maximum_bytes": 7004160,
+    "served_sha256": null
+  },
+  {
+    "group": 192,
+    "cap": 96,
+    "seed": 2026,
+    "steps": 1152,
+    "maximum_bytes": 56623104,
+    "detached_maximum_bytes": 7004160,
+    "served_sha256": null
+  },
+  {
+    "group": 192,
+    "cap": 24,
+    "seed": 7,
+    "steps": 1152,
+    "maximum_bytes": 28311552,
+    "detached_maximum_bytes": 1695744,
+    "served_sha256": null
+  },
+  {
+    "group": 192,
+    "cap": 24,
+    "seed": 71,
+    "steps": 1152,
+    "maximum_bytes": 28311552,
+    "detached_maximum_bytes": 1695744,
+    "served_sha256": null
+  },
+  {
+    "group": 192,
+    "cap": 24,
+    "seed": 2026,
+    "steps": 1152,
+    "maximum_bytes": 28311552,
+    "detached_maximum_bytes": 1695744,
+    "served_sha256": null
+  },
+  {
+    "group": 48,
+    "cap": 96,
+    "seed": 7,
+    "steps": 1152,
+    "maximum_bytes": 42467328,
+    "detached_maximum_bytes": 7004160,
+    "served_sha256": null
+  },
+  {
+    "group": 48,
+    "cap": 96,
+    "seed": 71,
+    "steps": 1152,
+    "maximum_bytes": 38928384,
+    "detached_maximum_bytes": 7004160,
+    "served_sha256": null
+  },
+  {
+    "group": 48,
+    "cap": 96,
+    "seed": 2026,
+    "steps": 1152,
+    "maximum_bytes": 38928384,
+    "detached_maximum_bytes": 7004160,
+    "served_sha256": null
+  },
+  {
+    "group": 12,
+    "cap": 96,
+    "seed": 7,
+    "steps": 1152,
+    "maximum_bytes": 24772608,
+    "detached_maximum_bytes": 7004160,
+    "served_sha256": null
+  },
+  {
+    "group": 12,
+    "cap": 96,
+    "seed": 71,
+    "steps": 1152,
+    "maximum_bytes": 27426816,
+    "detached_maximum_bytes": 7004160,
+    "served_sha256": null
+  },
+  {
+    "group": 12,
+    "cap": 96,
+    "seed": 2026,
+    "steps": 1152,
+    "maximum_bytes": 24772608,
+    "detached_maximum_bytes": 7004160,
+    "served_sha256": null
+  }
+]
