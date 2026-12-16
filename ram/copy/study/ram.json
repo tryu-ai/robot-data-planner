@@ -1,0 +1,44 @@
+{
+  "last": {
+    "view": {
+      "union": 169869312,
+      "resident_delta": 170082304
+    },
+    "contiguous": {
+      "union": 169869312,
+      "resident_delta": 170082304
+    },
+    "copy": {
+      "union": 884736,
+      "resident_delta": 28704768
+    }
+  },
+  "sibling": {
+    "view": {
+      "union": 169869312,
+      "resident_delta": 170098688
+    },
+    "contiguous": {
+      "union": 169869312,
+      "resident_delta": 170098688
+    },
+    "copy": {
+      "union": 170754048,
+      "resident_delta": 170426368
+    }
+  },
+  "windows": {
+    "view": {
+      "union": 7077888,
+      "resident_delta": 6602752
+    },
+    "contiguous": {
+      "union": 7077888,
+      "resident_delta": 6602752
+    },
+    "copy": {
+      "union": 50429952,
+      "resident_delta": 56426496
+    }
+  }
+}

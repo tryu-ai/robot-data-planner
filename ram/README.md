@@ -4,6 +4,8 @@
 
 [中文](README.zh.md) · [Open the trace viewer](https://tryu-ai.github.io/robot-data-planner/ram/#local) · [Single Python file](framehold.py) · [Reproduce the example](study/)
 
+**[How can an extra copy save memory?](https://tryu-ai.github.io/robot-data-planner/ram/copy/)** Peak host memory fell from 61.5 to 36.8 GiB in [one user’s training comparison](https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7763080638). Try overlapping windows to see when copying costs more. [Check a PyTorch save plan](https://tryu-ai.github.io/robot-data-planner/ram/copy/#mine) · [One Python file](copy/saveplan.py)
+
 [![One of the 95 queued frames keeps all 192 frames of the oldest batch within reach](cover.png)](https://tryu-ai.github.io/robot-data-planner/ram/)
 
 ## Try it in a minute

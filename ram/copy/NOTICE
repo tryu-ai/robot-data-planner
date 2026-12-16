@@ -1,0 +1,7 @@
+FrameHold · Shared storage experiments
+Original software, article and synthetic workloads by tryu-ai, 2026. Apache License 2.0.
+
+The four checkpoints, host peaks and hardware-independent run settings
+in study/field.json were reported by the author of the training issue.
+https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7763080638
+No third-party code, training files, user logs or model weights are included.

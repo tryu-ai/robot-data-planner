@@ -1,0 +1,96 @@
+<section id="disk" class="darkBlock"><div class="frame">
+  <div class="copyText"><p class="tag">03　/　torch.save</p>
+    <h2>[[只存一行，为什么写了 128 行？|Save one row. Write all 128?]]</h2>
+    <p>[[一行 1,024 个 float32 只需 4 KiB。用 <code>torch.save</code> 保存这一行的视图，它会带上整批 512 KiB 的存储。把每行单独存一个文件，同一批数据就会写上 128 次。|One row of 1,024 float32 values needs 4 KiB. Save that view with <code>torch.save</code> and it takes the full 512 KiB backing storage along. Put each row in its own file and the same batch is written 128 times.]]</p></div>
+  <div class="lab">
+    <div>
+      <fieldset><legend>[[取哪些数据？|What goes in?]]</legend>
+        <div class="opts">
+          <button id="diskRows" aria-pressed="true">[[128 行特征|128 feature rows]]</button>
+          <button id="diskSingle" aria-pressed="false">[[只取一行|One row]]</button>
+          <button id="diskWindows" aria-pressed="false">[[57 段重叠窗口|57 overlapping windows]]</button>
+        </div>
+      </fieldset>
+      <fieldset><legend>[[分几个文件？|How to split them?]]</legend>
+        <div class="tabs">
+          <button id="one" aria-pressed="true">[[逐个|One each]]</button>
+          <button id="eight" aria-pressed="false">[[每 8 个|By eights]]</button>
+          <button id="all" aria-pressed="false">[[全放一起|All in one]]</button>
+        </div>
+      </fieldset>
+      <p class="fine" id="diskNote"></p>
+      <label for="version">[[复跑版本|Tested version]]</label>　<select id="version">%versions%</select>
+    </div>
+    <div class="paper">
+      <div class="rule"><h3 id="fileCount">[[分成 128 个文件|128 files]]</h3><span>torch.save</span></div>
+      <div class="tabs" role="group" aria-label="[[统计对象|Size measure]]">
+        <button id="payload" aria-pressed="true">[[张量内容|Tensor payload]]</button>
+        <button id="total" aria-pressed="false">[[含文件开销|Full archives]]</button>
+      </div>
+      <div id="records" aria-live="polite"></div>
+      <p id="verdict" class="fine"></p>
+      <details><summary>[[核对完整字节数|Check exact bytes]]</summary><div id="table"></div></details>
+    </div>
+  </div>
+  <div class="duo">
+    <div><h3>[[为什么会这样？|What happened?]]</h3>
+      <p>[[同一次保存内，共享的 PyTorch 存储通常只写一份。下一次保存从头算起。把高度重叠的窗口放进同一文件试试。逐个克隆的体积可能反超。|Shared PyTorch storage is normally written once per save. The next save starts over. Try putting the overlapping windows in a single file. Cloning every entry can now cost more.]]</p></div>
+    <div><h3>[[能否直接替换？|Is it safe to switch?]]</h3>
+      <p>[[副本可能改变共享和布局，影响后续联动修改。一个大文件也会改变读取方式。先验证使用者的实际要求。这里的 .pt 结果不能套用到所有格式。相同单行用 NumPy 单独存成 .npy，实测 4,224 字节。|Copies can change layout and break shared updates. Combining files changes how you read them. Check the consumer first. Formats differ too. NumPy wrote 4,224 bytes for the same row saved alone as .npy.]]</p></div>
+  </div>
+  <p class="method">[[三个 PyTorch 版本，81 组条件，1,926 次内存中保存并读回。每次保存一个元组，逐项比对形状、类型、字节和顺序。这里比较序列化的字节，磁盘实际占用另受文件系统影响。|Three PyTorch releases, 81 conditions and 1,926 in-memory saves and reads. Each save holds a tuple. Shape, dtype, bytes and order checked on readback. These are serialized bytes. Filesystem allocation can differ.]] <a href="%src%study/export.py">[[复跑脚本|Run it]] ↗</a></p>
+</div></section>
+<section id="mine" class="frame personal">
+  <div class="copyText">
+    <p class="tag">04　/　[[本机检查|Local check]]</p>
+    <h2>[[写入之前，先算一遍。|Check before saving.]]</h2>
+    <p>[[用一个 Python 文件就能检查自己的保存计划。它只需要你已经持有的 CPU 张量，不会保存张量或读取像素。浏览器只接收数字摘要。|Use one Python file with the CPU tensors you already have. The check needs no pixel values and saves no tensors. This page takes a numeric summary only.]]</p>
+    <div class="jump"><button class="mainButton" id="tool">[[下载|Get]] saveplan.py ↓</button><button class="quiet" id="try">[[试看混合样例|Try a mixed plan]]</button></div>
+  </div>
+  <div class="formCols">
+    <div>
+      <h3>[[1. 列出准备怎么存|1. Describe your saves]]</h3>
+      <p>[[先把脚本存到项目旁。外层列文件，内层列这个文件中的每个张量。用自己的张量替换下面的 <code>x</code>。|Put the script beside your code. Use one list per file. Include every tensor occurrence. Replace <code>x</code> with your own tensors.]]</p>
+      <pre id="example" tabindex="0"><code>%example%</code></pre>
+      <div class="jump"><button class="quiet" id="copyCode">[[复制示例|Copy example]]</button><a href="%src%saveplan.py">[[查阅源码|Source]] ↗</a></div>
+      <p class="feedback" id="status" role="status"></p>
+      <details><summary>[[文件里哪些条目值得检查？|Which entries in a file need a look?]]</summary>
+        <p class="fine">[[比如报告中的第 2 份文件。下面的数字是文件内从 0 开始的条目位置。只有从同一块存储取出的相关条目一起改动，估算的节省才成立。|For file 2 in the report, this prints zero-based positions within that file. The estimate assumes every selected entry sharing a storage is copied together.]]</p>
+        <pre tabindex="0"><code>r = plan(files)
+print(r.files[1].review_indices)</code></pre>
+      </details>
+      <details><summary>[[支持什么输入？|What can I check?]]</summary>
+      <p class="fine">[[Python 3.10 及以上，已装 PyTorch。仅限普通、稠密的 CPU 张量。对同一文件中多次出现的张量要重复列出。每组最多 10,000 个文件、100,000 个张量条目。不要传文件名、模块、稀疏张量或分布式对象。|Python 3.10+ with PyTorch. Plain, dense CPU tensors only. Repeat entries that appear more than once. Up to 10,000 files and 100,000 occurrences. Leave out file names, modules, sparse and distributed objects.]]</p></details>
+    </div>
+    <div>
+      <h3>[[2. 在这里比较|2. Compare here]]</h3>
+      <label for="paste">[[粘贴 print 得到的那行 JSON|Paste the printed line of JSON]]</label>
+      <textarea id="paste" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="2097152" rows="4" placeholder='{"format":"saveplan-1",…}'></textarea>
+      <div class="jump"><button id="compare" class="mainButton">[[比较体积|Compare sizes]]</button><button class="quiet" id="clear">[[清空|Clear]]</button></div>
+      <p id="bad" role="alert" hidden></p>
+      <p class="fine">[[无需上传模型、原始内容或路径。这里不运行你的 Python，也不打开 .pt 文件。处理只在当前页面。关闭前保存所需结果。|Keep model files, data and paths with you. This page runs no Python and opens no .pt files. Processing stays in the page. Save any results you need before closing it.]]</p>
+    </div>
+  </div>
+  <div id="summary" class="sheet" hidden>
+    <div class="rule"><h3 id="summaryTitle" tabindex="-1"></h3><button id="txt">[[保存结果|Save result]] ↓</button></div>
+    <p id="summaryIntro"></p>
+    <div class="formCols">
+      <div><div id="ownBars"></div><p class="fine" id="ownDetails"></p></div>
+      <div><h3>[[优先看哪几个文件？|Which files to check first?]]</h3>
+      <div id="ranking"></div>
+      <p class="fine">[[按当前分组逐个计算每块存储。若这一组张量拆成紧凑副本更小，就用副本大小估算。只列为复查候选，不会自动修改任何张量。|Within each file, compare each backing storage with dense copies of all its entries. The selective estimate takes the smaller of those two sizes. Review these candidates before changing your code. No tensors are modified.]]</p></div>
+    </div>
+  </div>
+  <p class="fine">[[实测的张量存储与估算不同？可以在 <a href="%talk%">公开讨论区</a> 分享版本和用零值数组复现的最短示例。请勿附真实数据、路径或内部记录。|If your measured tensor payload differs, a small example with zeros and the version in the <a href="%talk%">public issue tracker</a> can help. Leave out real data, paths and internal logs.]]</p>
+  <details class="references"><summary>[[来源、方法与局限|Sources, methods and limits]]</summary>
+    <p>[[训练数字是原提问者在一个工作负载的报告。本文的本机实验使用自编数组和张量，展示相同机制。没有使用对方的训练数据。没有由此计算成本节省。|The training numbers come from a single user-reported workload. Local experiments here use synthetic arrays and tensors to illustrate the mechanism. The reporter’s training data was not used. No financial saving is inferred.]]</p>
+    <ul>
+      <li><a href="%hint%">[[诊断与对照建议|Diagnostic and suggested comparison]]</a> · <a href="%report%">[[提问者的训练数据汇总|Reporter’s measurements]]</a></li>
+      <li><a href="https://numpy.org/doc/stable/user/basics.copies.html">NumPy · Copies and views</a> · <a href="https://numpy.org/doc/stable/reference/generated/numpy.ascontiguousarray.html">ascontiguousarray</a></li>
+      <li><a href="https://docs.pytorch.org/docs/stable/notes/serialization.html">PyTorch · Serialization semantics</a> · <a href="https://docs.pytorch.org/docs/stable/tensor_view.html">Tensor views</a></li>
+      <li><a href="https://discuss.pytorch.org/t/195893">[[社区案例 · 相同形状，不同文件大小|Community case · Same shape, different file sizes]]</a></li>
+      <li><a href="%src%study/design.md">[[实验设计|Study design]]</a> · <a href="%tree%study/">[[全部读数|All measurements]]</a> · <a href="%src%README.md">[[复验与版本|Reproduction and versions]]</a></li>
+    </ul>
+    <p class="fine">[[页面主文与代码按 Apache 2.0 发布。外部训练实测归原报告者。|Article and code under Apache 2.0. The original reporter contributed the training measurements in the linked discussion.]]</p>
+  </details>
+</section>

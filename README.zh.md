@@ -4,6 +4,8 @@
 
 [直接使用](https://tryu-ai.github.io/robot-data-planner/#tools-zh) · [English](README.md) · [配单与补采](#配单与补采)
 
+[**多复制一份，怎么还省了内存？**](https://tryu-ai.github.io/robot-data-planner/ram/copy/zh/) 在[提问者的一组训练对照](https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7763080638)里，主机内存峰值从 61.5 降到 36.8 GiB。换成重叠片段试试，结论会反过来。[保存前查一遍](https://tryu-ai.github.io/robot-data-planner/ram/copy/zh/#mine) · [单文件工具](ram/copy/saveplan.py)
+
 [**95 帧，怎么占了 960 帧的内存？**](https://tryu-ai.github.io/robot-data-planner/ram/zh/) 用[一个 Python 文件](ram/framehold.py)对照两个 NumPy 或 PyTorch 队列，检查哪一批数据还被引用，估算复制的代价。[本机试用](https://tryu-ai.github.io/robot-data-planner/ram/zh/#local) · [方法和数据](ram/README.zh.md)
 
 [**只挪一帧，多出两秒。**](https://tryu-ai.github.io/robot-data-planner/windows/zh/) 106 步公开数据，按固定网格切出 265 段。原片全保留能取到 269 段，[替换 23 段可以取到 279 段](https://tryu-ai.github.io/robot-data-planner/windows/zh/#step-72)。[重审量对照](windows/examples/review.csv) · [条件与证据](windows/README.zh.md)。

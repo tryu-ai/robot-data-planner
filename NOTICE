@@ -34,3 +34,5 @@ The clip planner reads precomputed flags and generates interval lists.
 FrameHold
 The CPU queue probe and its generated examples are in ram/. See
 ram/study/README.md for the sample design and background references.
+The follow-up in ram/copy includes an independent training report,
+with attribution in ram/copy/NOTICE, and separate synthetic experiments.

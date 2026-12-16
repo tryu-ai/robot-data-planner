@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="%lang%">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-%sha%'; style-src 'unsafe-inline'; img-src data: blob:; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>%title% · FrameHold</title>
+<meta name="description" content="%description%">
+<meta property="og:title" content="%title%">
+<meta property="og:description" content="%description%">
+<meta property="og:url" content="%url%">
+<meta property="og:type" content="article">
+<meta property="og:image" content="%cover%">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[[一张图像占 72 KiB，一批 192 张共 13.5 MiB。最后一张视图让整批仍被引用。|One 72 KiB view keeps a batch of 192 frames alive. The batch takes 13.5 MiB.]]">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="%url%">
+<link rel="alternate" hreflang="zh-Hans" href="%site%zh/">
+<link rel="alternate" hreflang="en" href="%site%">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23173132'/%3E%3Cpath d='M8 10h15v15H8z' fill='none' stroke='%23d1fe91' stroke-width='2'/%3E%3Cpath d='M13 15h15v15H13z' fill='%23ff936c'/%3E%3C/svg%3E">
+<style>%style%</style>
+<meta name="color-scheme" content="light">
+</head>
+<body>
+<a href="#play" class="skip">[[跳到实验|Skip to the experiment]]</a>
+<header class="frame">
+<a href="%ram%" class="brand"><svg width="29" height="29" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#173132"/><path d="M8 8h15v15H8z" fill="none" stroke="#d1fe91" stroke-width="2"/><path d="M13 13h15v15H13z" fill="#ff936c"/></svg>FrameHold</a>
+<nav aria-label="[[工具|Tools]]"><a href="#mine">[[测我的张量|Test my tensors]]</a><button id="offline" type="button">[[存离线版|Save offline]]</button><a id="language" lang="[[en|zh-Hans]]" href="%other%">[[English|中文]]</a></nav>
+</header>
+<main>
+<noscript><p class="frame">[[可直接阅读下方的对照和方法。互动实验需要浏览器启用 JavaScript。|Read the report and method below. The controls need JavaScript enabled.]]</p></noscript>
+<div class="frame opening">
+  <div class="intro">
+    <div class="tag"><span></span>[[一组真实训练对照 · 4 分钟|Field notes · 4 min]]</div>
+    <h1>[[多复制一份，<br>怎么还省了<em>内存？</em>|How can a <em>copy</em><br>save memory?]]</h1>
+    <p class="hook">[[有个训练任务快把内存用完了。提问者试着多做一次复制，主机内存峰值从 <strong>61.5 GiB</strong> 降到 <strong>36.8 GiB</strong>。|A training run nearly filled its host’s memory. The person who reported it made an extra copy. Peak host memory fell from <strong>61.5 GiB</strong> to <strong>36.8 GiB</strong>.]]</p>
+    <p>[[关键在于，谁还拿着原来那一批？试试把一帧单独存放，再给另一帧留个位置。|The key is who else holds on to the batch. Try making a copy, then keep a second view.]]</p>
+    <div class="jump"><a href="#field">[[看训练记录|Training report]] ↓</a><a href="#disk">[[存成文件呢？|What about disk?]] ↓</a></div>
+  </div>
+  <div class="machine" id="play">
+    <div class="rule"><strong>[[只取一帧|Pick one frame]]</strong><small>[[示意 · CPU|Example · CPU]]</small></div>
+    <div class="board" aria-hidden="true"><div id="tiles">%squares%</div><div class="stem"></div><i id="ownTile"></i></div>
+    <div class="legend"><span id="parentKey">[[一批 192 帧|Batch of 192]]</span><span class="single">[[单帧 72 KiB|One frame · 72 KiB]]</span><span id="buddy" class="companion" hidden>[[另一帧的视图|Second view]]</span></div>
+    <div class="controls">
+      <button class="take" id="take" type="button" aria-pressed="false"><span>[[复制这一帧|Copy this frame]]</span><span aria-hidden="true" class="switch"></span></button>
+      <button class="take" id="other" type="button" aria-pressed="false"><span>[[另留一帧的视图|Keep a second view]]</span><span aria-hidden="true" class="switch"></span></button>
+    </div>
+    <div class="meter" aria-live="polite" aria-atomic="true"><span>[[仍被引用的存储|Backing storage]]</span><strong id="reading">13.5 MiB</strong></div>
+    <p class="caption" id="readwhy">[[一个视图还指向原批次，192 帧都得留着。|A view still points into the batch. All 192 frames stay.]]</p>
+  </div>
+</div>
+<div class="frame bill">
+  <div><b>01</b>[[一块连续数组有 192 帧，单帧为 192 × 128 × 3 字节。每格代表一帧。|One contiguous array holds 192 frames of 192 × 128 × 3 bytes. Each square is a frame.]]</div>
+  <div><b>02</b>[[切片会指向原始存储。只有最后一个引用也离开，原存储才有机会释放。|Slices can point into the original storage. The last reference has to go before that storage can be freed.]]</div>
+  <div><b>03</b>[[此处只算画面里两组引用。分配器可能保留空闲内存，复制时也会短暂占用两份。|Only the references shown count here. Allocators may keep free blocks. Old and new storage can briefly coexist.]]</div>
+</div>
+<section id="field" class="frame band">
+  <div class="copyText">
+    <p class="tag">01　/　[[独立复验|Field report]]</p>
+    <h2>[[刚开始，复制版<br>占的内存更多。|The first reading points the other way.]]</h2>
+    <p>[[视频解码器一次读出一批画面。训练时，旧批次里的几帧一直留在打乱顺序的队列里。限制预读后，内存还在涨。|A decoder produced batches of video. A few frames from older batches lingered in a shuffle buffer. Limiting read-ahead didn’t stop memory growth.]]</p>
+    <p>[[原提问者参考了讨论里给出的复现代码和对照方法，扩展了计数器，又跑了两次训练。在把每帧写入数据列时，两个版本分别保留视图和创建独立副本。|The original reporter adapted the counter from the public discussion and ran the training comparison. When assigning frames to a column, one version kept each view. The other made an independent copy.]]</p>
+    <p class="byline">[[2026 年 12 月 16 日　·　|16 Dec 2026　·　]]<a href="%hint%">[[原诊断|Diagnostic]] ↗</a>　<a href="%report%">[[对方的实测|Reporter’s results]] ↗</a></p>
+  </div>
+  <div class="paper">
+    <div class="rule"><h3>[[每个进程用了多少？|How much per worker?]]</h3><span>GB</span></div>
+    <div class="tabs" role="group" aria-label="[[内存口径|Memory measure]]">
+      <button id="worker" aria-pressed="true">[[进程内存|Worker memory]]</button>
+      <button id="held" aria-pressed="false">[[引用的存储|Held storage]]</button>
+    </div>
+    <div class="legend dark"><span>[[保留视图|Views]]</span><span class="single">[[逐帧复制|Copies]]</span></div>
+    <div id="ranges" aria-live="polite"></div>
+    <p id="fieldNote" class="fine">[[250 个样本时，复制版进程内存更高。到 4,250 个样本，两个区间已经分开，方向相反。|After 250 samples, the copy workers used more memory. By 4,250 samples, the ranges were clearly separated in the other direction.]]</p>
+    <details><summary>[[所有读数和单位|All readings and units]]</summary>
+    %fieldtable%
+    <p class="fine">[[每行是三个工作进程的最小值到最大值，单位沿用原帖的 GB。主机峰值按 GiB 单独报告，不由这些区间相加得到。|Ranges cover three workers at each sample count. The reporter labels these GB and reports host peak separately in GiB. Adding the ranges would not give that peak.]]</p></details>
+  </div>
+</section>
+<div class="frame statement"><div class="diff"><strong>24.7</strong> GiB</div>
+<p>[[这一组训练，主机峰值少了约 40.2%。两轮各 400 步，每批 32 个样本，画面 848 × 480。各跑一次的耗时是 663 秒和 632 秒，无法据此断定提速。|That was the drop in peak host memory in this comparison, about 40.2%. Each run used 400 steps, batches of 32 and frames of 848 × 480. The two timings were 663 and 632 seconds. One run each cannot establish a speedup.]]</p></div>
+<section id="bench" class="frame band">
+  <div class="copyText">
+    <p class="tag">02　/　NumPy</p>
+    <h2>[[什么时候，<br>多复制反而亏？|When does copying cost more?]]</h2>
+    <p>[[三个实验的分别模拟三种情况。每批只留一帧时，复制能省空间。另一个列表还留着同批的另一帧时，整批释放不了。视频片段高度重叠时，独立复制还会反复存同一段像素。|I set up three small tests. Copying the last view can release a batch. Keeping a sibling prevents that. Giving overlapping clips their own copies can duplicate the same pixels many times.]]</p>
+    <pre tabindex="0"><code>frame = batch[7]
+view  = np.ascontiguousarray(frame)
+own   = frame.copy(order="C")</code></pre>
+    <p>[[这里的帧已经连续。要求连续布局，NumPy 可以原样返回它。|These frames are already contiguous. NumPy can return the same object when asked for a contiguous array.]]</p>
+    <a class="textLink" href="%ram%#local">[[检查自己的两组引用|Check two groups of live references]] ↗</a>
+  </div>
+  <div class="paper">
+    <div class="rule"><h3>[[换个保留方式|Change what stays]]</h3><span>[[12 批|12 batches]]</span></div>
+    <div class="tabs" role="group" aria-label="[[保留方式|Queue case]]">
+      <button id="last" aria-pressed="true">[[每批一帧|Last view]]</button>
+      <button id="sibling" aria-pressed="false">[[另留一帧|Sibling]]</button>
+      <button id="windows" aria-pressed="false">[[重叠片段|Overlap]]</button>
+    </div>
+    <p id="trialCase"></p>
+    <div id="trial" aria-live="polite"></div>
+    <div class="tabs" role="group" aria-label="[[统计口径|Measure]]"><button id="union" aria-pressed="true">[[底层存储|Storage]]</button>
+      <button id="resident" aria-pressed="false">[[常驻增量|RSS change]]</button></div>
+    <p class="fine" id="trialNote"></p>
+    <details><summary>[[试验条件与范围|Conditions and limits]]</summary>
+      <p class="fine">[[每种组合用三个新进程，按轮次轮换顺序，共 27 次。每组内保留内容和顺序逐字节核对。常驻增量是保留后的常驻内存减去开始时的数值，取三次的中位数。分配器和操作系统会影响结果。|Three fresh processes per combination with rotated order, 27 runs in all. Bytes and order matched within each case. RSS change is the median of three end-minus-start resident measurements. Allocators and operating systems affect it.]]</p>
+      <a href="%src%study/ram.csv">[[逐次读数|Individual readings]] ↗</a></details>
+  </div>
+</section>
+%next%
+</main>
+<footer class="frame"><strong>FrameHold　/　tryu-ai</strong><a href="%src%README.md">[[复算方法|Reproduce]] ↗</a><a href="%src%saveplan.py">saveplan.py ↗</a><a href="%talk%">[[公开反馈|Public issues]] ↗</a><a href="#">[[回到顶部|Top]] ↑</a></footer>
+<script>%js%</script>
+</body>
+</html>

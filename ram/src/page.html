@@ -38,6 +38,7 @@
  <p id="subheader">[[拖动进度条，看最后一帧怎样留住整批内存。再用自己的 NumPy 或 PyTorch 队列，算一次复制值不值。|Follow the last frame that keeps a whole batch alive. Then check whether copying your NumPy or PyTorch queue could help.]]</p>
  <div class="actions">
   <a class="button primary" href="#local">[[测自己的队列|Check my queue]] <span aria-hidden="true">↓</span></a>
+  <a class="button" href="[[https://tryu-ai.github.io/robot-data-planner/ram/copy/zh/|https://tryu-ai.github.io/robot-data-planner/ram/copy/]]">[[看训练对照|Real training comparison]] ↗</a>
   <button class="button" id="loadTop">[[打开本地 CSV|Open local CSV]]</button>
  </div>
 </div>
@@ -127,6 +128,14 @@
   <div class="track"><i id="newbar"></i></div>
   <p id="consequence"></p>
  </div>
+</section>
+
+<section class="guide">
+ <p class="eyebrow">[[一次实测 · 两个反例|One field report · Two counterexamples]]</p>
+ <h2>[[多复制一份，怎么还省了内存？|How can an extra copy save memory?]]</h2>
+ <p>[[提问者取同一个任务跑了两次。逐帧复制时，工作进程起初占用更多内存，最后的主机峰值却从 61.5 降到 36.8 GiB。也有相反的情况。试试保留重叠片段，或让另一个列表保留同批画面。|One user compared two training runs. With copies, workers initially used more memory, yet host peak fell from 61.5 to 36.8 GiB. Try reversing that result with overlapping windows or a second list of views.]]</p>
+ <div class="actions"><a class="button" href="[[https://tryu-ai.github.io/robot-data-planner/ram/copy/zh/#field|https://tryu-ai.github.io/robot-data-planner/ram/copy/#field]]">[[对照与反例|Read the comparison]] ↗</a>
+ <a class="button" href="[[https://tryu-ai.github.io/robot-data-planner/ram/copy/zh/#disk|https://tryu-ai.github.io/robot-data-planner/ram/copy/#disk]]">[[存成文件呢？|What about torch.save?]] ↗</a></div>
 </section>
 
 <section id="local" class="guide">

@@ -1,0 +1,104 @@
+{
+  "source": "https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7763080638",
+  "method": "https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7755654312",
+  "reported_utc": "2026-12-16T07:42:47Z",
+  "provenance": "Reported by the author of the training issue. Ranges span workers at each sample point. Only the host peak was reported in GiB. One run per condition.",
+  "training_steps": 400,
+  "workers": 3,
+  "batch_size": 32,
+  "width": 848,
+  "height": 480,
+  "peak_GiB": [
+    61.5,
+    36.8
+  ],
+  "seconds": [
+    663,
+    632
+  ],
+  "columns": [
+    "samples",
+    "original_worker_GB",
+    "copy_worker_GB",
+    "original_held_GB",
+    "copy_held_GB"
+  ],
+  "points": [
+    [
+      250,
+      [
+        6.7,
+        7.1
+      ],
+      [
+        7.2,
+        8.1
+      ],
+      [
+        2,
+        3.3
+      ],
+      [
+        1.6,
+        2.4
+      ]
+    ],
+    [
+      1250,
+      [
+        9.6,
+        12.3
+      ],
+      [
+        9.1,
+        9.7
+      ],
+      [
+        5.8,
+        8.4
+      ],
+      [
+        2.9,
+        4.2
+      ]
+    ],
+    [
+      2750,
+      [
+        13.6,
+        17.8
+      ],
+      [
+        9.3,
+        11.5
+      ],
+      [
+        8.2,
+        11.9
+      ],
+      [
+        3.6,
+        5.4
+      ]
+    ],
+    [
+      4250,
+      [
+        17.8,
+        20.1
+      ],
+      [
+        9.8,
+        11.6
+      ],
+      [
+        8.1,
+        12.3
+      ],
+      [
+        2.4,
+        4.9
+      ]
+    ]
+  ]
+}

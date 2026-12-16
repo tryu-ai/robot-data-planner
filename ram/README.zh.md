@@ -2,6 +2,8 @@
 
 [动手回放](https://tryu-ai.github.io/robot-data-planner/ram/zh/) · [测自己的队列](https://tryu-ai.github.io/robot-data-planner/ram/zh/#local) · [Python 源码](framehold.py) · [复验步骤](study/) · [English](README.md)
 
+[**多复制一份，怎么还省了内存？**](https://tryu-ai.github.io/robot-data-planner/ram/copy/zh/) 在[提问者的一组训练对照](https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7763080638)里，主机内存峰值从 61.5 降到 36.8 GiB。换成重叠片段试试，结论会反过来。[保存前查一遍](https://tryu-ai.github.io/robot-data-planner/ram/copy/zh/#mine) · [单文件工具](copy/saveplan.py)
+
 [![最早一批只剩一帧，整批 192 帧的存储仍被引用。](cover-zh.png)](https://tryu-ai.github.io/robot-data-planner/ram/zh/)
 
 训练时，队列里的视频帧看上去很小，进程内存却很高。FrameHold 可以查两组数组或张量引用的 CPU 存储，看看谁还留着同一批数据，估计单独复制一组会发生什么。

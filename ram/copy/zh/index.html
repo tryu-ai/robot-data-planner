@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-bA/MyrUjlOgWnUNuLL5CCqnI0SX8OPPCiieVQxSSDOE='; style-src 'unsafe-inline'; img-src data: blob:; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>多复制一份，怎么还省了内存？ · FrameHold</title>
+<meta name="description" content="一次训练的主机内存峰值从 61.5 降到 36.8 GiB。试试让结果反过来，再用自己的 PyTorch 张量检查保存计划。">
+<meta property="og:title" content="多复制一份，怎么还省了内存？">
+<meta property="og:description" content="一次训练的主机内存峰值从 61.5 降到 36.8 GiB。试试让结果反过来，再用自己的 PyTorch 张量检查保存计划。">
+<meta property="og:url" content="https://tryu-ai.github.io/robot-data-planner/ram/copy/zh/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://tryu-ai.github.io/robot-data-planner/ram/copy/cover-zh.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="一张图像占 72 KiB，一批 192 张共 13.5 MiB。最后一张视图让整批仍被引用。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tryu-ai.github.io/robot-data-planner/ram/copy/zh/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tryu-ai.github.io/robot-data-planner/ram/copy/zh/">
+<link rel="alternate" hreflang="en" href="https://tryu-ai.github.io/robot-data-planner/ram/copy/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23173132'/%3E%3Cpath d='M8 10h15v15H8z' fill='none' stroke='%23d1fe91' stroke-width='2'/%3E%3Cpath d='M13 15h15v15H13z' fill='%23ff936c'/%3E%3C/svg%3E">
+<style>/* SPDX-License-Identifier: Apache-2.0 */
+:root{--bg:#f8f6f0;--paper:#fffefa;--ink:#182f30;--muted:#4d6060;--line:#c9d4cc;--pine:#006451;--teal:#077965;--coral:#b34326;--sky:#c5edf1;--acid:#d5fc8d;--peach:#fca77f;--display:Charter,"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","Noto Serif CJK SC",serif;--code:"SFMono-Regular",Consolas,Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.4rem}
+body{margin:0;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+main{overflow:clip}
+[hidden]{display:none!important}
+button,textarea,select{font:inherit;color:inherit}
+button,a,summary{touch-action:manipulation}
+button,select{cursor:pointer;border:0;border-radius:0;background:none;padding:0;font-weight:600;line-height:1.34}
+button{min-height:42px}
+select{background:white;padding:8px 26px 8px 12px;color:var(--ink);border-radius:5px}
+a{color:var(--pine);text-decoration-thickness:1px;text-underline-offset:.24em;font-weight:610}
+a:hover,button:hover,summary:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.27em}
+:focus-visible{outline:3px solid #2377dd;outline-offset:4px}
+.skip{position:fixed;left:4vw;top:4px;font-weight:700;background:white;z-index:10;padding:12px;transform:translateY(-155%)}
+.skip:focus-visible{transform:translateY(0)}
+.frame{width:min(1140px,90vw);margin:auto}
+header,nav,.brand,.rule,.meter,.jump,.legend,footer,.take{display:flex;align-items:center}
+header,footer,.meter,.rule,.take{justify-content:space-between}
+header{min-height:80px;border-bottom:1px solid var(--line);gap:12px}
+nav,footer,.jump,.legend{gap:clamp(12px,2vw,26px);flex-wrap:wrap}
+nav a,header button,.brand{color:var(--ink);text-decoration:none}
+nav,.jump,footer{font-size:.89rem}
+.brand{font-weight:800;letter-spacing:-.04em;gap:9px;font-size:1.26rem}
+#language{border:1px solid #a5b4aa;border-radius:24px;padding:6px 16px}
+h1,h2,h3,p,pre{margin:0}
+h1,h2{font-family:var(--display);font-weight:600;letter-spacing:-.047em;line-height:1.055;text-wrap:balance}
+h1{font-size:clamp(51px,5.52vw,80px);margin:.37em 0}
+h2{font-size:clamp(36px,3.8vw,56px);margin:18px 0 22px}
+h1 em{color:var(--pine);font-weight:inherit}
+:lang(zh-Hans) h1{font-size:clamp(44px,4.8vw,67px);line-height:1.22;letter-spacing:-.042em}
+:lang(zh-Hans) h1 em{font-style:normal}
+:lang(zh-Hans) h2{line-height:1.26;letter-spacing:-.035em}
+:lang(zh-Hans) h1,:lang(zh-Hans) h2{font-weight:800}
+h3{font-weight:720;letter-spacing:-.03em;font-size:1.26rem;line-height:1.32}
+.opening,.band,.lab,.formCols,.duo,.bill{display:grid;align-items:center;gap:clamp(34px,5.5vw,80px)}
+.opening{grid-template-columns:1.07fr 1fr;padding:68px 0 58px}
+.opening>*,.band>*,.lab>*,.formCols>*,.duo>*{min-width:0}
+.tag,legend,.byline,.fine,.rule>span,.rule>small,.legend,.caption,.bill,.meter span,.method{font-size:.91rem}
+.tag{color:var(--pine);font-weight:760;letter-spacing:.055em}
+.tag span{display:inline-block;background:var(--pine);border-radius:50%;width:.6em;height:.6em;margin-right:.68em}
+p{margin-top:1em}
+p.hook{font-size:clamp(1.12rem,1.7vw,1.38rem);line-height:1.55;letter-spacing:-.01em}
+.intro p:last-of-type,.fine,.byline,.bill{color:var(--muted)}
+.jump{margin-top:1.5rem}
+.machine{background:#143333;color:white;border-radius:23px;padding:clamp(23px,2.7vw,36px);box-shadow:0 14px 40px -28px #142928bb;font-variant-numeric:tabular-nums}
+.rule{gap:8px}
+.rule>small,.machine .legend,.machine .caption,.meter span{color:#cee2df}
+.rule>strong{font-weight:720;letter-spacing:-.025em;font-size:1.29em}
+.board{display:grid;grid-template-columns:1fr 15% 8%;align-items:center;padding:24px 0 14px}
+#tiles{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px}
+#tiles i,#ownTile{display:block;border-radius:2.5px;aspect-ratio:1;background:#58968a;transition:background .23s ease,opacity .21s ease;border:1px solid transparent}
+#tiles i:nth-child(97){background:var(--acid);box-shadow:0 0 0 1px var(--acid)}
+#tiles.extra i:nth-child(135){background:var(--peach);box-shadow:0 0 0 1px var(--peach)}
+#tiles.copied i:nth-child(97){background:#58968a;box-shadow:none}
+#tiles.isFree i{background:transparent!important;border-color:#83c2b857;border-style:dashed}
+.stem{height:1px;background:repeating-linear-gradient(to right,#9abbba 0 4px,transparent 4px 9px);margin:0 9px}
+#ownTile{background:none;border:2px dotted #a8c8c9;border-radius:6px}
+.machine.copy #ownTile{background:var(--acid);border-color:var(--acid)}
+.legend{gap:15px;margin-bottom:12px;line-height:1.42;font-size:.8rem}
+.legend span{display:inline-flex;gap:7px;align-items:center}
+.legend span:before{content:"";display:inline-block;border-radius:2px;width:10px;height:10px;background:#70ab9f;flex:none}
+.legend .single:before{background:var(--acid)}
+.legend .companion:before{background:var(--peach)}
+.legend.dark span:not(.single):before,.range[data-i="0"] b,.rail .line{background:var(--teal)}
+.legend.dark span.single:before,.range[data-i="1"] b,.rail.positive .line{background:var(--coral)}
+.controls{margin-top:19px}
+.take{width:100%;color:white;gap:12px;font-weight:520;text-align:left;border-top:1px solid #476663;min-height:52px}
+.switch{border-radius:30px;background:#5b7776;flex:0 0 43px;height:25px;padding:3px}
+.switch:before{content:"";display:block;height:19px;width:19px;border-radius:50%;background:#fcfcfa;transition:transform .22s ease}
+.take[aria-pressed="true"] .switch{background:var(--acid)}
+.take[aria-pressed="true"] .switch:before{transform:translateX(18px);background:#153333}
+.meter{border-top:1px solid #476663;padding-top:18px;gap:10px;flex-wrap:wrap;line-height:1.2}
+.meter strong{font-size:clamp(1.55rem,2.5vw,2.3rem);letter-spacing:-.045em;color:var(--acid)}
+.caption{line-height:1.42;min-height:2.9em;margin-top:10px}
+.bill{grid-template-columns:repeat(3,1fr);align-items:start;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:27px 0;gap:34px;font-size:.88rem;line-height:1.55}
+.bill>div{display:flex;align-items:baseline;gap:10px}
+.bill b{font:600 .88rem var(--code);color:var(--pine)}
+.band{grid-template-columns:.91fr 1.09fr;padding:88px 0}
+.copyText p:first-child{margin-top:0}
+.copyText>p,.formCols p,.byline{max-width:65ch}
+.paper,.sheet{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:17px;padding:clamp(20px,2.5vw,34px)}
+.byline{margin-top:24px}
+.paper .rule>span,.fine,.method{line-height:1.55}
+.paper .rule>span{font:600 .8rem var(--code);color:var(--muted)}
+.tabs{display:flex;border:1px solid #cad5ca;background:#eaf0e8;padding:4px;gap:4px;border-radius:12px;margin:18px 0;color:var(--ink)}
+.tabs button{flex:1 0 0;padding:7px 8px;border-radius:8px;font-size:.88rem;font-weight:630}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:white}
+.legend.dark{font-size:.87rem;color:#374b48;margin-bottom:16px}
+.pair{margin:16px 0 10px;border-top:1px solid #dce3dc;padding-top:9px}
+.pair>span{font-size:.85rem;font-weight:650;color:var(--muted)}
+.range{display:grid;grid-template-columns:1fr 105px;gap:13px;align-items:center}
+.range i{background:#e8ede7;height:3px;position:relative}
+.range b{display:block;position:absolute;top:-3px;border-radius:4px;height:9px;min-width:3px}
+.range small{font:600 .86rem var(--code);text-align:right}
+.range[data-i="1"] small{color:#95321b}
+.range[data-i="0"] small{color:var(--pine)}
+.statement{border-block:1px solid var(--line);display:flex;align-items:center;gap:min(9vw,96px);padding:42px 0;justify-content:space-between}
+.statement p{max-width:730px;margin:0}
+.diff{color:var(--pine);font-size:1.6rem;white-space:nowrap}
+.diff strong{font:600 clamp(48px,6vw,79px) var(--display);letter-spacing:-.06em}
+details{margin-top:18px}
+summary{cursor:pointer;font-size:.92rem;font-weight:650;color:var(--pine)}
+code,pre{font-family:var(--code);font-size:.91em}
+pre{border:1px solid #d5ded6;background:#eef1e9;border-radius:10px;padding:19px 18px;margin-top:22px;overflow:auto;line-height:1.8;tab-size:2;max-width:100%}
+pre code{font-size:.89rem}
+.textLink{display:inline-block;margin-top:20px;font-size:1rem}
+#trialCase,#diskNote{margin-bottom:1.4em}
+.rail{margin:20px 0 22px;display:grid;grid-template-columns:auto max-content;align-items:center;gap:8px}
+.rail b{font:670 .975rem var(--code);letter-spacing:-.035em;text-align:right}
+.rail span{font-size:.91rem;line-height:1.25;overflow-wrap:anywhere}
+.track{grid-column:1/-1;height:11px;background:#e6ece3;border-radius:4px;overflow:hidden}
+.line{display:block;height:100%;border-radius:4px;transition:width .2s ease}
+.rail.middle .line{background:#648785}
+.darkBlock{background:#123534;color:#f8faf5;padding:76px 0}
+.darkBlock .tag,.darkBlock a{color:var(--acid)}
+.darkBlock .copyText{max-width:840px}
+.darkBlock .copyText p{max-width:760px;color:#dfebe7}
+.darkBlock .copyText .tag{color:var(--acid)}
+.lab{grid-template-columns:.85fr 1.15fr;align-items:start;margin-top:44px}
+.opts{display:grid;gap:8px}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend{margin:0 0 10px;font-weight:660;color:#cfdfda}
+fieldset+fieldset{margin-top:26px}
+fieldset .tabs{margin:0 0 20px}
+.opts button{font-weight:570;border:1px solid #83a89c;text-align:left;border-radius:9px;color:#f3fff6;padding:14px 19px;display:flex;align-items:center;gap:12px}
+.opts button[aria-pressed="true"]{background:var(--acid);border-color:var(--acid);color:var(--ink)}
+.opts button:before{content:"";display:inline-block;border:1px solid currentColor;border-radius:50%;width:10px;height:10px;flex:none}
+.opts button[aria-pressed="true"]:before{background:var(--ink);box-shadow:0 0 0 2px var(--acid),0 0 0 3px var(--ink)}
+.lab .tabs{background:#ecf1e9}
+.lab label{font-size:.9rem;font-weight:560}
+#diskNote,.method{color:#c5ded5}
+.duo,.formCols{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.duo{margin:63px 0 30px;border-top:1px solid #456762;padding-top:33px}
+.duo p{color:#deebe6;margin-top:.65em}
+.method{margin:0}
+.personal{padding:86px 0 60px}
+.personal .formCols{margin-top:40px}
+.mainButton,.quiet,#txt{min-height:46px;padding:12px 18px;border-radius:9px;font-size:.95rem}
+.mainButton{color:white;background:var(--pine)}
+.quiet,#txt{background:#ebf0e7;color:var(--pine);border:1px solid #aabab2}
+#paste{font: .92rem/1.5 var(--code);width:100%;border:1px solid #788f85;background:var(--paper);padding:14px 15px;resize:vertical;border-radius:9px}
+.formCols label{display:block;margin:17px 0 14px}
+#bad{color:#942d15;font-weight:610}
+.sheet{margin-top:30px}
+.sheet .formCols{margin-top:16px}
+.sheet .rule{flex-wrap:wrap}
+.feedback{font-weight:600;min-height:1.65em;color:var(--pine)}
+table{border-collapse:collapse;font-size:.88rem;width:100%;line-height:1.35;margin-top:14px}
+th,td{padding:10px 5px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;text-align:right}
+th{text-align:left;color:#364c46}
+tr:first-child th{vertical-align:bottom}
+td,th{overflow-wrap:anywhere}
+caption{font-weight:680;margin-top:10px;line-height:1.5;text-align:left}
+td:first-child,th:first-child{text-align:left}
+thead th:not(:first-child){text-align:right}
+.references{border-top:1px solid var(--line);padding-top:23px;margin-top:26px}
+.references ul{padding-inline-start:23px}
+footer{padding:24px 0 42px;border-top:1px solid var(--line)}
+@media(max-width:940px){
+ .frame{width:92vw}.opening,.band,.lab,.formCols{gap:30px}.opening{padding:48px 0}.band{padding:64px 0}.machine{padding:22px}
+ .bill{gap:18px}body{font-size:16px}.tabs button{padding:6px}.legend{gap:11px}
+}
+@media(max-width:780px){
+ .frame{width:min(89vw,620px)}
+ .opening,.band,.lab,.formCols,.bill,.duo{grid-template-columns:minmax(0,1fr)}
+ .opening{padding:42px 0 35px}.intro h1{font-size:clamp(44px,9vw,62px)}:lang(zh-Hans) .intro h1{font-size:clamp(38px,8vw,52px)}
+ .machine{padding:7%}.band,.personal,.darkBlock{padding:54px 0}
+ .statement{display:block;padding:26px 0}.statement p{margin-top:8px}.bill{gap:16px}
+ .duo{gap:26px;margin:38px 0 27px}.lab,.formCols{margin-top:28px}header{flex-wrap:wrap;padding:14px 0}
+ .lab .paper{padding:22px}.rule>strong{font-size:1.22em}
+}
+@media(max-width:530px){
+ .frame{width:91vw}.brand{font-size:1.12rem;gap:7px}header{gap:4px}nav{width:100%;justify-content:space-between;font-size:.83rem;gap:5px}.brand svg{width:24px;height:24px}
+ header{min-height:0;padding:15px 0 7px}#language{padding:4px 13px}
+ #tiles{gap:2px}.machine{padding:21px}.machine .rule small{font-size:.77rem}
+ .machine .legend{font-size:.75rem}.caption{min-height:0}.jump{margin-top:19px;gap:14px}.intro .jump a{font-size:.84rem}
+ h2{font-size:36px}h3{font-size:1.16rem}
+ .paper,.lab .paper{padding:18px}.paper .rule>span{font-size:.74rem}.range{grid-template-columns:1fr 90px}
+ .range small{font-size:.77rem}.rail{gap:6px}.rail b{font-size:.84rem}.rail span{font-size:.83rem}
+ .tabs{gap:2px;padding:3px}.tabs button{font-size:.82rem;padding:6px 3px;min-height:44px}
+ .personal .jump{gap:10px}.sheet{padding:15px}.legend.dark{gap:18px}
+ table{font-size:.8rem;table-layout:fixed}td,th{padding:8px 3px}
+ pre{padding:14px}pre code{font-size:.79rem}footer{justify-content:flex-start}
+ #example code{white-space:pre}#trialNote,.fine,.method{font-size:.87rem}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{body,.darkBlock{background:white;color:black}.darkBlock .copyText p,.duo p,.darkBlock a,.darkBlock .method,#diskNote{color:#222}button,textarea,nav,footer,.jump,.switch,.skip,.board{display:none}.statement,.paper,.formCols{break-inside:avoid}.frame{width:100%}.band,.personal,.darkBlock,.opening{padding:20px 0}.machine{print-color-adjust:exact}.copyText{break-inside:avoid}}
+.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sheet{scroll-margin-top:24px}
+#summaryTitle{overflow-wrap:anywhere}
+@media(max-width:372px){pre{padding:12px 10px}pre code{font-size:.74rem}}
+@media(max-width:340px){pre{padding:12px 8px}pre code{font-size:.71rem}}
+.feedback:empty{display:none}
+</style>
+<meta name="color-scheme" content="light">
+</head>
+<body>
+<a href="#play" class="skip">跳到实验</a>
+<header class="frame">
+<a href="https://tryu-ai.github.io/robot-data-planner/ram/zh/" class="brand"><svg width="29" height="29" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#173132"/><path d="M8 8h15v15H8z" fill="none" stroke="#d1fe91" stroke-width="2"/><path d="M13 13h15v15H13z" fill="#ff936c"/></svg>FrameHold</a>
+<nav aria-label="工具"><a href="#mine">测我的张量</a><button id="offline" type="button">存离线版</button><a id="language" lang="en" href="https://tryu-ai.github.io/robot-data-planner/ram/copy/">English</a></nav>
+</header>
+<main>
+<noscript><p class="frame">可直接阅读下方的对照和方法。互动实验需要浏览器启用 JavaScript。</p></noscript>
+<div class="frame opening">
+  <div class="intro">
+    <div class="tag"><span></span>一组真实训练对照 · 4 分钟</div>
+    <h1>多复制一份，<br>怎么还省了<em>内存？</em></h1>
+    <p class="hook">有个训练任务快把内存用完了。提问者试着多做一次复制，主机内存峰值从 <strong>61.5 GiB</strong> 降到 <strong>36.8 GiB</strong>。</p>
+    <p>关键在于，谁还拿着原来那一批？试试把一帧单独存放，再给另一帧留个位置。</p>
+    <div class="jump"><a href="#field">看训练记录 ↓</a><a href="#disk">存成文件呢？ ↓</a></div>
+  </div>
+  <div class="machine" id="play">
+    <div class="rule"><strong>只取一帧</strong><small>示意 · CPU</small></div>
+    <div class="board" aria-hidden="true"><div id="tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="stem"></div><i id="ownTile"></i></div>
+    <div class="legend"><span id="parentKey">一批 192 帧</span><span class="single">单帧 72 KiB</span><span id="buddy" class="companion" hidden>另一帧的视图</span></div>
+    <div class="controls">
+      <button class="take" id="take" type="button" aria-pressed="false"><span>复制这一帧</span><span aria-hidden="true" class="switch"></span></button>
+      <button class="take" id="other" type="button" aria-pressed="false"><span>另留一帧的视图</span><span aria-hidden="true" class="switch"></span></button>
+    </div>
+    <div class="meter" aria-live="polite" aria-atomic="true"><span>仍被引用的存储</span><strong id="reading">13.5 MiB</strong></div>
+    <p class="caption" id="readwhy">一个视图还指向原批次，192 帧都得留着。</p>
+  </div>
+</div>
+<div class="frame bill">
+  <div><b>01</b>一块连续数组有 192 帧，单帧为 192 × 128 × 3 字节。每格代表一帧。</div>
+  <div><b>02</b>切片会指向原始存储。只有最后一个引用也离开，原存储才有机会释放。</div>
+  <div><b>03</b>此处只算画面里两组引用。分配器可能保留空闲内存，复制时也会短暂占用两份。</div>
+</div>
+<section id="field" class="frame band">
+  <div class="copyText">
+    <p class="tag">01　/　独立复验</p>
+    <h2>刚开始，复制版<br>占的内存更多。</h2>
+    <p>视频解码器一次读出一批画面。训练时，旧批次里的几帧一直留在打乱顺序的队列里。限制预读后，内存还在涨。</p>
+    <p>原提问者参考了讨论里给出的复现代码和对照方法，扩展了计数器，又跑了两次训练。在把每帧写入数据列时，两个版本分别保留视图和创建独立副本。</p>
+    <p class="byline">2026 年 12 月 16 日　·　<a href="https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7755654312">原诊断 ↗</a>　<a href="https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7763080638">对方的实测 ↗</a></p>
+  </div>
+  <div class="paper">
+    <div class="rule"><h3>每个进程用了多少？</h3><span>GB</span></div>
+    <div class="tabs" role="group" aria-label="内存口径">
+      <button id="worker" aria-pressed="true">进程内存</button>
+      <button id="held" aria-pressed="false">引用的存储</button>
+    </div>
+    <div class="legend dark"><span>保留视图</span><span class="single">逐帧复制</span></div>
+    <div id="ranges" aria-live="polite"></div>
+    <p id="fieldNote" class="fine">250 个样本时，复制版进程内存更高。到 4,250 个样本，两个区间已经分开，方向相反。</p>
+    <details><summary>所有读数和单位</summary>
+    <table><caption>进程内存 · GB</caption><thead><tr><th scope="col">样本数</th><th scope="col">视图</th><th scope="col">复制</th></tr></thead><tbody><tr><th scope="row">250</th><td>6.7–7.1</td><td>7.2–8.1</td></tr><tr><th scope="row">1,250</th><td>9.6–12.3</td><td>9.1–9.7</td></tr><tr><th scope="row">2,750</th><td>13.6–17.8</td><td>9.3–11.5</td></tr><tr><th scope="row">4,250</th><td>17.8–20.1</td><td>9.8–11.6</td></tr></tbody></table><table><caption>引用的存储 · GB</caption><thead><tr><th scope="col">样本数</th><th scope="col">视图</th><th scope="col">复制</th></tr></thead><tbody><tr><th scope="row">250</th><td>2.0–3.3</td><td>1.6–2.4</td></tr><tr><th scope="row">1,250</th><td>5.8–8.4</td><td>2.9–4.2</td></tr><tr><th scope="row">2,750</th><td>8.2–11.9</td><td>3.6–5.4</td></tr><tr><th scope="row">4,250</th><td>8.1–12.3</td><td>2.4–4.9</td></tr></tbody></table>
+    <p class="fine">每行是三个工作进程的最小值到最大值，单位沿用原帖的 GB。主机峰值按 GiB 单独报告，不由这些区间相加得到。</p></details>
+  </div>
+</section>
+<div class="frame statement"><div class="diff"><strong>24.7</strong> GiB</div>
+<p>这一组训练，主机峰值少了约 40.2%。两轮各 400 步，每批 32 个样本，画面 848 × 480。各跑一次的耗时是 663 秒和 632 秒，无法据此断定提速。</p></div>
+<section id="bench" class="frame band">
+  <div class="copyText">
+    <p class="tag">02　/　NumPy</p>
+    <h2>什么时候，<br>多复制反而亏？</h2>
+    <p>三个实验的分别模拟三种情况。每批只留一帧时，复制能省空间。另一个列表还留着同批的另一帧时，整批释放不了。视频片段高度重叠时，独立复制还会反复存同一段像素。</p>
+    <pre tabindex="0"><code>frame = batch[7]
+view  = np.ascontiguousarray(frame)
+own   = frame.copy(order="C")</code></pre>
+    <p>这里的帧已经连续。要求连续布局，NumPy 可以原样返回它。</p>
+    <a class="textLink" href="https://tryu-ai.github.io/robot-data-planner/ram/zh/#local">检查自己的两组引用 ↗</a>
+  </div>
+  <div class="paper">
+    <div class="rule"><h3>换个保留方式</h3><span>12 批</span></div>
+    <div class="tabs" role="group" aria-label="保留方式">
+      <button id="last" aria-pressed="true">每批一帧</button>
+      <button id="sibling" aria-pressed="false">另留一帧</button>
+      <button id="windows" aria-pressed="false">重叠片段</button>
+    </div>
+    <p id="trialCase"></p>
+    <div id="trial" aria-live="polite"></div>
+    <div class="tabs" role="group" aria-label="统计口径"><button id="union" aria-pressed="true">底层存储</button>
+      <button id="resident" aria-pressed="false">常驻增量</button></div>
+    <p class="fine" id="trialNote"></p>
+    <details><summary>试验条件与范围</summary>
+      <p class="fine">每种组合用三个新进程，按轮次轮换顺序，共 27 次。每组内保留内容和顺序逐字节核对。常驻增量是保留后的常驻内存减去开始时的数值，取三次的中位数。分配器和操作系统会影响结果。</p>
+      <a href="https://github.com/tryu-ai/robot-data-planner/blob/main/ram/copy/study/ram.csv">逐次读数 ↗</a></details>
+  </div>
+</section>
+<section id="disk" class="darkBlock"><div class="frame">
+  <div class="copyText"><p class="tag">03　/　torch.save</p>
+    <h2>只存一行，为什么写了 128 行？</h2>
+    <p>一行 1,024 个 float32 只需 4 KiB。用 <code>torch.save</code> 保存这一行的视图，它会带上整批 512 KiB 的存储。把每行单独存一个文件，同一批数据就会写上 128 次。</p></div>
+  <div class="lab">
+    <div>
+      <fieldset><legend>取哪些数据？</legend>
+        <div class="opts">
+          <button id="diskRows" aria-pressed="true">128 行特征</button>
+          <button id="diskSingle" aria-pressed="false">只取一行</button>
+          <button id="diskWindows" aria-pressed="false">57 段重叠窗口</button>
+        </div>
+      </fieldset>
+      <fieldset><legend>分几个文件？</legend>
+        <div class="tabs">
+          <button id="one" aria-pressed="true">逐个</button>
+          <button id="eight" aria-pressed="false">每 8 个</button>
+          <button id="all" aria-pressed="false">全放一起</button>
+        </div>
+      </fieldset>
+      <p class="fine" id="diskNote"></p>
+      <label for="version">复跑版本</label>　<select id="version"><option value="2.15.0">2.15.0</option><option value="2.9.0">2.9.0</option><option value="2.8.0">2.8.0</option></select>
+    </div>
+    <div class="paper">
+      <div class="rule"><h3 id="fileCount">分成 128 个文件</h3><span>torch.save</span></div>
+      <div class="tabs" role="group" aria-label="统计对象">
+        <button id="payload" aria-pressed="true">张量内容</button>
+        <button id="total" aria-pressed="false">含文件开销</button>
+      </div>
+      <div id="records" aria-live="polite"></div>
+      <p id="verdict" class="fine"></p>
+      <details><summary>核对完整字节数</summary><div id="table"></div></details>
+    </div>
+  </div>
+  <div class="duo">
+    <div><h3>为什么会这样？</h3>
+      <p>同一次保存内，共享的 PyTorch 存储通常只写一份。下一次保存从头算起。把高度重叠的窗口放进同一文件试试。逐个克隆的体积可能反超。</p></div>
+    <div><h3>能否直接替换？</h3>
+      <p>副本可能改变共享和布局，影响后续联动修改。一个大文件也会改变读取方式。先验证使用者的实际要求。这里的 .pt 结果不能套用到所有格式。相同单行用 NumPy 单独存成 .npy，实测 4,224 字节。</p></div>
+  </div>
+  <p class="method">三个 PyTorch 版本，81 组条件，1,926 次内存中保存并读回。每次保存一个元组，逐项比对形状、类型、字节和顺序。这里比较序列化的字节，磁盘实际占用另受文件系统影响。 <a href="https://github.com/tryu-ai/robot-data-planner/blob/main/ram/copy/study/export.py">复跑脚本 ↗</a></p>
+</div></section>
+<section id="mine" class="frame personal">
+  <div class="copyText">
+    <p class="tag">04　/　本机检查</p>
+    <h2>写入之前，先算一遍。</h2>
+    <p>用一个 Python 文件就能检查自己的保存计划。它只需要你已经持有的 CPU 张量，不会保存张量或读取像素。浏览器只接收数字摘要。</p>
+    <div class="jump"><button class="mainButton" id="tool">下载 saveplan.py ↓</button><button class="quiet" id="try">试看混合样例</button></div>
+  </div>
+  <div class="formCols">
+    <div>
+      <h3>1. 列出准备怎么存</h3>
+      <p>先把脚本存到项目旁。外层列文件，内层列这个文件中的每个张量。用自己的张量替换下面的 <code>x</code>。</p>
+      <pre id="example" tabindex="0"><code>import torch
+from saveplan import plan
+
+x = torch.zeros(128, 1024)
+files = [[row] for row in x]
+print(plan(files).to_json())</code></pre>
+      <div class="jump"><button class="quiet" id="copyCode">复制示例</button><a href="https://github.com/tryu-ai/robot-data-planner/blob/main/ram/copy/saveplan.py">查阅源码 ↗</a></div>
+      <p class="feedback" id="status" role="status"></p>
+      <details><summary>文件里哪些条目值得检查？</summary>
+        <p class="fine">比如报告中的第 2 份文件。下面的数字是文件内从 0 开始的条目位置。只有从同一块存储取出的相关条目一起改动，估算的节省才成立。</p>
+        <pre tabindex="0"><code>r = plan(files)
+print(r.files[1].review_indices)</code></pre>
+      </details>
+      <details><summary>支持什么输入？</summary>
+      <p class="fine">Python 3.10 及以上，已装 PyTorch。仅限普通、稠密的 CPU 张量。对同一文件中多次出现的张量要重复列出。每组最多 10,000 个文件、100,000 个张量条目。不要传文件名、模块、稀疏张量或分布式对象。</p></details>
+    </div>
+    <div>
+      <h3>2. 在这里比较</h3>
+      <label for="paste">粘贴 print 得到的那行 JSON</label>
+      <textarea id="paste" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="2097152" rows="4" placeholder='{"format":"saveplan-1",…}'></textarea>
+      <div class="jump"><button id="compare" class="mainButton">比较体积</button><button class="quiet" id="clear">清空</button></div>
+      <p id="bad" role="alert" hidden></p>
+      <p class="fine">无需上传模型、原始内容或路径。这里不运行你的 Python，也不打开 .pt 文件。处理只在当前页面。关闭前保存所需结果。</p>
+    </div>
+  </div>
+  <div id="summary" class="sheet" hidden>
+    <div class="rule"><h3 id="summaryTitle" tabindex="-1"></h3><button id="txt">保存结果 ↓</button></div>
+    <p id="summaryIntro"></p>
+    <div class="formCols">
+      <div><div id="ownBars"></div><p class="fine" id="ownDetails"></p></div>
+      <div><h3>优先看哪几个文件？</h3>
+      <div id="ranking"></div>
+      <p class="fine">按当前分组逐个计算每块存储。若这一组张量拆成紧凑副本更小，就用副本大小估算。只列为复查候选，不会自动修改任何张量。</p></div>
+    </div>
+  </div>
+  <p class="fine">实测的张量存储与估算不同？可以在 <a href="https://github.com/tryu-ai/robot-data-planner/issues">公开讨论区</a> 分享版本和用零值数组复现的最短示例。请勿附真实数据、路径或内部记录。</p>
+  <details class="references"><summary>来源、方法与局限</summary>
+    <p>训练数字是原提问者在一个工作负载的报告。本文的本机实验使用自编数组和张量，展示相同机制。没有使用对方的训练数据。没有由此计算成本节省。</p>
+    <ul>
+      <li><a href="https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7755654312">诊断与对照建议</a> · <a href="https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7763080638">提问者的训练数据汇总</a></li>
+      <li><a href="https://numpy.org/doc/stable/user/basics.copies.html">NumPy · Copies and views</a> · <a href="https://numpy.org/doc/stable/reference/generated/numpy.ascontiguousarray.html">ascontiguousarray</a></li>
+      <li><a href="https://docs.pytorch.org/docs/stable/notes/serialization.html">PyTorch · Serialization semantics</a> · <a href="https://docs.pytorch.org/docs/stable/tensor_view.html">Tensor views</a></li>
+      <li><a href="https://discuss.pytorch.org/t/195893">社区案例 · 相同形状，不同文件大小</a></li>
+      <li><a href="https://github.com/tryu-ai/robot-data-planner/blob/main/ram/copy/study/design.md">实验设计</a> · <a href="https://github.com/tryu-ai/robot-data-planner/tree/main/ram/copy/study/">全部读数</a> · <a href="https://github.com/tryu-ai/robot-data-planner/blob/main/ram/copy/README.md">复验与版本</a></li>
+    </ul>
+    <p class="fine">页面主文与代码按 Apache 2.0 发布。外部训练实测归原报告者。</p>
+  </details>
+</section>
+
+</main>
+<footer class="frame"><strong>FrameHold　/　tryu-ai</strong><a href="https://github.com/tryu-ai/robot-data-planner/blob/main/ram/copy/README.md">复算方法 ↗</a><a href="https://github.com/tryu-ai/robot-data-planner/blob/main/ram/copy/saveplan.py">saveplan.py ↗</a><a href="https://github.com/tryu-ai/robot-data-planner/issues">公开反馈 ↗</a><a href="#">回到顶部 ↑</a></footer>
+<script>/* Pure arithmetic for the browser and node tests. SPDX-License-Identifier: Apache-2.0 */
+const Payload = (() => {
+  const natural = v => Number.isSafeInteger(v) && v >= 0 && !Object.is(v,-0);
+  function validate(input) {
+    const bad=()=>{throw new TypeError("Invalid saveplan-1 report")};
+    if(!input || typeof input!=="object" || Array.isArray(input) ||
+       Object.keys(input).sort().join(" ")!=="format rows stores together" ||
+       input.format!=="saveplan-1" || !natural(input.together) || !natural(input.stores) ||
+       !Array.isArray(input.rows) || !input.rows.length || input.rows.length>10000) bad();
+    let count=0,totalStores=0,original=0,dense=0,selective=0,largest=0;
+    const changed=[];
+    input.rows.forEach((v,i)=>{
+      if(!Array.isArray(v) || v.length!==5 || !v.every(natural))bad();
+      const [items,stores,raw,flat,mix]=v;
+      if(stores<1 || items<stores || stores>input.stores || raw>input.together ||
+        mix>Math.min(raw,flat) || (!raw && flat) ||
+        (stores===1 && mix!==Math.min(raw,flat)) ||
+        (stores===input.stores && raw!==input.together))bad();
+      count+=items; totalStores+=stores; original+=raw; dense+=flat; selective+=mix;
+      if(count>100000 || ![totalStores,original,dense,selective].every(natural))bad();
+      largest=Math.max(largest,raw);
+      if(raw>mix)changed.push({file:i+1,saved:raw-mix,original:raw,dense:flat,selective:mix});
+    });
+    if(totalStores<input.stores || input.together>original ||
+        (totalStores===input.stores && input.together!==original) || largest>input.together)bad();
+    changed.sort((a,b)=>b.saved-a.saved||a.file-b.file);
+    return {files:input.rows.length,count,stores:input.stores,
+      original,together:input.together,dense,selective,changed};
+  }
+  function compare(keepOther, copied) {
+    if(typeof keepOther!=="boolean"||typeof copied!=="boolean")throw new TypeError("Two switches expected");
+    const old=(!copied||keepOther) ? 192 : 0;
+    return {parent:old,own:Number(copied),bytes:(old+Number(copied))*73728};
+  }
+  function parse(text) {
+    const bad=()=>{throw new TypeError("Expected JSON from saveplan")};
+    if(typeof text!=="string" || !text.trim() || text.length>2097152)bad();
+    const words=text.match(/"[^"]*"/g);
+    if(!words || words.sort().join(" ")!=='"format" "rows" "saveplan-1" "stores" "together"')bad();
+    const rest=text.replace(/"[^"]*"/g,"");
+    // Reject rounded decimal/exponent input and duplicate keys before parsing.
+    if(/[^0-9{}[\],:\x20\n\r\t]/u.test(rest))bad();
+    let depth=0;
+    for(const c of rest) {
+      if(c==="["||c==="{")depth++;
+      else if(c==="]"||c==="}")depth--;
+      if(depth>3||depth<0)bad();
+    }
+    return validate(JSON.parse(text));
+  }
+  return {validate, parse, compare};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=Payload;
+
+/* SPDX-License-Identifier: Apache-2.0 */
+(() => {
+  "use strict";
+  const data = {"py":"\"\"\"Estimate tensor payload for proposed torch.save calls. No files or pixels read.\n\n    from saveplan import plan\n    report = plan([[row] for row in batch])       # one sequence per file\n    print(report)\n    print(report.files[0].review_indices)         # zero-based entries to review in file 1\n    print(report.to_json())                       # paste into the offline comparison\n    print(plan([list(model.state_dict().values())]))\n\nEach inner sequence is the full list of tensor occurrences in one planned file.\nUse finite sequences of existing plain CPU tensors. See README for limitations.\nSPDX-License-Identifier: Apache-2.0\n\"\"\"\nfrom __future__ import annotations\n\nfrom collections.abc import Sequence\nfrom dataclasses import dataclass\nimport json\n\n\n@dataclass(frozen=True)\nclass File:\n    items: int\n    stores: int\n    original: int\n    dense: int\n    selective: int\n    review_indices: tuple[int, ...]\n\n\n@dataclass(frozen=True)\nclass Plan:\n    files: tuple[File, ...]\n    unique_stores: int\n    together: int\n\n    def total(self, field):\n        if field not in (\"items\", \"stores\", \"original\", \"dense\", \"selective\"):\n            raise ValueError(\"Unknown field\")\n        return sum(getattr(row, field) for row in self.files)\n\n    def to_json(self):\n        \"\"\"Return only aggregate counts and byte sizes, in input order.\"\"\"\n        return json.dumps({\n            \"format\": \"saveplan-1\",\n            \"stores\": self.unique_stores,\n            \"together\": self.together,\n            \"rows\": [[r.items, r.stores, r.original, r.dense, r.selective] for r in self.files],\n        }, separators=(\",\", \":\"))\n\n    def __str__(self):\n        current = self.total(\"original\")\n        rows = sorted(enumerate(self.files, 1),\n                      key=lambda it: it[1].selective - it[1].original)\n        review = \", \".join(\n            f\"#{i} ({r.original - r.selective:,} B)\" for i, r in rows[:3] if r.original > r.selective\n        )\n        return (\n            f\"{len(self.files):,} files / {self.total('items'):,} tensor occurrences\\n\"\n            f\"Estimated tensor payload only, before headers (bytes)\\n\"\n            f\"As planned:              {current:,}\\n\"\n            f\"Together in one file:    {self.together:,}\\n\"\n            f\"Dense copy per entry:    {self.total('dense'):,}\\n\"\n            f\"Smaller by storage/file: {self.total('selective'):,}\\n\"\n            f\"Check first: {review or 'no smaller per-storage copy'}\\n\"\n            \"Copies can change sharing and layout. Verify behavior before changing a save.\"\n        )\n\n\ndef plan(groups) -> Plan:\n    \"\"\"Compare one default torch.save per group against three alternatives.\n\n    Count one full underlying Torch storage per distinct storage per file.\n    Dense means one independent contiguous clone per occurrence. Selective\n    means choosing, within each file, the smaller of a whole storage or\n    independent clones of every occurrence backed by that storage.\n    review_indices are zero-based positions in each file that would need\n    those clones. A shared group has to be considered together.\n    No tensor is copied, changed, loaded or saved. All tensor and storage\n    references held temporarily by this function are released on return.\n    \"\"\"\n    import torch\n\n    allowed = {torch.bool, torch.uint8, torch.int8, torch.int16, torch.int32,\n               torch.int64, torch.float16, torch.bfloat16, torch.float32, torch.float64,\n               torch.complex64, torch.complex128}\n    if not isinstance(groups, Sequence) or isinstance(groups, (bytes, str)) or not groups:\n        raise ValueError(\"Pass a nonempty list of files, each a list or tuple of tensors\")\n    if len(groups) > 10000:\n        raise ValueError(\"Up to 10,000 files per comparison\")\n    safe = 2**53 - 1\n    all_stores, types, reports = {}, {}, []\n    total = 0\n    for file, xs in enumerate(groups, 1):\n        if type(xs) not in (tuple, list) or not xs:\n            raise ValueError(f\"File {file} needs a nonempty list or tuple of tensor occurrences\")\n        total += len(xs)\n        if total > 100000:\n            raise ValueError(\"Up to 100,000 tensor occurrences per comparison\")\n        per_storage = {}\n        tokens = []\n        for k, x in enumerate(xs, 1):\n            if not (\n                type(x) is torch.Tensor\n                and x.device.type == \"cpu\" and x.layout == torch.strided\n                and not x.is_quantized and not x.is_nested\n                and x.dtype in allowed and not x.is_conj() and not x.is_neg()\n                and not x.__dict__\n            ):\n                raise ValueError(f\"File {file}, item {k} needs a plain dense CPU tensor\")\n            s = x.untyped_storage()\n            ptr = s.data_ptr()\n            if s.nbytes() and (not ptr or types.setdefault(ptr, x.dtype) != x.dtype):\n                raise ValueError(\"Missing storage or mixed dtypes at a shared address\")\n            if s.nbytes() % x.element_size():\n                raise ValueError(\"Backing size must be a multiple of the item size\")\n            # Keep the wrappers alive so Python cannot recycle an id between files.\n            # Distinct from_numpy wrappers can share a pointer and serialize twice.\n            token = id(s)\n            all_stores[token] = s\n            tokens.append(token)\n            n = x.numel() * x.element_size()\n            per_storage[token] = per_storage.get(token, 0) + n\n        current = sum(all_stores[t].nbytes() for t in per_storage)\n        dense = sum(per_storage.values())\n        selective = sum(min(all_stores[t].nbytes(), n) for t, n in per_storage.items())\n        smaller = {t for t, n in per_storage.items() if n \u003c all_stores[t].nbytes()}\n        review = tuple(i for i, token in enumerate(tokens) if token in smaller)\n        reports.append(File(len(xs), len(per_storage), current, dense, selective, review))\n    result = Plan(tuple(reports), len(all_stores), sum(s.nbytes() for s in all_stores.values()))\n    if max(result.total(\"original\"), result.total(\"dense\")) > safe:\n        raise ValueError(\"Total outside the exact integer range of the offline comparison\")\n    return result\n\n\nif __name__ == \"__main__\":\n    import torch\n    demo = torch.arange(128 * 1024, dtype=torch.float32).reshape(128, 1024)\n    print(plan([[row] for row in demo]))\n","example":{"format":"saveplan-1","stores":2,"together":8208,"rows":[[4,2,8208,64,32],[1,1,8192,8,8],[1,1,16,16,16]]},"field":[[250,[6.7,7.1],[7.2,8.1],[2,3.3],[1.6,2.4]],[1250,[9.6,12.3],[9.1,9.7],[5.8,8.4],[2.9,4.2]],[2750,[13.6,17.8],[9.3,11.5],[8.2,11.9],[3.6,5.4]],[4250,[17.8,20.1],[9.8,11.6],[8.1,12.3],[2.4,4.9]]],"ram":{"last":{"view":{"union":169869312,"resident_delta":170082304},"contiguous":{"union":169869312,"resident_delta":170082304},"copy":{"union":884736,"resident_delta":28704768}},"sibling":{"view":{"union":169869312,"resident_delta":170098688},"contiguous":{"union":169869312,"resident_delta":170098688},"copy":{"union":170754048,"resident_delta":170426368}},"windows":{"view":{"union":7077888,"resident_delta":6602752},"contiguous":{"union":7077888,"resident_delta":6602752},"copy":{"union":50429952,"resident_delta":56426496}}},"disk":{"2.15.0":{"single-one":{"files":1,"view":[524288,525865],"contiguous":[524288,525865],"copy":[4096,5673]},"single-eight":{"files":1,"view":[524288,525865],"contiguous":[524288,525865],"copy":[4096,5673]},"single-all":{"files":1,"view":[524288,525865],"contiguous":[524288,525865],"copy":[4096,5673]},"rows-one":{"files":128,"view":[67108864,67310720],"contiguous":[67108864,67310720],"copy":[524288,726144]},"rows-eight":{"files":16,"view":[8388608,8419472],"contiguous":[8388608,8419472],"copy":[524288,569552]},"rows-all":{"files":1,"view":[524288,533673],"contiguous":[524288,533673],"copy":[524288,557887]},"windows-one":{"files":57,"view":[14942208,15032097],"contiguous":[14942208,15032097],"copy":[1867776,1957665]},"windows-eight":{"files":8,"view":[2097152,2112456],"contiguous":[2097152,2112456],"copy":[1867776,1889156]},"windows-all":{"files":1,"view":[262144,266985],"contiguous":[262144,266985],"copy":[1867776,1883000]}},"2.9.0":{"single-one":{"files":1,"view":[524288,525865],"contiguous":[524288,525865],"copy":[4096,5673]},"single-eight":{"files":1,"view":[524288,525865],"contiguous":[524288,525865],"copy":[4096,5673]},"single-all":{"files":1,"view":[524288,525865],"contiguous":[524288,525865],"copy":[4096,5673]},"rows-one":{"files":128,"view":[67108864,67310720],"contiguous":[67108864,67310720],"copy":[524288,726144]},"rows-eight":{"files":16,"view":[8388608,8419472],"contiguous":[8388608,8419472],"copy":[524288,569552]},"rows-all":{"files":1,"view":[524288,533673],"contiguous":[524288,533673],"copy":[524288,557887]},"windows-one":{"files":57,"view":[14942208,15032097],"contiguous":[14942208,15032097],"copy":[1867776,1957665]},"windows-eight":{"files":8,"view":[2097152,2112456],"contiguous":[2097152,2112456],"copy":[1867776,1889156]},"windows-all":{"files":1,"view":[262144,266985],"contiguous":[262144,266985],"copy":[1867776,1883000]}},"2.8.0":{"single-one":{"files":1,"view":[524288,525865],"contiguous":[524288,525865],"copy":[4096,5673]},"single-eight":{"files":1,"view":[524288,525865],"contiguous":[524288,525865],"copy":[4096,5673]},"single-all":{"files":1,"view":[524288,525865],"contiguous":[524288,525865],"copy":[4096,5673]},"rows-one":{"files":128,"view":[67108864,67310720],"contiguous":[67108864,67310720],"copy":[524288,726144]},"rows-eight":{"files":16,"view":[8388608,8419472],"contiguous":[8388608,8419472],"copy":[524288,569552]},"rows-all":{"files":1,"view":[524288,533673],"contiguous":[524288,533673],"copy":[524288,557887]},"windows-one":{"files":57,"view":[14942208,15032097],"contiguous":[14942208,15032097],"copy":[1867776,1957665]},"windows-eight":{"files":8,"view":[2097152,2112456],"contiguous":[2097152,2112456],"copy":[1867776,1889156]},"windows-all":{"files":1,"view":[262144,266985],"contiguous":[262144,266985],"copy":[1867776,1883000]}}}};
+  const shell = "\u003c!doctype html>\n\u003chtml lang=\"zh-Hans\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-@@sha@@'; style-src 'unsafe-inline'; img-src data: blob:; object-src 'none'\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003cmeta name=\"referrer\" content=\"no-referrer\">\n\u003ctitle>多复制一份，怎么还省了内存？ · FrameHold\u003c/title>\n\u003cmeta name=\"description\" content=\"一次训练的主机内存峰值从 61.5 降到 36.8 GiB。试试让结果反过来，再用自己的 PyTorch 张量检查保存计划。\">\n\u003cmeta property=\"og:title\" content=\"多复制一份，怎么还省了内存？\">\n\u003cmeta property=\"og:description\" content=\"一次训练的主机内存峰值从 61.5 降到 36.8 GiB。试试让结果反过来，再用自己的 PyTorch 张量检查保存计划。\">\n\u003cmeta property=\"og:url\" content=\"https://tryu-ai.github.io/robot-data-planner/ram/copy/zh/\">\n\u003cmeta property=\"og:type\" content=\"article\">\n\u003cmeta property=\"og:image\" content=\"https://tryu-ai.github.io/robot-data-planner/ram/copy/cover-zh.png\">\n\u003cmeta property=\"og:image:width\" content=\"1200\">\u003cmeta property=\"og:image:height\" content=\"630\">\n\u003cmeta property=\"og:image:alt\" content=\"一张图像占 72 KiB，一批 192 张共 13.5 MiB。最后一张视图让整批仍被引用。\">\n\u003cmeta name=\"twitter:card\" content=\"summary_large_image\">\n\u003clink rel=\"canonical\" href=\"https://tryu-ai.github.io/robot-data-planner/ram/copy/zh/\">\n\u003clink rel=\"alternate\" hreflang=\"zh-Hans\" href=\"https://tryu-ai.github.io/robot-data-planner/ram/copy/zh/\">\n\u003clink rel=\"alternate\" hreflang=\"en\" href=\"https://tryu-ai.github.io/robot-data-planner/ram/copy/\">\n\u003clink rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23173132'/%3E%3Cpath d='M8 10h15v15H8z' fill='none' stroke='%23d1fe91' stroke-width='2'/%3E%3Cpath d='M13 15h15v15H13z' fill='%23ff936c'/%3E%3C/svg%3E\">\n\u003cstyle>/* SPDX-License-Identifier: Apache-2.0 */\n:root{--bg:#f8f6f0;--paper:#fffefa;--ink:#182f30;--muted:#4d6060;--line:#c9d4cc;--pine:#006451;--teal:#077965;--coral:#b34326;--sky:#c5edf1;--acid:#d5fc8d;--peach:#fca77f;--display:Charter,\"Iowan Old Style\",\"Palatino Linotype\",Georgia,\"Songti SC\",\"Noto Serif CJK SC\",serif;--code:\"SFMono-Regular\",Consolas,Menlo,monospace}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth;scroll-padding-top:1.4rem}\nbody{margin:0;font:17px/1.65 -apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}\nmain{overflow:clip}\n[hidden]{display:none!important}\nbutton,textarea,select{font:inherit;color:inherit}\nbutton,a,summary{touch-action:manipulation}\nbutton,select{cursor:pointer;border:0;border-radius:0;background:none;padding:0;font-weight:600;line-height:1.34}\nbutton{min-height:42px}\nselect{background:white;padding:8px 26px 8px 12px;color:var(--ink);border-radius:5px}\na{color:var(--pine);text-decoration-thickness:1px;text-underline-offset:.24em;font-weight:610}\na:hover,button:hover,summary:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.27em}\n:focus-visible{outline:3px solid #2377dd;outline-offset:4px}\n.skip{position:fixed;left:4vw;top:4px;font-weight:700;background:white;z-index:10;padding:12px;transform:translateY(-155%)}\n.skip:focus-visible{transform:translateY(0)}\n.frame{width:min(1140px,90vw);margin:auto}\nheader,nav,.brand,.rule,.meter,.jump,.legend,footer,.take{display:flex;align-items:center}\nheader,footer,.meter,.rule,.take{justify-content:space-between}\nheader{min-height:80px;border-bottom:1px solid var(--line);gap:12px}\nnav,footer,.jump,.legend{gap:clamp(12px,2vw,26px);flex-wrap:wrap}\nnav a,header button,.brand{color:var(--ink);text-decoration:none}\nnav,.jump,footer{font-size:.89rem}\n.brand{font-weight:800;letter-spacing:-.04em;gap:9px;font-size:1.26rem}\n#language{border:1px solid #a5b4aa;border-radius:24px;padding:6px 16px}\nh1,h2,h3,p,pre{margin:0}\nh1,h2{font-family:var(--display);font-weight:600;letter-spacing:-.047em;line-height:1.055;text-wrap:balance}\nh1{font-size:clamp(51px,5.52vw,80px);margin:.37em 0}\nh2{font-size:clamp(36px,3.8vw,56px);margin:18px 0 22px}\nh1 em{color:var(--pine);font-weight:inherit}\n:lang(zh-Hans) h1{font-size:clamp(44px,4.8vw,67px);line-height:1.22;letter-spacing:-.042em}\n:lang(zh-Hans) h1 em{font-style:normal}\n:lang(zh-Hans) h2{line-height:1.26;letter-spacing:-.035em}\n:lang(zh-Hans) h1,:lang(zh-Hans) h2{font-weight:800}\nh3{font-weight:720;letter-spacing:-.03em;font-size:1.26rem;line-height:1.32}\n.opening,.band,.lab,.formCols,.duo,.bill{display:grid;align-items:center;gap:clamp(34px,5.5vw,80px)}\n.opening{grid-template-columns:1.07fr 1fr;padding:68px 0 58px}\n.opening>*,.band>*,.lab>*,.formCols>*,.duo>*{min-width:0}\n.tag,legend,.byline,.fine,.rule>span,.rule>small,.legend,.caption,.bill,.meter span,.method{font-size:.91rem}\n.tag{color:var(--pine);font-weight:760;letter-spacing:.055em}\n.tag span{display:inline-block;background:var(--pine);border-radius:50%;width:.6em;height:.6em;margin-right:.68em}\np{margin-top:1em}\np.hook{font-size:clamp(1.12rem,1.7vw,1.38rem);line-height:1.55;letter-spacing:-.01em}\n.intro p:last-of-type,.fine,.byline,.bill{color:var(--muted)}\n.jump{margin-top:1.5rem}\n.machine{background:#143333;color:white;border-radius:23px;padding:clamp(23px,2.7vw,36px);box-shadow:0 14px 40px -28px #142928bb;font-variant-numeric:tabular-nums}\n.rule{gap:8px}\n.rule>small,.machine .legend,.machine .caption,.meter span{color:#cee2df}\n.rule>strong{font-weight:720;letter-spacing:-.025em;font-size:1.29em}\n.board{display:grid;grid-template-columns:1fr 15% 8%;align-items:center;padding:24px 0 14px}\n#tiles{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px}\n#tiles i,#ownTile{display:block;border-radius:2.5px;aspect-ratio:1;background:#58968a;transition:background .23s ease,opacity .21s ease;border:1px solid transparent}\n#tiles i:nth-child(97){background:var(--acid);box-shadow:0 0 0 1px var(--acid)}\n#tiles.extra i:nth-child(135){background:var(--peach);box-shadow:0 0 0 1px var(--peach)}\n#tiles.copied i:nth-child(97){background:#58968a;box-shadow:none}\n#tiles.isFree i{background:transparent!important;border-color:#83c2b857;border-style:dashed}\n.stem{height:1px;background:repeating-linear-gradient(to right,#9abbba 0 4px,transparent 4px 9px);margin:0 9px}\n#ownTile{background:none;border:2px dotted #a8c8c9;border-radius:6px}\n.machine.copy #ownTile{background:var(--acid);border-color:var(--acid)}\n.legend{gap:15px;margin-bottom:12px;line-height:1.42;font-size:.8rem}\n.legend span{display:inline-flex;gap:7px;align-items:center}\n.legend span:before{content:\"\";display:inline-block;border-radius:2px;width:10px;height:10px;background:#70ab9f;flex:none}\n.legend .single:before{background:var(--acid)}\n.legend .companion:before{background:var(--peach)}\n.legend.dark span:not(.single):before,.range[data-i=\"0\"] b,.rail .line{background:var(--teal)}\n.legend.dark span.single:before,.range[data-i=\"1\"] b,.rail.positive .line{background:var(--coral)}\n.controls{margin-top:19px}\n.take{width:100%;color:white;gap:12px;font-weight:520;text-align:left;border-top:1px solid #476663;min-height:52px}\n.switch{border-radius:30px;background:#5b7776;flex:0 0 43px;height:25px;padding:3px}\n.switch:before{content:\"\";display:block;height:19px;width:19px;border-radius:50%;background:#fcfcfa;transition:transform .22s ease}\n.take[aria-pressed=\"true\"] .switch{background:var(--acid)}\n.take[aria-pressed=\"true\"] .switch:before{transform:translateX(18px);background:#153333}\n.meter{border-top:1px solid #476663;padding-top:18px;gap:10px;flex-wrap:wrap;line-height:1.2}\n.meter strong{font-size:clamp(1.55rem,2.5vw,2.3rem);letter-spacing:-.045em;color:var(--acid)}\n.caption{line-height:1.42;min-height:2.9em;margin-top:10px}\n.bill{grid-template-columns:repeat(3,1fr);align-items:start;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:27px 0;gap:34px;font-size:.88rem;line-height:1.55}\n.bill>div{display:flex;align-items:baseline;gap:10px}\n.bill b{font:600 .88rem var(--code);color:var(--pine)}\n.band{grid-template-columns:.91fr 1.09fr;padding:88px 0}\n.copyText p:first-child{margin-top:0}\n.copyText>p,.formCols p,.byline{max-width:65ch}\n.paper,.sheet{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:17px;padding:clamp(20px,2.5vw,34px)}\n.byline{margin-top:24px}\n.paper .rule>span,.fine,.method{line-height:1.55}\n.paper .rule>span{font:600 .8rem var(--code);color:var(--muted)}\n.tabs{display:flex;border:1px solid #cad5ca;background:#eaf0e8;padding:4px;gap:4px;border-radius:12px;margin:18px 0;color:var(--ink)}\n.tabs button{flex:1 0 0;padding:7px 8px;border-radius:8px;font-size:.88rem;font-weight:630}\n.tabs button[aria-pressed=\"true\"]{background:var(--ink);color:white}\n.legend.dark{font-size:.87rem;color:#374b48;margin-bottom:16px}\n.pair{margin:16px 0 10px;border-top:1px solid #dce3dc;padding-top:9px}\n.pair>span{font-size:.85rem;font-weight:650;color:var(--muted)}\n.range{display:grid;grid-template-columns:1fr 105px;gap:13px;align-items:center}\n.range i{background:#e8ede7;height:3px;position:relative}\n.range b{display:block;position:absolute;top:-3px;border-radius:4px;height:9px;min-width:3px}\n.range small{font:600 .86rem var(--code);text-align:right}\n.range[data-i=\"1\"] small{color:#95321b}\n.range[data-i=\"0\"] small{color:var(--pine)}\n.statement{border-block:1px solid var(--line);display:flex;align-items:center;gap:min(9vw,96px);padding:42px 0;justify-content:space-between}\n.statement p{max-width:730px;margin:0}\n.diff{color:var(--pine);font-size:1.6rem;white-space:nowrap}\n.diff strong{font:600 clamp(48px,6vw,79px) var(--display);letter-spacing:-.06em}\ndetails{margin-top:18px}\nsummary{cursor:pointer;font-size:.92rem;font-weight:650;color:var(--pine)}\ncode,pre{font-family:var(--code);font-size:.91em}\npre{border:1px solid #d5ded6;background:#eef1e9;border-radius:10px;padding:19px 18px;margin-top:22px;overflow:auto;line-height:1.8;tab-size:2;max-width:100%}\npre code{font-size:.89rem}\n.textLink{display:inline-block;margin-top:20px;font-size:1rem}\n#trialCase,#diskNote{margin-bottom:1.4em}\n.rail{margin:20px 0 22px;display:grid;grid-template-columns:auto max-content;align-items:center;gap:8px}\n.rail b{font:670 .975rem var(--code);letter-spacing:-.035em;text-align:right}\n.rail span{font-size:.91rem;line-height:1.25;overflow-wrap:anywhere}\n.track{grid-column:1/-1;height:11px;background:#e6ece3;border-radius:4px;overflow:hidden}\n.line{display:block;height:100%;border-radius:4px;transition:width .2s ease}\n.rail.middle .line{background:#648785}\n.darkBlock{background:#123534;color:#f8faf5;padding:76px 0}\n.darkBlock .tag,.darkBlock a{color:var(--acid)}\n.darkBlock .copyText{max-width:840px}\n.darkBlock .copyText p{max-width:760px;color:#dfebe7}\n.darkBlock .copyText .tag{color:var(--acid)}\n.lab{grid-template-columns:.85fr 1.15fr;align-items:start;margin-top:44px}\n.opts{display:grid;gap:8px}\nfieldset{margin:0;padding:0;border:0;min-width:0}\nlegend{margin:0 0 10px;font-weight:660;color:#cfdfda}\nfieldset+fieldset{margin-top:26px}\nfieldset .tabs{margin:0 0 20px}\n.opts button{font-weight:570;border:1px solid #83a89c;text-align:left;border-radius:9px;color:#f3fff6;padding:14px 19px;display:flex;align-items:center;gap:12px}\n.opts button[aria-pressed=\"true\"]{background:var(--acid);border-color:var(--acid);color:var(--ink)}\n.opts button:before{content:\"\";display:inline-block;border:1px solid currentColor;border-radius:50%;width:10px;height:10px;flex:none}\n.opts button[aria-pressed=\"true\"]:before{background:var(--ink);box-shadow:0 0 0 2px var(--acid),0 0 0 3px var(--ink)}\n.lab .tabs{background:#ecf1e9}\n.lab label{font-size:.9rem;font-weight:560}\n#diskNote,.method{color:#c5ded5}\n.duo,.formCols{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}\n.duo{margin:63px 0 30px;border-top:1px solid #456762;padding-top:33px}\n.duo p{color:#deebe6;margin-top:.65em}\n.method{margin:0}\n.personal{padding:86px 0 60px}\n.personal .formCols{margin-top:40px}\n.mainButton,.quiet,#txt{min-height:46px;padding:12px 18px;border-radius:9px;font-size:.95rem}\n.mainButton{color:white;background:var(--pine)}\n.quiet,#txt{background:#ebf0e7;color:var(--pine);border:1px solid #aabab2}\n#paste{font: .92rem/1.5 var(--code);width:100%;border:1px solid #788f85;background:var(--paper);padding:14px 15px;resize:vertical;border-radius:9px}\n.formCols label{display:block;margin:17px 0 14px}\n#bad{color:#942d15;font-weight:610}\n.sheet{margin-top:30px}\n.sheet .formCols{margin-top:16px}\n.sheet .rule{flex-wrap:wrap}\n.feedback{font-weight:600;min-height:1.65em;color:var(--pine)}\ntable{border-collapse:collapse;font-size:.88rem;width:100%;line-height:1.35;margin-top:14px}\nth,td{padding:10px 5px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;text-align:right}\nth{text-align:left;color:#364c46}\ntr:first-child th{vertical-align:bottom}\ntd,th{overflow-wrap:anywhere}\ncaption{font-weight:680;margin-top:10px;line-height:1.5;text-align:left}\ntd:first-child,th:first-child{text-align:left}\nthead th:not(:first-child){text-align:right}\n.references{border-top:1px solid var(--line);padding-top:23px;margin-top:26px}\n.references ul{padding-inline-start:23px}\nfooter{padding:24px 0 42px;border-top:1px solid var(--line)}\n@media(max-width:940px){\n .frame{width:92vw}.opening,.band,.lab,.formCols{gap:30px}.opening{padding:48px 0}.band{padding:64px 0}.machine{padding:22px}\n .bill{gap:18px}body{font-size:16px}.tabs button{padding:6px}.legend{gap:11px}\n}\n@media(max-width:780px){\n .frame{width:min(89vw,620px)}\n .opening,.band,.lab,.formCols,.bill,.duo{grid-template-columns:minmax(0,1fr)}\n .opening{padding:42px 0 35px}.intro h1{font-size:clamp(44px,9vw,62px)}:lang(zh-Hans) .intro h1{font-size:clamp(38px,8vw,52px)}\n .machine{padding:7%}.band,.personal,.darkBlock{padding:54px 0}\n .statement{display:block;padding:26px 0}.statement p{margin-top:8px}.bill{gap:16px}\n .duo{gap:26px;margin:38px 0 27px}.lab,.formCols{margin-top:28px}header{flex-wrap:wrap;padding:14px 0}\n .lab .paper{padding:22px}.rule>strong{font-size:1.22em}\n}\n@media(max-width:530px){\n .frame{width:91vw}.brand{font-size:1.12rem;gap:7px}header{gap:4px}nav{width:100%;justify-content:space-between;font-size:.83rem;gap:5px}.brand svg{width:24px;height:24px}\n header{min-height:0;padding:15px 0 7px}#language{padding:4px 13px}\n #tiles{gap:2px}.machine{padding:21px}.machine .rule small{font-size:.77rem}\n .machine .legend{font-size:.75rem}.caption{min-height:0}.jump{margin-top:19px;gap:14px}.intro .jump a{font-size:.84rem}\n h2{font-size:36px}h3{font-size:1.16rem}\n .paper,.lab .paper{padding:18px}.paper .rule>span{font-size:.74rem}.range{grid-template-columns:1fr 90px}\n .range small{font-size:.77rem}.rail{gap:6px}.rail b{font-size:.84rem}.rail span{font-size:.83rem}\n .tabs{gap:2px;padding:3px}.tabs button{font-size:.82rem;padding:6px 3px;min-height:44px}\n .personal .jump{gap:10px}.sheet{padding:15px}.legend.dark{gap:18px}\n table{font-size:.8rem;table-layout:fixed}td,th{padding:8px 3px}\n pre{padding:14px}pre code{font-size:.79rem}footer{justify-content:flex-start}\n #example code{white-space:pre}#trialNote,.fine,.method{font-size:.87rem}\n}\n@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}\n@media print{body,.darkBlock{background:white;color:black}.darkBlock .copyText p,.duo p,.darkBlock a,.darkBlock .method,#diskNote{color:#222}button,textarea,nav,footer,.jump,.switch,.skip,.board{display:none}.statement,.paper,.formCols{break-inside:avoid}.frame{width:100%}.band,.personal,.darkBlock,.opening{padding:20px 0}.machine{print-color-adjust:exact}.copyText{break-inside:avoid}}\n.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}\n.sheet{scroll-margin-top:24px}\n#summaryTitle{overflow-wrap:anywhere}\n@media(max-width:372px){pre{padding:12px 10px}pre code{font-size:.74rem}}\n@media(max-width:340px){pre{padding:12px 8px}pre code{font-size:.71rem}}\n.feedback:empty{display:none}\n\u003c/style>\n\u003cmeta name=\"color-scheme\" content=\"light\">\n\u003c/head>\n\u003cbody>\n\u003ca href=\"#play\" class=\"skip\">跳到实验\u003c/a>\n\u003cheader class=\"frame\">\n\u003ca href=\"https://tryu-ai.github.io/robot-data-planner/ram/zh/\" class=\"brand\">\u003csvg width=\"29\" height=\"29\" viewBox=\"0 0 36 36\" aria-hidden=\"true\">\u003crect width=\"36\" height=\"36\" rx=\"8\" fill=\"#173132\"/>\u003cpath d=\"M8 8h15v15H8z\" fill=\"none\" stroke=\"#d1fe91\" stroke-width=\"2\"/>\u003cpath d=\"M13 13h15v15H13z\" fill=\"#ff936c\"/>\u003c/svg>FrameHold\u003c/a>\n\u003cnav aria-label=\"工具\">\u003ca href=\"#mine\">测我的张量\u003c/a>\u003cbutton id=\"offline\" type=\"button\">存离线版\u003c/button>\u003ca id=\"language\" lang=\"en\" href=\"https://tryu-ai.github.io/robot-data-planner/ram/copy/\">English\u003c/a>\u003c/nav>\n\u003c/header>\n\u003cmain>\n\u003cnoscript>\u003cp class=\"frame\">可直接阅读下方的对照和方法。互动实验需要浏览器启用 JavaScript。\u003c/p>\u003c/noscript>\n\u003cdiv class=\"frame opening\">\n  \u003cdiv class=\"intro\">\n    \u003cdiv class=\"tag\">\u003cspan>\u003c/span>一组真实训练对照 · 4 分钟\u003c/div>\n    \u003ch1>多复制一份，\u003cbr>怎么还省了\u003cem>内存？\u003c/em>\u003c/h1>\n    \u003cp class=\"hook\">有个训练任务快把内存用完了。提问者试着多做一次复制，主机内存峰值从 \u003cstrong>61.5 GiB\u003c/strong> 降到 \u003cstrong>36.8 GiB\u003c/strong>。\u003c/p>\n    \u003cp>关键在于，谁还拿着原来那一批？试试把一帧单独存放，再给另一帧留个位置。\u003c/p>\n    \u003cdiv class=\"jump\">\u003ca href=\"#field\">看训练记录 ↓\u003c/a>\u003ca href=\"#disk\">存成文件呢？ ↓\u003c/a>\u003c/div>\n  \u003c/div>\n  \u003cdiv class=\"machine\" id=\"play\">\n    \u003cdiv class=\"rule\">\u003cstrong>只取一帧\u003c/strong>\u003csmall>示意 · CPU\u003c/small>\u003c/div>\n    \u003cdiv class=\"board\" aria-hidden=\"true\">\u003cdiv id=\"tiles\">\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003c/div>\u003cdiv class=\"stem\">\u003c/div>\u003ci id=\"ownTile\">\u003c/i>\u003c/div>\n    \u003cdiv class=\"legend\">\u003cspan id=\"parentKey\">一批 192 帧\u003c/span>\u003cspan class=\"single\">单帧 72 KiB\u003c/span>\u003cspan id=\"buddy\" class=\"companion\" hidden>另一帧的视图\u003c/span>\u003c/div>\n    \u003cdiv class=\"controls\">\n      \u003cbutton class=\"take\" id=\"take\" type=\"button\" aria-pressed=\"false\">\u003cspan>复制这一帧\u003c/span>\u003cspan aria-hidden=\"true\" class=\"switch\">\u003c/span>\u003c/button>\n      \u003cbutton class=\"take\" id=\"other\" type=\"button\" aria-pressed=\"false\">\u003cspan>另留一帧的视图\u003c/span>\u003cspan aria-hidden=\"true\" class=\"switch\">\u003c/span>\u003c/button>\n    \u003c/div>\n    \u003cdiv class=\"meter\" aria-live=\"polite\" aria-atomic=\"true\">\u003cspan>仍被引用的存储\u003c/span>\u003cstrong id=\"reading\">13.5 MiB\u003c/strong>\u003c/div>\n    \u003cp class=\"caption\" id=\"readwhy\">一个视图还指向原批次，192 帧都得留着。\u003c/p>\n  \u003c/div>\n\u003c/div>\n\u003cdiv class=\"frame bill\">\n  \u003cdiv>\u003cb>01\u003c/b>一块连续数组有 192 帧，单帧为 192 × 128 × 3 字节。每格代表一帧。\u003c/div>\n  \u003cdiv>\u003cb>02\u003c/b>切片会指向原始存储。只有最后一个引用也离开，原存储才有机会释放。\u003c/div>\n  \u003cdiv>\u003cb>03\u003c/b>此处只算画面里两组引用。分配器可能保留空闲内存，复制时也会短暂占用两份。\u003c/div>\n\u003c/div>\n\u003csection id=\"field\" class=\"frame band\">\n  \u003cdiv class=\"copyText\">\n    \u003cp class=\"tag\">01　/　独立复验\u003c/p>\n    \u003ch2>刚开始，复制版\u003cbr>占的内存更多。\u003c/h2>\n    \u003cp>视频解码器一次读出一批画面。训练时，旧批次里的几帧一直留在打乱顺序的队列里。限制预读后，内存还在涨。\u003c/p>\n    \u003cp>原提问者参考了讨论里给出的复现代码和对照方法，扩展了计数器，又跑了两次训练。在把每帧写入数据列时，两个版本分别保留视图和创建独立副本。\u003c/p>\n    \u003cp class=\"byline\">2026 年 12 月 16 日　·　\u003ca href=\"https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7755654312\">原诊断 ↗\u003c/a>　\u003ca href=\"https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7763080638\">对方的实测 ↗\u003c/a>\u003c/p>\n  \u003c/div>\n  \u003cdiv class=\"paper\">\n    \u003cdiv class=\"rule\">\u003ch3>每个进程用了多少？\u003c/h3>\u003cspan>GB\u003c/span>\u003c/div>\n    \u003cdiv class=\"tabs\" role=\"group\" aria-label=\"内存口径\">\n      \u003cbutton id=\"worker\" aria-pressed=\"true\">进程内存\u003c/button>\n      \u003cbutton id=\"held\" aria-pressed=\"false\">引用的存储\u003c/button>\n    \u003c/div>\n    \u003cdiv class=\"legend dark\">\u003cspan>保留视图\u003c/span>\u003cspan class=\"single\">逐帧复制\u003c/span>\u003c/div>\n    \u003cdiv id=\"ranges\" aria-live=\"polite\">\u003c/div>\n    \u003cp id=\"fieldNote\" class=\"fine\">250 个样本时，复制版进程内存更高。到 4,250 个样本，两个区间已经分开，方向相反。\u003c/p>\n    \u003cdetails>\u003csummary>所有读数和单位\u003c/summary>\n    \u003ctable>\u003ccaption>进程内存 · GB\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">样本数\u003c/th>\u003cth scope=\"col\">视图\u003c/th>\u003cth scope=\"col\">复制\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">250\u003c/th>\u003ctd>6.7–7.1\u003c/td>\u003ctd>7.2–8.1\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">1,250\u003c/th>\u003ctd>9.6–12.3\u003c/td>\u003ctd>9.1–9.7\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2,750\u003c/th>\u003ctd>13.6–17.8\u003c/td>\u003ctd>9.3–11.5\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">4,250\u003c/th>\u003ctd>17.8–20.1\u003c/td>\u003ctd>9.8–11.6\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003ctable>\u003ccaption>引用的存储 · GB\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">样本数\u003c/th>\u003cth scope=\"col\">视图\u003c/th>\u003cth scope=\"col\">复制\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">250\u003c/th>\u003ctd>2.0–3.3\u003c/td>\u003ctd>1.6–2.4\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">1,250\u003c/th>\u003ctd>5.8–8.4\u003c/td>\u003ctd>2.9–4.2\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2,750\u003c/th>\u003ctd>8.2–11.9\u003c/td>\u003ctd>3.6–5.4\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">4,250\u003c/th>\u003ctd>8.1–12.3\u003c/td>\u003ctd>2.4–4.9\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\n    \u003cp class=\"fine\">每行是三个工作进程的最小值到最大值，单位沿用原帖的 GB。主机峰值按 GiB 单独报告，不由这些区间相加得到。\u003c/p>\u003c/details>\n  \u003c/div>\n\u003c/section>\n\u003cdiv class=\"frame statement\">\u003cdiv class=\"diff\">\u003cstrong>24.7\u003c/strong> GiB\u003c/div>\n\u003cp>这一组训练，主机峰值少了约 40.2%。两轮各 400 步，每批 32 个样本，画面 848 × 480。各跑一次的耗时是 663 秒和 632 秒，无法据此断定提速。\u003c/p>\u003c/div>\n\u003csection id=\"bench\" class=\"frame band\">\n  \u003cdiv class=\"copyText\">\n    \u003cp class=\"tag\">02　/　NumPy\u003c/p>\n    \u003ch2>什么时候，\u003cbr>多复制反而亏？\u003c/h2>\n    \u003cp>三个实验的分别模拟三种情况。每批只留一帧时，复制能省空间。另一个列表还留着同批的另一帧时，整批释放不了。视频片段高度重叠时，独立复制还会反复存同一段像素。\u003c/p>\n    \u003cpre tabindex=\"0\">\u003ccode>frame = batch[7]\nview  = np.ascontiguousarray(frame)\nown   = frame.copy(order=\"C\")\u003c/code>\u003c/pre>\n    \u003cp>这里的帧已经连续。要求连续布局，NumPy 可以原样返回它。\u003c/p>\n    \u003ca class=\"textLink\" href=\"https://tryu-ai.github.io/robot-data-planner/ram/zh/#local\">检查自己的两组引用 ↗\u003c/a>\n  \u003c/div>\n  \u003cdiv class=\"paper\">\n    \u003cdiv class=\"rule\">\u003ch3>换个保留方式\u003c/h3>\u003cspan>12 批\u003c/span>\u003c/div>\n    \u003cdiv class=\"tabs\" role=\"group\" aria-label=\"保留方式\">\n      \u003cbutton id=\"last\" aria-pressed=\"true\">每批一帧\u003c/button>\n      \u003cbutton id=\"sibling\" aria-pressed=\"false\">另留一帧\u003c/button>\n      \u003cbutton id=\"windows\" aria-pressed=\"false\">重叠片段\u003c/button>\n    \u003c/div>\n    \u003cp id=\"trialCase\">\u003c/p>\n    \u003cdiv id=\"trial\" aria-live=\"polite\">\u003c/div>\n    \u003cdiv class=\"tabs\" role=\"group\" aria-label=\"统计口径\">\u003cbutton id=\"union\" aria-pressed=\"true\">底层存储\u003c/button>\n      \u003cbutton id=\"resident\" aria-pressed=\"false\">常驻增量\u003c/button>\u003c/div>\n    \u003cp class=\"fine\" id=\"trialNote\">\u003c/p>\n    \u003cdetails>\u003csummary>试验条件与范围\u003c/summary>\n      \u003cp class=\"fine\">每种组合用三个新进程，按轮次轮换顺序，共 27 次。每组内保留内容和顺序逐字节核对。常驻增量是保留后的常驻内存减去开始时的数值，取三次的中位数。分配器和操作系统会影响结果。\u003c/p>\n      \u003ca href=\"https://github.com/tryu-ai/robot-data-planner/blob/main/ram/copy/study/ram.csv\">逐次读数 ↗\u003c/a>\u003c/details>\n  \u003c/div>\n\u003c/section>\n\u003csection id=\"disk\" class=\"darkBlock\">\u003cdiv class=\"frame\">\n  \u003cdiv class=\"copyText\">\u003cp class=\"tag\">03　/　torch.save\u003c/p>\n    \u003ch2>只存一行，为什么写了 128 行？\u003c/h2>\n    \u003cp>一行 1,024 个 float32 只需 4 KiB。用 \u003ccode>torch.save\u003c/code> 保存这一行的视图，它会带上整批 512 KiB 的存储。把每行单独存一个文件，同一批数据就会写上 128 次。\u003c/p>\u003c/div>\n  \u003cdiv class=\"lab\">\n    \u003cdiv>\n      \u003cfieldset>\u003clegend>取哪些数据？\u003c/legend>\n        \u003cdiv class=\"opts\">\n          \u003cbutton id=\"diskRows\" aria-pressed=\"true\">128 行特征\u003c/button>\n          \u003cbutton id=\"diskSingle\" aria-pressed=\"false\">只取一行\u003c/button>\n          \u003cbutton id=\"diskWindows\" aria-pressed=\"false\">57 段重叠窗口\u003c/button>\n        \u003c/div>\n      \u003c/fieldset>\n      \u003cfieldset>\u003clegend>分几个文件？\u003c/legend>\n        \u003cdiv class=\"tabs\">\n          \u003cbutton id=\"one\" aria-pressed=\"true\">逐个\u003c/button>\n          \u003cbutton id=\"eight\" aria-pressed=\"false\">每 8 个\u003c/button>\n          \u003cbutton id=\"all\" aria-pressed=\"false\">全放一起\u003c/button>\n        \u003c/div>\n      \u003c/fieldset>\n      \u003cp class=\"fine\" id=\"diskNote\">\u003c/p>\n      \u003clabel for=\"version\">复跑版本\u003c/label>　\u003cselect id=\"version\">\u003coption value=\"2.15.0\">2.15.0\u003c/option>\u003coption value=\"2.9.0\">2.9.0\u003c/option>\u003coption value=\"2.8.0\">2.8.0\u003c/option>\u003c/select>\n    \u003c/div>\n    \u003cdiv class=\"paper\">\n      \u003cdiv class=\"rule\">\u003ch3 id=\"fileCount\">分成 128 个文件\u003c/h3>\u003cspan>torch.save\u003c/span>\u003c/div>\n      \u003cdiv class=\"tabs\" role=\"group\" aria-label=\"统计对象\">\n        \u003cbutton id=\"payload\" aria-pressed=\"true\">张量内容\u003c/button>\n        \u003cbutton id=\"total\" aria-pressed=\"false\">含文件开销\u003c/button>\n      \u003c/div>\n      \u003cdiv id=\"records\" aria-live=\"polite\">\u003c/div>\n      \u003cp id=\"verdict\" class=\"fine\">\u003c/p>\n      \u003cdetails>\u003csummary>核对完整字节数\u003c/summary>\u003cdiv id=\"table\">\u003c/div>\u003c/details>\n    \u003c/div>\n  \u003c/div>\n  \u003cdiv class=\"duo\">\n    \u003cdiv>\u003ch3>为什么会这样？\u003c/h3>\n      \u003cp>同一次保存内，共享的 PyTorch 存储通常只写一份。下一次保存从头算起。把高度重叠的窗口放进同一文件试试。逐个克隆的体积可能反超。\u003c/p>\u003c/div>\n    \u003cdiv>\u003ch3>能否直接替换？\u003c/h3>\n      \u003cp>副本可能改变共享和布局，影响后续联动修改。一个大文件也会改变读取方式。先验证使用者的实际要求。这里的 .pt 结果不能套用到所有格式。相同单行用 NumPy 单独存成 .npy，实测 4,224 字节。\u003c/p>\u003c/div>\n  \u003c/div>\n  \u003cp class=\"method\">三个 PyTorch 版本，81 组条件，1,926 次内存中保存并读回。每次保存一个元组，逐项比对形状、类型、字节和顺序。这里比较序列化的字节，磁盘实际占用另受文件系统影响。 \u003ca href=\"https://github.com/tryu-ai/robot-data-planner/blob/main/ram/copy/study/export.py\">复跑脚本 ↗\u003c/a>\u003c/p>\n\u003c/div>\u003c/section>\n\u003csection id=\"mine\" class=\"frame personal\">\n  \u003cdiv class=\"copyText\">\n    \u003cp class=\"tag\">04　/　本机检查\u003c/p>\n    \u003ch2>写入之前，先算一遍。\u003c/h2>\n    \u003cp>用一个 Python 文件就能检查自己的保存计划。它只需要你已经持有的 CPU 张量，不会保存张量或读取像素。浏览器只接收数字摘要。\u003c/p>\n    \u003cdiv class=\"jump\">\u003cbutton class=\"mainButton\" id=\"tool\">下载 saveplan.py ↓\u003c/button>\u003cbutton class=\"quiet\" id=\"try\">试看混合样例\u003c/button>\u003c/div>\n  \u003c/div>\n  \u003cdiv class=\"formCols\">\n    \u003cdiv>\n      \u003ch3>1. 列出准备怎么存\u003c/h3>\n      \u003cp>先把脚本存到项目旁。外层列文件，内层列这个文件中的每个张量。用自己的张量替换下面的 \u003ccode>x\u003c/code>。\u003c/p>\n      \u003cpre id=\"example\" tabindex=\"0\">\u003ccode>import torch\nfrom saveplan import plan\n\nx = torch.zeros(128, 1024)\nfiles = [[row] for row in x]\nprint(plan(files).to_json())\u003c/code>\u003c/pre>\n      \u003cdiv class=\"jump\">\u003cbutton class=\"quiet\" id=\"copyCode\">复制示例\u003c/button>\u003ca href=\"https://github.com/tryu-ai/robot-data-planner/blob/main/ram/copy/saveplan.py\">查阅源码 ↗\u003c/a>\u003c/div>\n      \u003cp class=\"feedback\" id=\"status\" role=\"status\">\u003c/p>\n      \u003cdetails>\u003csummary>文件里哪些条目值得检查？\u003c/summary>\n        \u003cp class=\"fine\">比如报告中的第 2 份文件。下面的数字是文件内从 0 开始的条目位置。只有从同一块存储取出的相关条目一起改动，估算的节省才成立。\u003c/p>\n        \u003cpre tabindex=\"0\">\u003ccode>r = plan(files)\nprint(r.files[1].review_indices)\u003c/code>\u003c/pre>\n      \u003c/details>\n      \u003cdetails>\u003csummary>支持什么输入？\u003c/summary>\n      \u003cp class=\"fine\">Python 3.10 及以上，已装 PyTorch。仅限普通、稠密的 CPU 张量。对同一文件中多次出现的张量要重复列出。每组最多 10,000 个文件、100,000 个张量条目。不要传文件名、模块、稀疏张量或分布式对象。\u003c/p>\u003c/details>\n    \u003c/div>\n    \u003cdiv>\n      \u003ch3>2. 在这里比较\u003c/h3>\n      \u003clabel for=\"paste\">粘贴 print 得到的那行 JSON\u003c/label>\n      \u003ctextarea id=\"paste\" autocomplete=\"off\" autocorrect=\"off\" spellcheck=\"false\" maxlength=\"2097152\" rows=\"4\" placeholder='{\"format\":\"saveplan-1\",…}'>\u003c/textarea>\n      \u003cdiv class=\"jump\">\u003cbutton id=\"compare\" class=\"mainButton\">比较体积\u003c/button>\u003cbutton class=\"quiet\" id=\"clear\">清空\u003c/button>\u003c/div>\n      \u003cp id=\"bad\" role=\"alert\" hidden>\u003c/p>\n      \u003cp class=\"fine\">无需上传模型、原始内容或路径。这里不运行你的 Python，也不打开 .pt 文件。处理只在当前页面。关闭前保存所需结果。\u003c/p>\n    \u003c/div>\n  \u003c/div>\n  \u003cdiv id=\"summary\" class=\"sheet\" hidden>\n    \u003cdiv class=\"rule\">\u003ch3 id=\"summaryTitle\" tabindex=\"-1\">\u003c/h3>\u003cbutton id=\"txt\">保存结果 ↓\u003c/button>\u003c/div>\n    \u003cp id=\"summaryIntro\">\u003c/p>\n    \u003cdiv class=\"formCols\">\n      \u003cdiv>\u003cdiv id=\"ownBars\">\u003c/div>\u003cp class=\"fine\" id=\"ownDetails\">\u003c/p>\u003c/div>\n      \u003cdiv>\u003ch3>优先看哪几个文件？\u003c/h3>\n      \u003cdiv id=\"ranking\">\u003c/div>\n      \u003cp class=\"fine\">按当前分组逐个计算每块存储。若这一组张量拆成紧凑副本更小，就用副本大小估算。只列为复查候选，不会自动修改任何张量。\u003c/p>\u003c/div>\n    \u003c/div>\n  \u003c/div>\n  \u003cp class=\"fine\">实测的张量存储与估算不同？可以在 \u003ca href=\"https://github.com/tryu-ai/robot-data-planner/issues\">公开讨论区\u003c/a> 分享版本和用零值数组复现的最短示例。请勿附真实数据、路径或内部记录。\u003c/p>\n  \u003cdetails class=\"references\">\u003csummary>来源、方法与局限\u003c/summary>\n    \u003cp>训练数字是原提问者在一个工作负载的报告。本文的本机实验使用自编数组和张量，展示相同机制。没有使用对方的训练数据。没有由此计算成本节省。\u003c/p>\n    \u003cul>\n      \u003cli>\u003ca href=\"https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7755654312\">诊断与对照建议\u003c/a> · \u003ca href=\"https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7763080638\">提问者的训练数据汇总\u003c/a>\u003c/li>\n      \u003cli>\u003ca href=\"https://numpy.org/doc/stable/user/basics.copies.html\">NumPy · Copies and views\u003c/a> · \u003ca href=\"https://numpy.org/doc/stable/reference/generated/numpy.ascontiguousarray.html\">ascontiguousarray\u003c/a>\u003c/li>\n      \u003cli>\u003ca href=\"https://docs.pytorch.org/docs/stable/notes/serialization.html\">PyTorch · Serialization semantics\u003c/a> · \u003ca href=\"https://docs.pytorch.org/docs/stable/tensor_view.html\">Tensor views\u003c/a>\u003c/li>\n      \u003cli>\u003ca href=\"https://discuss.pytorch.org/t/195893\">社区案例 · 相同形状，不同文件大小\u003c/a>\u003c/li>\n      \u003cli>\u003ca href=\"https://github.com/tryu-ai/robot-data-planner/blob/main/ram/copy/study/design.md\">实验设计\u003c/a> · \u003ca href=\"https://github.com/tryu-ai/robot-data-planner/tree/main/ram/copy/study/\">全部读数\u003c/a> · \u003ca href=\"https://github.com/tryu-ai/robot-data-planner/blob/main/ram/copy/README.md\">复验与版本\u003c/a>\u003c/li>\n    \u003c/ul>\n    \u003cp class=\"fine\">页面主文与代码按 Apache 2.0 发布。外部训练实测归原报告者。\u003c/p>\n  \u003c/details>\n\u003c/section>\n\n\u003c/main>\n\u003cfooter class=\"frame\">\u003cstrong>FrameHold　/　tryu-ai\u003c/strong>\u003ca href=\"https://github.com/tryu-ai/robot-data-planner/blob/main/ram/copy/README.md\">复算方法 ↗\u003c/a>\u003ca href=\"https://github.com/tryu-ai/robot-data-planner/blob/main/ram/copy/saveplan.py\">saveplan.py ↗\u003c/a>\u003ca href=\"https://github.com/tryu-ai/robot-data-planner/issues\">公开反馈 ↗\u003c/a>\u003ca href=\"#\">回到顶部 ↑\u003c/a>\u003c/footer>\n\u003cscript>@@js@@\u003c/script>\n\u003c/body>\n\u003c/html>\n";
+  const script = document.currentScript.textContent;
+  const sha = document.querySelector('meta[http-equiv="Content-Security-Policy"]').content.match(/sha256-([^']+)'/)[1];
+  const zh = document.documentElement.lang.startsWith("zh");
+  const L = (cn,en)=>zh?cn:en;
+  const el = id=>document.getElementById(id);
+  const say = (id,v)=>el(id).textContent=v;
+  const node = (kind,cls,text)=>{
+    const obj = document.createElement(kind);
+    if(cls)obj.className=cls;
+    if(text!==undefined)obj.textContent=text;
+    return obj;
+  };
+  const state = id=>el(id).getAttribute("aria-pressed")==="true";
+  const toggle = (id,on)=>el(id).setAttribute("aria-pressed",String(on));
+  const num = n=>n.toLocaleString("en-US");
+  function size(n) {
+    let k=0;
+    while(n>=1024 && k<5){k++;n/=1024}
+    return num(n)+" "+["B","KiB","MiB","GiB","TiB","PiB"][k];
+  }
+  function label(n){return num(n)+L(" 个文件",n===1?" file":" files")}
+  function save(content,mime,name) {
+    const url=URL.createObjectURL(new Blob([content],{type:mime+";charset=utf-8"}));
+    const a=node("a");a.href=url;a.download=name;
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }
+  el("offline").onclick=()=>{
+    // Only the immutable source is exported, even after editing the comparison.
+    const doc=shell.replace("@@sha@@",()=>sha).replace("@@js@@",()=>script);
+    save(doc,"text/html","framehold-copy"+L("-zh","")+".html");
+  };
+  el("tool").onclick=()=>save(data.py,"text/plain","saveplan.py");
+  function group(ids,change) {
+    for(const selected of ids) el(selected).onclick=()=>{
+      ids.forEach(id=>toggle(id,id===selected));
+      change();
+    };
+  }
+  function table(target,headers,rows) {
+    const tab=node("table"),thead=node("thead"),tbody=node("tbody");
+    const head=node("tr");
+    for(const val of headers) {
+      const cell=node("th","",val);cell.scope="col";head.append(cell);
+    }
+    thead.append(head);
+    rows.forEach(row=>{
+      const tr=node("tr");
+      row.forEach((value,i)=>{
+        const cell=node(i?"td":"th","",value);
+        if(i===0)cell.scope="row";
+        tr.append(cell);
+      });
+      tbody.append(tr);
+    });
+    tab.append(thead,tbody);el(target).replaceChildren(tab);
+  }
+  function bars(target,labels,values) {
+    const top=Math.max(1,...values);
+    const list=values.map((bytes,i)=>{
+      const row=node("div","rail"+(i===values.length-1?" positive":i?" middle":""));
+      const line=node("i","line"),track=node("div","track");
+      track.setAttribute("aria-hidden","true");
+      line.style.width=(bytes*100/top)+"%";
+      const value=node("b","",size(bytes));value.title=num(bytes)+" B";
+      track.append(line);row.append(node("span","",labels[i]),value,track);
+      return row;
+    });
+    el(target).replaceChildren(...list);
+  }
+  function play() {
+    const copy=state("take"),other=state("other"),result=Payload.compare(other,copy);
+    el("play").classList.toggle("copy",copy);
+    el("tiles").classList.toggle("extra",other);
+    el("tiles").classList.toggle("copied",copy);
+    el("tiles").classList.toggle("isFree",!result.parent);
+    el("buddy").hidden=!other;
+    say("reading",size(result.bytes));
+    say("parentKey",result.parent?L("一批 192 帧","192-frame batch"):L("原批次可释放","Batch can be freed"));
+    say("readwhy",copy
+      ? other
+        ? L("另一帧还在引用整批。现在多占了一个副本的 72 KiB。","The second view keeps the batch alive. The copy adds 72 KiB.")
+        : L("原批次的最后一个引用消失了。只剩下这一份副本。","The last reference to the batch is gone. Only the copy remains.")
+      : other
+        ? L("两个视图都指向同一批。整批只计一次。","Both views point into the same batch. Count its storage once.")
+        : L("一个视图还指向原批次，192 帧都得留着。","One view keeps all 192 frames alive."));
+  }
+  for(const id of ["take","other"])el(id).onclick=()=>{toggle(id,!state(id));play()};
+  play();
+
+  function field(){
+    const worker=state("worker"),start=worker?1:3;
+    const pairs=data.field.map(point=>{
+      const pair=node("div","pair");
+      pair.append(node("span","",num(point[0])+L(" 个样本"," samples")));
+      for(let i=0;i<=1;i++) {
+        const [low,high]=point[start+i];
+        const row=node("div","range");
+        row.dataset.i=i;
+        const track=node("i"),mark=node("b");
+        track.setAttribute("aria-hidden","true");
+        mark.style.left=(low/21*100)+"%";mark.style.width=((high-low)/21*100)+"%";
+        track.append(mark);
+        row.append(track,node("small","",low.toFixed(1)+"–"+high.toFixed(1)));
+        const desc=node("span","sr",i?L("逐帧复制，","Copies, "):L("保留视图，","Views, "));
+        row.querySelector("small").prepend(desc);pair.append(row);
+      }
+      return pair;
+    });
+    el("ranges").replaceChildren(...pairs);
+    say("fieldNote",worker
+     ? L("250 个样本时，复制版进程内存更高。到 4,250 个样本，两个区间已经分开，方向相反。","At 250 samples, the copy workers used more memory. At 4,250, every copy worker used less.")
+     : L("这里只数队列中画面还引用的存储。250 个样本时两个区间有重叠，到 4,250 个样本已经分开。","This counts storage held by queued images. Ranges overlap at 250 samples and separate by 4,250."));
+  }
+  group(["worker","held"],field);field();
+
+  const methods=["view","contiguous","copy"];
+  function trial(){
+    const name=["last","sibling","windows"].find(state);
+    const prop=state("union")?"union":"resident_delta";
+    say("trialCase",{
+      last:L("12 批，每批只留一帧，原批次没有别的引用。","12 batches, one frame each. No other reference to a batch survives."),
+      sibling:L("仍取这 12 帧，另一个列表还留下每批的下一帧。","Same 12 frames. A second list still holds a view of the next frame from each batch."),
+      windows:L("12 组各 64 帧，每组取 57 个长度为 8 的窗口。相邻窗口共享 7 帧。","12 sequences of 64 frames. Each gives 57 windows of 8 frames, with 7 frames shared by adjacent windows.")
+    }[name]);
+    const vals=methods.map(m=>data.ram[name][m][prop]);
+    bars("trial",[L("保留视图","Keep views"),"ascontiguousarray","copy"],vals);
+    const explanation = state("resident")
+      ? L("实测进程常驻内存相对起点的变化，中位数。它还包括分配器留下的内存。","Median change in resident memory since startup. This can include allocator caches.")
+      : ({
+        last:L("底层存储缩小到原来的 1/192。此处选中的 12 帧各占 72 KiB。","Each of the 12 frames takes 72 KiB. Copying retains 1/192 of the original storage."),
+        sibling:L("两个列表的底层存储合并去重。两个列表共享原批次时最省。","Count shared storage once across both lists. Sharing the original batch now wins."),
+        windows:L("复制后要保存 57 × 8 帧的像素，原来只需 64 帧。复制使底层存储变为 7.125 倍。","Copies store 57 × 8 frames where 64 used to suffice. That takes 7.125 times as much storage.")
+      })[name];
+    say("trialNote",explanation);
+  }
+  group(["last","sibling","windows"],trial);group(["union","resident"],trial);trial();
+
+  function disk() {
+    const kind=state("diskRows")?"rows":state("diskSingle")?"single":"windows";
+    const grouping=["one","eight","all"].find(state);
+    const key=kind+"-"+grouping;
+    const result=data.disk[el("version").value][key];
+    const labels=[L("保留视图","Views"),".contiguous()",".clone()"];
+    const index=state("payload")?0:1;
+    const rows=methods.map(m=>result[m]);
+    const values=rows.map(row=>row[index]);
+    bars("records",labels,values);
+    say("fileCount",label(result.files));
+    say("diskNote",{
+      rows:L("每行已经连续。试试把 128 行合在一个文件里。","Each row is already contiguous. Try saving all 128 rows together."),
+      single:L("只有一行，三种分组都会产生一个文件。","One row always gives one file, regardless of grouping."),
+      windows:L("从 64 行取 57 组相邻的 8 行，每行 4 KiB。试试从逐个文件切到全放一起。","57 overlapping slices of 8 rows from 64 rows of 4 KiB each. Compare separate files with one save.")
+    }[kind]);
+    const [v,,c]=values;
+    const ratio=v===c?"":num(Math.max(v,c)/Math.min(v,c));
+    const resultText=v===c ? L("三种写法的体积相同。","All three approaches use the same space.")
+      : v>c ? L("原视图写出的字节数约为逐个克隆的 "+ratio+" 倍。","Views use about "+ratio+" times the bytes of individual clones.")
+      : L("逐个克隆写出的字节数约为原视图的 "+ratio+" 倍。","Clones use about "+ratio+" times the bytes of views.");
+    say("verdict",resultText+" "+(index?
+      L("这里加上了每个文件的元数据、文件头和对齐填充。","Includes metadata, headers and padding for each file.")
+      : L("这里只数张量存储。切换到含文件开销，查看实际总字节数。","Counts only tensor storage. Switch to full files for actual byte counts.")));
+    table("table",[L("写法","Method"),L("存储 B","Payload B"),L("合计 B","Total B")],
+      rows.map((r,i)=>[labels[i],num(r[0]),num(r[1])]));
+  }
+  for(const ids of [["diskRows","diskSingle","diskWindows"],["one","eight","all"],["payload","total"]])group(ids,disk);
+  el("version").onchange=disk;disk();
+
+  let savedResult="";
+  function reset(){
+    savedResult="";
+    el("summary").hidden=true;
+    el("bad").hidden=true;
+    for(const id of ["summaryTitle","summaryIntro","ownBars","ownDetails","ranking","bad","status"])el(id).replaceChildren();
+  }
+  function calculate(example=false) {
+    reset();
+    let report;
+    try{report=example?Payload.validate(data.example):Payload.parse(el("paste").value)}
+    catch{
+      el("bad").hidden=false;
+      say("bad",L("无法读取。请粘贴 saveplan 输出的完整 JSON 行，或试用上方样例。","Paste one complete JSON line from saveplan, or try the mixed example."));
+      return;
+    }
+    const {files,count,stores,original,together,dense,selective,changed}=report;
+    const labels=[L("按原计划","As planned"),L("视图合入一份","One file, views"),L("逐个紧凑复制","Copy each entry"),L("按存储择小","Smaller per storage")];
+    const values=[original,together,dense,selective];
+    const title=(example?L("样例 · ","Example · "):"")+label(files)+" · "+num(count)+L(" 项"," entries");
+    const intro=(example?L("第 1 份既有大张量的小切片，也重复引用了一个小张量。","File 1 mixes a small slice of a large tensor with repeated references to a small tensor. "):"")+
+      num(stores)+L(" 块底层存储。以下只估算张量存储的字节数，未计入文件开销。", (stores===1?" backing storage. ":" backing storages. ")+"Estimates cover tensor payload alone, before file overhead.");
+    const note=L("合并可能改变读取方式。复制可能打破共享或改变布局。先检查数据的使用方式，再决定是否改动。","Grouping changes access patterns. Copies can break sharing and change layout. Check how the data will be used before changing your plan.");
+    const summary=changed.length
+     ? L("保持分组不变，按存储择小的估计体积比原计划少 ","Choosing per storage within each file could reduce payload by ")+size(original-selective)+L("。",".")
+     : L("保持当前分组，逐块改成独立副本没有体积优势。","Per-storage copies offer no payload reduction with these groups.");
+    say("summaryTitle",title);say("summaryIntro",intro);
+    bars("ownBars",labels,values);
+    say("ownDetails",summary+" "+note);
+    const headings=[L("文件序号","File no."),L("原计划 B","Planned B"),L("可减少 B","Reduction B")];
+    const top=changed.slice(0,5).map(r=>["#"+r.file,num(r.original),num(r.saved)]);
+    if(top.length){
+      table("ranking",headings,top);
+      if(changed.length>5)el("ranking").append(node("p","fine",num(changed.length)+L(" 个候选，仅列前五。保存结果可查看全部。"," candidates. Save the result for the full list.")));
+    }else say("ranking",L("没有需要复查的文件。还可以比较上面的合并结果。","No candidates. Also compare grouping all views in one file."));
+    savedResult=["FrameHold / saveplan-1",title,intro,"",
+       ...labels.map((name,i)=>name+"\t"+values[i]+" B"),"",summary,note,"",
+       headings.join("\t"),...changed.map(r=>[r.file,r.original,r.saved].join("\t")),""].join("\n");
+    el("summary").hidden=false;
+    el("summaryTitle").focus({preventScroll:true});
+    el("summary").scrollIntoView({block:"start"});
+  }
+  el("paste").oninput=reset;
+  el("compare").onclick=()=>calculate();
+  el("clear").onclick=()=>{el("paste").value="";reset();el("paste").focus()};
+  el("try").onclick=()=>{
+    if(!el("paste").value)el("paste").value=JSON.stringify(data.example);
+    calculate(true);
+  };
+  el("txt").onclick=()=>{if(savedResult)save(savedResult,"text/plain","framehold-plan.txt")};
+  el("copyCode").onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(el("example").textContent);
+      say("status",L("示例已复制。","Example copied."));
+    } catch{
+      const range=document.createRange(),selection=window.getSelection();
+      range.selectNodeContents(el("example"));
+      selection.removeAllRanges();selection.addRange(range);el("example").focus();
+      say("status",L("示例已选中。请用系统复制功能。","Example selected. Use your system copy command."));
+    }
+  };
+  // Clear cached controls and results when returning from another page.
+  function fresh(){
+    el("paste").value="";reset();
+  }
+  window.addEventListener("pagehide",fresh);
+  window.addEventListener("pageshow",event=>{if(event.persisted)fresh()});
+})();
+</script>
+</body>
+</html>
