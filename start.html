@@ -42,6 +42,12 @@
 <div><span>[[更正后逐查|After fix]]</span><i></i><b>1,693</b></div>
 </div>
 </section>
+<section class="oldDoor" id="overlap"><div><h2>[[训练和验证编号不同，动作会重复吗？|Different episode IDs, same motion?]]</h2>
+<p>[[DROID 71da9dcba3。用自己的编号，比较只读索引文件和读整个目录时各有多少段动作重合。|Use your episode IDs to compare indexed files with a full directory scan on DROID 71da9dcba3.]]</p></div>
+<div class="actions">
+<a id="splitZip" href="overlap/droid-split.zip" download="droid-split.zip">[[离线查编号 · Python|Offline check · Python]] ↓</a>
+<a id="splitNote" href="https://github.com/tryu-ai/robot-data-planner/tree/main/overlap">[[复算方法和代码|Study and code]]</a>
+</div></section>
 <section class="oldDoor"><div><h2>[[95 帧，怎么占了 960 帧的内存？|How can 95 frames hold 960?]]</h2>
 <p>[[检查 NumPy 和 PyTorch 队列共享了哪些 CPU 存储。先看哪批帧仍被引用，再决定要不要复制。|Count CPU storage shared by NumPy and PyTorch queues. See which batches stay alive before copying frames.]]</p></div>
 <div class="actions">

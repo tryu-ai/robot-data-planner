@@ -1,0 +1,415 @@
+{
+ "versions": [
+  "2.8.0",
+  "2.9.0",
+  "2.15.0"
+ ],
+ "outputs": [
+  {
+   "mode": "view",
+   "file": 462214,
+   "start": 640,
+   "length": 460800,
+   "offset": 259200,
+   "results": [
+    {
+     "name": "original",
+     "sha256": "c8da91d0663c8df383312e6eed72f88df3bada1ad3cd812edfc5ec03be422723",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "repeat",
+     "sha256": "c8da91d0663c8df383312e6eed72f88df3bada1ad3cd812edfc5ec03be422723",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-01",
+     "sha256": "ae8177c0af3b9504b026d4198b0618fc37f4108cc7137a3e9e7d46a44b223194",
+     "bytes": 28522,
+     "payload": 28493,
+     "values": 0
+    },
+    {
+     "name": "change-02",
+     "sha256": "c4c68d52c74c3e0faff52a81a3aa5649e4c4eab1dc5c6b8b6978a0d7dff5c8ae",
+     "bytes": 28499,
+     "payload": 28471,
+     "values": 0
+    },
+    {
+     "name": "change-03",
+     "sha256": "ac244804d830da4c8678a634933dacb2a7a2a6bfa8dfe68208c9b46a71b96c35",
+     "bytes": 28500,
+     "payload": 28472,
+     "values": 0
+    },
+    {
+     "name": "change-04",
+     "sha256": "8d754fbc0b24e1931cb631cd89153edd65aeedf8d8de76a9f91482aad3b70cbf",
+     "bytes": 28490,
+     "payload": 28461,
+     "values": 0
+    },
+    {
+     "name": "change-05",
+     "sha256": "caa4bc7fa584139928032fb0b29957086008f1e122dcfc2609290c4787ade566",
+     "bytes": 28488,
+     "payload": 28465,
+     "values": 0
+    },
+    {
+     "name": "change-06",
+     "sha256": "2fa87b13a4978d4f4b9b036dfe97a83492628a0a2b9548b8356eab906f4c6acc",
+     "bytes": 28509,
+     "payload": 28482,
+     "values": 0
+    },
+    {
+     "name": "change-07",
+     "sha256": "c9b4bd539a4eb32996b6ff1451ccbd824e016524f509d2bb15c274467598f69d",
+     "bytes": 28504,
+     "payload": 28477,
+     "values": 0
+    },
+    {
+     "name": "change-08",
+     "sha256": "9a6dc82d368b6d66464ade5ce961cb8438d9ec1b22ad85714e36ee026bed1cbd",
+     "bytes": 28504,
+     "payload": 28478,
+     "values": 0
+    },
+    {
+     "name": "change-09",
+     "sha256": "f67862c452868206cc1f5ffa8ede95f9e083e1f68392d2da0b2fb54a370c5e89",
+     "bytes": 28503,
+     "payload": 28478,
+     "values": 0
+    },
+    {
+     "name": "change-10",
+     "sha256": "fe161a776c7132b5daf6eaca0cee1120f1d0539276f3cb6ddb8526ce6dbe818f",
+     "bytes": 28496,
+     "payload": 28468,
+     "values": 14400
+    },
+    {
+     "name": "change-11",
+     "sha256": "189743f3f0f1d546acd72fdd2b7142c5bdc200e915e14ec148d0a95633df2136",
+     "bytes": 28499,
+     "payload": 28473,
+     "values": 0
+    },
+    {
+     "name": "change-12",
+     "sha256": "53fef3b4272f8e0ac1e963923de5040ee2c3f2f6247f2aaf171f022799548088",
+     "bytes": 28500,
+     "payload": 28473,
+     "values": 0
+    },
+    {
+     "name": "change-13",
+     "sha256": "22fe7fc131dfaaf226d62b4dc0f09b9c01972f89ad88e3b65a35871f0c809074",
+     "bytes": 28483,
+     "payload": 28454,
+     "values": 0
+    },
+    {
+     "name": "change-14",
+     "sha256": "d83c6ae27a12a15486503d791aeb4222b2d2dfe45b40b6903b29f4f601a18ff8",
+     "bytes": 28492,
+     "payload": 28465,
+     "values": 0
+    },
+    {
+     "name": "change-15",
+     "sha256": "c3089cc1714788ffa00c222e8eab0fcc2b230b451e31c6ec48e28b73ac205225",
+     "bytes": 28489,
+     "payload": 28462,
+     "values": 0
+    },
+    {
+     "name": "change-16",
+     "sha256": "40277c36ddfff03ffae5b6566a6b795a5e744c69ba906e45d6332eecc640ed0e",
+     "bytes": 28519,
+     "payload": 28492,
+     "values": 0
+    }
+   ]
+  },
+  {
+   "mode": "copy",
+   "file": 30214,
+   "start": 640,
+   "length": 28800,
+   "offset": 0,
+   "results": [
+    {
+     "name": "original",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "repeat",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-01",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-02",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-03",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-04",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-05",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-06",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-07",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-08",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-09",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-10",
+     "sha256": "b76f09a5d77a7ce48d2bae937750479514d006b078e326f463a8432e0032a295",
+     "bytes": 28495,
+     "payload": 28468,
+     "values": 14400
+    },
+    {
+     "name": "change-11",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-12",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-13",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-14",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-15",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-16",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    }
+   ]
+  },
+  {
+   "mode": "cast",
+   "file": 30214,
+   "start": 640,
+   "length": 28800,
+   "offset": 0,
+   "results": [
+    {
+     "name": "original",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "repeat",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-01",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-02",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-03",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-04",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-05",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-06",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-07",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-08",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-09",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-10",
+     "sha256": "b76f09a5d77a7ce48d2bae937750479514d006b078e326f463a8432e0032a295",
+     "bytes": 28495,
+     "payload": 28468,
+     "values": 14400
+    },
+    {
+     "name": "change-11",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-12",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-13",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-14",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-15",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    },
+    {
+     "name": "change-16",
+     "sha256": "626600a17e45e18c043facf1b232b985f485fa76a9e463f9d5e290886aff63eb",
+     "bytes": 0,
+     "payload": 0,
+     "values": 0
+    }
+   ]
+  }
+ ],
+ "frames": "a69703d43349c1c5fbf7c7416c8af12579f70c4b40ae737de275a69c5cb9c927"
+}

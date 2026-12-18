@@ -4,7 +4,9 @@
 
 [直接使用](https://tryu-ai.github.io/robot-data-planner/#tools-zh) · [English](README.md) · [配单与补采](#配单与补采)
 
-[**多复制一份，怎么还省了内存？**](https://tryu-ai.github.io/robot-data-planner/ram/copy/zh/) 在[提问者的一组训练对照](https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7763080638)里，主机内存峰值从 61.5 降到 36.8 GiB。换成重叠片段试试，结论会反过来。[保存前查一遍](https://tryu-ai.github.io/robot-data-planner/ram/copy/zh/#mine) · [单文件工具](ram/copy/saveplan.py)
+**[三段训练数据，怎么从 10 批变成了 35 批？](overlap/README.zh.md)** 一版 DROID 数据里，训练编号 52973 把验证编号 53014 的关节和动作序列从头到尾读了一遍，共 632 帧。[离线查编号](https://tryu-ai.github.io/robot-data-planner/overlap/droid-split.zip) · [扫描其他数据集](overlap/episode_overlap.py)
+
+[**多复制一份，怎么还省了内存？**](https://tryu-ai.github.io/robot-data-planner/ram/copy/zh/) 在[提问者的一组训练对照](https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7763080638)里，主机内存峰值从 61.5 降到 36.8 GiB。换成重叠片段试试，结论会反过来。[保存前查一遍](https://tryu-ai.github.io/robot-data-planner/ram/copy/zh/#mine) · [已有 .pt，选两份看差别](https://tryu-ai.github.io/robot-data-planner/ram/copy/frame10/?lang=zh#check)
 
 [**95 帧，怎么占了 960 帧的内存？**](https://tryu-ai.github.io/robot-data-planner/ram/zh/) 用[一个 Python 文件](ram/framehold.py)对照两个 NumPy 或 PyTorch 队列，检查哪一批数据还被引用，估算复制的代价。[本机试用](https://tryu-ai.github.io/robot-data-planner/ram/zh/#local) · [方法和数据](ram/README.zh.md)
 

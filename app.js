@@ -55,6 +55,7 @@ function reset(v) {
 function desk(){
   const home=$("#desk");
   home.querySelectorAll("[data-cn]").forEach(e=>{e.textContent=zh?e.dataset.cn:e.dataset.en;});
+  $("#splitNote").href = "https://github.com/tryu-ai/robot-data-planner/" + (zh ? "blob/main/overlap/README.zh.md" : "tree/main/overlap");
   home.querySelectorAll("[data-anchor]").forEach(a=>{a.href=slug(a.dataset.anchor);});
   const root=location.protocol==="file:"?"./":"https://tryu-ai.github.io/robot-data-planner/";
   home.querySelectorAll("[data-route]").forEach(a=>{

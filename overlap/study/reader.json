@@ -1,0 +1,84 @@
+{
+  "versions": {
+    "lerobot": "0.7.1",
+    "torch": "2.9.0",
+    "datasets": "5.2.0",
+    "pyarrow": "26.0.1",
+    "numpy": "2.5.5"
+  },
+  "source": "two noncontiguous IDs, five numeric columns, reduced metadata adapter, local files",
+  "arms": [
+    {
+      "files": [
+        47
+      ],
+      "train": {
+        "id": 52973,
+        "rows": 255,
+        "runs": [
+          {
+            "length": 255,
+            "digests": [
+              "8069aa2ec4e27b7ce8f5f684b260acd117f73946019479f4adce8a6d8bed89a8",
+              "10a1afdac535d35c59503d657632b2a890018bf62a9fc16eba20a7939293d078"
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "id": 53014,
+        "rows": 632,
+        "runs": [
+          {
+            "length": 632,
+            "digests": [
+              "6aebc732bd32941c1291cb8ca4757323e3f7ffdd023ec4756dbeaf9d2174e5dc",
+              "868e479179cf29b521397fe91231754078bb01d510a556ee3ae991539f501058"
+            ]
+          }
+        ]
+      },
+      "overlap": false
+    },
+    {
+      "files": [
+        47,
+        86
+      ],
+      "train": {
+        "id": 52973,
+        "rows": 887,
+        "runs": [
+          {
+            "length": 255,
+            "digests": [
+              "8069aa2ec4e27b7ce8f5f684b260acd117f73946019479f4adce8a6d8bed89a8",
+              "10a1afdac535d35c59503d657632b2a890018bf62a9fc16eba20a7939293d078"
+            ]
+          },
+          {
+            "length": 632,
+            "digests": [
+              "6aebc732bd32941c1291cb8ca4757323e3f7ffdd023ec4756dbeaf9d2174e5dc",
+              "868e479179cf29b521397fe91231754078bb01d510a556ee3ae991539f501058"
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "id": 53014,
+        "rows": 632,
+        "runs": [
+          {
+            "length": 632,
+            "digests": [
+              "6aebc732bd32941c1291cb8ca4757323e3f7ffdd023ec4756dbeaf9d2174e5dc",
+              "868e479179cf29b521397fe91231754078bb01d510a556ee3ae991539f501058"
+            ]
+          }
+        ]
+      },
+      "overlap": true
+    }
+  ]
+}

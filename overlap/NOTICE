@@ -1,0 +1,23 @@
+Episode overlap, 2026, tryu-ai
+Original code and notes are available under Apache License 2.0. See LICENSE.
+
+The numerical checks and matches.json come from analysis of the LeRobot
+conversion of DROID at revision 71da9dcba338f53889907ac5762a2ebc6c2e55ff.
+https://huggingface.co/datasets/lerobot/droid_1.0.1/tree/71da9dcba338f53889907ac5762a2ebc6c2e55ff
+The dataset card for this conversion lists Apache-2.0.
+Original project by the DROID Dataset Team
+https://droid-dataset.github.io/
+DROID: A Large-Scale In-the-Wild Robot Manipulation Dataset (2024)
+https://arxiv.org/abs/2403.12945
+
+Derived results retain counts, integer ID relationships, paths, projection
+digests and split comparisons. The packed table encodes equality tests on
+numeric motion and task indices. No videos, prompts, per-frame data, collection
+locations or contributor identifiers are distributed here.
+
+The earlier reports on unreferenced files and 96 candidate pairs are at
+https://huggingface.co/datasets/lerobot/droid_1.0.1/discussions/9
+https://huggingface.co/datasets/lerobot/droid_1.0.1/discussions/12
+The scripts call the published LeRobot package in optional replications.
+https://github.com/huggingface/lerobot
+This is an independent analysis.

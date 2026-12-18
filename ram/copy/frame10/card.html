@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>第十帧 · 只改第一帧，10.pt 会变吗？</title>
+<meta name="description" content="torch.save 只存一帧，为什么 .pt 文件和整批一样大？改第 1 帧，逐字节比较两份 10.pt。可离线检查自己的文件，只留一行数字下次再查。">
+<link rel="icon" href="data:,">
+<style>__CSS__</style>
+</head>
+<body>
+<a class="skip" href="#experiment">[[进入实验|Skip to the experiment]]</a>
+<header>
+ <div class="headline"><span class="roundel" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+ <b>[[第十帧|Frame 10]]</b> <span aria-hidden="true">/</span><small>tryu-ai</small></div>
+ <nav><a href="#check" id="localLink">[[查自己的 .pt|Check my .pt files]]</a><button id="language" lang="en" type="button">English</button></nav>
+</header>
+<noscript>请开启 JavaScript 或下载下方复现实验。 Enable JavaScript to run the experiment, or use the download below.</noscript>
+<main>
+ <section id="experiment" tabindex="-1">
+  <div class="question">
+    <p class="tag"><b>PyTorch</b><i aria-hidden="true"></i> <span id="meta">16 × 90 × 160 · float16</span></p>
+    <h1 tabindex="-1" id="question"><span id="firstLine">涂黑第 1 帧。</span><span id="secondLine">10.pt 会变吗？</span></h1>
+    <p id="prompt">两次都取第 10 帧保存。第二次只把第 1 帧涂黑。</p>
+    <pre dir="ltr" id="call"><code><span id="example">x = batch[9].to(torch.float16)</span>
+torch.save(x, <span class="literal">"10.pt"</span>)</code></pre>
+    <div id="before">
+     <div class="actions">
+      <button type="button" class="guess" id="different" disabled>[[会变|It changes]]</button>
+      <button type="button" class="guess" id="same" disabled>[[不会变|It stays the same]]</button>
+     </div>
+     <button id="show" class="plain" type="button" disabled>[[直接对比两个文件|Compare the files]] <span aria-hidden="true">↗</span></button>
+    </div>
+    <div id="after" hidden>
+     <dl id="counts">
+      <div><dt>[[文件不同的字节|Changed bytes]]</dt><dd id="allBytes" dir="ltr"></dd></div>
+      <div><dt>[[读回不同的像素|Changed pixels]]</dt><dd id="pixels" dir="ltr"></dd></div>
+     </dl>
+     <div class="choices" id="choices" role="group" aria-label="保存方式">
+      <button type="button" data-mode="0" aria-pressed="true">[[直接取|Slice]]</button>
+      <button type="button" data-mode="1" aria-pressed="false">[[先复制|Copy]]</button>
+      <button type="button" data-mode="2" aria-pressed="false">[[换精度|Cast]]</button>
+     </div>
+    </div>
+  </div>
+  <figure id="board">
+    <div class="toolbar"><span id="where">[[这批图|Input]]</span>
+     <div id="tabs" role="group" aria-label="看哪一份">
+      <button id="prior" type="button" data-tab="0" aria-pressed="false">[[改前|Before]]</button>
+      <button id="later" type="button" data-tab="1" aria-pressed="true">[[改后|After]]</button>
+      <button id="inside" type="button" data-tab="2" aria-pressed="false" hidden>[[存进去的|In 10.pt]]</button>
+     </div>
+    </div>
+    <div class="strip">
+     <div class="edge" aria-hidden="true"></div>
+     <div class="frames" role="group" id="frames" aria-label="选择涂黑的帧"></div>
+     <div class="edge" aria-hidden="true"></div>
+    </div>
+    <figcaption><div><span class="inkKey" aria-hidden="true"></span> <span id="blackout"></span></div><div><span class="redKey" aria-hidden="true"></span> [[要保存的帧|Save target]]</div>
+    <button type="button" id="control" aria-pressed="false">[[都不改|Change none]]</button></figcaption>
+  </figure>
+ </section>
+ <div class="meter">
+  <p><span id="light" aria-hidden="true"></span> <span id="progress" role="status" aria-atomic="true">正在读取页面自带的归档…</span></p>
+  <button type="button" id="reset">[[重新猜|Start over]] <span aria-hidden="true">↺</span></button>
+ </div>
+ <div id="spoken" aria-live="polite" class="assist"></div>
+ <div id="issue" role="alert" hidden></div>
+ <section class="proof" id="proof" hidden>
+  <h2>[[差异在哪儿？|Where do the files differ?]]</h2>
+  <div class="explain">
+   <p id="what"></p>
+   <p id="breakdown"></p>
+  </div>
+  <div class="proofScroll">
+   <table>
+    <caption class="assist">[[三种保存方式对照|Three ways to save frame 10]]</caption>
+    <thead><tr>
+     <th scope="col">[[输入和操作|Input & step]]</th>
+     <th scope="col">[[文件字节|File bytes]]</th>
+     <th scope="col">[[存储字节|Storage bytes]]</th>
+     <th scope="col">[[变化字节|Changed bytes]]</th>
+     <th scope="col">[[变化像素|Changed pixels]]</th>
+    </tr></thead><tbody id="table"></tbody>
+   </table>
+  </div>
+  <p id="foot" class="fine">[[90 × 160 个像素，每个半精度数占 2 字节。同名保存，比较整个文件对应位置的字节。变化像素只数 PyTorch 读回的第十帧。|90 × 160 pixels at two bytes each. Both files have the same name. We count byte differences in the entire file and pixel differences in frame 10 as read back by PyTorch.]]</p>
+  <details id="hashes"><summary>[[对照文件摘要和实验条件|Compare SHA-256 digests & methods]]</summary>
+    <p>[[先后两份 10.pt 的 SHA-256|SHA-256 for the two 10.pt files]]</p>
+    <div class="hash" dir="ltr"><code id="oldHash"></code><code id="newHash"></code></div>
+    <p id="hashNote" class="fine"></p>
+    <p>[[自制灰度图，像素值均为 1 到 255 之间的整数。用 CPU 和 PyTorch 2.8.0、2.9.0、2.15.0 的默认 torch.save，各写 54 份，按相同的文件名复核。切片的字节偏移来自导出时的实测。|Synthetic grayscale frames with positive integer values up to 255. The same CPU test produced 54 files each on PyTorch 2.8.0, 2.9.0 and 2.15.0. Storage offsets were recorded at export.]]</p>
+    <p>[[本页从内置样本恢复文件，重算字节和像素差异。换用其他保存方式或文件名，文件头和摘要可能变化。|This page reconstructs the built-in samples and recomputes differences. Other filenames and writers can change the headers and hashes.]]</p>
+  </details>
+ </section>
+ <section id="extras">
+  <details id="check">
+   <summary><span class="ordinal">01</span> [[查自己的 .pt，为什么只存一帧却这么大？|Why is my .pt so big? Check local files]]</summary>
+   <div class="diskOwn">__LOCAL__</div>
+  </details>
+  <details id="why">
+   <summary><span class="ordinal">02</span> [[怎样只存这一帧？|How can I save just one frame?]]</summary>
+   <div class="reply">
+    <p>[[如果这张图需要单独保存，可以明确要一份副本。下面的写法对半精度输入也会复制。|For an independent file, request a copy. This works even when the input is already float16.]]</p>
+    <pre><code>x = batch[9].to(torch.float16,
+                copy=True)
+torch.save(x, "10.pt")</code></pre>
+    <p>[[只写 .contiguous() 有时会留下原存储。这一帧本来就是连续的。如果一份文件要保留好几个张量之间的共享关系，分开复制可能更占空间，也会改变它们之间的联动。|This frame is already contiguous, so .contiguous() can keep the same storage. Copies can cost more and break sharing if you need several tensors to stay linked in one file.]]</p>
+   </div>
+  </details>
+  <details id="repeat">
+   <summary><span class="ordinal">03</span> [[自己跑完 54 次保存|Recreate all 54 files]]</summary>
+   <div class="reply">
+    <p>[[下载后解压，在 frame10 目录运行第一条命令，自动核对 54 份实测记录。需要 Python 3.10+ 和 PyTorch。想保留样本，再用第二条写入新目录。|Unzip the kit and run the first command inside frame10 to verify all 54 files with Python 3.10+ and PyTorch. Use the second command if you also want to keep the archives in a new folder.]]</p>
+    <pre><code>python verify.py
+python experiment.py --write out
+python where.py out</code></pre>
+    <p>[[第三条命令列出图像数据、序列化编号和 ZIP 校验各自改变的字节数。|The third command breaks down the changes into image bytes, serialization ID digits and ZIP checksums.]]</p>
+    <p>[[只涂黑第 10 帧时，三种写法读回的图都会变。把所有输入保持不变，文件和读回的像素都应该相同。其他数据请用自己的导出程序核对。|Change frame 10 and all three methods return a different image. Change nothing to check that both files and both decoded images stay identical. Other datasets need their own test.]]</p>
+   </div>
+  </details>
+ </section>
+ <div class="give">
+  <div><h2>[[把实验带走|Take the experiment with you]]</h2>
+  <p>[[16 张底片、Python 源码和实测记录。断网可用。|16 frames, Python scripts and results. Works offline.]]</p></div>
+  <a id="kit" download="frame10.zip" href="data:application/zip;base64,__KIT__"><span aria-hidden="true">↓</span> frame10.zip</a>
+ </div>
+</main>
+<footer><span>tryu-ai · Apache 2.0</span><span>[[本页在本机运行|Runs locally]]</span></footer>
+<script>
+__DIRECTORY__
+__LOCALJS__
+const preflight = __STUDY__;
+const roll = "__FRAMES__";
+const compressed = "__PAYLOAD__";
+__SCRIPT__
+</script>
+</body>
+</html>

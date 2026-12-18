@@ -1,0 +1,32 @@
+.carry {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 22px 0 0;
+}
+.carry a:not([hidden]) {
+  display: inline-flex;
+  color: var(--ink);
+  border: 1px solid currentColor;
+  font-size: 16px;
+  font-weight: 600;
+  align-items: center;
+  text-decoration: none;
+  padding: 0.5em 0.9em;
+  min-height: 44px;
+  line-height: 1.35;
+  gap: 8px;
+  border-radius: 4px;
+}
+.carry a:hover { color: var(--red); }
+#extras .carry p,
+#proof .carry p {
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0;
+  color: var(--muted);
+}
+@media print {
+  .carry { display: none; }
+}

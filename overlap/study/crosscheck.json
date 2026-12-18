@@ -1,0 +1,16 @@
+{
+  "duckdb": "2.0.1",
+  "splits": 106,
+  "matched_same_id": 0,
+  "top_offset": [
+    41,
+    42644,
+    12365088
+  ],
+  "other_full_key_matches": 89,
+  "rows": [
+    138302,
+    39995463
+  ],
+  "all_tests_passed": true
+}

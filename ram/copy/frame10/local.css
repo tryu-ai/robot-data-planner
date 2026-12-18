@@ -1,0 +1,383 @@
+.diskOwn .ptLead {
+  max-width: 45em;
+  margin: 0.45em 0 1em;
+}
+.ptBox {
+  background: #fff;
+  border: 1px solid #b2c7c1;
+  padding: clamp(12px, 2.7vw, 23px);
+  border-radius: 14px;
+}
+.ptBar,
+.ptFields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+}
+.ptBar button,
+.ptFields label {
+  font-size: 16px;
+}
+#ptRefArea {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+#ptRefArea label {
+  font-weight: 600;
+  font-size: 16px;
+}
+#ptRef {
+  flex: 1 1 250px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#ptMarks i.reference {
+  background: transparent;
+  border: 2px solid var(--cool);
+}
+#ptMarks i.changed {
+  border: 1px solid #814422;
+  background: repeating-linear-gradient(135deg, #fbcb94 0 4px, #a75329 4px 6px);
+}
+#ptData .changed strong {
+  color: #83391a;
+}
+#ptData .reference {
+  background: #e7f2ea;
+}
+#ptData details {
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+#ptData details summary {
+  font-size: inherit;
+  color: #175449;
+  cursor: pointer;
+}
+#ptData details p {
+  margin: 0.35em 0;
+  max-height: 14em;
+  overflow: auto;
+  font-size: inherit;
+  line-height: 1.5;
+}
+#ptPick {
+  background: var(--cool);
+  color: white;
+  border-color: var(--cool);
+}
+#ptPick:hover {
+  background: #09493e;
+}
+#ptClear {
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#ptPair:not(:empty) {
+  display: grid;
+  gap: 6px 12px;
+  margin: 12px 0 4px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+#ptPair > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  background-color: rgba(255, 255, 255, 0.76);
+  padding: 5px 9px;
+  border-inline-start: 3px solid #397968;
+  color: #143b34;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#ptPair bdi {
+  font-weight: 450;
+  display: inline;
+  word-break: break-word;
+}
+#ptRefArea:not([hidden]) {
+  margin-top: 17px;
+}
+.ptPaper #ptWhy:empty {
+  margin: 0;
+}
+#ptNote:not(:empty) {
+  margin: 18px 0 10px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 600;
+}
+.ptFields label {
+  flex: 1 1 184px;
+  min-width: 0;
+  display: block;
+  font-weight: 600;
+}
+.ptFields input,
+#ptRef,
+.ptFields select {
+  display: block;
+  width: 100%;
+  border: 1px solid #78938e;
+  line-height: 1.38;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 450;
+  border-radius: 7px;
+  background: var(--paper);
+  min-height: 44px;
+  margin-top: 5px;
+  padding: 6px 10px;
+  color: var(--ink);
+}
+.ptFields input::placeholder {
+  color: #597173;
+}
+#ptRef:focus-visible,
+.ptFields select:focus-visible {
+  outline: 3px solid #b35303;
+  outline-offset: 3px;
+}
+#ptPlan {
+  line-height: 1.5;
+  margin: 0.7em 0 1.1em;
+}
+#ptPlan.bad {
+  color: #913900;
+}
+.ptPaper {
+  background: #e8f2ef;
+  color: #153d3a;
+  border-radius: 10px;
+  padding: clamp(12px, 2vw, 20px);
+}
+#ptFinding {
+  font-weight: 730;
+  font-size: clamp(21px, 2.45vw, 26px);
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+#ptMarks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 4px;
+  margin: 14px 0;
+  max-width: 100%;
+}
+#ptMarks:empty {
+  display: none;
+}
+#ptMarks i {
+  height: 26px;
+  border: 1px solid #34736b;
+  border-radius: 3px;
+  display: block;
+  background: #4d9389;
+}
+#ptMarks i.up {
+  background: #f8bb58;
+  border-color: #a76b16;
+}
+#ptMarks i.down {
+  background: #cfc0e8;
+  border-color: #635c7c;
+}
+#ptMarks i.noCount {
+  background: transparent;
+  border: 1px dashed #6f8584;
+}
+#ptWhy {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-top: 9px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+#ptTotals {
+  margin: 10px 0 0;
+  color: #335752;
+  line-height: 1.64;
+  overflow-wrap: anywhere;
+}
+#ptReveal:not([hidden]) {
+  display: flex;
+  align-items: center;
+  line-height: 1.45;
+  gap: 9px;
+  font-size: 15px;
+  min-height: 44px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+#ptNames {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+#ptMore {
+  background: transparent;
+  padding: 0;
+  width: auto;
+  max-width: 100%;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 0;
+}
+#ptMore summary {
+  color: var(--cool);
+  font-size: 16px;
+  min-height: 36px;
+}
+#ptData .unit {
+  border-top: 1px solid var(--rule);
+  padding: 9px 0;
+  display: grid;
+  grid-template-columns: minmax(68px, 1fr) minmax(140px, 3fr);
+  gap: 6px 12px;
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#ptData b {
+  font-weight: 740;
+}
+#ptData .up strong,
+#ptData .down strong {
+  color: #833d03;
+}
+#ptData .noCount {
+  color: #5e2a1d;
+}
+#ptData small {
+  display: block;
+  font-size: 14px;
+  color: #415a5e;
+}
+#ptPass:not([hidden]) {
+  border: 1px solid #b6cec5;
+  background: #f9fcf9;
+  padding: 10px clamp(11px, 2vw, 16px);
+  margin-top: 14px;
+  border-radius: 9px;
+  color: #153d3a;
+}
+#ptPass summary,
+#ptSave {
+  color: #15564b;
+  font-weight: 640;
+  font-size: 16px;
+  padding-block: 4px;
+  line-height: 1.55;
+}
+#ptPass p,
+#ptSpecHint {
+  color: #354f4b;
+  margin: 6px 0 10px;
+}
+.ptSlot {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ptSlot button {
+  min-width: 0;
+  padding: 8px 14px;
+  font-size: 16px;
+  border-color: #34756a;
+  background: #fff;
+}
+#ptPrint {
+  margin: 0;
+  border: none;
+  background: none;
+  padding: 0;
+}
+#ptPrint summary {
+  font-size: 15px;
+  font-weight: 500;
+}
+#ptTyped label {
+  font-weight: 630;
+  font-size: 16px;
+}
+#ptKeep,
+#ptSpec {
+  width: 100%;
+  min-width: 0;
+  font:
+    16px / 1.5 ui-monospace,
+    monospace;
+  padding: 9px;
+  background: #fff;
+  color: #183b37;
+  border-radius: 6px;
+  border: 1px solid #66867d;
+}
+#ptKeep {
+  flex: 1 1 170px;
+}
+#ptSpec {
+  display: block;
+  margin: 5px 0;
+  resize: vertical;
+}
+#ptText {
+  max-height: 24em;
+  padding: 13px;
+  background: white;
+  color: #193632;
+  white-space: pre-wrap;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  font:
+    14px / 1.55 ui-monospace,
+    monospace;
+}
+#ptSpec:focus-visible,
+#ptText:focus-visible {
+  outline: 3px solid #006697;
+  outline-offset: 3px;
+}
+#ptSave {
+  display: inline-block;
+  font-size: 15px;
+  padding: 8px 0;
+}
+.ptEnd {
+  margin: 22px 0 0.3em;
+}
+.ptBox [hidden] {
+  display: none !important;
+}
+@media (max-width: 490px) {
+  .ptBar button {
+    padding: 0.62em 0.84em;
+    font-size: 15px;
+  }
+  .ptFields {
+    gap: 6px;
+  }
+  #ptData .unit {
+    grid-template-columns: 1fr;
+  }
+  #ptMarks {
+    gap: 2px;
+  }
+  #ptMarks i {
+    height: 20px;
+  }
+}

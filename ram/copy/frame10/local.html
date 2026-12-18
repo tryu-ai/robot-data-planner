@@ -1,0 +1,63 @@
+<p class="ptLead">[[选自己用 torch.save 保存的 .pt 或 .pth，最多 128 份。只在本机读 ZIP 目录，不加载张量，不上传。|Pick up to 128 of your own torch.save files (.pt or .pth). Only the ZIP directory is checked, on this device. No uploads.]]</p>
+<div class="ptBox">
+ <div class="ptBar">
+  <button id="ptPick" type="button">[[选 .pt 文件…|Choose .pt files…]]</button>
+  <input type="file" hidden id="ptFiles" multiple accept=".pt,.pth">
+  <button id="ptSample" type="button" disabled>[[试试两份 10.pt|Try both 10.pt files]]</button>
+  <button id="ptClear" type="button" hidden>[[清空|Clear]]</button>
+ </div>
+ <div id="ptNote" role="status" aria-atomic="true"></div>
+ <div id="ptView" hidden>
+  <div class="ptPaper">
+   <div id="ptFinding" role="status" aria-atomic="true"></div>
+   <div id="ptPair"></div>
+   <div id="ptMarks" aria-hidden="true"></div>
+   <div id="ptWhy"></div>
+   <p id="ptTotals" class="fine"></p>
+  </div>
+  <label id="ptReveal" hidden><input type="checkbox" id="ptNames" autocomplete="off">[[只在此处显示文件名|Show names here]]</label>
+  <div id="ptRefArea" hidden>
+    <label for="ptRef">[[按什么比较？|Compare with]]</label>
+    <select id="ptRef" autocomplete="off"></select>
+  </div>
+  <div id="ptTyped" hidden>
+    <label for="ptSpec">[[每块存储的字节数|Bytes per storage block]]</label>
+    <textarea id="ptSpec" rows="2" dir="ltr" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="ptSpecHint ptPlan" placeholder="8192+401408"></textarea>
+    <p class="fine" id="ptSpecHint">[[粘贴上次保存的那一行数字。多块用 + 隔开，重复的大小也要写。|Paste the saved numbers. Use + between blocks, including repeats.]]</p>
+  </div>
+  <div class="ptFields">
+   <label for="ptShape">[[每份的形状|Shape per file]]<input id="ptShape" type="text" maxlength="120" placeholder="90 × 160" spellcheck="false" autocomplete="off" dir="ltr" aria-describedby="ptPlan"></label>
+   <label for="ptPrecision">[[数据类型|Data type]]<select id="ptPrecision" autocomplete="off">
+    <option value="">—</option>
+    <option value="2">float16 · bfloat16</option>
+    <option value="4">float32 · int32</option>
+    <option value="8">float64 · int64</option>
+    <option value="1">uint8 · int8 · bool</option>
+    <option value="16">complex128</option>
+   </select></label>
+  </div>
+  <p class="fine" id="ptPlan"></p>
+  <details id="ptPass" hidden>
+   <summary>[[下次照着查|Check another batch later]]</summary>
+   <p id="ptFrom" class="fine"></p>
+   <div class="ptSlot">
+    <input readonly type="text" autocomplete="off" id="ptKeep" dir="ltr" aria-labelledby="ptFrom" spellcheck="false">
+    <button type="button" id="ptSelect">[[选中数字|Select numbers]]</button>
+   </div>
+   <p class="fine">[[下次选文件，在“按什么比较”里选“填入字节数”。传给同事前，确认分块大小可以分享。|After picking new files, choose “Enter byte counts”. Check that the block sizes can be shared first.]]</p>
+   <details id="ptPrint">
+    <summary>[[预览记录和命令|Preview note and command]]</summary>
+    <pre id="ptText" tabindex="0"></pre>
+    <a download="frame10-check.txt" id="ptSave">[[保存上面的纯文本|Save this text]]</a>
+   </details>
+  </details>
+  <details id="ptMore"><summary>[[逐份查字节数|Bytes for each file]]</summary>
+   <p class="fine">[[只核对目录记录的字节数。多个张量可能共用一块存储。字节数相符也无法确认内容、形状或文件完整性。|Directory byte counts only. Tensors can share storage. A match cannot confirm contents, shapes or file integrity.]]</p>
+   <div id="ptData"></div>
+  </details>
+ </div>
+</div>
+<p class="ptEnd fine">[[文件在另一台机器上？|Files on another machine?]]</p>
+<div class="jump"><a id="diskDownload" class="download" href="data:text/plain;base64,__DISK__" download="ptbytes.py">↓ ptbytes.py</a><span>[[Python 3.10+ · 只用标准库|Python 3.10+ · standard library]]</span></div>
+<p class="fine">[[把这个脚本放到文件所在的机器。它查 features 第一层的 .pt 和 .pth。下例每份应有一张 90 × 160 的半精度图。|Run this script where your files are. It checks .pt and .pth files directly in features. This example expects one 90 × 160 half-precision frame each.]]</p>
+<pre><code>python ptbytes.py features --each 90x160x2</code></pre>

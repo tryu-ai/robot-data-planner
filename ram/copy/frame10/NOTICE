@@ -1,0 +1,6 @@
+Frame 10 · HoldMap
+Copyright 2026 tryu-ai. Apache License 2.0.
+
+The grayscale sequence, experiment, directory reader and teaching page are
+original materials. The ZIP directory reader is also in HoldMap. Only local
+self-generated archives are used to reproduce the numerical checks.

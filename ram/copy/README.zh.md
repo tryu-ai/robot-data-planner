@@ -6,6 +6,8 @@
 
 一个小切片可以让整批数据一直留在内存里。只剩最后一帧时，把它单独复制出来，原批次就能释放。还有别的视图时，同样的操作反而增加开销。决定怎么存 PyTorch 张量时，也可以先查谁和谁共享存储。
 
+[涂黑第 1 帧，保存的第 10 帧会变吗？](https://tryu-ai.github.io/robot-data-planner/ram/copy/frame10/?lang=zh) 如果手头有自己的文件，[直接选两份](https://tryu-ai.github.io/robot-data-planner/ram/copy/frame10/?lang=zh#check)。即使存储总量相同，60 + 132 B 和 64 + 128 B 也能当场看出差别。只在本机查 ZIP 目录。[复现实验](frame10/PORTABLE.md)
+
 ## 先看一次实际训练
 
 在[排查讨论](https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7755654312)里，我们给出了一段回放、计数器和对照建议。[原提问者](https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7763080638)基于计数器做了扩展，在自己的分支各跑一次。保留原视图时，主机峰值 **61.5 GiB**，逐帧复制后 **36.8 GiB**。复制版开头占用更多，[四个时间点](https://tryu-ai.github.io/robot-data-planner/ram/copy/zh/#field)给出了完整的变化。

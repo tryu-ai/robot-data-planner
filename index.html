@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'sha256-/6ckeD5ZPD5gURTc8z9yQlypGscODv9n8I5dgFx+MxE='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'sha256-iHqAGoTeixLrJwSt2Gcxq0zeBZq//RCS9kVDuQ1ye8c='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <meta name="theme-color" content="#f6f6ef">
 <meta name="description" content="Compare LeRobot v3.0 headers, verify episode rows, find zero runs and match MP4 clips to source frames locally. Includes an open-source DROID collection planner.">
@@ -1527,6 +1527,12 @@ html.tools {
 <div><span><span data-cn="更正后逐查" data-en="After fix">After fix</span></span><i></i><b>1,693</b></div>
 </div>
 </section>
+<section class="oldDoor" id="overlap"><div><h2><span data-cn="训练和验证编号不同，动作会重复吗？" data-en="Different episode IDs, same motion?">Different episode IDs, same motion?</span></h2>
+<p><span data-cn="DROID 71da9dcba3。用自己的编号，比较只读索引文件和读整个目录时各有多少段动作重合。" data-en="Use your episode IDs to compare indexed files with a full directory scan on DROID 71da9dcba3.">Use your episode IDs to compare indexed files with a full directory scan on DROID 71da9dcba3.</span></p></div>
+<div class="actions">
+<a id="splitZip" href="overlap/droid-split.zip" download="droid-split.zip"><span data-cn="离线查编号 · Python" data-en="Offline check · Python">Offline check · Python</span> ↓</a>
+<a id="splitNote" href="https://github.com/tryu-ai/robot-data-planner/tree/main/overlap"><span data-cn="复算方法和代码" data-en="Study and code">Study and code</span></a>
+</div></section>
 <section class="oldDoor"><div><h2><span data-cn="95 帧，怎么占了 960 帧的内存？" data-en="How can 95 frames hold 960?">How can 95 frames hold 960?</span></h2>
 <p><span data-cn="检查 NumPy 和 PyTorch 队列共享了哪些 CPU 存储。先看哪批帧仍被引用，再决定要不要复制。" data-en="Count CPU storage shared by NumPy and PyTorch queues. See which batches stay alive before copying frames.">Count CPU storage shared by NumPy and PyTorch queues. See which batches stay alive before copying frames.</span></p></div>
 <div class="actions">
@@ -1591,6 +1597,8 @@ The clip planner reads precomputed flags and generates interval lists.
 FrameHold
 The CPU queue probe and its generated examples are in ram/. See
 ram/study/README.md for the sample design and background references.
+The follow-up in ram/copy includes an independent training report,
+with attribution in ram/copy/NOTICE, and separate synthetic experiments.
 
 OpenMDW License Agreement, version 1.1 (OpenMDW-1.1)
 
@@ -2598,6 +2606,7 @@ function reset(v) {
 function desk(){
   const home=$("#desk");
   home.querySelectorAll("[data-cn]").forEach(e=>{e.textContent=zh?e.dataset.cn:e.dataset.en;});
+  $("#splitNote").href = "https://github.com/tryu-ai/robot-data-planner/" + (zh ? "blob/main/overlap/README.zh.md" : "tree/main/overlap");
   home.querySelectorAll("[data-anchor]").forEach(a=>{a.href=slug(a.dataset.anchor);});
   const root=location.protocol==="file:"?"./":"https://tryu-ai.github.io/robot-data-planner/";
   home.querySelectorAll("[data-route]").forEach(a=>{

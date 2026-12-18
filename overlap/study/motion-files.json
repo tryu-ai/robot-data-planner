@@ -1,0 +1,2654 @@
+[
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19031162,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "5163d4c55acf0eed17532537d0956ee8eee7de442438b6998464f529a54faead",
+    "path": "data/chunk-000/file-000.parquet",
+    "physical": 104049711,
+    "rows": 321344
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18923922,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "878902e1a3ef712df242daa3df58a3088e91f09c098d8aa079365289ba0e6ad9",
+    "path": "data/chunk-000/file-001.parquet",
+    "physical": 103519005,
+    "rows": 319370
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18916592,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "07d6e39f8eacfd65035383a65732c96e0ea067701eee569c7ece2ab20999d9cc",
+    "path": "data/chunk-000/file-002.parquet",
+    "physical": 103230844,
+    "rows": 318776
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18896610,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "3c264456d7461f1ab14cb59af368a03dfff19cf17d45b3699da8b7ef0aeb7930",
+    "path": "data/chunk-000/file-003.parquet",
+    "physical": 103628150,
+    "rows": 321076
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19094112,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "38b84847488fe6ea3428e48d62df563befaea45ff17fd6553995d1636010034a",
+    "path": "data/chunk-000/file-004.parquet",
+    "physical": 104381968,
+    "rows": 322315
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19182538,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "ac7026a53df682d1a6960fcfd6dd4d60c93ccbca5402c0ddddb089c6847a2a7a",
+    "path": "data/chunk-000/file-005.parquet",
+    "physical": 104956923,
+    "rows": 324600
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19272213,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "3fd1b5e61d2169aa096f9584047b49d5b8f97eb113bb30c0205f21c1c0cb73e3",
+    "path": "data/chunk-000/file-006.parquet",
+    "physical": 105269701,
+    "rows": 325757
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19416340,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "0d44077e6e9cbb0500e93a7c3dba8da2a2ef0416cffdc45a6b080e29cc0c8cae",
+    "path": "data/chunk-000/file-007.parquet",
+    "physical": 106210652,
+    "rows": 328957
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18929441,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "e3cf1333ab98e9ae46763f8f12a3a16596a2bedbd7d5edef47ca8da9f50c01e2",
+    "path": "data/chunk-000/file-008.parquet",
+    "physical": 103533806,
+    "rows": 319815
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19217209,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "4158877e0a44315db6f0f3cf1da809212f2b52cebb97cc7f6d6ca15a9591eb5d",
+    "path": "data/chunk-000/file-009.parquet",
+    "physical": 105230437,
+    "rows": 326241
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19247032,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "0e81d1cd0033d645e081e9a3de774a0cd1fa4da33b6875d768d386beaa583097",
+    "path": "data/chunk-000/file-010.parquet",
+    "physical": 105272678,
+    "rows": 325647
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19278763,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "17d294eb6253cdd80870b95b4f1baf6057d304d910d0fa666e93091128e05931",
+    "path": "data/chunk-000/file-011.parquet",
+    "physical": 105344393,
+    "rows": 326426
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18813117,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "8b4b759f902d0ad8056aa591f9807ea2314c8c89e61c5c2ea95afb7876d73deb",
+    "path": "data/chunk-000/file-012.parquet",
+    "physical": 103030406,
+    "rows": 318432
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18791137,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "c7585b4d7b502877f6cde205b8754103b8993c107dfdef200d533d1afa5b7854",
+    "path": "data/chunk-000/file-013.parquet",
+    "physical": 103057557,
+    "rows": 318741
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18849165,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "757cab124ff4e8d69edb80270e8aed665f2f7453dcc4bb54e1833aeabe95c66b",
+    "path": "data/chunk-000/file-014.parquet",
+    "physical": 103078367,
+    "rows": 319181
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18809819,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "e90e4dd5d6eb7f67f1a6754bf8eba80e2781f4d7f12f95de3f6bea16996fdfcb",
+    "path": "data/chunk-000/file-015.parquet",
+    "physical": 102828240,
+    "rows": 317895
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19103255,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "aa51bd3dc6acfbadda778641beb688357cd58b49e55a089012b4a92824e82a0e",
+    "path": "data/chunk-000/file-016.parquet",
+    "physical": 104366813,
+    "rows": 323169
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18814739,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "f0dae54f0d2605c7167a8dd53f9a395bada313ec74717e706323973965e0df90",
+    "path": "data/chunk-000/file-017.parquet",
+    "physical": 102857273,
+    "rows": 317864
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19288003,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "b30ede8a8dc7f48b6b7f645bf23ebdc5464573a088618c3df9d1b009f90eb956",
+    "path": "data/chunk-000/file-018.parquet",
+    "physical": 105701985,
+    "rows": 327181
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18970319,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "1a52c3c1a1d15844ef8fd81cac44aa30a4cf1ba148293b031d8140dd8542ac6d",
+    "path": "data/chunk-000/file-019.parquet",
+    "physical": 103824592,
+    "rows": 320375
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19048743,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "1c7cb17da738ace5f44cf250a310b4ebce76cde2c3048aeee5478515c174ca46",
+    "path": "data/chunk-000/file-020.parquet",
+    "physical": 104227501,
+    "rows": 322751
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18889226,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "1b300e6c7f5ee9efdf9e71092342fcbd4f7bc017ee9148051cdb42def331144a",
+    "path": "data/chunk-000/file-021.parquet",
+    "physical": 103288671,
+    "rows": 319033
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19303348,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "110c455a2c780c28039923d54c9091f58995cf50b36e6707b674fe22962d6115",
+    "path": "data/chunk-000/file-022.parquet",
+    "physical": 105420844,
+    "rows": 326695
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19336448,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "3ba84a70a892a4e2be84b5bb744c04cb88ddb256db4b907f89031808e1a1decd",
+    "path": "data/chunk-000/file-023.parquet",
+    "physical": 105643297,
+    "rows": 326525
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19186204,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "995d53ef65f3b444fa197749eaf0779197fcb60e54288228695d25c44f1e8461",
+    "path": "data/chunk-000/file-024.parquet",
+    "physical": 105095871,
+    "rows": 325022
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18913085,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "e999562a704e5a0de907f643ade53cba22e8b6074bc6a8d0c31826a5a6194314",
+    "path": "data/chunk-000/file-025.parquet",
+    "physical": 103492583,
+    "rows": 319881
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18908954,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "61e35abc890bf3b71238ff70ba1bf5ea0e21246c387cc9d5e7cb1ad03fedeaf2",
+    "path": "data/chunk-000/file-026.parquet",
+    "physical": 103510403,
+    "rows": 320825
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19349144,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "ec2d7722d303748f4fea95d35598a156adfd12179523c63ddb166667b5d65acb",
+    "path": "data/chunk-000/file-027.parquet",
+    "physical": 105920656,
+    "rows": 327653
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18963558,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "3b79ed7d4afd5819ae3da8374a211c0568b38fe5ec55b747034cb20d23927084",
+    "path": "data/chunk-000/file-028.parquet",
+    "physical": 103885890,
+    "rows": 320831
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19294189,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "2892ab73fc8df5ce7087902a3204adc241c7c7a7dcc96db4aba8c7d5f873b5cf",
+    "path": "data/chunk-000/file-029.parquet",
+    "physical": 105620936,
+    "rows": 326575
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18885858,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "4341b2f155c3a4f33b276d52c8e397345ab33c3afa0f1175fd3947314284970d",
+    "path": "data/chunk-000/file-030.parquet",
+    "physical": 103522756,
+    "rows": 320730
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18956346,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "fa6901cf52d8f2fccf84fbf556045ca84b9be088d0c819c5e4b1a5aa199c0025",
+    "path": "data/chunk-000/file-031.parquet",
+    "physical": 103582643,
+    "rows": 319904
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19263437,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "542f1a48293a71fb22ea471ab25cd339e2b27f904801c53285c7333b70b27599",
+    "path": "data/chunk-000/file-032.parquet",
+    "physical": 105351851,
+    "rows": 325981
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18888130,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "5584d5bcd81cda4159e373060ad8881bed4821f198ef7a520bc618cddf6387f1",
+    "path": "data/chunk-000/file-033.parquet",
+    "physical": 103269347,
+    "rows": 318435
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18600433,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "94112ebd4ff6dc52fd122c897de1a02c87cfe5b52032fc409a0ac830a6a8c8c8",
+    "path": "data/chunk-000/file-034.parquet",
+    "physical": 102081166,
+    "rows": 316138
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19390326,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "171f49e66ed354782efacfb25fcad4ff7c7313d5e7fe936721f1f5d04f7c9d6d",
+    "path": "data/chunk-000/file-035.parquet",
+    "physical": 106020229,
+    "rows": 328019
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19188181,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "48917fc246e1d2adcf190218583262d10c078a6dd580209f0f5e6ee35d113079",
+    "path": "data/chunk-000/file-036.parquet",
+    "physical": 105077563,
+    "rows": 326148
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18860090,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "168584f5b93aa809b99362ba8d9e0866e7c541d3399a42731fb84ee1daa9108f",
+    "path": "data/chunk-000/file-037.parquet",
+    "physical": 103277606,
+    "rows": 319891
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19256394,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "0cca7ac26bb96b6ccb79830a00b72507041eb6603a1a21a9f9a029782e9dab5e",
+    "path": "data/chunk-000/file-038.parquet",
+    "physical": 105257090,
+    "rows": 326077
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18933578,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "a7577181f948821da0f847d2842f5253c8d70354427fb6446d6631750035b8cb",
+    "path": "data/chunk-000/file-039.parquet",
+    "physical": 103497488,
+    "rows": 320270
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19043220,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "f6b0ed7066a12d9e36882783459bc0db46a28df5d9d2c3b4b782f8e584fedb02",
+    "path": "data/chunk-000/file-040.parquet",
+    "physical": 104244835,
+    "rows": 322015
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19115270,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "09035cb51e9258d5442ff181f2743434ea410d53e9fbbf2b830717eb6282892f",
+    "path": "data/chunk-000/file-041.parquet",
+    "physical": 104496726,
+    "rows": 323237
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18982011,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "686cf3df507fee6d46bfe0a259d85b36335567e91b2aa5d1a7a4484258670d18",
+    "path": "data/chunk-000/file-042.parquet",
+    "physical": 103774491,
+    "rows": 321188
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19292244,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "247c7edd6e17f7c5f7f2167fbd058ed5be410c1de2057bb66bee82ec7719c33d",
+    "path": "data/chunk-000/file-043.parquet",
+    "physical": 105392443,
+    "rows": 326317
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19136972,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "7473a857104f2ffd6dabdefc4286e25ebbac19986d68aa9347e7cf14f6313537",
+    "path": "data/chunk-000/file-044.parquet",
+    "physical": 104751552,
+    "rows": 324180
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18885997,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "797f2662b10b5145da99748b0e38ac8a4d9ca0609954d2726a1c8c15658cb26a",
+    "path": "data/chunk-000/file-045.parquet",
+    "physical": 103226065,
+    "rows": 319269
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19025162,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "7e4f6e66021001f995b4a5c082b137c7a71cb102c243419dc6b46feb7910308f",
+    "path": "data/chunk-000/file-046.parquet",
+    "physical": 103891020,
+    "rows": 322330
+  },
+  {
+    "bytes": 18730604,
+    "partial_sha256": "574678aa416e69e77b4cd8478e78d650d8406dd536e97436a630ca40e44206a5",
+    "path": "data/chunk-000/file-047.parquet",
+    "physical": 102711483,
+    "rows": 318288,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "rounded": 0,
+      "max_abs_error": 0.0
+    },
+    "action.original": {
+      "bits": 32,
+      "rounded": 0,
+      "max_abs_error": 0.0
+    }
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18919331,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "831ad4a30cb35139bdc7bc64620df0d6dd17c504edfa19d12d6f8168e14ede3c",
+    "path": "data/chunk-000/file-048.parquet",
+    "physical": 103381057,
+    "rows": 319798
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19230603,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "e3f26de319c878bbdf85f265448a2b96d0e8b93aa7c471fad969981238911e59",
+    "path": "data/chunk-000/file-049.parquet",
+    "physical": 105083065,
+    "rows": 325133
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19298922,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "552b8aedff98f0461238bc030bf645f087a4c21f28bcb55d0409ae8a1def9ad6",
+    "path": "data/chunk-000/file-050.parquet",
+    "physical": 105354055,
+    "rows": 326563
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18773556,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "3b2ccba0029a98d8d27b7059873f6bf09532a820415c0cf7aef39b0f7d4b197f",
+    "path": "data/chunk-000/file-051.parquet",
+    "physical": 102534884,
+    "rows": 316663
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18684519,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "6e0863d8c4e3f1e72675bbdadac04a34dfa43a6bb0c356764d93d34123be6182",
+    "path": "data/chunk-000/file-052.parquet",
+    "physical": 102406407,
+    "rows": 317568
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19183002,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "0741536352410f0f2222e88eaf18c5d70c097aced0865f1ac0490eddbff03c09",
+    "path": "data/chunk-000/file-053.parquet",
+    "physical": 104998231,
+    "rows": 324367
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19277545,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "6a0532b299c4bebe8f37fc6b5c3f4d62a981fb1778c90c2760036b0a35705830",
+    "path": "data/chunk-000/file-054.parquet",
+    "physical": 105560685,
+    "rows": 326552
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19169939,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "8dabe09f093773be3a5301f71ccebb6ae383bbaf5c1630a1fd7727b91120d639",
+    "path": "data/chunk-000/file-055.parquet",
+    "physical": 105109234,
+    "rows": 326179
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19380924,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "60d846f917989bd5a9501aeb0d899570e287a79c1bbaa36aa528517819dc8481",
+    "path": "data/chunk-000/file-056.parquet",
+    "physical": 106119020,
+    "rows": 328327
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19027254,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "405021f294ddc341fb5e5f988260e647d9a5554d7c7c9c9863c2ffe4509a6e1d",
+    "path": "data/chunk-000/file-057.parquet",
+    "physical": 104344516,
+    "rows": 322695
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19244234,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "08a3f3a91b2dbba60c166f215f028c5d45460d9e97bc9ca6db13b31ef14d65ff",
+    "path": "data/chunk-000/file-058.parquet",
+    "physical": 105411006,
+    "rows": 325889
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19246568,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "29c2d3f4ade765573160cdadf4beb1ca82580958e767f48ecad941ef1d62e29f",
+    "path": "data/chunk-000/file-059.parquet",
+    "physical": 105364903,
+    "rows": 326563
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19186507,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "e7ac2e3c16a88d1d1a8139e16c3995920f74725a60e44d5754711f143a2a4115",
+    "path": "data/chunk-000/file-060.parquet",
+    "physical": 104872369,
+    "rows": 323805
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19222448,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "05262b8706a851328b30610bd6cd5ce8f06b66eacaf8364e2448fb4f1c2500c8",
+    "path": "data/chunk-000/file-061.parquet",
+    "physical": 105085568,
+    "rows": 324712
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18647956,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "245a5a3ad04c830e60841bb2c7b587b720fab1c7292f4be4fd9686354837af9c",
+    "path": "data/chunk-000/file-062.parquet",
+    "physical": 102047524,
+    "rows": 315554
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19298966,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "ab9d9a8a2b5beea304b539d94f066fad958cf97e6810a4019bdc30c62d294449",
+    "path": "data/chunk-000/file-063.parquet",
+    "physical": 105585498,
+    "rows": 326401
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18718949,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "e403a5f95473b7255dcb44f6b2822fa82375b59479840dd53930cdc0d4beabe7",
+    "path": "data/chunk-000/file-064.parquet",
+    "physical": 102396037,
+    "rows": 315613
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19134409,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "c78199fc2d6d551c3cf1511898865893a498dc6b4363754c1ee226013daa41e8",
+    "path": "data/chunk-000/file-065.parquet",
+    "physical": 104663416,
+    "rows": 323459
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19266559,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "fd15217025f57311d01ec5fb65bc3c3a5b45d7543834a838f7e204e93cc6a2b2",
+    "path": "data/chunk-000/file-066.parquet",
+    "physical": 105324469,
+    "rows": 325272
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18695718,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "8371fa41063803efc0ccc7cda69e79dd3a83fbd33358714e007392d57e911583",
+    "path": "data/chunk-000/file-067.parquet",
+    "physical": 102275988,
+    "rows": 315286
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19376092,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "459c219847ccfcd9593588752deceb0465ffc5bdca3885feb4ff9e787dca80ec",
+    "path": "data/chunk-000/file-068.parquet",
+    "physical": 105875619,
+    "rows": 327780
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19230112,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "8f9e2b5ac39e0b953c4527cd049852d4777ee71edc7a976c6d603654c9cea596",
+    "path": "data/chunk-000/file-069.parquet",
+    "physical": 105506770,
+    "rows": 326515
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18649924,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "539ded91dad86ab9bd5a8009c04a30faccbc95a033a4482a653702b35c22d096",
+    "path": "data/chunk-000/file-070.parquet",
+    "physical": 102148783,
+    "rows": 316602
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18632106,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "9be286748af8091d3fa67844fd4f74ed27053aa154abc9e493dfefe78a3feddc",
+    "path": "data/chunk-000/file-071.parquet",
+    "physical": 102126108,
+    "rows": 315185
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19308560,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "e5f9152dab8dff24d7564ff492b9098c687793ea831dea77d59f598a986819a5",
+    "path": "data/chunk-000/file-072.parquet",
+    "physical": 105562402,
+    "rows": 326565
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19095942,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "0db5e6b4aa97f4acd15f14acf49dc8b0279274d058fa7241de1f8e039b350493",
+    "path": "data/chunk-000/file-073.parquet",
+    "physical": 104479334,
+    "rows": 323054
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19213460,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "bec4ee7807c3721a04ec2fe8373f7c5b2f603be632989cbc2cd44c399af2bdd0",
+    "path": "data/chunk-000/file-074.parquet",
+    "physical": 105021129,
+    "rows": 324478
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19163141,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "b704c25798e46fe191d035fb28b00055a65b31fe631e6e3fb6a14688cb8d5546",
+    "path": "data/chunk-000/file-075.parquet",
+    "physical": 104848869,
+    "rows": 324610
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19187348,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "884a528b2ed5cb38b7f7f44bf513bde7544a541b9771bda145eb73cb2aaaf58e",
+    "path": "data/chunk-000/file-076.parquet",
+    "physical": 105094235,
+    "rows": 324847
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18779943,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "c8dd3e0b6928adfd82db3661fcf27d30d1e4f6c49b53655ad7c190d7075f0f3c",
+    "path": "data/chunk-000/file-077.parquet",
+    "physical": 103026965,
+    "rows": 318340
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19085771,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "4347ddf3ebff7faa334b03a67456fa3d0cb4397473c27ec69f24497322fc610a",
+    "path": "data/chunk-000/file-078.parquet",
+    "physical": 104343187,
+    "rows": 321740
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19094495,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "90c4fadff31e2185182e3e6c79a1f53ee3ccbf130c9328266a8e0d66e82efea6",
+    "path": "data/chunk-000/file-079.parquet",
+    "physical": 104481526,
+    "rows": 323166
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19017493,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "7ee36781088cef33847999fcef67f79883721ecb2f8c3e862cd9f5b8e64e789e",
+    "path": "data/chunk-000/file-080.parquet",
+    "physical": 104244303,
+    "rows": 322392
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19242847,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "5fe7714a2af7fce33ce0cf338cd50e49fdbf820c4aa85bc4e0849f5e40009a5f",
+    "path": "data/chunk-000/file-081.parquet",
+    "physical": 105305975,
+    "rows": 325737
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19388227,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "5808e1075548048b7b624700b054a1639ea9029bfd0ab48fb361577becb80a3f",
+    "path": "data/chunk-000/file-082.parquet",
+    "physical": 105916184,
+    "rows": 327609
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 19026968,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "0a5cdddd787b921f72ae8e844936b535a8874b2dda73d9cd75e3dade640e79ec",
+    "path": "data/chunk-000/file-083.parquet",
+    "physical": 104261061,
+    "rows": 322503
+  },
+  {
+    "action.original": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 18586468,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "8fc6076397630ee119356e44bb1037ecd0593fd0bfbf9aac7ac91c035fe18e45",
+    "path": "data/chunk-000/file-084.parquet",
+    "physical": 101727094,
+    "rows": 314753
+  },
+  {
+    "bytes": 12890554,
+    "partial_sha256": "8efba458433a256fdc2b4f8b7c41d25f0ba5554b6665ad2cc1f0ab9f94d2db33",
+    "path": "data/chunk-000/file-085.parquet",
+    "physical": 70457329,
+    "rows": 210730,
+    "observation.state.joint_position": {
+      "bits": 32,
+      "rounded": 0,
+      "max_abs_error": 0.0
+    },
+    "action.original": {
+      "bits": 32,
+      "rounded": 0,
+      "max_abs_error": 0.0
+    }
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14954879,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "1708039de4a5945e339054127a2a7fb31852bf0b484b99f8e4634efa544152ce",
+    "path": "data/chunk-000/file-086.parquet",
+    "physical": 79614115,
+    "rows": 183652
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14746154,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "bfca4c1cd1071459ba58d36cc68e3de51bbd59c28e8bbea65a90682531500329",
+    "path": "data/chunk-000/file-087.parquet",
+    "physical": 78316683,
+    "rows": 179612
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14976302,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "3ec152151e92f4f0451cbaf3ba57280f7df1606276d8d15d8216952be9cc8020",
+    "path": "data/chunk-000/file-088.parquet",
+    "physical": 79492635,
+    "rows": 182305
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14530830,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "84908b8a1b0a0257f992edfd78b158225ff38afa4533d91b1e60b9391f57ceb4",
+    "path": "data/chunk-000/file-089.parquet",
+    "physical": 77228103,
+    "rows": 177000
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14251605,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "e996be3e6cafdfd97fa81503ef26ac5ffb0a60f09c8d114636bf8c84c636c123",
+    "path": "data/chunk-000/file-090.parquet",
+    "physical": 75661947,
+    "rows": 172828
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14741692,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "15c2388e405c7aa764ad19fadad1cbf4b62a55cad9da9eeeed287efa6d2aa621",
+    "path": "data/chunk-000/file-091.parquet",
+    "physical": 78292425,
+    "rows": 179758
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14952397,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "6de5204a512d6d0a296e177c45c8a4cb0a89bdd20b2c73ac258727eedd14cc81",
+    "path": "data/chunk-000/file-092.parquet",
+    "physical": 79408183,
+    "rows": 182202
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14621644,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "b966464a13b93c4565fb38561752f152cdb9fe08b62f40aff0b7e8e4bc0638b9",
+    "path": "data/chunk-000/file-093.parquet",
+    "physical": 77630546,
+    "rows": 177714
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14986715,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "302072b7577748031ae437e743d0c90be697fcae5b5142f233c9e5d83b083a10",
+    "path": "data/chunk-000/file-094.parquet",
+    "physical": 79565387,
+    "rows": 181766
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14109224,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "9bf3646f0af9ca26126744baffca4029bbf76da9f604714d33c2aba98eadfd55",
+    "path": "data/chunk-000/file-095.parquet",
+    "physical": 75203348,
+    "rows": 173225
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14941722,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "1bad8e1ce4d1f78d8a3c0a7ac9a1964c753c24852846cea1f4586a93e8c27740",
+    "path": "data/chunk-000/file-096.parquet",
+    "physical": 79319449,
+    "rows": 180958
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 15148166,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "b0aec84fd0a0a360cfeecde515fbd72f6e26face813f1c1373eccb0441d277f2",
+    "path": "data/chunk-000/file-097.parquet",
+    "physical": 80486462,
+    "rows": 184145
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14757441,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "08f105a7c7b4894c1fa50bebedd854c25083e61bd31f83bf54fc4cc4eed6a85e",
+    "path": "data/chunk-000/file-098.parquet",
+    "physical": 78436152,
+    "rows": 179560
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14436396,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "91b1af486f3f46201a032906ef6863272c4e4037750461dd25b7ce11357632ee",
+    "path": "data/chunk-000/file-099.parquet",
+    "physical": 76687456,
+    "rows": 175418
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 15137236,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "2044f11ca17d6dfb99f6f8facde4a0834ac77fee35af5e07e8e76b664f743c84",
+    "path": "data/chunk-000/file-100.parquet",
+    "physical": 80302976,
+    "rows": 184082
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 15106852,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "542871c7f733e1fa2fa48b8516972590c0fda4a6b3d201160a58fce220cea54b",
+    "path": "data/chunk-000/file-101.parquet",
+    "physical": 80346571,
+    "rows": 183670
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14889403,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "cbfa569e50f61f130bf89b3a02b119c7a8351f17ced84bbf4d47e6469aef4b3d",
+    "path": "data/chunk-000/file-102.parquet",
+    "physical": 79190520,
+    "rows": 181425
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14704348,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "58ec5c5c935af9bb690d436855719f55858ef0c322bf3ac9aaa498fa75d73021",
+    "path": "data/chunk-000/file-103.parquet",
+    "physical": 78207660,
+    "rows": 178750
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14902260,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "b4b061c23c85e000f17193b4ddb4c4271be790ffa76286bfa7d29de64d34f537",
+    "path": "data/chunk-000/file-104.parquet",
+    "physical": 79166798,
+    "rows": 180780
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14615524,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "c4809ce77a7d0a303cf77b0c7f1b64d08a82ae8a74c10cb7261eb8b583771631",
+    "path": "data/chunk-000/file-105.parquet",
+    "physical": 77611452,
+    "rows": 177141
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14527010,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "8e2bfb9ce4f28020610e03822a3ceab39b6ded0cb8c2ec51e5a1c6b71c923bc6",
+    "path": "data/chunk-000/file-106.parquet",
+    "physical": 77167356,
+    "rows": 175826
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 15015576,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "c15dcc020b4cd82f718a5bd869b37d2570cea944e25e4e37b3cab91cba3af6c7",
+    "path": "data/chunk-000/file-107.parquet",
+    "physical": 79764901,
+    "rows": 182976
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14872919,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "fc394ad2074d720023cc578f324cf091f47e10fe1690077e9ea1aaedeebe7a75",
+    "path": "data/chunk-000/file-108.parquet",
+    "physical": 79074188,
+    "rows": 181357
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14516085,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "05d56e1eb17135790bb1bae9f573500c3ec38d7c19af8715f771d05e201a1c8a",
+    "path": "data/chunk-000/file-109.parquet",
+    "physical": 77138280,
+    "rows": 175997
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14552465,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "4a3ce20739598391903d5f5df4b5fec1568ec6cb8cfc5a3d3463a4484d68bf0b",
+    "path": "data/chunk-000/file-110.parquet",
+    "physical": 77349757,
+    "rows": 176534
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14865391,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "729b0b67b7deba283a04fa21e37e33109d5eb4a49e49c536fda4b552836dcdb3",
+    "path": "data/chunk-000/file-111.parquet",
+    "physical": 78977481,
+    "rows": 180550
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14562058,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "da42edc5061e58d8c140a63a54c515fbfcd587ff9f7686eb897118daee0e3a66",
+    "path": "data/chunk-000/file-112.parquet",
+    "physical": 77289668,
+    "rows": 176272
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14463632,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "3daabb36705047d2e6db75af69418274193b629276a8768a8e0f2fdd1a048711",
+    "path": "data/chunk-000/file-113.parquet",
+    "physical": 76914373,
+    "rows": 176912
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 15191802,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "d50797f1036bb02eb1ee2d920c4c7e1ef72ef81b67f68f9ab32b2daff9a7eeed",
+    "path": "data/chunk-000/file-114.parquet",
+    "physical": 80708032,
+    "rows": 184246
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 15039855,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "c5e71a8849c26e6d4948c0f457076e82e261d23da8c2d4669b5a634f381bc88d",
+    "path": "data/chunk-000/file-115.parquet",
+    "physical": 79701858,
+    "rows": 182191
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14283753,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "8e26d022c4cb1717c364e21ebbbdf0deadc41152c7fe1883455187adcb67a7df",
+    "path": "data/chunk-000/file-116.parquet",
+    "physical": 75872365,
+    "rows": 172864
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14314742,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "1a4410b8421fa3990be8e59aea99990fb5dc17ca75287caf31f7be9b87319496",
+    "path": "data/chunk-000/file-117.parquet",
+    "physical": 76158099,
+    "rows": 173410
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 15081471,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "1e27e49e6ecd7ca9a823844e49977cdf29cfe224c756546b2a06fb53e65b6251",
+    "path": "data/chunk-000/file-118.parquet",
+    "physical": 80054781,
+    "rows": 183673
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14675045,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "ff7176db6e9d1fc97fabf41a91373a6f5302881e0f9e318acc958c74178fb170",
+    "path": "data/chunk-000/file-119.parquet",
+    "physical": 77956119,
+    "rows": 177775
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14350196,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "d14ffe6c3d907d43b367220833992b92730d49b7860e1293e80a87491438aae1",
+    "path": "data/chunk-000/file-120.parquet",
+    "physical": 76313090,
+    "rows": 173886
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 15095995,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "25b27b42920be7be631bc6fef7cc950f89cc7504607da1c08ed5505e564f0c21",
+    "path": "data/chunk-000/file-121.parquet",
+    "physical": 80121881,
+    "rows": 183093
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14549221,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "81f5197b0d68a9109aee7b967d6c1c3250d3c603facecae406aa07ab85905ee2",
+    "path": "data/chunk-000/file-122.parquet",
+    "physical": 77322665,
+    "rows": 175955
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14485894,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "abeed12dca6a024df5083801ebefd0714fb8c864643ba2208676261a24b08f96",
+    "path": "data/chunk-000/file-123.parquet",
+    "physical": 76896354,
+    "rows": 175974
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14621303,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "c6608bddffded0567625ec4ce09f55e29f72c908700d6b91e0620fd2d2a1175a",
+    "path": "data/chunk-000/file-124.parquet",
+    "physical": 77592781,
+    "rows": 177422
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14554953,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "2b60c66f5b49c9d8d25ada9a226f62b0e3754f2dd2c3e3c5131442be753b30f4",
+    "path": "data/chunk-000/file-125.parquet",
+    "physical": 77389353,
+    "rows": 177169
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14762302,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "05efb32c2bfdfcb40f709473e5c7e4052931580669f3cac449c76c5de108da1e",
+    "path": "data/chunk-000/file-126.parquet",
+    "physical": 78311656,
+    "rows": 178392
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14269936,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "ff620dcee57d3f179883bd2291267956b70982b1b1611dc84b6e442e147cf43d",
+    "path": "data/chunk-000/file-127.parquet",
+    "physical": 75893236,
+    "rows": 174250
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14598191,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "a3e51927c271dbfb9c1ae775a6e0d178c4825e3a8906482c9640fd1b98c6a0c1",
+    "path": "data/chunk-000/file-128.parquet",
+    "physical": 77626408,
+    "rows": 177526
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 15202418,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "4f5ec0ea823460f7756e09a2b8715fc311ff0521b7c479c0db042d83413f82ed",
+    "path": "data/chunk-000/file-129.parquet",
+    "physical": 80738851,
+    "rows": 184235
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14589707,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "9dec93e5d373b2f72f36407192618da31bcd7d481108e0d7cf871e5be031e703",
+    "path": "data/chunk-000/file-130.parquet",
+    "physical": 77446541,
+    "rows": 177702
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14343927,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "370b4bd3393bb54be7828c72251c88d812a28224ef7f7cd3c88d69ef4b6d431d",
+    "path": "data/chunk-000/file-131.parquet",
+    "physical": 76194648,
+    "rows": 173539
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14929737,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "ffd46ebc8ec79d00b0ee6f7aa5592d345a717afe09e1955238a6df75892f1d17",
+    "path": "data/chunk-000/file-132.parquet",
+    "physical": 79272619,
+    "rows": 181301
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14120892,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "b445fa2493b4b01a5714f206be5318a6d18c49bad1fd0e36ea520292231fe6de",
+    "path": "data/chunk-000/file-133.parquet",
+    "physical": 74974392,
+    "rows": 171030
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14231133,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "051cc01646c3f611bcf6f46c5972d078cc98ae05d049b81f8f537f9c4546c184",
+    "path": "data/chunk-000/file-134.parquet",
+    "physical": 75693148,
+    "rows": 172338
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14687948,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "7fbd09683b27a14ca3367d42f003892910107ac323a1bd46982d1d8562ccf184",
+    "path": "data/chunk-000/file-135.parquet",
+    "physical": 78000796,
+    "rows": 178275
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14517815,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "bf51d9f91fa4ae223efabfc4389a56ac9d1d991f58f89fa765a5064ff26048a1",
+    "path": "data/chunk-000/file-136.parquet",
+    "physical": 77141625,
+    "rows": 176221
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14662399,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "16d5e398807ca441c685e5a49f31addd882ad31ac53d9d696cead2f2944405fa",
+    "path": "data/chunk-000/file-137.parquet",
+    "physical": 77937854,
+    "rows": 178803
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14334769,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "018d163585bedf546c91ce2111973d042baf0d4afd04fc1bb2da18d6e1c43bb9",
+    "path": "data/chunk-000/file-138.parquet",
+    "physical": 76138508,
+    "rows": 173423
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14472372,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "b9b1da9779e638ee683b20c59fb8159079179b3c8becc8f8d233be498b65d188",
+    "path": "data/chunk-000/file-139.parquet",
+    "physical": 77061983,
+    "rows": 175813
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 15034809,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "12a5fd80e39ede3d93dfccc054471194adc6f9e930983b2e462f7107ba57c9f5",
+    "path": "data/chunk-000/file-140.parquet",
+    "physical": 79889030,
+    "rows": 182614
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14396125,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "d5e4318678607ae7dd9c39b08181a910781152b8a6c665bef8713fdd6eb280d2",
+    "path": "data/chunk-000/file-141.parquet",
+    "physical": 76484911,
+    "rows": 174393
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14938690,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "2b262cbf2ae27ac0e6d38f0e02c15e73218c0326ab4358198513b7ccee6411a9",
+    "path": "data/chunk-000/file-142.parquet",
+    "physical": 79270307,
+    "rows": 180370
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 15195527,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "d6b397292e58277efb526c3d4511ef1ca05ca761fa957969fe0804baf45f7e96",
+    "path": "data/chunk-000/file-143.parquet",
+    "physical": 80651414,
+    "rows": 184671
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14287426,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "3403547f6974f57ee589707b2c86401cc4cfb838372b8311401ece74dd5e241c",
+    "path": "data/chunk-000/file-144.parquet",
+    "physical": 75875127,
+    "rows": 173428
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 15125426,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "62e186a047780dfad3d4473074c2287ed8781749b7f2d20ad2c12965d64a6633",
+    "path": "data/chunk-000/file-145.parquet",
+    "physical": 80430816,
+    "rows": 184526
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14564910,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "14fbabd7ea35843df0e2058ff12c9721e4102e7d73ae973f922caa1363905951",
+    "path": "data/chunk-000/file-146.parquet",
+    "physical": 77381071,
+    "rows": 176347
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14342737,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "7f9b52e51ed698f19ea7ff5938790aeee36a348414e68e2f21677742c7cea399",
+    "path": "data/chunk-000/file-147.parquet",
+    "physical": 76156988,
+    "rows": 173882
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 15120949,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "309902af5a35386eb16aab0a32c72714aaef871bfbdc6fb431d3b5592100bf9a",
+    "path": "data/chunk-000/file-148.parquet",
+    "physical": 80290758,
+    "rows": 183700
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14714742,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "b905aa4562145921046ac6b5f85d195bf8723f889cabd56560f429a5d263151d",
+    "path": "data/chunk-000/file-149.parquet",
+    "physical": 78171080,
+    "rows": 179036
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 15130813,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "3696522c5bdbacc3a59a63c79866df9206546bcf14dbff55d6b506cfda370f32",
+    "path": "data/chunk-000/file-150.parquet",
+    "physical": 80401463,
+    "rows": 184094
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14451051,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "617b043b2e6ea5bebf56ede3aa19af1abafc9c089eded6aa87a26b69885740da",
+    "path": "data/chunk-000/file-151.parquet",
+    "physical": 76820304,
+    "rows": 175466
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 14172521,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "c60d16fda9e15216173d0cf5fa0305ed13f1b02a1676380a2c3f13fc2b026110",
+    "path": "data/chunk-000/file-152.parquet",
+    "physical": 75296399,
+    "rows": 171342
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 15013899,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "6ce6d0a79df2f7431c22f480ba755a7f48514bbfb3fa488d5c12d2779f84fc00",
+    "path": "data/chunk-000/file-153.parquet",
+    "physical": 79888051,
+    "rows": 184530
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 15158235,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "4d18493b7648dc9d87fd02121a5e9e78a282b407869cd54811db48300f7b6e8e",
+    "path": "data/chunk-000/file-154.parquet",
+    "physical": 80385743,
+    "rows": 184073
+  },
+  {
+    "action.original": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "bytes": 3736171,
+    "observation.state.joint_position": {
+      "bits": 64,
+      "max_abs_error": 0.0,
+      "rounded": 0
+    },
+    "partial_sha256": "a2dab0169b5ba8c5ce723a17189245192b2d72bd5e066bb376e0abe278c46427",
+    "path": "data/chunk-000/file-155.parquet",
+    "physical": 20112974,
+    "rows": 39695
+  }
+]

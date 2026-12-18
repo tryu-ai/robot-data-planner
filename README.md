@@ -4,7 +4,9 @@
 
 [Open the tools](https://tryu-ai.github.io/robot-data-planner/#tools-en) · [中文](README.zh.md) · [Collection planner](#planning-a-collection)
 
-**[How can an extra copy save memory?](https://tryu-ai.github.io/robot-data-planner/ram/copy/)** Peak host memory fell from 61.5 to 36.8 GiB in [one user’s training comparison](https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7763080638). Try overlapping windows to see when copying costs more. [Check a PyTorch save plan](https://tryu-ai.github.io/robot-data-planner/ram/copy/#mine) · [One Python file](ram/copy/saveplan.py)
+**[Why did three training episodes take 35 batches instead of 10?](overlap/README.md)** On a fixed DROID snapshot, training ID 52973 picked up all 632 frames of validation ID 53014 in two motion fields. [Check your IDs offline](https://tryu-ai.github.io/robot-data-planner/overlap/droid-split.zip) · [Scan another dataset](overlap/episode_overlap.py)
+
+**[How can an extra copy save memory?](https://tryu-ai.github.io/robot-data-planner/ram/copy/)** Peak host memory fell from 61.5 to 36.8 GiB in [one user’s training comparison](https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7763080638). Try overlapping windows to see when copying costs more. [Check a PyTorch save plan](https://tryu-ai.github.io/robot-data-planner/ram/copy/#mine) · [Already saved? Compare two .pt files](https://tryu-ai.github.io/robot-data-planner/ram/copy/frame10/?lang=en#check)
 
 **[How can 95 frames hold 960?](https://tryu-ai.github.io/robot-data-planner/ram/)** A NumPy or PyTorch queue can hold whole video batches through a few views. [Check two groups of frames](https://tryu-ai.github.io/robot-data-planner/ram/#local) with [one Python file](ram/framehold.py). [Reproduce the run](ram/study/).
 

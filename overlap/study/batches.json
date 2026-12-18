@@ -1,0 +1,136 @@
+{
+  "versions": {
+    "lerobot": "0.7.1",
+    "torch": "2.9.0",
+    "datasets": "5.2.0",
+    "numpy": "2.5.5",
+    "pyarrow": "26.0.1",
+    "pandas": "3.1.2"
+  },
+  "camera": false,
+  "task_names": "placeholders",
+  "batch_size": 64,
+  "arms": [
+    {
+      "files": 86,
+      "training": {
+        "rows": 640,
+        "batches": 10,
+        "ids": [
+          52973,
+          74294,
+          95616
+        ],
+        "runs": [
+          [
+            255
+          ],
+          [
+            255
+          ],
+          [
+            130
+          ]
+        ]
+      },
+      "validation": {
+        "rows": 1570,
+        "batches": 25,
+        "ids": [
+          53014,
+          74335,
+          95657
+        ],
+        "runs": [
+          [
+            632
+          ],
+          [
+            683
+          ],
+          [
+            255
+          ]
+        ]
+      },
+      "matching_indexed_validation": []
+    },
+    {
+      "files": 156,
+      "training": {
+        "rows": 2210,
+        "batches": 35,
+        "ids": [
+          52973,
+          74294,
+          95616
+        ],
+        "runs": [
+          [
+            255,
+            632
+          ],
+          [
+            255,
+            683
+          ],
+          [
+            130,
+            255
+          ]
+        ]
+      },
+      "validation": {
+        "rows": 2438,
+        "batches": 39,
+        "ids": [
+          53014,
+          74335,
+          95657
+        ],
+        "runs": [
+          [
+            632,
+            691
+          ],
+          [
+            683,
+            177
+          ],
+          [
+            255
+          ]
+        ]
+      },
+      "matching_indexed_validation": [
+        {
+          "training_id": 52973,
+          "run": 1,
+          "validation_id": 53014,
+          "frames": 632,
+          "equal_task_indices": false,
+          "equal_timestamps": true,
+          "equal_absolute_indices": false
+        },
+        {
+          "training_id": 74294,
+          "run": 1,
+          "validation_id": 74335,
+          "frames": 683,
+          "equal_task_indices": true,
+          "equal_timestamps": true,
+          "equal_absolute_indices": false
+        },
+        {
+          "training_id": 95616,
+          "run": 1,
+          "validation_id": 95657,
+          "frames": 255,
+          "equal_task_indices": true,
+          "equal_timestamps": true,
+          "equal_absolute_indices": false
+        }
+      ]
+    }
+  ]
+}

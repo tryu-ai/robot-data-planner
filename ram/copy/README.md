@@ -1,10 +1,12 @@
 # How can an extra copy save memory?
 
-[Try the two switches](https://tryu-ai.github.io/robot-data-planner/ram/copy/) · [中文](README.zh.md) · [Measure a queue](../README.md) · [Compare files](https://tryu-ai.github.io/robot-data-planner/ram/copy/#mine) · [Get saveplan.py](saveplan.py)
+[Try the two switches](https://tryu-ai.github.io/robot-data-planner/ram/copy/) · [中文](README.zh.md) · [Measure a queue](../README.md) · [Check a save plan](https://tryu-ai.github.io/robot-data-planner/ram/copy/#mine) · [Get saveplan.py](saveplan.py)
 
 [![One 72 KiB frame keeps a batch of 192 frames alive. Try keeping another view.](cover.png)](https://tryu-ai.github.io/robot-data-planner/ram/copy/)
 
 A single view can keep an entire array alive. Copy the last surviving view and the original allocation can be freed. Keep a second view and the copy costs extra memory. The same storage decision matters when saving part of a PyTorch tensor.
+
+[Black out frame 1. Does the file for frame 10 change?](https://tryu-ai.github.io/robot-data-planner/ram/copy/frame10/?lang=en) If you have your own files, [compare two of them](https://tryu-ai.github.io/robot-data-planner/ram/copy/frame10/?lang=en#check). Even when both use 192 B of storage, you can tell 60 + 132 B from 64 + 128 B. Only the ZIP directory is checked, on your device. [Reproduce](frame10/PORTABLE.md)
 
 ## The field report
 

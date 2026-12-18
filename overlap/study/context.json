@@ -1,0 +1,60 @@
+{
+  "revision": "71da9dcba338f53889907ac5762a2ebc6c2e55ff",
+  "n_ids": 42644,
+  "n_frames": 12365088,
+  "all_positions_and_actions": 42644,
+  "also_timestamp_and_task_index": 20021,
+  "extra_global_index_inclusive": [
+    15253563,
+    27618650
+  ],
+  "indexed_match_global_index_inclusive": [
+    15265287,
+    27630374
+  ],
+  "absolute_index_differences": {
+    "11724": 12365088
+  },
+  "conditions": {
+    "observation.state.joint_position": {
+      "frames": 12365088,
+      "whole_runs": 42644
+    },
+    "action.original": {
+      "frames": 12365088,
+      "whole_runs": 42644
+    },
+    "timestamp": {
+      "frames": 12365088,
+      "whole_runs": 42644
+    },
+    "same_task_index": {
+      "frames": 5802611,
+      "whole_runs": 20021
+    },
+    "same_absolute_index": {
+      "frames": 0,
+      "whole_runs": 0
+    },
+    "indexed_task_in_range": {
+      "frames": 12365088,
+      "whole_runs": 42644
+    },
+    "extra_task_in_range": {
+      "frames": 12365088,
+      "whole_runs": 42644
+    },
+    "extra_index_in_indexed_range": {
+      "frames": 12365088,
+      "whole_runs": 42644
+    },
+    "extra_index_points_to_same_id": {
+      "frames": 1003539,
+      "whole_runs": 1305
+    },
+    "extra_index_points_to_matching_id": {
+      "frames": 0,
+      "whole_runs": 0
+    }
+  }
+}
