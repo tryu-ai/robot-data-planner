@@ -1,0 +1,568 @@
+{
+  "cases": [
+    {
+      "action": {
+        "changed_steps_in_window_order": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52
+        ],
+        "first": {
+          "episode": 53067,
+          "global_start": 15282513,
+          "loaded_sha256": "299312ef437f384149dd3dff012687ccd8b284ac5b902893b7bb61a3c46d7ca5",
+          "original_sha256": "e264246b92001103339ec579233722233b4de1a58e86026bcaf5224cbbde768b",
+          "start_frame": 0,
+          "step": 74
+        },
+        "windows": 33
+      },
+      "any_padding": 0,
+      "both": {
+        "audit": {
+          "after_start_only": 33,
+          "different_labels": 53,
+          "duplicate_keys": 53,
+          "first": {
+            "different_label": true,
+            "duplicate_key": true,
+            "episode": 53067,
+            "missing": false,
+            "requested_index": 15282586,
+            "start_frame": 0,
+            "step": 74
+          },
+          "missing_keys": 0,
+          "possible": 33,
+          "review": 33,
+          "rows": {
+            "episodes": 1,
+            "expected": 126,
+            "exposed": 381,
+            "identity_sha256": "23f1a0eed100e6e5f73860110be62f58c8f194857d4d773fd3c4f6db5ccc068c",
+            "loaded": 381,
+            "problem": "extra row 126 in episode 53067 after 126 frames"
+          },
+          "width": 93
+        },
+        "checked": 33,
+        "loaded": 381,
+        "sampler": 33,
+        "stream_matched_after_cut": 33,
+        "stream_rows": 126
+      },
+      "changed_anchor_labels": 0,
+      "full_padding": 0,
+      "ids": [
+        53067
+      ],
+      "indexed": {
+        "audit": {
+          "after_start_only": 0,
+          "different_labels": 0,
+          "duplicate_keys": 0,
+          "first": null,
+          "missing_keys": 0,
+          "possible": 33,
+          "review": 0,
+          "rows": {
+            "episodes": 1,
+            "expected": 126,
+            "exposed": 126,
+            "identity_sha256": "33aaf8962001a7dc1adec6224cf77593b72c2eb9a769902eaddbd5d24b5e3475",
+            "loaded": 126,
+            "problem": null
+          },
+          "width": 93
+        },
+        "checked": 33,
+        "loaded": 126,
+        "sampler": 33
+      },
+      "matches_indexed_cartesian_values_of": 53108,
+      "starts": 33,
+      "state": {
+        "changed_steps_in_window_order": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52
+        ],
+        "first": {
+          "episode": 53067,
+          "global_start": 15282513,
+          "loaded_sha256": "d69e77972f57cbe5aed731b68afda51e242788f706916274299f10dd25e4297a",
+          "original_sha256": "4341fc5162b71d370c9cf7ece09358ed1aab3e8277ee6b925554b53b988314af",
+          "start_frame": 0,
+          "step": 74
+        },
+        "windows": 33
+      }
+    },
+    {
+      "action": {
+        "changed_steps_in_window_order": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "first": {
+          "episode": 53069,
+          "global_start": 15282951,
+          "loaded_sha256": "a1c9f94e7b4d097acc9a4daac4801cd0fcc1fb3b08f9506307a04437c10bfdaf",
+          "original_sha256": "abfde7aea00720db1ea65f193451eba8b651df7160e6165d73a9a57c1a0cf6bc",
+          "start_frame": 11,
+          "step": 93
+        },
+        "windows": 17
+      },
+      "any_padding": 0,
+      "both": {
+        "audit": {
+          "after_start_only": 17,
+          "different_labels": 18,
+          "duplicate_keys": 18,
+          "first": {
+            "different_label": true,
+            "duplicate_key": true,
+            "episode": 53069,
+            "missing": false,
+            "requested_index": 15283043,
+            "start_frame": 11,
+            "step": 93
+          },
+          "missing_keys": 0,
+          "possible": 28,
+          "review": 17,
+          "rows": {
+            "episodes": 1,
+            "expected": 121,
+            "exposed": 510,
+            "identity_sha256": "7f64d6568fd4ea45ed0cb521fd20af00966c952f12994722031c259c44bf03f9",
+            "loaded": 510,
+            "problem": "extra row 121 in episode 53069 after 121 frames"
+          },
+          "width": 93
+        },
+        "checked": 28,
+        "loaded": 510,
+        "sampler": 28,
+        "stream_matched_after_cut": 28,
+        "stream_rows": 121
+      },
+      "changed_anchor_labels": 0,
+      "full_padding": 0,
+      "ids": [
+        53069
+      ],
+      "indexed": {
+        "audit": {
+          "after_start_only": 0,
+          "different_labels": 0,
+          "duplicate_keys": 0,
+          "first": null,
+          "missing_keys": 0,
+          "possible": 28,
+          "review": 0,
+          "rows": {
+            "episodes": 1,
+            "expected": 121,
+            "exposed": 121,
+            "identity_sha256": "720d3fed78909134ea15c34c00cbf9bfefef513a08681c965f483b73876301fe",
+            "loaded": 121,
+            "problem": null
+          },
+          "width": 93
+        },
+        "checked": 28,
+        "loaded": 121,
+        "sampler": 28
+      },
+      "matches_indexed_cartesian_values_of": 53110,
+      "starts": 28,
+      "state": {
+        "changed_steps_in_window_order": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "first": {
+          "episode": 53069,
+          "global_start": 15282951,
+          "loaded_sha256": "28f1fb3ae7e10ba8aa247a7b5f41413b440e984f055ba82c0b669c1afbf23319",
+          "original_sha256": "056d1c92cedc1d63625ac082b0c4f3500dfb31e3c6e7bc05280d07f19f9031b2",
+          "start_frame": 11,
+          "step": 93
+        },
+        "windows": 17
+      }
+    },
+    {
+      "action": {
+        "changed_steps_in_window_order": [],
+        "windows": 0
+      },
+      "any_padding": 0,
+      "both": {
+        "audit": {
+          "after_start_only": 0,
+          "different_labels": 0,
+          "duplicate_keys": 0,
+          "first": null,
+          "missing_keys": 0,
+          "possible": 55,
+          "review": 0,
+          "rows": {
+            "episodes": 1,
+            "expected": 148,
+            "exposed": 508,
+            "identity_sha256": "30735bd7fed20cbdade1aa525d2a3561f554cdf8865a050dffbb6796f201bc87",
+            "loaded": 508,
+            "problem": "extra row 148 in episode 52984 after 148 frames"
+          },
+          "width": 93
+        },
+        "checked": 55,
+        "loaded": 508,
+        "sampler": 55,
+        "stream_matched_after_cut": 55,
+        "stream_rows": 148
+      },
+      "changed_anchor_labels": 0,
+      "full_padding": 0,
+      "ids": [
+        52984
+      ],
+      "indexed": {
+        "audit": {
+          "after_start_only": 0,
+          "different_labels": 0,
+          "duplicate_keys": 0,
+          "first": null,
+          "missing_keys": 0,
+          "possible": 55,
+          "review": 0,
+          "rows": {
+            "episodes": 1,
+            "expected": 148,
+            "exposed": 148,
+            "identity_sha256": "19cb0edd3365e6597439d81831d181a73b43eab82835ac93d38f1f442468d4d2",
+            "loaded": 148,
+            "problem": null
+          },
+          "width": 93
+        },
+        "checked": 55,
+        "loaded": 148,
+        "sampler": 55
+      },
+      "matches_indexed_cartesian_values_of": 53025,
+      "starts": 55,
+      "state": {
+        "changed_steps_in_window_order": [],
+        "windows": 0
+      }
+    },
+    {
+      "action": {
+        "changed_steps_in_window_order": [
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93
+        ],
+        "first": {
+          "episode": 52984,
+          "global_start": 15254966,
+          "loaded_sha256": "ad30ab29f7e018385f172c53632bb6ca1183b3767bb19ac86555fa57eb7979c5",
+          "original_sha256": "e87c4f0946a983916d31f8a4d3eaca1602e81df2fe3726affebf9064e17cfac2",
+          "start_frame": 0,
+          "step": 1
+        },
+        "windows": 55
+      },
+      "any_padding": 55,
+      "both": {
+        "audit": {
+          "after_start_only": 0,
+          "different_labels": 148,
+          "duplicate_keys": 148,
+          "first": {
+            "different_label": true,
+            "duplicate_key": true,
+            "episode": 52984,
+            "missing": false,
+            "requested_index": 15254966,
+            "start_frame": 0,
+            "step": 1
+          },
+          "missing_keys": 0,
+          "possible": 174,
+          "review": 55,
+          "rows": {
+            "episodes": 2,
+            "expected": 360,
+            "exposed": 1085,
+            "identity_sha256": "0e0355df79034df0fc404f87cc10640c7405d688ea84383e754ba67877b06d94",
+            "loaded": 1085,
+            "problem": "episode 52978 starts again at row 360"
+          },
+          "width": 93
+        },
+        "checked": 174,
+        "loaded": 1085,
+        "sampler": 174,
+        "stream_matched_after_cut": 174,
+        "stream_rows": 360
+      },
+      "changed_anchor_labels": 55,
+      "full_padding": 55,
+      "ids": [
+        52978,
+        52984
+      ],
+      "indexed": {
+        "audit": {
+          "after_start_only": 0,
+          "different_labels": 0,
+          "duplicate_keys": 0,
+          "first": null,
+          "missing_keys": 0,
+          "possible": 174,
+          "review": 0,
+          "rows": {
+            "episodes": 2,
+            "expected": 360,
+            "exposed": 360,
+            "identity_sha256": "121c67073ad3831e8db73b840c7298f01132a192ef02a3304f17a623fc6de460",
+            "loaded": 360,
+            "problem": null
+          },
+          "width": 93
+        },
+        "checked": 174,
+        "loaded": 360,
+        "sampler": 174
+      },
+      "starts": 174,
+      "state": {
+        "changed_steps_in_window_order": [
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93,
+          93
+        ],
+        "first": {
+          "episode": 52984,
+          "global_start": 15254966,
+          "loaded_sha256": "bef29cada1d92cbe7654ae40292ea8bb1a76202e7ebae186554f383c3d1770f6",
+          "original_sha256": "d8fc3789b3c2b0f5bf615ec841a20aff35da47890ba981bf9c36d1a368c4c7c6",
+          "start_frame": 0,
+          "step": 1
+        },
+        "windows": 55
+      }
+    }
+  ],
+  "reader_test": true,
+  "revision": "71da9dcba338f53889907ac5762a2ebc6c2e55ff",
+  "versions": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "lerobot": "0.7.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "torch": "2.9.0"
+  },
+  "window": 93
+}

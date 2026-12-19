@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="@@LANG@@" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index,follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@CSP@@'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>[[A 93-step DROID window · Robot Data Planner|动作的第 74 步 · Robot Data Planner]]</title>
+<meta name="description" content="[[Episode 53067 has 33 starts and no padding. All 33 windows change. Check the file, episode and frame behind each step with your own list of DROID episode IDs.|同一个 53067 号，33 个起点都对，33 段动作却全变了。换成自己的 DROID 轨迹编号，逐步查文件、轨迹和帧号。]]">
+<meta property="og:type" content="website">
+<meta property="og:title" content="[[The frame counter restarts at step 74|第 74 步，帧号回到了 0]]">
+<meta property="og:description" content="[[Check every row in a 93-step DROID window without downloading the dataset.|填充标记全为零。输几个轨迹编号，看看这 93 步分别取自哪里。]]">
+<link rel="canonical" href="@@SELF@@">
+<link rel="alternate" hreflang="en" href="@@BASE@@">
+<link rel="alternate" hreflang="zh" href="@@BASE@@zh/">
+<link rel="icon" href="data:,">
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="sign" href="[[https://tryu-ai.github.io/robot-data-planner/|https://tryu-ai.github.io/robot-data-planner/#tools-zh]]"><svg aria-hidden="true" viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#173634"/><path d="M5 17V9l7-3 7 3v8M5 12l7 3 7-3" fill="none" stroke="#bcf279" stroke-width="2"/></svg>Robot Data Planner</a>
+<div class="toplinks"><a href="#read">[[Method|原理]]</a><a id="offline" href="index.html" download="droid-93-@@LANG@@.html">[[Save HTML|存到本机]] ↓</a><a href="@@OTHER@@" id="lang" hreflang="[[zh|en]]">[[中文|EN]]</a></div></nav></header>
+<main class="wrap">
+<div class="top">
+<div><p class="over">DROID 1.0.1 &nbsp; / &nbsp; LEROBOT 0.7.1 &nbsp; / &nbsp; [[ROW SIMULATION|行号推算]]</p>
+<h1>[[Where do these 93 steps come from?|这 93 步，取自哪段动作？]]</h1></div>
+<p class="intro">[[Switch caches, then tap the plot to compare each step.|换一份缓存。点图看每一步的帧号。]]</p>
+</div>
+<noscript>[[This calculator runs locally with JavaScript. Read the experiment below, or use the Python check.|计算在浏览器里完成，需要 JavaScript。下方可以读实验或使用 Python 脚本。]]</noscript>
+<div id="problem" role="alert" hidden>[[Could not start. Use the method below.|启动失败，请看下方复算方法。]]</div>
+<article id="desk" hidden>
+<div class="mainzone">
+ <aside class="forms" aria-label="[[Selection|选择范围]]">
+ <form id="control">
+   <div class="editHead"><label for="ids" class="label">[[Episode IDs|轨迹编号]]</label><button type="button" id="erase" class="textBtn">[[Clear|清空]]</button></div>
+   <div class="idline"><textarea spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" rows="1" id="ids" aria-describedby="hint error">53067</textarea>
+    <button type="submit" id="run">[[Check|查看]] <span aria-hidden="true">↗</span></button></div>
+    <p id="hint">[[Separate IDs with commas. Computed locally.|多个编号用逗号分隔。只在本机计算。]]</p>
+    <p id="error" hidden role="alert"></p>
+ </form>
+ <div id="examples" class="choices" role="group" aria-label="[[Examples|试试这几组]]">
+  <button data-ids="53067">53067</button>
+  <button data-ids="53069">53069</button>
+  <button data-ids="52984">52984</button>
+  <button data-ids="52978, 52984">52978 + 52984</button>
+ </div>
+ <div class="selectGroup">
+   <label for="which" class="label">[[Selection|轨迹清单]]</label>
+   <select id="which">
+    <option value="ids">[[Entered IDs|输入的编号]]</option>
+    <option value="recipe">[[Tutorial selection · 71,506|教程筛选结果 · 71,506 段]]</option>
+    <option value="tiny">[[First 256 from the tutorial|教程筛选的前 256 段]]</option>
+    <option value="all">[[All 95,658 IDs listed|列出全部 95,658 个编号]]</option>
+    <option value="implicit">[[No list · episodes=None|不传清单 · episodes=None]]</option>
+   </select>
+ </div>
+ <div class="scope">
+  <p class="label" id="cacheLabel">[[Files on disk|缓存文件]]</p>
+  <div class="choices caches" role="group" aria-labelledby="cacheLabel">
+    <button data-store="index">[[Indexed only|索引内文件]]</button>
+    <button data-store="full">[[All 156|全部 156 份]]</button>
+    <button data-store="mixed">[[Custom|自选]]</button>
+  </div>
+  <form id="extras" hidden>
+   <label for="files">[[Extra files (086–155)|额外文件号（086 至 155）]]</label>
+   <div class="idline"><input autocomplete="off" id="files" value="086" aria-describedby="fileErr"><button type="submit">[[Apply|应用]]</button></div>
+   <p role="alert" id="fileErr" hidden></p>
+  </form>
+  <p class="note" id="scopeNote"></p>
+ </div>
+ </aside>
+ <section id="viewer" class="viewer" aria-label="[[Window viewer|逐步查看]]">
+  <div class="viewerHead"><h2 id="where"></h2><button id="jump" class="textBtn">[[First change|第一处变化]] ↗</button></div>
+  <div class="plotBox">
+   <svg id="chart" aria-hidden="true"></svg>
+   <input type="range" min="1" max="93" id="cursor" value="74" aria-label="[[Step, 1 to 93|第几步，从 1 到 93]]" aria-describedby="stepDetail">
+  </div>
+  <div id="stepDetail">
+   <div class="tick"><span id="stepNumber"></span><span id="rowNumber"></span></div>
+   <div class="answers">
+    <div class="answer"><span class="key"><i></i>[[Index|按索引]]</span><b id="expect"></b></div>
+    <div class="answer"><span class="key"><i></i>[[Reader|读取器]]</span><b id="observed"></b></div>
+   </div>
+  </div>
+  <div id="verdict" aria-live="polite" aria-atomic="true"></div>
+  <div class="scrub">
+    <label for="start" id="startLabel">[[Start frame|起点帧]]</label>
+    <div class="slide">
+     <button id="prevStart" aria-label="[[Previous start frame|上一个起点]]">−</button>
+     <input type="range" min="0" max="0" id="start" value="0" aria-label="[[Start frame|起点帧]]">
+     <button id="nextStart" aria-label="[[Next start frame|下一个起点]]">+</button>
+    </div>
+  </div>
+ </section>
+ <div id="empty" hidden></div>
+</div>
+<section id="outcomes" class="outcomes" aria-label="[[Selection report|整份清单的核对结果]]">
+ <div class="summaryTop"><h2 id="sumTitle"></h2><span id="scopeText"></span></div>
+ <div class="stats" id="totals" aria-live="polite"></div>
+ <p id="takeaway"></p>
+ <div class="download"><button class="outline" id="download">[[All 93 steps · CSV|本窗口 93 步 · CSV]] ↓</button><button class="outline" id="allRows">[[Episode summary · CSV|分轨迹统计 · CSV]] ↓</button></div>
+ <details id="browse">
+  <summary id="browseLabel">[[Find another window|找另一段]]</summary>
+  <div class="tableFilters">
+   <label><input id="hitsOnly" type="checkbox"> [[Only affected|只看会变的]]</label>
+   <label>[[ID|编号]] <input type="search" id="filter" spellcheck="false" autocomplete="off" inputmode="numeric" maxlength="6"></label>
+  </div>
+  <div class="tab"><table><thead><tr><th>[[Episode|轨迹]]</th><th>[[Starts|起点]]</th><th>[[Affected|受影响]]</th><th>[[Later only|仅后段]]</th><th>[[Padding|填充]]</th></tr></thead><tbody id="rlist"></tbody></table></div>
+  <div class="pager"><button class="outline" id="back">← [[Prev|上页]]</button><span id="page"></span><button class="outline" id="next">[[Next|下页]] →</button></div>
+ </details>
+</section>
+</article>
+<section class="own">
+ <div><h2>[[Have the actual dataset open?|已经在本机打开了数据集？]]</h2>
+ <p>[[Check the loaded table, including your own LeRobot v3 data. This Python check reads three integer columns. It works before training, with the same consecutive steps and tail cut shown here.|也可以查自己的 LeRobot v3 数据。用同样的连续步长和去尾设置，训练前只读三列整数。]]</p>
+ <p><a href="data:application/zip;base64,@@KIT@@" download="window-check.zip" id="kit">[[Get the two Python checks with tests|下载 Python 检查工具和测试]] ↓</a> &nbsp; <small>49 KB</small></p></div>
+ <pre><code>from window_check import inspect_windows
+print(inspect_windows(dataset, width=93))</code></pre>
+</section>
+<article class="notes" id="read">
+<section>
+ <p class="over">047 &nbsp; + &nbsp; 086</p>
+ <h2>[[At step 74 the frame counter restarts|第 74 步，帧号回到了 0]]</h2>
+ <p>[[Try episode 53067, start frame 0. The index gives 126 frames in file 047. An extra file, 086, uses the same episode number. Its first row has the same global index as frame 73 in 047. A lookup by that index now returns frame 0 in 086.|选 53067，起点帧设成 0。索引说文件 047 里有 126 帧。另一份 086 也用了 53067 这个编号。它开头那一行的全局行号，恰好等于 047 的第 73 号帧。按这个行号去查，取到的却是 086 的第 0 号帧。]]</p>
+ <p>[[We read both copies with LeRobot 0.7.1. The first 73 actions in this window matched. The last 20 were the opening moves of episode 53108. The task at the start stayed the same. None of the 33 starts showed padding, yet the actions changed in all 33 windows.|用 LeRobot 0.7.1 在两个目录里实取笛卡尔动作。这个窗口前 73 步相同，后 20 步成了 53108 的开头。起点任务不变，33 个窗口都没标填充，33 个窗口的动作都变了。]]</p>
+ <p>[[Try 53069. Its first 11 windows agree. Move the start from frame 10 to 11 and look at the last step. Or try 52984 alone, then add 52978. The reader now pads every step in those 55 windows.|再试 53069。前 11 个窗口一样。把起点从 10 移到 11，留意最后一步。也可以单选 52984，再加上 52978。原本的 55 个窗口这时每一步都是填充。]]</p>
+ <p><a href="@@REPORT@@" target="_blank" rel="noopener">[[Measurements and code|读数和复算程序]] ↗</a></p>
+</section>
+<section>
+ <p class="over">DROID &nbsp; / &nbsp; 71da9dc</p>
+ <h2>[[What to check on your machine|怎样检查自己的目录]]</h2>
+ <p>[[Use the exact episode list you pass to the map-style reader. Look in|把传给按行号读取器的轨迹编号原样贴进来。查看]] <code>data/chunk-000</code>[[. If you see any file numbered 086 through 155, pick Custom and enter those file numbers. Leave the indexed files in place. An empty result only rules out this particular conflict.|。如果看见 086 至 155 号文件，选“自选”，填上实际多出来的文件号。这里假定索引需要的表都在。结果为零只能排除这里查的这一种情况。]]</p>
+ <p>[[To compare, try a fresh directory with just the files listed for those episodes. Leave the old cache intact. Compare action values at the reported indices before training. Avoid treating an unfiltered run as an equivalent split.|另起一个空目录，只放索引给这些编号列出的文件。保留旧目录。先按给出的行号对比两边实际取到的动作，再考虑训练。不传清单会改变选择范围。]]</p>
+ <p>[[The chart follows row numbers, not video or poses. It assumes ascending file order and the last row wins. A window starts at frame 0 through length minus 94. Steps count from 1. Frames count from 0.|图上画帧号，没有读取视频或姿态。假定按文件号升序加载，同一全局行号取后读到的行。起点帧从 0 到段长减 94，步数从 1 起，帧号从 0 起。]]</p>
+ <p><a href="@@SPLIT@@" target="_blank" rel="noopener">[[Check train vs validation overlap|另查训练、验证动作重合]] ↗</a></p>
+</section>
+</article>
+<details class="fine">
+<summary>[[Supported revisions and limits|支持的版本和适用条件]]</summary>
+<p>[[Use these row calculations only for |以下行号计算仅限 ]]<a href="https://huggingface.co/datasets/lerobot/droid_1.0.1">lerobot/droid_1.0.1</a>[[ snapshots with IDs starting | 的四个已核快照，提交号开头为 ]]<code>71da9dc</code>, <code>106a897</code>, <code>bd92a2c</code>, <code>0eabc77</code>[[. The two-file Cartesian measurements used 71da9dc only. Check the full hashes in the report. Other conversions, streaming, custom samplers, changes to file order or a different window need separate verification.|。两份文件的笛卡尔实测只用 71da9dc。完整提交号见报告。其他转换、流式读取、不同采样器、文件顺序或窗口设置要另外核实。]]</p>
+<p>[[The tutorial selection uses a nonempty instruction and at least 102 frames. A single command-line argument with all 71,506 IDs can exceed operating-system limits. The chart computes requested rows. It does not launch a training run. An affected window can be rejected by model checks.|教程示例筛选有非空指令、至少 102 帧的轨迹。把 71,506 个编号全放进一个命令行参数可能超过系统限制。网页推算请求行，不启动训练。模型也可能拒绝有填充的窗口。]]</p>
+<p>[[This page does not upload, retain, or add IDs to the URL. CSV files include the public episode numbers you selected. Your browser may keep the page and form state in memory. Links to other pages open normally.|本页不上传、不写入存储，也不把编号放进网址。CSV 会包含所选的公开编号。浏览器可能保留表单和页面状态。点击外链会正常访问网站。]]</p>
+</details>
+<footer><span>tryu-ai &nbsp; / &nbsp; Apache 2.0</span><a href="https://huggingface.co/datasets/lerobot/droid_1.0.1/discussions/9">[[Earlier file report|最早的文件讨论]] ↗</a><a href="https://github.com/tryu-ai/robot-data-planner/tree/main/overlap">[[Source|源码]] ↗</a></footer>
+</main>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

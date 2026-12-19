@@ -1,0 +1,117 @@
+{
+  "aloha_sim_insertion_human": {
+    "files": [
+      {
+        "path": "data/chunk-000/file-000.parquet",
+        "sha": "b56ca5d5cc69070b753b10578a8a0da6a4ec883e34bf9666b0c51c7c42b5c2b9",
+        "size": 855778
+      },
+      {
+        "path": "data/chunk-000/file-001.parquet",
+        "sha": "08a89503fe1dab024a0816d39a808edcce266696b8891210675b1b6ba8caa28e",
+        "size": 847617
+      },
+      {
+        "path": "data/chunk-000/file-002.parquet",
+        "sha": "1d65593f389d9446ddc84e6cfe8c18f38d1112652f7568b5a308234b58dfa750",
+        "size": 855579
+      },
+      {
+        "path": "data/chunk-000/file-003.parquet",
+        "sha": "54984c0d8b6e0b120ad31943c88bfda70c4a7c24b8fe00f7d1d7415e0c4993cd",
+        "size": 293268
+      },
+      {
+        "path": "meta/episodes/chunk-000/file-000.parquet",
+        "sha": "d511aab315641f2b94c571f70af5b60ad7d691e87fe572be4ce6403ab3dade25",
+        "size": 88256
+      },
+      {
+        "path": "meta/info.json",
+        "sha": "e4b2acb5cca409211b4b3b92c5abdadd833e459dcfa3d1bbdfa682fc09d99265",
+        "size": 2676
+      },
+      {
+        "path": "meta/stats.json",
+        "sha": "a319b4bc3698c16f35bc1977c04dee00d05f53c83d6a4284600a8b2e28714982",
+        "size": 6987
+      },
+      {
+        "path": "meta/tasks.parquet",
+        "sha": "f84fe7ff7679883b900554f83ca6a8caa7ff1f734ff38baab6a65952ec9dcaa8",
+        "size": 2185
+      }
+    ],
+    "revision": "cc571a3c661df81b566dbfde3d5c1e85fcdf7884"
+  },
+  "aloha_sim_transfer_cube_human": {
+    "files": [
+      {
+        "path": "data/chunk-000/file-000.parquet",
+        "sha": "8d02ba269356ed960741c3169e8106383b960583e9cd1e5960a0495580a9d6c2",
+        "size": 1043784
+      },
+      {
+        "path": "data/chunk-000/file-001.parquet",
+        "sha": "511f9e17bdf1599772ea9cf81ad8da847363e7183924945f07f58f14b23dea3a",
+        "size": 1031127
+      },
+      {
+        "path": "data/chunk-000/file-002.parquet",
+        "sha": "b1c03ed840cd018748b51dc5c9a2d0cdf20cee051214725cfbef2742ca274b96",
+        "size": 186569
+      },
+      {
+        "path": "meta/episodes/chunk-000/file-000.parquet",
+        "sha": "2a96dd73c97d073a43348b2160d4b68521b219e8e243f4928b916d9ec4b812c7",
+        "size": 87704
+      },
+      {
+        "path": "meta/info.json",
+        "sha": "3fbcb7c176bed7cb429bc739d9d7451d1611551e7cb714e19b61a6453feedd85",
+        "size": 2676
+      },
+      {
+        "path": "meta/stats.json",
+        "sha": "462ea852bacc026e084b8be4be50581b26f6d33aaa36f3511001b04d479e2fce",
+        "size": 6984
+      },
+      {
+        "path": "meta/tasks.parquet",
+        "sha": "88e4da70baacabbc7f4f9ebfe2190a8e5310b3920a938457fc40b36c11e008f7",
+        "size": 2370
+      }
+    ],
+    "revision": "6a43d500f101255823a9d2b9dc244eeb01a2cd31"
+  },
+  "pusht": {
+    "files": [
+      {
+        "path": "data/chunk-000/file-000.parquet",
+        "sha": "9abc0431f12d10c33b5b37b1bf1e6e557c8ae1c8c29fb86658969e48fcbbbf01",
+        "size": 674393
+      },
+      {
+        "path": "meta/episodes/chunk-000/file-000.parquet",
+        "sha": "bc1226f33d3d1635ec1954f9942073709be8e106fde5f4f16b9d52edc4e0ebc4",
+        "size": 106584
+      },
+      {
+        "path": "meta/info.json",
+        "sha": "0b46becc21ad92b117da1e95daf44110bb21d0bde75638b4ad167c8ccd959d38",
+        "size": 2261
+      },
+      {
+        "path": "meta/stats.json",
+        "sha": "2a58f97df48893274c587fdf09f5cecb31fe385b1e188a82197a8972ccfb9d6d",
+        "size": 4371
+      },
+      {
+        "path": "meta/tasks.parquet",
+        "sha": "95535f5152771bc0a6ab0fd93d23d7c1fecd9b7a13dc117852dfdd94f5b2c711",
+        "size": 2265
+      }
+    ],
+    "revision": "b1c3ecbae7f244acc039a3dbc255a00dad1372b9"
+  }
+}

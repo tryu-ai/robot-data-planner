@@ -1156,8 +1156,24 @@ html.tools {
   text-wrap: pretty;
   line-height: 1.56;
 }
-.deskhead p {
+.deskhead .walk {
+  display: flex;
+  align-items: baseline;
+  gap: .15em .8em;
+  flex-wrap: wrap;
   font-size: clamp(1rem, 1.6vw, 1.12rem);
+}
+.deskhead .walk b {
+  font: 650 .85em/1.25 ui-monospace, monospace;
+}
+.deskhead .walk a {
+  display: inline-block;
+  padding: .25em 0;
+  text-underline-offset: .2em;
+}
+.deskhead .walk a span:last-child {
+  display: inline-block;
+  margin-left: .12em;
 }
 .doorways {
   display: grid;
@@ -1487,7 +1503,7 @@ html.tools {
 <div class="deskhead">
 <div class="eyebrow">LEROBOT V3.0 　 / 　 <span data-cn="本机工具" data-en="LOCAL TOOLS">LOCAL TOOLS</span></div>
 <h1><span data-cn="训练前，先核对机器人数据" data-en="Check a LeRobot dataset">Check a LeRobot dataset</span></h1>
-<p><span data-cn="下载前先比表头。交接时核对帧数。训练前定位需要回看的片段。" data-en="Compare headers before downloading. Reconcile counts at handoff. Find runs worth a closer look before training.">Compare headers before downloading. Reconcile counts at handoff. Find runs worth a closer look before training.</span></p>
+<p class="walk"><b>DROID 53067</b><a id="stepDoor" href="https://tryu-ai.github.io/robot-data-planner/overlap/" data-route="overlap/"><span data-cn="第 74 步，帧号怎么回到了 0？" data-en="Why does step 74 read frame 0?">Why does step 74 read frame 0?</span> <span aria-hidden="true">→</span></a></p>
 </div>
 <div class="doorways">
 <section class="door">
@@ -1515,7 +1531,7 @@ html.tools {
 <a class="secondary" href="https://github.com/tryu-ai/robot-data-planner/tree/main/motion"><span data-cn="复验和命令行" data-en="Reproduce and run the CLI">Reproduce and run the CLI</span></a>
 </section>
 </div>
-<p class="quiet"><span data-cn="本机检查不上传数据，也不改文件。仅凭通过这些检查无法保证可训练性。页面访问、打开外链及主动读取公开仓库会产生普通网页请求。" data-en="Local checks do not upload or change your files. Passing them cannot establish training suitability. Visits, links and optional public lookups make normal web requests.">Local checks do not upload or change your files. Passing them cannot establish training suitability. Visits, links and optional public lookups make normal web requests.</span></p>
+<p class="quiet"><span data-cn="本机检查只读文件，数据留在浏览器里。核对完行数和表头，再抽几段动作看。访问网页、外链和公开仓库需要联网。" data-en="Files stay in your browser during local checks. After checking counts and headers, sample a few actions. Visits, links and public repository lookups use the network.">Files stay in your browser during local checks. After checking counts and headers, sample a few actions. Visits, links and public repository lookups use the network.</span></p>
 <section class="demoDoor">
 <div><div class="eyebrow"><span data-cn="公开复验　/　LEROBOT/LIBERO · 1595A93" data-en="PUBLIC REPLAY　/　LEROBOT/LIBERO · 1595A93">PUBLIC REPLAY　/　LEROBOT/LIBERO · 1595A93</span></div>
 <h2><span data-cn="同一批文件，能找到几条轨迹？" data-en="Same files. How many episodes can you find?">Same files. How many episodes can you find?</span></h2>

@@ -1,0 +1,46 @@
+{
+  "all": {
+    "active": 90078,
+    "affected": 8471857,
+    "affectedEpisodes": 40101,
+    "atStart": 8471797,
+    "fullyPadded": 7787075,
+    "onlyLaterEpisodes": 1,
+    "padded": 7787075,
+    "starts": 18894774,
+    "wrongID": 8470100
+  },
+  "implicit": {
+    "active": 90078,
+    "affected": 0,
+    "affectedEpisodes": 0,
+    "atStart": 0,
+    "fullyPadded": 0,
+    "onlyLaterEpisodes": 0,
+    "padded": 0,
+    "starts": 18894774,
+    "wrongID": 0
+  },
+  "recipe": {
+    "active": 71506,
+    "affected": 4736605,
+    "affectedEpisodes": 28371,
+    "atStart": 4415119,
+    "fullyPadded": 3941381,
+    "onlyLaterEpisodes": 1226,
+    "padded": 3941381,
+    "starts": 12895113,
+    "wrongID": 4414005
+  },
+  "tiny": {
+    "active": 256,
+    "affected": 0,
+    "affectedEpisodes": 0,
+    "atStart": 0,
+    "fullyPadded": 0,
+    "onlyLaterEpisodes": 0,
+    "padded": 0,
+    "starts": 47700,
+    "wrongID": 0
+  }
+}

@@ -4,6 +4,8 @@
 
 [直接使用](https://tryu-ai.github.io/robot-data-planner/#tools-zh) · [English](README.md) · [配单与补采](#配单与补采)
 
+**[第 74 步，帧号怎么回到了 0？](https://tryu-ai.github.io/robot-data-planner/overlap/zh/)** 选 53067，起点没换，填充标记全是零。两个目录取出的 33 个动作窗口却没有一个相同。换成 52984 再试。[拿自己的数据查](overlap/window/START.md)
+
 **[三段训练数据，怎么从 10 批变成了 35 批？](overlap/README.zh.md)** 一版 DROID 数据里，训练编号 52973 把验证编号 53014 的关节和动作序列从头到尾读了一遍，共 632 帧。[离线查编号](https://tryu-ai.github.io/robot-data-planner/overlap/droid-split.zip) · [扫描其他数据集](overlap/episode_overlap.py)
 
 [**多复制一份，怎么还省了内存？**](https://tryu-ai.github.io/robot-data-planner/ram/copy/zh/) 在[提问者的一组训练对照](https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7763080638)里，主机内存峰值从 61.5 降到 36.8 GiB。换成重叠片段试试，结论会反过来。[保存前查一遍](https://tryu-ai.github.io/robot-data-planner/ram/copy/zh/#mine) · [已有 .pt，选两份看差别](https://tryu-ai.github.io/robot-data-planner/ram/copy/frame10/?lang=zh#check)

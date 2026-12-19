@@ -2,6 +2,8 @@
 
 [English](README.md) · [逐项复算](study/README.md) · [数据来源](NOTICE)
 
+要查一段 93 步的动作从哪一步开始重复读行，可以[逐帧看 53067](https://tryu-ai.github.io/robot-data-planner/overlap/zh/)，也可以[复跑四组选法](window/README.zh.md)。
+
 训练挑 **52973、74294、95616**。验证挑 **53014、74335、95657**。没有一个编号重复。
 
 用 LeRobot 0.7.1 和 PyTorch [实际取了一遍数据](study/batches.json)。只放索引列出的文件，每批 64 帧，训练侧刚好 10 批。同一版本目录里的另外 70 个文件放回去，变成 35 批。多出来的 1,570 帧，正好把三段验证动作从头到尾做了一遍。其中两段连任务编号也一样。

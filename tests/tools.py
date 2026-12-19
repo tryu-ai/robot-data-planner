@@ -44,6 +44,7 @@ def verify(pw, name):
                 w,
             )
         for key, folder in [
+            ("stepDoor", "overlap"),
             ("firstDoor", "merge"),
             ("secondDoor", "receipt"),
             ("thirdDoor", "motion"),
@@ -66,6 +67,10 @@ def verify(pw, name):
             p.locator("#" + key).click()
             p.wait_for_load_state("load")
             assert p.url.split("#")[0] == expected, (key, lang)
+            if key == "stepDoor":
+                expect(p.locator("#stepNumber")).to_contain_text("74")
+                expect(p.locator("#expect")).to_contain_text("047")
+                expect(p.locator("#observed")).to_contain_text("086")
             if key == "ramMine":
                 assert p.url.endswith("#local")
                 expect(p.locator("#py")).to_be_visible()

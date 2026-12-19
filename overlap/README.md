@@ -2,6 +2,8 @@
 
 [中文](README.zh.md) · [What was measured](study/README.md) · [Sources](NOTICE)
 
+To see where a 93-step action window first switches files, [step through 53067](https://tryu-ai.github.io/robot-data-planner/overlap/) or [repeat all four tests](window/README.md).
+
 Train on episodes **52973, 74294, 95616**. Hold out **53014, 74335, 95657**. The lists share no IDs.
 
 In a [LeRobot 0.7.1 and PyTorch replay](study/batches.json) of seven numeric columns, the first three episodes took 10 batches of 64. Putting the other 70 Parquet files from the same snapshot in the directory brought that to 35. The extra 1,570 frames repeated the joint positions and actions of all three held-out episodes. Two also repeated the task ID.

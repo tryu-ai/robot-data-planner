@@ -4,6 +4,8 @@
 
 [Open the tools](https://tryu-ai.github.io/robot-data-planner/#tools-en) · [中文](README.zh.md) · [Collection planner](#planning-a-collection)
 
+**[Why does step 74 go back to frame 0?](https://tryu-ai.github.io/robot-data-planner/overlap/)** Pick 53067. Same starting labels, no padding, yet all 33 action windows differ between two directories. Try 52984 next. [Check your own data](overlap/window/START.md)
+
 **[Why did three training episodes take 35 batches instead of 10?](overlap/README.md)** On a fixed DROID snapshot, training ID 52973 picked up all 632 frames of validation ID 53014 in two motion fields. [Check your IDs offline](https://tryu-ai.github.io/robot-data-planner/overlap/droid-split.zip) · [Scan another dataset](overlap/episode_overlap.py)
 
 **[How can an extra copy save memory?](https://tryu-ai.github.io/robot-data-planner/ram/copy/)** Peak host memory fell from 61.5 to 36.8 GiB in [one user’s training comparison](https://github.com/NVIDIA/Isaac-GR00T/issues/847#issuecomment-7763080638). Try overlapping windows to see when copying costs more. [Check a PyTorch save plan](https://tryu-ai.github.io/robot-data-planner/ram/copy/#mine) · [Already saved? Compare two .pt files](https://tryu-ai.github.io/robot-data-planner/ram/copy/frame10/?lang=en#check)

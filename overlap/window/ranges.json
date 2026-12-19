@@ -1,0 +1,98 @@
+{
+  "info_sha256": "0d05789e6d620c199b59b8c2d6aed07d6b174dd0cba2997d8ff887c287d28a18",
+  "parts": [
+    {
+      "bytes": 799665,
+      "partial_sha256": "95fb0368da9fd27695b0e5392c485da8d11365007c83ee325ad3593f873a527c",
+      "path": "meta/episodes/chunk-000/file-000.parquet",
+      "physical": 103671700,
+      "rows": 14153
+    },
+    {
+      "bytes": 801275,
+      "partial_sha256": "c540f1e1248119a27d236d8f834bba8a48f3bdbd1d55aaa2f1d021d1b02a3604",
+      "path": "meta/episodes/chunk-000/file-001.parquet",
+      "physical": 103663793,
+      "rows": 14152
+    },
+    {
+      "bytes": 802185,
+      "partial_sha256": "97be0935916754e799910d387e1067cc0110b37a45de7082ea0a8159943e96e1",
+      "path": "meta/episodes/chunk-000/file-002.parquet",
+      "physical": 103433823,
+      "rows": 14153
+    },
+    {
+      "bytes": 801038,
+      "partial_sha256": "70e7583a84f46d5485562bedd888476fd3e95ce3ab6cff9b374bbc5ed8cd332a",
+      "path": "meta/episodes/chunk-000/file-003.parquet",
+      "physical": 103804770,
+      "rows": 14152
+    },
+    {
+      "bytes": 799653,
+      "partial_sha256": "514ad2418d7ec9732be72b690b6e82f28f99c7e732ba725b044170428396d1f3",
+      "path": "meta/episodes/chunk-000/file-004.parquet",
+      "physical": 103493524,
+      "rows": 14153
+    },
+    {
+      "bytes": 799463,
+      "partial_sha256": "62f73871981cc002bccad7f900602e5b267c28f403129b9cda1c340428546c18",
+      "path": "meta/episodes/chunk-000/file-005.parquet",
+      "physical": 103780922,
+      "rows": 14152
+    },
+    {
+      "bytes": 678491,
+      "partial_sha256": "2386e78a278e6537f2223f52b9e40736ec029a03454b358564afd4bfc476c1d0",
+      "path": "meta/episodes/chunk-000/file-006.parquet",
+      "physical": 78714977,
+      "rows": 10743
+    },
+    {
+      "bytes": 1834838,
+      "partial_sha256": "81a833c3dbed1bdff064c5d5fcf691b52865eb2c864894ff642c686b4df00b3f",
+      "path": "data/chunk-000/file-047.parquet",
+      "physical": 102711483,
+      "rows": 318288
+    },
+    {
+      "bytes": 9023338,
+      "partial_sha256": "836a767a51291d491065a3787efb631e23f22d3138428861981ba13e73e88f2e",
+      "path": "data/chunk-000/file-047.parquet",
+      "physical": 102711483,
+      "rows": 318288
+    },
+    {
+      "bytes": 9072398,
+      "partial_sha256": "d5753e40f3d33f3cc20bafbcba580b75910ec962354a256bd1e6c0a9937aaafb",
+      "path": "data/chunk-000/file-047.parquet",
+      "physical": 102711483,
+      "rows": 318288
+    },
+    {
+      "bytes": 1170056,
+      "partial_sha256": "f18d263e23eda426026c0d1a35d485b243fbe24408b0b92af23f28872a9e5a52",
+      "path": "data/chunk-000/file-086.parquet",
+      "physical": 79614115,
+      "rows": 183652
+    },
+    {
+      "bytes": 5447305,
+      "partial_sha256": "38594c873bb85aa4c3beeae6d91243497553db677b14332b57384e812b6c3c80",
+      "path": "data/chunk-000/file-086.parquet",
+      "physical": 79614115,
+      "rows": 183652
+    },
+    {
+      "bytes": 5488991,
+      "partial_sha256": "e9e81150aae592ecdc0e30e28e15c23eb8c4b3c9e7e59f6fa9fae05bccd4a1af",
+      "path": "data/chunk-000/file-086.parquet",
+      "physical": 79614115,
+      "rows": 183652
+    }
+  ],
+  "range_bytes": 37518696,
+  "revision": "71da9dcba338f53889907ac5762a2ebc6c2e55ff"
+}

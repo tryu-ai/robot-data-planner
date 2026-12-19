@@ -1,0 +1,33 @@
+{
+  "changed_lfs_between_pairs": 163,
+  "episode_keys": [
+    "episode_index",
+    "data/chunk_index",
+    "data/file_index",
+    "length",
+    "dataset_from_index",
+    "dataset_to_index"
+  ],
+  "episodes": 95658,
+  "frame_keys": [
+    "index",
+    "episode_index",
+    "frame_index",
+    "task_index"
+  ],
+  "identical_lfs_pairs": [
+    [
+      "0eabc778f959c54b8c5aa3626cc1128d2d2e54d4",
+      "bd92a2c4d6c85f9e16bd7c1f9729f5496d8be672"
+    ],
+    [
+      "71da9dcba338f53889907ac5762a2ebc6c2e55ff",
+      "106a89799d1a209fc8c4e1e11a84aaf9a230bdee"
+    ]
+  ],
+  "nonempty_tasks": 74740,
+  "paths": 163,
+  "physical_frame_rows": 39995463,
+  "projected_bytes_older": 230488183,
+  "task_presence_sha256": "fcc6210a2f4bb0d93bacce58e21192218f3d713cc3277aec60d04a738df4a3d5"
+}

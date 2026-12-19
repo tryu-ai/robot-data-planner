@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tryu-ai.github.io/robot-data-planner/</loc></url>
+  <url><loc>https://tryu-ai.github.io/robot-data-planner/overlap/</loc></url>
+  <url><loc>https://tryu-ai.github.io/robot-data-planner/overlap/zh/</loc></url>
+  <url><loc>https://tryu-ai.github.io/robot-data-planner/ram/copy/frame10/</loc></url>
   <url><loc>https://tryu-ai.github.io/robot-data-planner/merge/</loc></url>
   <url><loc>https://tryu-ai.github.io/robot-data-planner/merge/zh/</loc></url>
   <url><loc>https://tryu-ai.github.io/robot-data-planner/motion/</loc></url>

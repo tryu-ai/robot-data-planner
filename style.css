@@ -1137,8 +1137,24 @@ html.tools {
   text-wrap: pretty;
   line-height: 1.56;
 }
-.deskhead p {
+.deskhead .walk {
+  display: flex;
+  align-items: baseline;
+  gap: .15em .8em;
+  flex-wrap: wrap;
   font-size: clamp(1rem, 1.6vw, 1.12rem);
+}
+.deskhead .walk b {
+  font: 650 .85em/1.25 ui-monospace, monospace;
+}
+.deskhead .walk a {
+  display: inline-block;
+  padding: .25em 0;
+  text-underline-offset: .2em;
+}
+.deskhead .walk a span:last-child {
+  display: inline-block;
+  margin-left: .12em;
 }
 .doorways {
   display: grid;

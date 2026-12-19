@@ -1,0 +1,206 @@
+{
+  "aloha_sim_insertion_human": [
+    {
+      "audit": {
+        "after_start_only": 0,
+        "different_labels": 0,
+        "duplicate_keys": 0,
+        "first": null,
+        "missing_keys": 0,
+        "possible": 20350,
+        "review": 0,
+        "rows": {
+          "episodes": 50,
+          "expected": 25000,
+          "exposed": 25000,
+          "identity_sha256": "1afbaa63945fbb359aed6ffb7ebeda19a36cb008fdd11d8fa3c3bf12cafc6a50",
+          "loaded": 25000,
+          "problem": null
+        },
+        "width": 93
+      },
+      "mode": "none",
+      "sampler": 20350
+    },
+    {
+      "audit": {
+        "after_start_only": 0,
+        "different_labels": 0,
+        "duplicate_keys": 0,
+        "first": null,
+        "missing_keys": 0,
+        "possible": 20350,
+        "review": 0,
+        "rows": {
+          "episodes": 50,
+          "expected": 25000,
+          "exposed": 25000,
+          "identity_sha256": "1afbaa63945fbb359aed6ffb7ebeda19a36cb008fdd11d8fa3c3bf12cafc6a50",
+          "loaded": 25000,
+          "problem": null
+        },
+        "width": 93
+      },
+      "mode": "all",
+      "sampler": 20350
+    },
+    {
+      "audit": {
+        "after_start_only": 0,
+        "different_labels": 0,
+        "duplicate_keys": 0,
+        "first": null,
+        "missing_keys": 0,
+        "possible": 1221,
+        "review": 0,
+        "rows": {
+          "episodes": 3,
+          "expected": 1500,
+          "exposed": 1500,
+          "identity_sha256": "f15d6d0608c9149c9ef5d3f8cf97c2d89e94cec366e29fd284652088df1fbe2a",
+          "loaded": 1500,
+          "problem": null
+        },
+        "width": 93
+      },
+      "mode": "three",
+      "sampler": 1221
+    }
+  ],
+  "aloha_sim_transfer_cube_human": [
+    {
+      "audit": {
+        "after_start_only": 0,
+        "different_labels": 0,
+        "duplicate_keys": 0,
+        "first": null,
+        "missing_keys": 0,
+        "possible": 15350,
+        "review": 0,
+        "rows": {
+          "episodes": 50,
+          "expected": 20000,
+          "exposed": 20000,
+          "identity_sha256": "5a00f5c3c4b00a27af9f43f5eb9d0b64e4a15f6f219069d684aa58b405d20d2d",
+          "loaded": 20000,
+          "problem": null
+        },
+        "width": 93
+      },
+      "mode": "none",
+      "sampler": 15350
+    },
+    {
+      "audit": {
+        "after_start_only": 0,
+        "different_labels": 0,
+        "duplicate_keys": 0,
+        "first": null,
+        "missing_keys": 0,
+        "possible": 15350,
+        "review": 0,
+        "rows": {
+          "episodes": 50,
+          "expected": 20000,
+          "exposed": 20000,
+          "identity_sha256": "5a00f5c3c4b00a27af9f43f5eb9d0b64e4a15f6f219069d684aa58b405d20d2d",
+          "loaded": 20000,
+          "problem": null
+        },
+        "width": 93
+      },
+      "mode": "all",
+      "sampler": 15350
+    },
+    {
+      "audit": {
+        "after_start_only": 0,
+        "different_labels": 0,
+        "duplicate_keys": 0,
+        "first": null,
+        "missing_keys": 0,
+        "possible": 921,
+        "review": 0,
+        "rows": {
+          "episodes": 3,
+          "expected": 1200,
+          "exposed": 1200,
+          "identity_sha256": "a1229516be2bc99322927b435b916927a3b9bf46dc674f3892dbacb5b79dc185",
+          "loaded": 1200,
+          "problem": null
+        },
+        "width": 93
+      },
+      "mode": "three",
+      "sampler": 921
+    }
+  ],
+  "pusht": [
+    {
+      "audit": {
+        "after_start_only": 0,
+        "different_labels": 0,
+        "duplicate_keys": 0,
+        "first": null,
+        "missing_keys": 0,
+        "possible": 7147,
+        "review": 0,
+        "rows": {
+          "episodes": 206,
+          "expected": 25650,
+          "exposed": 25650,
+          "identity_sha256": "d84110849b758f84a1a905dce322bec6e2766fb5d09d4b298e362964f7bd5872",
+          "loaded": 25650,
+          "problem": null
+        },
+        "width": 93
+      },
+      "mode": "none",
+      "sampler": 7147
+    },
+    {
+      "audit": {
+        "after_start_only": 0,
+        "different_labels": 0,
+        "duplicate_keys": 0,
+        "first": null,
+        "missing_keys": 0,
+        "possible": 7147,
+        "review": 0,
+        "rows": {
+          "episodes": 206,
+          "expected": 25650,
+          "exposed": 25650,
+          "identity_sha256": "d84110849b758f84a1a905dce322bec6e2766fb5d09d4b298e362964f7bd5872",
+          "loaded": 25650,
+          "problem": null
+        },
+        "width": 93
+      },
+      "mode": "all",
+      "sampler": 7147
+    },
+    {
+      "audit": {
+        "after_start_only": 0,
+        "different_labels": 0,
+        "duplicate_keys": 0,
+        "first": null,
+        "missing_keys": 0,
+        "possible": 116,
+        "review": 0,
+        "rows": {
+          "episodes": 3,
+          "expected": 351,
+          "exposed": 351,
+          "identity_sha256": "9c65dea383bd717825c7915bedd1639f277e99820c8817cc8cb4910bde67b18f",
+          "loaded": 351,
+          "problem": null
+        },
+        "width": 93
+      },
+      "mode": "three",
+      "sampler": 116
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+DROID window check
+Original analysis and tool code by tryu-ai, 2026.
+Apache License 2.0. See LICENSE.
+
+The browser table is derived from lerobot/droid_1.0.1, revision
+71da9dcba338f53889907ac5762a2ebc6c2e55ff (Apache-2.0 on its dataset card).
+It retains episode lengths, selection bits and counts, not camera footage,
+action values, prompt strings, working locations or collector identities.
+The standalone Python checker in window-check.zip does not ship the table.
+
+DROID Dataset Team, DROID: A Large-Scale In-the-Wild Robot Manipulation
+Dataset (2024). https://droid-dataset.github.io/ · https://arxiv.org/abs/2403.12945
+Data source: https://huggingface.co/datasets/lerobot/droid_1.0.1
+Earlier reports: https://huggingface.co/datasets/lerobot/droid_1.0.1/discussions/9
+https://huggingface.co/datasets/lerobot/droid_1.0.1/discussions/11
+
+Independent checks of the LeRobot 0.7.1 reader and sampler.
+https://github.com/huggingface/lerobot/tree/v0.7.1
